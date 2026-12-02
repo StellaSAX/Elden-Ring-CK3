@@ -42,7 +42,7 @@
 	on_declaration = {
 		on_declared_war = yes
         scope:defender = {
-            trigger_event = er_gelmir.0004 days = 1
+            trigger_event = { id = er_gelmir.0004 days = 1 }
         }
 	}
 
@@ -169,12 +169,12 @@
 		title:d_lux = { set_de_jure_liege_title = title:k_altus_plateau }
 		title:k_gelmir = { set_de_jure_liege_title = title:e_leyndell}
 		
-		remove_global_variable = {
+		remove_list_global_variable = {
 			name = unavailable_unique_decisions
 			target = flag:gelmir_expansion
 		}
 		
-		remove_global_variable = {
+		remove_list_global_variable = {
 			name = unavailable_unique_decisions
 			target = flag:gelmir_empire
 		}
