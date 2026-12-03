@@ -1,0 +1,14 @@
+﻿pdxmesh = {
+
+ name = "nr_revenant_legwear_mesh"
+
+ file = "nr_revenant_legwear.mesh"
+
+ meshsettings = { name = "nr_revenant_legwearShape" index = 0 texture_diffuse = "nrv_shoe_d.dds" texture_normal = "nrv_shoe_n.dds" texture_specular = "nrv_shoe_s.dds" shader = "nr_revenant_shoe_dye" shader_file = "gfx/FX/nr_revenant_shoe.shader" }
+
+}
+
+entity = { name = "nr_revenant_legwear_entity" pdxmesh = "nr_revenant_legwear_mesh"  game_data = { portrait_entity_user_data = { portrait_accessory = {
+ pattern_mask = "gfx/models/portraits/nr_revenant/nrv_shoe_dye_mask.dds"
+ variation = "nrv_shoe_dye"
+ } } } }

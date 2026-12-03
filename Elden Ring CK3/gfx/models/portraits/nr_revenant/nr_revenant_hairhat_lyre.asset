@@ -1,0 +1,9 @@
+pdxmesh = {
+ name = "nr_revenant_hairhat_lyre_mesh"
+ file = "nr_revenant_hairhat_lyre.mesh"
+ meshsettings = { name = "nr_revenant_hairhat_lyreShape" index = 0 texture_diffuse = "nrv_hair_d.dds" texture_normal = "nrv_hair_n.dds" texture_specular = "nrv_hair_s.dds" shader = "portrait_hair" shader_file = "gfx/FX/jomini/portrait.shader" }
+ meshsettings = { name = "nr_revenant_hairhat_lyreShape" index = 1 texture_diffuse = "nrv_hair_d.dds" texture_normal = "nrv_hair_n.dds" texture_specular = "nrv_hair_s.dds" shader = "portrait_hair" shader_file = "gfx/FX/jomini/portrait.shader" }
+ meshsettings = { name = "nr_revenant_hairhat_lyreShape" index = 2 texture_diffuse = "nrv_hair_d.dds" texture_normal = "nrv_hair_n.dds" texture_specular = "nrv_hair_s.dds" shader = "portrait_hair" shader_file = "gfx/FX/jomini/portrait.shader" }
+ meshsettings = { name = "nr_revenant_hairhat_lyreShape" index = 3 texture_diffuse = "nrv_cloak_d.dds" texture_normal = "nrv_cloak_n.dds" texture_specular = "nrv_cloak_s.dds" shader = "portrait_attachment_alpha_to_coverage" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = { name = "nr_revenant_hairhat_lyre_entity" pdxmesh = "nr_revenant_hairhat_lyre_mesh"  game_data = { portrait_entity_user_data = { color_mask_remap_interval = { interval = { 0.0 1.0 } } } } }
