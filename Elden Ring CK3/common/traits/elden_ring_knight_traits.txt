@@ -1,20 +1,15 @@
-﻿# Standard Values
-@combat_mult_high = 0.20
-@combat_mult_medium = 0.15
-@combat_mult_low = 0.10
-
-golden_knight = {
+﻿golden_knight = {
 	category = lifestyle
 	icon = "golden_knight.dds"
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	same_opinion = 10
 	prowess_per_prestige_level = 2
 
-	heavy_infantry_toughness_mult = @combat_mult_medium
-	pikemen_toughness_mult = @combat_mult_medium
+	heavy_infantry_toughness_mult = 0.15
+	pikemen_toughness_mult = 0.15
 	
 	compatibility = {
 		brave = @pos_compat_low
@@ -28,12 +23,12 @@ banished_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	same_opinion = 10
 	prowess_per_prestige_level = 1
 	
-	heavy_infantry_toughness_mult = @combat_mult_medium
-	pikemen_toughness_mult = @combat_mult_medium
+	heavy_infantry_toughness_mult = 0.15
+	pikemen_toughness_mult = 0.15
 	
 	compatibility = {
 		brave = @pos_compat_low
@@ -48,10 +43,10 @@ mounted_knight = {
 	ruler_designer_cost = 20
 	
 	prowess_per_prestige_level = 2
-	light_cavalry_damage_mult = @combat_mult_low
-	light_cavalry_toughness_mult = @combat_mult_low
-	heavy_cavalry_damage_mult = @combat_mult_low
-	heavy_cavalry_toughness_mult = @combat_mult_low
+	light_cavalry_damage_mult = 0.10
+	light_cavalry_toughness_mult = 0.10
+	heavy_cavalry_damage_mult = 0.10
+	heavy_cavalry_toughness_mult = 0.10
 
 	compatibility = {
 		brave = @pos_compat_low
@@ -65,7 +60,7 @@ crucible_knight = {
 	
 	ruler_designer_cost = 60
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	same_opinion = 20
 	prowess_per_prestige_level = 2
 	negate_health_penalty_add = 0.25
@@ -91,7 +86,7 @@ mausoleum_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	prowess_per_prestige_level = 2
 	negate_health_penalty_add = 2
 	defender_advantage = 5
@@ -110,7 +105,7 @@ sorcerous_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	prowess_per_prestige_level = 2
 	learning_per_piety_level = 1
 	
@@ -126,7 +121,7 @@ bloodhound_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	prowess_per_prestige_level = 2
 	hostile_county_attrition = -0.10
 	liege_opinion = 5
@@ -144,7 +139,7 @@ cleanrot_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	same_opinion = 50
 	prowess_per_prestige_level = 2
 	negate_health_penalty_add = 2
@@ -161,7 +156,7 @@ frenzied_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	prowess_per_prestige_level = 2
 	learning = 2
 	general_opinion = -10
@@ -178,7 +173,7 @@ cuckoo_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	prowess_per_prestige_level = 1
 	learning = 3
 	
@@ -257,7 +252,7 @@ drake_knight = {
 	opposite_opinion = -20
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	
 	health = 1
 	martial = 1
@@ -281,7 +276,7 @@ ice_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	prowess_per_prestige_level = 2
 	winter_movement_speed = 0.2
 	winter_advantage = 10
@@ -299,7 +294,7 @@ death_knight = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	prowess_per_prestige_level = 2
 	negate_health_penalty_add = 2
 	health = 1
@@ -317,7 +312,7 @@ horned_warrior = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	same_opinion = 10
 	prowess_per_prestige_level = 2
 	attacker_advantage = 5
@@ -335,7 +330,7 @@ divine_beast_warrior = {
 	
 	ruler_designer_cost = 20
 	
-	monthly_prestige = combat_mult_medium
+	monthly_prestige = 0.15
 	same_opinion = 50
 	prowess_per_prestige_level = 3
 	negate_health_penalty_add = 0.5

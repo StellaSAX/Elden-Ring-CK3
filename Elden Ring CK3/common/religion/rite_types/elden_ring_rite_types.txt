@@ -22,7 +22,6 @@ academy_rite = {
 	
 	color = { 0.1 0.1 0.5 }
 	icon = faith_academy
-	reformed_icon = faith_academy
 	
 	tenets = {
 		tenet_astrology
@@ -38,7 +37,6 @@ gravity_rite = {
 	
 	color = { 0.7 0.2 0.7 }
 	icon = faith_gravity
-	reformed_icon = faith_gravity
 	
 	tenets = {
 		tenet_golden_order_syncretism
@@ -54,7 +52,6 @@ primeval_rite = {
 	
 	color = { 0.0 0.0 0.9 }
 	icon = faith_primeval
-	reformed_icon = faith_primeval
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -73,7 +70,6 @@ night_rite = {
 	
 	color = { 0.2 0.2 0.6 }
 	icon = faith_night
-	reformed_icon = faith_night
 
 	tenets = {
 		tenet_glintstone
@@ -88,7 +84,6 @@ nox_rite = {
 	
 	color = { 0.5 0.5 0.7 }
 	icon = nox_rite
-	reformed_icon = nox_rite
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -106,7 +101,6 @@ crucible_rite = {
 	
 	color = { 0.6 0.8 0.4 }
 	icon = faith_crucible
-	reformed_icon = faith_crucible
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -125,7 +119,6 @@ bear_rite = {
 	
 	color = { 0.9 0.6 0.4 }
 	icon = bear_rite
-	reformed_icon = bear_rite
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -144,11 +137,10 @@ spiral_rite = {
 	
 	color = { 0.7 0.7 0.5 }
 	icon = faith_spiral
-	reformed_icon = faith_spiral
+
 	doctrines = {
 		reformed_faith_doctrine
 	}
-
 	tenets = {
 		tenet_sacrificial_ceremonies
 		tenet_communal_identity
@@ -172,7 +164,6 @@ death_rite = {
 	
 	color = { 0.1 0.1 0.1 }
 	icon = faith_deathbird
-	reformed_icon = faith_deathbird
 	
 	doctrines = {
 		unreformed_faith_doctrine
@@ -192,7 +183,6 @@ duskborn_rite = {
 	
 	color = { 0.1 0.1 0.1 }
 	icon = faith_death_prince
-	reformed_icon = faith_death_prince
 
 	tenets = {
 		tenet_sacred_shadows
@@ -208,7 +198,6 @@ despair_rite = {
 	
 	color = { 0.9 0.7 0.7 }
 	icon = faith_defiled
-	reformed_icon = faith_defiled
 
 	tenets = {
 		#tenet_adorcism
@@ -223,10 +212,8 @@ godslayer_rite = {
 	faith = faith_godslayer
 	
 	color = { 0.1 0.1 0.1 }
-	graphical_faith = "catholic_gfx"
 	
 	icon = faith_godslayer
-	reformed_icon = faith_godslayer
 
 	tenets = {
 		#tenet_legalism
@@ -242,7 +229,6 @@ ancient_dragon_rite = {
 	
 	color = { 0.7 0.7 0.7 }
 	icon = faith_dragon
-	reformed_icon = faith_dragon
 	
 	doctrines = {
 		unreformed_faith_doctrine
@@ -262,7 +248,6 @@ bayle_rite = {
 	
 	color = { 0.9 0.7 0.7 }
 	icon = faith_bayle
-	reformed_icon = faith_bayle
 	
 	doctrines = {
 		unreformed_faith_doctrine
@@ -281,7 +266,6 @@ giants_flame_rite = {
 	
 	color = { 0.9 0.2 0.2 }
 	icon = faith_fell_sus
-	reformed_icon = faith_fell_sus
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -300,7 +284,6 @@ fire_monk_rite = {
 	
 	color = { 0.9 0.2 0.2 }
 	icon = faith_fell
-	reformed_icon = faith_fell
 
 	tenets = {
 		tenet_giants_flame
@@ -315,7 +298,6 @@ formless_rite = {
 	
 	color = { 0.8 0.05 0.05 }
 	icon = faith_formless
-	reformed_icon = faith_formless
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -334,7 +316,6 @@ frenzy_rite = {
 	
 	color = { 0.9 0.4 0.1 }
 	icon = faith_frenzied_flame
-	reformed_icon = faith_frenzied_flame
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -353,7 +334,6 @@ moons_rite = {
 	
 	color = { 0.2 0.2 0.6 }
 	icon = faith_fullmoon
-	reformed_icon = faith_fullmoon
 
 	tenets = {
 		tenet_astrology
@@ -369,7 +349,6 @@ darkmoon_rite = {
 	
 	color = { 0.3 0.1 0.9 }
 	icon = faith_darkmoon
-	reformed_icon = faith_darkmoon
 	
 	tenets = {
 		#tenet_astrology
@@ -396,9 +375,7 @@ golden_rite = {
 	#founder = k_golden_order
 	
 	color = { 0.9 0.9 0.1 }
-	graphical_faith = "catholic_gfx"
 	icon = faith_golden_order
-	reformed_icon = faith_golden_order
 	
 	doctrines = {
 		doctrine_temporal_head
@@ -416,10 +393,7 @@ fundamentalist_rite = {
 	faith = faith_golden
 	
 	color = { 0.5 0.5 0.05 }
-	#religious_head = k_golden_order
-	graphical_faith = "catholic_gfx"
 	icon = faith_fundamentalism
-	reformed_icon = faith_fundamentalism
 
 	tenets = {
 		tenet_armed_pilgrimages
@@ -455,10 +429,7 @@ unalloyed_rite = {
 	faith = faith_golden
 	
 	color = { 0.99 0.99 0.0 }
-	#religious_head = k_golden_order
-	graphical_faith = "catholic_gfx"
 	icon = faith_unalloyed
-	reformed_icon = faith_unalloyed
 
 	tenets = {
 		tenet_pacifism
@@ -514,10 +485,7 @@ perfect_order_rite = {
 	faith = faith_golden
 	
 	color = { 0.7 0.7 0.05 }
-	#religious_head = k_golden_order
-	graphical_faith = "catholic_gfx"
 	icon = faith_perfect_order
-	reformed_icon = faith_perfect_order
 	
 	tenets = {
 		tenet_literalism
@@ -543,10 +511,7 @@ messmer_rite = {
 	faith = faith_golden
 	
 	color = { 0.9 0.5 0.0 }
-	#religious_head = k_golden_order
-	graphical_faith = "catholic_gfx"
 	icon = faith_messmer
-	reformed_icon = faith_messmer
 
 	tenets = {
 		tenet_warmonger
@@ -607,9 +572,7 @@ compassion_rite = {
 	faith = faith_kind
 	
 	color = { 0.9 0.9 0.5 }
-	graphical_faith = "catholic_gfx"
 	icon = faith_kind
-	reformed_icon = faith_kind
 	
 	tenets = {
 		tenet_unalloyed_order
@@ -641,9 +604,7 @@ st_trina_rite = {
 	faith = faith_golden
 	
 	color = { 0.7 0.1 0.7 }
-	graphical_faith = "catholic_gfx"
 	icon = faith_st_trina
-	reformed_icon = faith_st_trina
 
 	tenets = {
 		tenet_no_mind
@@ -681,9 +642,7 @@ dragon_cult_rite = {
 	faith = faith_golden
 	
 	color = { 0.9 0.6 0.1 }
-	graphical_faith = "orthodox_gfx"
 	icon = faith_dragon_cult
-	reformed_icon = faith_dragon_cult
 	
 	tenets = {
 		#tenet_adaptive
@@ -735,7 +694,6 @@ reedlander_rite = {
 	
 	color = { 0.9 0.1 0.1 }
 	icon = faith_reedlands
-	reformed_icon = faith_reedlands
 	
 	doctrines = {
 		unreformed_faith_doctrine
@@ -754,7 +712,6 @@ rot_rite = {
 	
 	color = { 0.9 0.5 0.3 }
 	icon = faith_rot
-	reformed_icon = faith_rot
 	
 	doctrines = {
 		unreformed_faith_doctrine
@@ -772,7 +729,6 @@ romina_rite = {
 	
 	color = { 0.99 0.6 0.8 }
 	icon = faith_rot_romina
-	reformed_icon = faith_rot_romina
 
 	tenets = {
 		tenet_rot
@@ -787,7 +743,6 @@ god_snake_rite = {
 	
 	color = { 0.99 0.10 0.05 }
 	icon = faith_devouring_serpent
-	reformed_icon = faith_devouring_serpent
 
 	doctrines = {
 		unreformed_faith_doctrine
@@ -806,7 +761,6 @@ shaman_rite = {
 	
 	color = { 0.2 0.9 0.2 }
 	icon = faith_shaman
-	reformed_icon = faith_shaman
 	
 	doctrines = {
 		unreformed_faith_doctrine
@@ -825,7 +779,6 @@ ancestral_rite = {
 	
 	color = { 0.1 0.8 0.8 }
 	icon = faith_spirit
-	reformed_icon = faith_spirit
 	
 	doctrines = {
 		unreformed_faith_doctrine

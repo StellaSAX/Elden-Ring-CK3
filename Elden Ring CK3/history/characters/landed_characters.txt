@@ -1,7 +1,7 @@
 ﻿godrick_haight = {
 	name = "Goswin"
 
-	dynasty = godrick_haight
+	dynasty = dynn_godrick_haight
 
 	rite = golden_rite
 	culture = cul_limgrave
@@ -13,14 +13,13 @@
 		effect = {
 			add_character_flag = do_not_generate_starting_family
 		}
-		
 	}
 }
 
 ricksoldierofgod = {
 	name = "Rick"
 
-	dynasty = godrick_haight
+	dynasty = dynn_ricksoldiergod
 	give_nickname = nick_soldier_of_god
 	rite = golden_rite
 	culture = cul_limgrave
@@ -32,6 +31,5 @@ ricksoldierofgod = {
 		effect = {
 			add_character_flag = do_not_generate_starting_family
 		}
-		
 	}
 }
