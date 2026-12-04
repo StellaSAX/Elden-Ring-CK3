@@ -14,7 +14,7 @@ pdxmesh = {
 		texture_normal = "charo_hidden_grave_pine_normal.dds"
 		texture_specular = "charo_hidden_grave_pine_properties.dds"
 		texture = { file = "charo_hidden_grave_pine_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 
@@ -25,7 +25,7 @@ pdxmesh = {
 		texture_normal = "charo_hidden_grave_pine_normal.dds"
 		texture_specular = "charo_hidden_grave_pine_properties.dds"
 		texture = { file = "charo_hidden_grave_pine_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_lod_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 
@@ -36,7 +36,7 @@ pdxmesh = {
 		texture_normal = "charo_hidden_grave_pine_normal.dds"
 		texture_specular = "charo_hidden_grave_pine_properties.dds"
 		texture = { file = "charo_hidden_grave_pine_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_lod_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 }

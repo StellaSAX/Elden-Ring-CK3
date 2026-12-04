@@ -3,7 +3,7 @@ pdxmesh = {
 	file = "tree_caelid_b.mesh"
 
 	lod_percentages = {
-		lod = { index = 1 percent = 1.0 }
+		lod = { index = 1 percent = 5.0 }
 	}
 
 	meshsettings = {
@@ -13,7 +13,7 @@ pdxmesh = {
 		texture_normal = "tree_caelid_normal.dds"
 		texture_specular = "tree_caelid_properties.dds"
 		texture = { file = "tree_caelid_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 
@@ -24,7 +24,7 @@ pdxmesh = {
 		texture_normal = "tree_caelid_normal.dds"
 		texture_specular = "tree_caelid_properties.dds"
 		texture = { file = "tree_caelid_tint.dds" index = 3 srgb = yes }
-		shader = "tree_lod"
+		shader = "tree_lod_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 }

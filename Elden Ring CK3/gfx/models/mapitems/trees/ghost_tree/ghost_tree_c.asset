@@ -10,7 +10,7 @@ pdxmesh = {
 		texture_normal = "ghost_tree_normal.dds"
 		texture_specular = "ghost_tree_properties.dds"
 		texture = { file = "ghost_tree_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 }

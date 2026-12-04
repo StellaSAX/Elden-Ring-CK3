@@ -2,6 +2,7 @@ pdxmesh = {
 	name = "gravesite_grass_06_grass_mesh"
 	file = "gravesite_grass_06_grass.mesh"
 	scale = 0.5
+	cull_distance = 4000.0
 	
 	meshsettings = {
 		name = "pCylinderShape2"
@@ -10,7 +11,7 @@ pdxmesh = {
 		texture_normal = "gravesite_grass_01_normal.dds"
 		texture_specular = "gravesite_grass_01_properties.dds"
 		texture = { file = "gravesite_grass_01_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_shadow_lift_uv_dither_no_dithering_discard"
 		shader_file = "gfx/FX/tree.shader"
 		#shadow_shader = ""	#turns shadows off
 	}

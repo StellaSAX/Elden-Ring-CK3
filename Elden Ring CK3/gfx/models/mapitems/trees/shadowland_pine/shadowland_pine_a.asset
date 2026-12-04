@@ -9,7 +9,7 @@ pdxmesh = {
 		texture_normal = "shadowland_pine_normal.dds"
 		texture_specular = "shadowland_pine_properties.dds"
 		texture = { file = "shadowland_pine_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 }
