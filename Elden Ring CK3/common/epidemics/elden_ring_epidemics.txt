@@ -1,5 +1,4 @@
-﻿
-scarlet_rot = {
+﻿scarlet_rot = {
 	trait = scarlet_rot
 	color = { 200 12 31 }
 	priority = 3
@@ -15,15 +14,14 @@ scarlet_rot = {
 	name = scarlet_rot
 	
 	on_start = {
-		
 		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
 	}
 
 	on_monthly = {
 		#this thing will stay permanently, no reason to spam normal events, maybe make special events for living
-		# trigger_event = {
-			# on_action = epidemic_ongoing_events
-		# }
+		#trigger_event = {
+		#	on_action = epidemic_ongoing_events
+		#}
 	}
 
 	character_infection_chance = {
@@ -43,36 +41,53 @@ scarlet_rot = {
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				all_tax_mult = -0.1
-				province_size_baseline_add = -40
-				monthly_province_size_change_when_above_baseline_add = -3.5
-				supply_limit_mult = -0.2
-				popular_opinion_add = -5
+				all_tax_mult = -0.30
+				province_size_baseline_add = -70
+				monthly_province_size_change_when_above_baseline_add = -6
+				monthly_control_change_when_above_baseline_add = -0.7
+				levy_reinforcement_rate = -0.3
+				levy_size = -0.25
+				supply_limit_mult = -0.25
+				popular_opinion_add = -10
 				epidemic_travel_danger = 30
-				prosperity_decline = -3
+				prosperity_decline = -5
+			}
+			county_modifier = {
+				control_baseline_add = -20
 			}
 		}
 		50 = {
 			province_modifier = {
-				all_tax_mult = -0.25
-				province_size_baseline_add = -80
-				monthly_province_size_change_when_above_baseline_add = -6.5
-				supply_limit_mult = -0.2
-				popular_opinion_add = -5
-				epidemic_travel_danger = 30
-				prosperity_decline = -3
-			}	
+				all_tax_mult = -0.60
+				province_size_baseline_add = -140
+				monthly_province_size_change_when_above_baseline_add = -12
+				monthly_control_change_when_above_baseline_add = -0.8
+				levy_reinforcement_rate = -0.5
+				levy_size = -0.4
+				supply_limit_mult = -0.6
+				popular_opinion_add = -25
+				epidemic_travel_danger = 60
+				prosperity_decline = -10
+			}
+			county_modifier = {
+				control_baseline_add = -35
+			}
 		}
 		80 = {
 			province_modifier = {
-				all_tax_mult = -0.5
-				province_size_baseline_add = -120
-				monthly_province_size_change_when_above_baseline_add = -10
-				monthly_control_change_when_above_baseline_add = -0.1
-				supply_limit_mult = -0.2
-				popular_opinion_add = -5
-				epidemic_travel_danger = 30
-				prosperity_decline = -3
+				all_tax_mult = -0.90
+				province_size_baseline_add = -200
+				monthly_province_size_change_when_above_baseline_add = -18
+				monthly_control_change_when_above_baseline_add = -0.9
+				levy_reinforcement_rate = -1
+				levy_size = -0.5
+				supply_limit_mult = -1
+				popular_opinion_add = -25
+				epidemic_travel_danger = 90
+				prosperity_decline = -15
+			}
+			county_modifier = {
+				control_baseline_add = -50
 			}
 		}
 	}
@@ -183,12 +198,11 @@ scarlet_rot = {
 		}
 	}
 	
-	
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 5 }
+			apply_infection_prosperity_loss = { BASE = 5 }
 		}
-		#cant_touch_this_achievement_effect = yes
+		apply_infection_trade_disruption = yes
 	}
 	
 	on_province_recovered = {
@@ -198,7 +212,7 @@ scarlet_rot = {
 		add_to_variable_list = {
 			name = epidemic_cooldown
 			target = scope:epidemic.epidemic_type
-			years = 50
+			years = 5
 		}
 		set_variable = {
 			name = epidemic_cooldown_general
