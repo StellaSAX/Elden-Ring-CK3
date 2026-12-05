@@ -2,7 +2,7 @@
 # Gives: county: stationed_troll_damage_mult, stationed_troll_toughness_mult; market: trade_good_iron_sell_price_mult, trade_category_base_metals_sell_price_mult
 # Needs: trade_good_iron -> county: stationed_troll_damage_mult; trade_category_base_metals -> county: stationed_troll_toughness_mult
 troll_armory_1 = {
-	type_icon = regular_buildings/armor_smith.dds
+	type_icon = troll_armory.dds
 	next_building = troll_armory_2
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months
@@ -332,7 +332,7 @@ troll_armory_5 = {
 
 # Tower of Sorcery
 tower_of_sorcery_1 = {
-	type_icon = regular_buildings/armor_smith.dds
+	type_icon = tower_of_sorcery.dds
 	next_building = tower_of_sorcery_2
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months
@@ -657,7 +657,7 @@ tower_of_sorcery_5 = {
 
 # Death Altar
 death_altar_1 = {
-	type_icon = regular_buildings/armor_smith.dds
+	type_icon = death_altar.dds
 	next_building = death_altar_2
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months
