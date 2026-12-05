@@ -11,41 +11,7 @@ character_view_bg = {
 
 		trigger = {
 			is_alive = no
-			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
-			}
-		}
-	}
-
-	texture = { # Zoroastrian
-		reference = "event_scenes/fp3_temple.dds"
-
-		trigger = {
-			is_alive = no
-			religion = religion:zoroastrianism_religion
-		}
-	}
-
-	texture = { # Iberian
-		reference = "event_scenes/fp2_temple.dds"
-
-		trigger = {
-			is_alive = no
-			OR = {
-				religion = religion:christianity_religion
-				religion = religion:islam_religion
-			}
-			trigger_if = {
-				limit = { exists = liege }
-				liege.culture = { has_building_gfx = iberian_building_gfx }
-			}
-			trigger_else = {
-				culture = { has_building_gfx = iberian_building_gfx }
-			}
+			religion = religion:shaman_religion
 		}
 	}
 
@@ -54,8 +20,8 @@ character_view_bg = {
 
 		trigger = {
 			is_alive = no
-			religion = religion:christianity_religion
-			is_eastern_roman_emperor_primary_title_trigger = yes
+			religion = religion:order_religion
+			primary_title ?= title:h_lands_between
 		}
 	}
 
@@ -64,30 +30,7 @@ character_view_bg = {
 
 		trigger = {
 			is_alive = no
-			religion = religion:christianity_religion
-		}
-	}
-
-	texture = { # Islam
-		reference = "event_scenes/mosque.dds"
-
-		trigger = {
-			is_alive = no
-			religion = religion:islam_religion
-		}
-	}
-
-	texture = { # Dharmic India / Southeast Asia
-		reference = "event_scenes/ep2_holysite_indian.dds"
-
-		trigger = {
-			is_alive = no
-			religion = {
-				is_in_family = rf_eastern
-			}
-			culture = {
-				has_graphical_india_culture_group_trigger = yes
-			}
+			religion = religion:order_religion
 		}
 	}
 
@@ -96,29 +39,14 @@ character_view_bg = {
 
 		trigger = {
 			is_alive = no
-			religion = religion:germanic_religion
-		}
-	}
-
-	texture = { # Dharmic East Asia
-		reference = "event_scenes/tgp_holysite_asia.dds"
-
-		trigger = {
-			is_alive = no
-			OR = {
-				religion_is_east_asian_trigger = yes
-				AND = {
-					culture = { has_graphical_east_asia_culture_group_trigger = yes }
-					broadly_dharmic_trigger = yes
-				}
-			}
+			religion = religion:badlands_religion
 		}
 	}
 
 	texture = { # Pagans
 		trigger = {
 			is_alive = no
-			religion = { is_in_family = rf_pagan }
+			#religion = { is_in_family = rf_pagan }
 			OR = {
 				government_has_flag = government_is_tribal
 				government_has_flag = government_is_nomadic
@@ -132,23 +60,9 @@ character_view_bg = {
 	texture = {
 		trigger = {
 			is_alive = no
-			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
-			}
+			religion = religion:shamanism_religion
 		}
 		reference = "holding_types/mpo_temple_steppe.dds"
-	}
-
-	texture = {
-		trigger = {
-			is_alive = no
-			south_east_asian_pagan_trigger = yes
-		}
-		reference = "holding_types/tgp_temple_pagan_se_asia.dds"
 	}
 
 	# Fallback
@@ -165,9 +79,9 @@ character_view_bg = {
 
 		trigger = {
 			is_alive = no
-			 NOT = {
+			NOT = {
 				has_trait = saint
-			 }
+			}
 		}
 	}
 
@@ -178,7 +92,7 @@ character_view_bg = {
 			is_alive = no
 			has_trait = saint
 			religion = {
-				is_in_family = rf_abrahamic
+				is_in_family = rf_order
 			}
 		}
 	}
@@ -12298,77 +12212,6 @@ character_view_bg = {
 		}
 	}
 
-	##########################################
-
-	# Japan, regular (above East Asia regular so it is caught first)
-	texture = {
-		reference = "event_scenes/tgp_study_japan.dds"
-
-		trigger = {
-			trigger_if = {
-				limit = { is_in_prison_type = house_arrest }
-				imprisoner.culture = { has_cultural_pillar = heritage_japonic }
-			}
-			trigger_else = {
-				culture = { has_cultural_pillar = heritage_japonic }
-			}
-		}
-	}
-
-
-	environment = {
-		reference = "environment_tgp_study_japan"
-
-		trigger = {
-			trigger_if = {
-				limit = { is_in_prison_type = house_arrest }
-				imprisoner.culture = { has_cultural_pillar = heritage_japonic }
-			}
-			trigger_else = {
-				culture = { has_cultural_pillar = heritage_japonic }
-			}
-			is_character_window_main_character = yes
-		}
-	}
-
-	environment = {
-		reference = "environment_tgp_study_japan"
-		trigger = {
-			OR = {
-				primary_spouse ?= {
-					trigger_if = {
-						limit = { is_in_prison_type = house_arrest }
-						imprisoner.culture = { has_cultural_pillar = heritage_japonic }
-					}
-					trigger_else = {
-						culture = { has_cultural_pillar = heritage_japonic }
-					}
-				}
-				betrothed ?= {
-					trigger_if = {
-						limit = { is_in_prison_type = house_arrest }
-						imprisoner.culture = { has_cultural_pillar = heritage_japonic }
-					}
-					trigger_else = {
-						culture = { has_cultural_pillar = heritage_japonic }
-					}
-				}
-				AND = {
-					liege ?= {
-						diarch ?= this
-						trigger_if = {
-							limit = { is_in_prison_type = house_arrest }
-							imprisoner.culture = { has_cultural_pillar = heritage_japonic }
-						}
-						trigger_else = {
-							culture = { has_cultural_pillar = heritage_japonic }
-						}
-					}
-				}
-			}
-			is_character_window_main_character = no
-		}
-	}
 
 	##########################################
 
