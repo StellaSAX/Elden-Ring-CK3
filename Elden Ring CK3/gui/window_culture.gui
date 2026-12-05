@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ##################### CULTURE ########################
 ######################################################
 
@@ -36,7 +36,7 @@ window = {
 
 	vbox = {
 		using = Window_Margins_Sidebar
-
+		
 		visible = "[Not(Culture.MakeScope.Var('culture_invis').IsSet)]"
 
 		header_pattern = {
@@ -120,7 +120,7 @@ window = {
 						text = "[Culture.GetCreationString]"
 						max_width = 490
 					}
-
+					
 					text_single = {
 						visible = "[Culture.MakeScope.Var('elden_culture_formed').IsSet]"
 						text = "elden_culture_has_diverged_or_hybridzed"
@@ -128,7 +128,7 @@ window = {
 					}
 				}
 			}
-
+			
 			vbox = { 
 				name = "elden_culture_description"
 				spacing = 2
@@ -182,6 +182,8 @@ window = {
 				onclick = "[GetVariableSystem.Set( 'culture_view_tabs', 'innovations' )]"
 				onclick = "[CultureWindow.HideReformationMode]"
 				down = "[GetVariableSystem.HasValue( 'culture_view_tabs', 'innovations' )]"
+
+				alwaystransparent = "[GetVariableSystem.HasValue( 'culture_view_tabs', 'innovations' )]"
 
 				blockoverride "tab_label"
 				{
@@ -266,15 +268,15 @@ window = {
 									using = culture_pillar_tooltip
 								}
 
-								icon_doctrine = {
+								icon_flat_standard = {
 									visible = "[ObjectsEqual( Culture.GetHeritage, GetPlayer.GetCulture.GetHeritage )]"
-									size = { 44 44 }
+									size = { 45 45 }
 									texture = "gfx/interface/icons/culture_pillars/heritage.dds"
 								}
 
-								icon_doctrine = {
+								icon_flat_standard = {
 									visible = "[Not( ObjectsEqual( Culture.GetHeritage, GetPlayer.GetCulture.GetHeritage ))]"
-									size = { 44 44 }
+									size = { 45 45 }
 									texture = "gfx/interface/icons/culture_pillars/heritage_diverge.dds"
 								}
 
@@ -301,8 +303,8 @@ window = {
 
 							spacing = 10
 
-							icon_doctrine = {
-								size = { 44 44 }
+							icon_flat_standard = {
+								size = { 45 45 }
 								texture = "[CulturePillar.GetIcon]"
 							}
 
@@ -1938,7 +1940,6 @@ window = {
 			visible = "[GetVariableSystem.HasValue( 'culture_view_tabs', 'overview' )]"
 		}
 	}
-	
 }
 
 ######################################################

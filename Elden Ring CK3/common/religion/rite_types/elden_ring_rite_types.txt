@@ -8,6 +8,8 @@
 	
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
         tenet_struggle_submission
@@ -23,6 +25,10 @@ academy_rite = {
 	color = { 0.1 0.1 0.5 }
 	icon = faith_academy
 	
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_astrology
 		tenet_glintstone
@@ -38,6 +44,10 @@ gravity_rite = {
 	color = { 0.7 0.2 0.7 }
 	icon = faith_gravity
 	
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_golden_order_syncretism
 		tenet_glintstone
@@ -55,6 +65,8 @@ primeval_rite = {
 
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_astrology
@@ -71,6 +83,10 @@ night_rite = {
 	color = { 0.2 0.2 0.6 }
 	icon = faith_night
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_glintstone
 		tenet_sacred_shadows
@@ -87,6 +103,8 @@ nox_rite = {
 
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_night
@@ -103,7 +121,8 @@ crucible_rite = {
 	icon = faith_crucible
 
 	doctrines = {
-		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		#tenet_adaptive
@@ -122,6 +141,8 @@ bear_rite = {
 
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_takamin
@@ -139,7 +160,8 @@ spiral_rite = {
 	icon = faith_spiral
 
 	doctrines = {
-		reformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_sacrificial_ceremonies
@@ -167,6 +189,8 @@ death_rite = {
 	
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		#tenet_astrology
@@ -184,6 +208,10 @@ duskborn_rite = {
 	color = { 0.1 0.1 0.1 }
 	icon = faith_death_prince
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_sacred_shadows
 		#tenet_unrelenting_faith
@@ -199,6 +227,10 @@ despair_rite = {
 	color = { 0.9 0.7 0.7 }
 	icon = faith_defiled
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		#tenet_adorcism
 		tenet_fp3_fedayeen
@@ -215,6 +247,10 @@ godslayer_rite = {
 	
 	icon = faith_godslayer
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		#tenet_legalism
 		tenet_unrelenting_faith
@@ -231,8 +267,9 @@ ancient_dragon_rite = {
 	icon = faith_dragon
 	
 	doctrines = {
-		unreformed_faith_doctrine
 		special_doctrine_is_dragon_faith
+		special_doctrine_meat_only
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		#tenet_communal_identity
@@ -250,7 +287,8 @@ bayle_rite = {
 	icon = faith_bayle
 	
 	doctrines = {
-		unreformed_faith_doctrine
+		special_doctrine_meat_only
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_mountain_worship
@@ -269,6 +307,8 @@ giants_flame_rite = {
 
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_giants_flame
@@ -285,6 +325,10 @@ fire_monk_rite = {
 	color = { 0.9 0.2 0.2 }
 	icon = faith_fell
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_giants_flame
 		tenet_ancestor_worship
@@ -301,6 +345,8 @@ formless_rite = {
 
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		#replace this ones
@@ -319,6 +365,8 @@ frenzy_rite = {
 
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_extinction_of_dharma
@@ -335,6 +383,10 @@ moons_rite = {
 	color = { 0.2 0.2 0.6 }
 	icon = faith_fullmoon
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_astrology
 		tenet_glintstone	
@@ -350,6 +402,10 @@ darkmoon_rite = {
 	color = { 0.3 0.1 0.9 }
 	icon = faith_darkmoon
 	
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		#tenet_astrology
 		tenet_glintstone
@@ -379,6 +435,8 @@ golden_rite = {
 	
 	doctrines = {
 		doctrine_temporal_head
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_armed_pilgrimages
@@ -395,6 +453,10 @@ fundamentalist_rite = {
 	color = { 0.5 0.5 0.05 }
 	icon = faith_fundamentalism
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_armed_pilgrimages
 		#tenet_unrelenting_faith
@@ -431,11 +493,6 @@ unalloyed_rite = {
 	color = { 0.99 0.99 0.0 }
 	icon = faith_unalloyed
 
-	tenets = {
-		tenet_pacifism
-		tenet_pastoral_isolation
-		tenet_unalloyed_order
-    }
 	doctrines = {
 		doctrine_order_affinity_accepted
 		doctrine_erdtree_affinity_accepted
@@ -457,7 +514,15 @@ unalloyed_rite = {
 		doctrine_rot_affinity_shunned
 		doctrine_sleep_affinity_accepted
 		doctrine_frenzy_affinity_crime
+		
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
+	tenets = {
+		tenet_pacifism
+		tenet_pastoral_isolation
+		tenet_unalloyed_order
+    }
 	localization = {
 		HighGodName = faith_unalloyed_high_god_name_2
 		HighGodName2 = faith_unalloyed_high_god_name_3
@@ -487,6 +552,10 @@ perfect_order_rite = {
 	color = { 0.7 0.7 0.05 }
 	icon = faith_perfect_order
 	
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_literalism
 		#tenet_legalism
@@ -513,13 +582,6 @@ messmer_rite = {
 	color = { 0.9 0.5 0.0 }
 	icon = faith_messmer
 
-	tenets = {
-		tenet_warmonger
-		#tenet_unrelenting_faith
-		#tenet_sacred_destruction
-		tenet_golden_order
-		tenet_golden_exile
-    }
 	doctrines = {
 		doctrine_order_affinity_virtuous
 		doctrine_erdtree_affinity_accepted
@@ -541,7 +603,17 @@ messmer_rite = {
 		doctrine_rot_affinity_crime
 		doctrine_sleep_affinity_accepted
 		doctrine_frenzy_affinity_crime
+		
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
+	tenets = {
+		tenet_warmonger
+		#tenet_unrelenting_faith
+		#tenet_sacred_destruction
+		tenet_golden_order
+		tenet_golden_exile
+    }
 	localization = {
 		WarGodName = faith_messmer_war_god_name
 		WarGodNamePossessive = faith_messmer_war_god_name_possesive
@@ -574,6 +646,10 @@ compassion_rite = {
 	color = { 0.9 0.9 0.5 }
 	icon = faith_kind
 	
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_unalloyed_order
 		tenet_pursuit_of_power
@@ -606,15 +682,17 @@ st_trina_rite = {
 	color = { 0.7 0.1 0.7 }
 	icon = faith_st_trina
 
+	doctrines = {
+		doctrine_sleep_affinity_virtuous
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_no_mind
 		#tenet_esotericism
 		tenet_st_trinas_blessing
 		tenet_unalloyed_order
     }
-	doctrines = {
-		doctrine_sleep_affinity_virtuous
-	}
 	localization = {
 		HighGodName = faith_st_trina_high_god_name
 		HighGodNamePossessive = faith_st_trina_high_god_name_possessive
@@ -644,6 +722,10 @@ dragon_cult_rite = {
 	color = { 0.9 0.6 0.1 }
 	icon = faith_dragon_cult
 	
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		#tenet_adaptive
 		tenet_unrelenting_faith
@@ -697,6 +779,8 @@ reedlander_rite = {
 	
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_communal_identity
@@ -715,6 +799,8 @@ rot_rite = {
 	
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_rot
@@ -730,6 +816,10 @@ romina_rite = {
 	color = { 0.99 0.6 0.8 }
 	icon = faith_rot_romina
 
+	doctrines = {
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
 	tenets = {
 		tenet_rot
 		tenet_unrelenting_faith
@@ -746,6 +836,8 @@ god_snake_rite = {
 
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_gruesome_festivals
@@ -764,6 +856,8 @@ shaman_rite = {
 	
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		#tenet_astrology
@@ -782,6 +876,8 @@ ancestral_rite = {
 	
 	doctrines = {
 		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
 	}
 	tenets = {
 		tenet_primordial_curse
