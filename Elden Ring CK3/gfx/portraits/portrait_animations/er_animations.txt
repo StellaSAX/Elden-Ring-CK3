@@ -1201,14 +1201,14 @@
 			portrait_modifier_pack = hu
 			weight = {
 				base = 0
-				modifier = {
-					add = 100
-					OR = {
-						primary_title = title:h_china
-						has_title = title:k_chrysanthemum_throne
-						has_title = title:k_yongson_throne
-					}
-				}
+				#modifier = {
+				#	add = 100
+				#	OR = {
+				#		primary_title = title:h_china
+				#		has_title = title:k_chrysanthemum_throne
+				#		has_title = title:k_yongson_throne
+				#	}
+				#}
 			}
 		}
 
@@ -2448,4 +2448,231 @@
 			}
 		}
 	}
+}
+
+frontend_center_idle = {
+	default = {
+		default = { head = "frontEnd_middle_entry" torso = "frontEnd_middle_entry" }
+
+		frontEnd_middle_infant = {
+			animation = { head = "frontEnd_infant" torso = "frontEnd_infant" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age <= 1
+				}
+			}
+		}
+
+		frontEnd_middle_infant_2 = {
+			animation = { head = "frontEnd_infant2" torso = "frontEnd_infant2" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age <= 4
+				}
+			}
+		}
+
+		frontEnd_middle_child = {
+			animation = { head = "frontEnd_child" torso = "frontEnd_child" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age <= 10
+				}
+			}
+		}
+
+		frontEnd_emperor = {
+			animation = { head = "emperor" torso = "emperor" }
+			portrait_modifier_pack = hu
+			weight = {
+				base = 0
+				#modifier = {
+				#	add = 100
+				#	primary_title = title:h_china
+				#}
+			}
+		}
+
+		frontEnd_middle = {
+			animation = { head = "frontEnd_middle_entry" torso = "frontEnd_middle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age >= 11
+					should_use_fat_animation = no
+					should_use_fat_dwarf_animation = no
+				}
+			}
+			portrait_modifier = {
+				animations = frontEnd_center_male_decal
+			}
+		}
+
+		frontEnd_middle_fat = {
+			animation = { head = "frontEnd_middle_entry" torso = "frontEnd_middleFat_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age >= 11
+					should_use_fat_animation = yes
+				}
+			}
+			portrait_modifier = {
+				animations = frontEnd_center_male_decal
+			}
+		}
+
+		frontEnd_middle_fat_dwarf = {
+			animation = { head = "frontEnd_middle_entry" torso = "frontEnd_middleFatDwarf_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					AND = {
+						scope:age >= 11
+						should_use_fat_dwarf_animation = yes
+					}
+				}
+			}
+			portrait_modifier = {
+				animations = frontEnd_center_male_decal
+			}
+		}
+	}
+
+	female = {
+		default = { head = "frontEnd_middle_entry" torso = "frontEnd_middle_entry" }
+		frontEnd_middle_infant = {
+			animation = { head = "frontEnd_infant" torso = "frontEnd_infant" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age <= 1
+				}
+			}
+		}
+
+		frontEnd_middle_infant_2 = {
+			animation = { head = "frontEnd_infant2" torso = "frontEnd_infant2" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age <= 4
+				}
+			}
+		}
+
+		frontEnd_middle_child = {
+			animation = { head = "frontEnd_child" torso = "frontEnd_child" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age <= 10
+				}
+			}
+		}
+
+		frontEnd_middle = {
+			animation = { head = "frontEnd_middle_entry" torso = "frontEnd_middle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age >= 11
+					should_use_fat_animation = no
+					should_use_fat_dwarf_animation = no
+					NOT = {portrait_has_trait_trigger = { TRAIT = pregnant }}
+				}
+			}
+			portrait_modifier = {
+				animations = frontEnd_center_female_decal
+			}
+		}
+
+		frontEnd_middle_fat = {
+			animation = { head = "frontEnd_middle_entry" torso = "frontEnd_middleFat_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age >= 11
+					should_use_fat_animation = yes
+					NOT = {portrait_has_trait_trigger = { TRAIT = pregnant }}
+				}
+			}
+			portrait_modifier = {
+				animations = frontEnd_center_female_decal
+			}
+		}
+
+		frontEnd_middle_fat_dwarf = {
+			animation = { head = "frontEnd_middle_entry" torso = "frontEnd_middleFatDwarf_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					scope:age >= 11
+					should_use_fat_dwarf_animation = yes
+					NOT = {portrait_has_trait_trigger = { TRAIT = pregnant }}
+				}
+			}
+			portrait_modifier = {
+				animations = frontEnd_center_female_decal
+			}
+		}
+
+		frontEnd_middle_pregnant = {
+			animation = { head = "frontEnd_pregnant" torso = "frontEnd_pregnant" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_pregnant_animation = yes
+				}
+			}
+			portrait_modifier = {
+				animations = emotion_happy_decal
+			}
+		}
+
+		frontEnd_middle_pregnant_fat = {
+			animation = { head = "frontEnd_pregnant" torso = "frontEnd_pregnantFat" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_pregnant_animation = yes
+				}
+			}
+			portrait_modifier = {
+				animations = emotion_happy_decal
+			}
+		}
+
+		frontEnd_middle_pregnant_fat_dwarf = {
+			animation = { head = "frontEnd_pregnant" torso = "frontEnd_pregnantFatDwarf" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_dwarf_pregnant_animation = yes
+				}
+			}
+			portrait_modifier = {
+				animations = emotion_happy_decal
+			}
+		}
+	}
+	girl = female
 }
