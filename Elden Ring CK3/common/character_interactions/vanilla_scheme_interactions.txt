@@ -55,17 +55,10 @@
 			}
 		}
 		scope:recipient = { NOT = { has_strong_hook = scope:puppet_or_actor } }
-		trigger_if = {
-			limit = {
-				scope:puppet_or_actor = {
-					has_government = landless_adventurer_government
-				}
-			}
-			#Has to be used instead of diplo range checks in laamp to landed interactions
-			ep3_laamp_diplo_range_trigger = {
-				TARGET = scope:recipient
-				LAAMP = scope:puppet_or_actor
-			}
+		#limit range for landless adventurers/merchants
+		exceptional_diplo_range_trigger = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
 		}
 		trigger_if = {
 			limit = { scope:puppet_or_actor = { has_variable = no_scheming_allowed_var } }
@@ -131,12 +124,21 @@
 		scope:puppet_or_actor = {
 			if = { # Only get stressed/SP penalties if you don't have the parameter
 				limit = {
-					NOT = { has_fulfillment_parameter = sp_murder_yields_no_sp_or_stress_loss }
+					NOR = {
+						has_fulfillment_parameter = sp_murder_yields_no_sp_or_stress_loss
+						has_variable = recently_troubled_by_murder_plot
+					}
 				}
 				stress_and_fulfillment_impact = {
 					compassionate = major_stress_impact_gain
 					honest = medium_stress_impact_gain
 					just = medium_stress_impact_gain
+				}
+				hidden_effect = {
+					set_variable = {
+						name = recently_troubled_by_murder_plot
+						years = 1
+					}
 				}
 			}
 			send_interface_toast = {
@@ -220,9 +222,7 @@
 				# Hand over the modifier.
 				random_scheme = {
 					type = murder
-					limit = {
-						scheme_target_character = scope:recipient
-					}
+					limit = { scheme_target_character = scope:recipient }
 					add_scheme_modifier = { type = feast_learnt_habits_modifier }
 				}
 				# Remove the variable now that we're done with it.
@@ -333,18 +333,10 @@ start_abduct = {
 			}
 		}
 		scope:recipient = { NOT = { has_strong_hook = scope:puppet_or_actor } }
-		#limit range for landless adventurers
-		trigger_if = {
-			limit = {
-				scope:puppet_or_actor = {
-					has_government = landless_adventurer_government
-				}
-			}
-			#Has to be used instead of diplo range checks in laamp to landed interactions
-			ep3_laamp_diplo_range_trigger = {
-				TARGET = scope:recipient
-				LAAMP = scope:puppet_or_actor
-			}
+		#limit range for landless adventurers/merchants
+		exceptional_diplo_range_trigger = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
 		}
 		trigger_if = {
 			limit = { scope:puppet_or_actor = { has_variable = no_scheming_allowed_var } }
@@ -653,6 +645,15 @@ seduce_interaction = {
 		empire = 12
 		hegemony = 12
 	}
+	ai_frequency_by_tier_government_override = {
+		government = merchant_government
+		barony = 0
+		county = 216
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
 
 	is_available = {
 		trigger_if = {
@@ -809,18 +810,10 @@ seduce_interaction = {
 			}
 			scope:recipient = { primary_spouse = { NOT = { has_strong_hook = scope:puppet_or_actor } } }
 		}
-		#limit range for landless adventurers
-		trigger_if = {
-			limit = {
-				scope:puppet_or_actor = {
-					has_government = landless_adventurer_government
-				}
-			}
-			#Has to be used instead of diplo range checks in laamp to landed interactions
-			ep3_laamp_diplo_range_trigger = {
-				TARGET = scope:recipient
-				LAAMP = scope:puppet_or_actor
-			}
+		#limit range for landless adventurers/merchants
+		exceptional_diplo_range_trigger = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
 		}
 	}
 
@@ -1004,10 +997,7 @@ seduce_interaction = {
 			add = 25
 			scope:recipient = {
 				primary_spouse ?= {
-					OR = {
-						has_relation_rival = scope:puppet_or_actor
-						has_relation_nemesis = scope:puppet_or_actor
-					}
+					has_relation_rival = scope:puppet_or_actor
 				}
 			}
 		}
@@ -1473,18 +1463,10 @@ court_interaction = {
 				NOT = { has_character_modifier = clerical_chastity_vow_modifier }
 			}
 		}
-		#limit range for landless adventurers
-		trigger_if = {
-			limit = {
-				scope:puppet_or_actor = {
-					has_government = landless_adventurer_government
-				}
-			}
-			#Has to be used instead of diplo range checks in laamp to landed interactions
-			ep3_laamp_diplo_range_trigger = {
-				TARGET = scope:recipient
-				LAAMP = scope:puppet_or_actor
-			}
+		#limit range for landless adventurers/merchants
+		exceptional_diplo_range_trigger = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
 		}
 	}
 
