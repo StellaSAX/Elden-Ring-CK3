@@ -1,9 +1,0 @@
-pdxmesh = {
- name = "nr_revenant_clothes_lyre_mesh"
- file = "nr_revenant_clothes_lyre.mesh"
- meshsettings = { name = "nr_revenant_clothes_lyreShape" index = 0 texture_diffuse = "nrv_dress_embroidered_d.dds" texture_normal = "nrv_dress_n.dds" texture_specular = "nrv_dress_s.dds" shader = "portrait_attachment_alpha_to_coverage" shader_file = "gfx/FX/jomini/portrait.shader" }
- meshsettings = { name = "nr_revenant_clothes_lyreShape" index = 1 texture_diffuse = "nrv_dress_embroidered_d.dds" texture_normal = "nrv_dress_n.dds" texture_specular = "nrv_dress_s.dds" shader = "portrait_attachment_alpha_to_coverage" shader_file = "gfx/FX/jomini/portrait.shader" }
- meshsettings = { name = "nr_revenant_clothes_lyreShape" index = 2 texture_diffuse = "nrv_cloak_d.dds" texture_normal = "nrv_cloak_n.dds" texture_specular = "nrv_cloak_s.dds" shader = "portrait_attachment_alpha_to_coverage" shader_file = "gfx/FX/jomini/portrait.shader" }
- meshsettings = { name = "nr_revenant_clothes_lyreShape" index = 3 texture_diffuse = "nrv_pattern_d.dds" texture_normal = "nrv_pattern_n.dds" texture_specular = "nrv_pattern_s.dds" shader = "portrait_attachment_alpha_to_coverage" shader_file = "gfx/FX/jomini/portrait.shader" }
-}
-entity = { name = "nr_revenant_clothes_lyre_entity" pdxmesh = "nr_revenant_clothes_lyre_mesh" }
