@@ -1,0 +1,117 @@
+# Proclaim yourself a living voice of the faith and gain the herald trait
+pam_proclaim_living_word_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_act_of_devotion.dds"
+	}
+	desc = pam_proclaim_living_word_decision_desc
+	selection_tooltip = pam_proclaim_living_word_decision_tooltip
+	decision_group_type = major
+	sort_order = 120
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 48
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
+
+	is_shown = {
+		OR = {
+			government_has_flag = government_is_theocracy
+			has_perk = prophet_perk
+		}
+		NOR = {
+			faith.religious_head ?= this
+			has_trait = herald
+		}
+		has_pam_dlc_trigger = yes
+		
+		NOT = {
+			AND = {
+				has_trait = omen_horned
+				OR = {
+					rite = {
+						rite_has_doctrine = doctrine_omen_crime
+					}
+					rite = {
+						rite_has_doctrine = doctrine_omen_shunned
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		calc_true_if = {
+			amount >= 6
+			has_perk = prophet_perk
+			custom_tooltip = {
+				text = pam_proclaim_living_word_decision_sf_tt
+				spiritual_fulfillment >= spiritual_fulfillment_3
+			}
+			piety_level >= max_piety_level
+			has_trait_xp = {
+				trait = pilgrim
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = lifestyle_scholar
+				value >= 100
+			}
+			has_trait_xp = {
+				trait = lifestyle_mystic
+				value >= 100
+			}
+			custom_tooltip = {
+				text = pam_proclaim_living_word_decision_archbishop_tt
+				any_held_title = { has_clerical_region = yes }
+			}
+			custom_tooltip = {
+				text = pam_proclaim_living_word_decision_puppet_tt
+				OR = {
+					puppet:theological_agent_puppet ?= { pam_is_archbishop_or_higher_trigger = yes }
+					puppet:external_theological_agent_puppet ?= { pam_is_archbishop_or_higher_trigger = yes }
+				}
+			}
+			custom_tooltip = {
+				text = pam_proclaim_living_word_decision_realm_rite_tt
+				is_landed = yes
+				# count = all is satisfied by a single county, so the floor is what makes this a real bar
+				any_sub_realm_county = {
+					count >= 5
+					rite = root.rite
+				}
+				any_sub_realm_county = {
+					count = all
+					rite = root.rite
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		NOT = { has_trait = excommunicated }
+	}
+
+	cost = {
+		piety = 3000
+		prestige = 1500
+	}
+
+	effect = {
+		add_trait = herald
+		custom_tooltip = pam_proclaim_living_word_decision_effect_tt
+		trigger_event = pam_decision_events.0021
+	}
+
+	ai_potential = {
+		ai_zeal >= 40
+	}
+
+	ai_will_do = {
+		base = 100 # The requirements are the hard part; a zealous AI that qualifies should take it
+	}
+}

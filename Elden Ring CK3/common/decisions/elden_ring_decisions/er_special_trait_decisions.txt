@@ -168,6 +168,15 @@ gain_trait_fire_monk = {
 	is_shown = {
 		has_trait = fire_affinity
 		is_knight_elden_ring = no
+		
+		NOR = {
+			rite = {
+				rite_has_doctrine = doctrine_fire_affinity_crime
+			}
+			rite = {
+				rite_has_doctrine = doctrine_fire_affinity_shunned
+			}
+		}
 	}
 	
 	is_valid = {
@@ -434,6 +443,7 @@ become_perfumer_decision = {
 	cooldown = { years = 10 }
 
 	is_shown = {
+		has_trait = lifestyle_herbalist
 		OR = {
 			NOT = { has_trait = perfumer}
 			has_trait_xp = {
