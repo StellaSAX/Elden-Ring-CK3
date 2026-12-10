@@ -92,6 +92,19 @@
 			}
 		}
 
+		# Elden Lords - Malenia: keeps a simple idle pose, never holds anything in her hands.
+		eldl_malenia_idle_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					exists = character:malenia
+					this = character:malenia
+				}
+			}
+		}
+
 		imprisoned_house_arrest = {
 			animation = { head = "misc_arrest" torso = "misc_arrest" }
 			portrait_modifier = {

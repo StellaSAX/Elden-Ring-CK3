@@ -1,0 +1,110 @@
+﻿# Elden Lords - Malenia: special genes (never in the DNA, never inherited).
+# Only Malenia's appearance rule (gfx/portraits/portrait_modifiers/eldl_malenia_portrait_modifiers.txt) turns them on.
+# Index 0 = nothing: the value for every other character. Do not change it.
+special_genes = {
+	accessory_genes = {
+		gene_eldl_malenia_armor = {
+			eldl_no_armor_malenia = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_armor_malenia = {
+				index = 1
+				male = { 1 = empty }
+				female = { 1 = eldl_malenia_armor }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+		}
+		gene_eldl_malenia_cape = {
+			eldl_no_cape_malenia = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_cape_malenia = {
+				index = 1
+				male = { 1 = empty }
+				female = { 1 = eldl_malenia_cape }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+		}
+		gene_eldl_malenia_helmet = {
+			eldl_no_helmet_malenia = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_helmet_malenia = {
+				index = 1
+				male = { 1 = empty }
+				female = { 1 = eldl_malenia_helmet }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+			eldl_helmet_lowered_malenia = {
+				index = 2
+				male = { 1 = empty }
+				female = { 1 = eldl_malenia_helmet_lowered }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+		}
+		gene_eldl_malenia_eyes = {
+			eldl_no_eyes_malenia = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_eyes_malenia = {
+				index = 1
+				male = { 1 = empty }
+				female = { 1 = eldl_malenia_eyes }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+		}
+		gene_eldl_malenia_eyelid = {
+			eldl_no_eyelid_malenia = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_eyelid_malenia = {
+				index = 1
+				male = { 1 = empty }
+				female = { 1 = eldl_malenia_eyelid }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+		}
+		gene_eldl_malenia_eyelashes = {
+			eldl_no_eyelashes_malenia = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_eyelashes_malenia = {
+				index = 1
+				male = { 1 = empty }
+				female = { 1 = eldl_malenia_eyelashes }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+		}
+	}
+}

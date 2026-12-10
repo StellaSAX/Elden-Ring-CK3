@@ -2,6 +2,18 @@
 character_view_bg = {
 
 	######################################
+	# Elden Lords - Malenia: roots of the Haligtree and scarlet butterflies, for Malenia alive and free
+	texture = {
+		reference = "character_view/eldl_malenia_background.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			exists = character:malenia
+			this = character:malenia
+		}
+	}
+
+	######################################
 	# Elden Lords - Fire Giant: snowy land with dead trees and embers under a stormy sky
 	texture = {
 		reference = "character_view/eldl_fire_giant_background.dds"

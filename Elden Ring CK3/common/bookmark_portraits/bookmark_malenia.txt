@@ -1,5 +1,6 @@
 # Auto generated file, do not edit manually. Created using console command dump_bookmark_portraits
 # History database id:malenia
+# Elden Lords - edited by hand: no base game clothes, cloak or eyes; Malenia's armor, cape, winged helmet, eyes, closed left eyelid and eyelashes (genes gene_eldl_malenia_*).
 bookmark_malenia={
 	type=female
 	id=73
@@ -106,9 +107,9 @@ bookmark_malenia={
  		gene_body_hair={ "body_hair_sparse" 0 "body_hair_sparse" 151 }
  		gene_hair_type={ "hair_wavy" 136 "hair_wavy" 136 }
  		gene_baldness={ "male_pattern_baldness" 246 "male_pattern_baldness" 246 }
- 		eye_accessory={ "normal_eyes" 151 "normal_eyes" 151 }
+ 		eye_accessory={ "no_eyes" 0 "no_eyes" 0 }
  		teeth_accessory={ "normal_teeth" 0 "normal_teeth" 0 }
- 		eyelashes_accessory={ "normal_eyelashes" 212 "normal_eyelashes" 212 }
+ 		eyelashes_accessory={ "no_eyelashes" 0 "no_eyelashes" 0 }
  		skin_color_hue_mhec={ "vanilla_skin_color_hue_mhec" 127 "vanilla_skin_color_hue_mhec" 127 }
  		skin_color_saturation_mhec={ "vanilla_skin_color_saturation_mhec" 127 "vanilla_skin_color_saturation_mhec" 127 }
  		skin_color_value_mhec={ "vanilla_skin_color_value_mhec" 127 "vanilla_skin_color_value_mhec" 127 }
@@ -119,7 +120,7 @@ bookmark_malenia={
  		hair_color_saturation_mhec={ "vanilla_hair_color_saturation_mhec" 127 "vanilla_hair_color_saturation_mhec" 127 }
  		hair_color_value_mhec={ "vanilla_hair_color_value_mhec" 127 "vanilla_hair_color_value_mhec" 127 }
  		beards={ "no_beard" 255 "no_beard" 0 }
- 		cloaks={ "ep2_cloak_western_travel" 255 "no_cloak" 0 }
+ 		cloaks={ "no_cloak" 0 "no_cloak" 0 }
  		hairstyles={ "fp2_hairstyles_iberian_christian_straight" 127 "all_hairstyles" 0 }
  		legwear={ "western_common_legwear" 5 "all_legwear" 0 }
  		gene_shrink_body={ "shrink_all" 255 "" 0 }
@@ -128,19 +129,23 @@ bookmark_malenia={
  		gene_bs_cloak_offset={ "cloak_offset" 255 "" 0 }
  		gene_bs_long_beard={ "long_beard" 255 "" 0 }
  		gene_enclosed_helmet={ "enclosed_helmet" 255 "enclosed_helmet" 0 }
- 		clothes={ "ep2_indian_war_nobility_clothes" 255 "most_clothes" 0 }
+ 		clothes={ "no_clothes" 0 "no_clothes" 0 }
  		headgear={ "no_headgear" 255 "no_headgear" 0 }
- 		clothes_hoods={ "hoods" 19 "no_clothes_hood" 0 }
+ 		clothes_hoods={ "no_clothes_hood" 0 "no_clothes_hood" 0 }
  		gene_balding_hair_effect={ "no_baldness" 255 "no_baldness" 0 }
  		gene_cloak={ "cloak_additive" 255 "cloak_additive" 0 }
+ 		gene_eldl_malenia_armor={ "eldl_armor_malenia" 0 "eldl_armor_malenia" 0 }
+ 		gene_eldl_malenia_cape={ "eldl_cape_malenia" 0 "eldl_cape_malenia" 0 }
+ 		gene_eldl_malenia_helmet={ "eldl_helmet_malenia" 0 "eldl_helmet_malenia" 0 }
+ 		gene_eldl_malenia_eyes={ "eldl_eyes_malenia" 0 "eldl_eyes_malenia" 0 }
+ 		gene_eldl_malenia_eyelid={ "eldl_eyelid_malenia" 0 "eldl_eyelid_malenia" 0 }
+ 		gene_eldl_malenia_eyelashes={ "eldl_eyelashes_malenia" 0 "eldl_eyelashes_malenia" 0 }
  }
 	override={
 		portrait_modifier_overrides={
 			custom_hair=female_hair_fp2_iberian_christian_02
 			custom_beards=female_empty
 			custom_headgear=female_empty
-			custom_clothes=f_clothes_sec_ep2_indian_war_nob_01_hi
-			custom_cloaks=f_cloaks_sec_ep2_western_travel_01
 		}
 	}
 

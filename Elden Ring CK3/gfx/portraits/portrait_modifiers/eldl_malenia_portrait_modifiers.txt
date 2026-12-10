@@ -1,0 +1,81 @@
+﻿# Elden Lords - Malenia: appearance of the historical character "malenia" (history/characters/demigod_characters.txt):
+# base game head and body with her DNA (malenia_dna) and hair, plus her armor, golden arm, cape and winged helmet.
+# Same method as Sauron in Realms in Exile. ignore_outfit_tags = yes: also during events, war, court, bed, prison...
+# The base game clothes, cloaks, headgear, masks, eyes, eyelashes and props are removed (they would go through her pieces).
+# The lowered helmet is used when she commands an army (weight 1000 > 999).
+# Priority 96: after the base game, Elden Lords and the races (90-95).
+eldl_malenia_appearance = {
+	usage = game
+	selection_behavior = max
+	priority = 96
+
+	eldl_malenia_look = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_malenia_armor template = eldl_armor_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_cape template = eldl_cape_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_helmet template = eldl_helmet_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_eyes template = eldl_eyes_malenia value = 0 }
+			accessory = { mode = replace gene = eye_accessory template = no_eyes value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_eyelid template = eldl_eyelid_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_eyelashes template = eldl_eyelashes_malenia value = 0 }
+			accessory = { mode = replace gene = eyelashes_accessory template = no_eyelashes value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = special_headgear_face_mask template = no_mask value = 0 }
+			accessory = { mode = add gene = special_headgear_spectacles template = no_spectacles value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:malenia
+				this = character:malenia
+			}
+		}
+	}
+
+	eldl_malenia_look_war = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_malenia_armor template = eldl_armor_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_cape template = eldl_cape_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_helmet template = eldl_helmet_lowered_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_eyes template = eldl_eyes_malenia value = 0 }
+			accessory = { mode = replace gene = eye_accessory template = no_eyes value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_eyelid template = eldl_eyelid_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_eyelashes template = eldl_eyelashes_malenia value = 0 }
+			accessory = { mode = replace gene = eyelashes_accessory template = no_eyelashes value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = special_headgear_face_mask template = no_mask value = 0 }
+			accessory = { mode = add gene = special_headgear_spectacles template = no_spectacles value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				exists = character:malenia
+				this = character:malenia
+				is_commanding_army = yes
+			}
+		}
+	}
+
+}
