@@ -1,0 +1,9 @@
+﻿# Elden Lords - start screen camera
+# The Elden Lords map (4096 x 2048) is 0.444 times the size of the base game map (9216 x 4608).
+# The start camera and the panning area are scaled to the map, so the map is centred on the start screen.
+NCamera = {
+	START_LOOK_AT = { 2222.0 0 1022.0 }	# base game: { 5000.0 0 2300.0 } x 0.444
+	START_ZOOM_STEP = 27			# base game: 33 (height 5464) -> 27 (height 2406), about 0.444 times closer
+	PANNING_WIDTH = 4040			# base game: 9090 x 0.444
+	PANNING_HEIGHT = 2087			# base game: 4696 x 0.444
+}

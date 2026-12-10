@@ -1,0 +1,132 @@
+﻿# Elden Lords - Table of the Supreme Will: black stone oval table with a starry sky, golden frame, runic ring and pedestal.
+# Internal mesh names (...Shape) are stored in the .mesh files: do not rename them.
+pdxmesh = {
+	name = "elden_lords_will_table_mesh"
+	file = "elden_lords_will_table.mesh"
+	cull_distance = 100000
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 0
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 1
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 2
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 3
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 4
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 5
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 6
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 7
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 8
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tabletopShape"
+		index = 9
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_tablesideShape"
+		index = 0
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_pedestalShape"
+		index = 0
+		texture_diffuse = "elden_will_table_diffuse.dds"
+		texture_normal = "elden_will_table_normal.dds"
+		texture_specular = "elden_will_table_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "elden_lords_will_table_entity"
+	pdxmesh = "elden_lords_will_table_mesh"
+}
