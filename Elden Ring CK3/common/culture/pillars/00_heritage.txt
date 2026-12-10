@@ -168,6 +168,16 @@ heritage_albinauric = {
 	audio_parameter = european
 }
 
+heritage_albinauric_secondgen = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			heritage = heritage_albinauric_secondgen
+		}
+	}
+	audio_parameter = european
+}
+
 heritage_bloodfiend = {
 	type = heritage
 	is_shown = {

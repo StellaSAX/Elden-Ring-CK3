@@ -26,14 +26,14 @@ eldl_albinauric_variant_game_start = {
 		every_living_character = {
 			limit = {
 				exists = culture
-				culture = { has_cultural_pillar = heritage_albinauric }
-				NOT = { has_trait = albinauric }
+				culture = { has_cultural_pillar = heritage_albinauric_secondgen }
+				NOT = { has_trait = albinauric_second_gen }
 			}
 			eldl_albinauric_give_trait_effect = yes
 		}
 		every_living_character = {
 			limit = {
-				has_trait = albinauric
+				has_trait = albinauric_second_gen
 				NOT = { has_character_flag = eldl_albinauric_variant_set }
 			}
 			eldl_albinauric_roll_variant_effect = yes
@@ -46,7 +46,7 @@ eldl_albinauric_variant_birth = {
 		eldl_albinauric_give_trait_effect = yes
 		if = {
 			limit = {
-				has_trait = albinauric
+				has_trait = albinauric_second_gen
 				NOT = { has_character_flag = eldl_albinauric_variant_set }
 			}
 			if = {
@@ -68,7 +68,7 @@ eldl_albinauric_variant_birth = {
 			else_if = {
 				limit = {
 					exists = mother
-					mother = { has_trait = albinauric }
+					mother = { has_trait = albinauric_second_gen }
 				}
 				add_character_flag = eldl_albinauric_variant_set
 			}
@@ -85,7 +85,7 @@ eldl_albinauric_variant_birthday = {
 		eldl_albinauric_give_trait_effect = yes
 		if = {
 			limit = {
-				has_trait = albinauric
+				has_trait = albinauric_second_gen
 				NOT = { has_character_flag = eldl_albinauric_variant_set }
 			}
 			eldl_albinauric_roll_variant_effect = yes

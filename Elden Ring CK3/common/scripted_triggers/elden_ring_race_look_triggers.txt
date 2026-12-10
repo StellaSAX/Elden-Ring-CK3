@@ -27,7 +27,7 @@ eldl_looks_demihuman_trigger = {
 # albinauric trait for its rules (ex. Loretta, Liurnian knight of the Haligtree): they keep their own portrait.
 eldl_looks_albinauric_trigger = {
 	exists = culture
-	culture = { has_cultural_pillar = heritage_albinauric }
+	culture = { has_cultural_pillar = heritage_albinauric_secondgen }
 }
 
 # Variant: the flag once it is set, otherwise where the character lives

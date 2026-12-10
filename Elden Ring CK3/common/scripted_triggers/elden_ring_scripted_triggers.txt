@@ -83,6 +83,7 @@ cannot_seduce = {
 		has_trait = crucified_erdtree
 		has_trait = imprisoned_evergaol
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
 	}
 }
 
@@ -99,6 +100,7 @@ cannot_be_seduced = {
 		has_trait = demigod_tier_1
 		has_trait = imprisoned_evergaol
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
 	}
 }
 
@@ -115,6 +117,7 @@ cannot_be_murdered = {
 		has_trait = bodiless
 		has_trait = ranni_doll_body
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
 	}
 }
 
@@ -131,6 +134,7 @@ cannot_be_imprisoned = {
 		has_trait = bodiless
 		has_trait = ranni_doll_body
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
 	}
 }
 
@@ -154,6 +158,9 @@ cannot_convert_culture = {
 		culture = { any_parent_culture_or_above = { this = culture:cul_demihuman } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_misbegotten } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_bloodfiend } }
+		
+		culture = culture:cul_fire_giant
+		culture = { any_parent_culture_or_above = { this = culture:cul_fire_giant } }
 	}
 }
 

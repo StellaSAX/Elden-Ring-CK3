@@ -2697,6 +2697,9 @@ garris = {
 		effect = {
 			add_trait_xp = { trait = sorcery_death value=70 }
 		}
+		add_character_modifier = {
+			modifier = garris_serenity
+		}
 	}
 }
 

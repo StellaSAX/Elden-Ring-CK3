@@ -76,6 +76,14 @@ convert_to_local_culture_decision = {
 				}
 			}
 		}
+		NOT = {
+			root.capital_province ?= {
+				OR = {
+					culture = culture:cul_fire_giant
+					culture = { any_parent_culture_or_above = { this = culture:cul_fire_giant } }
+				}
+			}
+		}
 	}
 
 	is_valid_showing_failures_only = {

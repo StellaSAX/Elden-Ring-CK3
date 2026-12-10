@@ -549,7 +549,37 @@ cul_low_northerner = {
 
 cul_giant = {
 	color = { 0.77 0.38 0.0 }
-	created = 476.11.4
+	created = 396.11.4
+	ethos = ethos_spiritual
+	heritage = heritage_giant
+	language = language_giant
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_giants_fire
+		tradition_mountain_homes
+		tradition_isolationist
+		tradition_mountaineers
+		tradition_highland_warriors
+	}
+
+	name_list = name_list_giant
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_04
+
+	ethnicities = {
+		30 = caucasian_ginger
+		30 = caucasian_brown_hair
+	}
+}
+
+cul_fire_giant = {
+	color = { 0.77 0.38 0.0 }
+	created = 402.2.18
 	ethos = ethos_spiritual
 	heritage = heritage_giant
 	language = language_giant
@@ -776,6 +806,35 @@ cul_albinauric = {
 	}
 
 	name_list = name_list_albinauric
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_24
+
+	ethnicities = {
+		30 = caucasian_blond
+		30 = caucasian_ginger
+		30 = caucasian_brown_hair
+		30 = caucasian_dark_hair
+	}
+}
+
+cul_albinauric_secondgen = {
+	color = { 0.69 0.69 0.69 }
+	ethos = ethos_communal
+	heritage = heritage_albinauric_secondgen
+	language = language_albinauric_secondgen
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_sorcerous_metallurgy
+		tradition_city_keepers
+		tradition_artisans
+	}
+
+	name_list = name_list_albinauric_secondgen
 
 	coa_gfx = { german_group_coa_gfx }
 	building_gfx = { western_building_gfx }

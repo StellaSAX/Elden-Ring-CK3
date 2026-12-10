@@ -287,6 +287,23 @@ language_albinauric = {
 	color = { 0.18 0.15 0.69 }
 }
 
+language_albinauric_secondgen = {
+	type = language
+	is_shown = {
+		language_is_shown_trigger = {
+			LANGUAGE = language_albinauric_secondgen
+		}
+	}
+	ai_will_do = {
+		value = 10
+		if = {
+			limit = { has_cultural_pillar = language_albinauric_secondgen }
+			multiply = 10
+		}
+	}
+	color = { 0.18 0.15 0.69 }
+}
+
 language_badlands = {
 	type = language
 	is_shown = {

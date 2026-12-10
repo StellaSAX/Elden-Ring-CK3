@@ -31,14 +31,14 @@ eldl_albinauric_roll_variant_effect = {
 	}
 }
 
-# Characters of Albinauric heritage get the Albinauric trait of Elden Lords (look, ageing, no natural children)
+# Characters of Albinauric heritage get the Albinauric trait of Elden Lords (look, aging, no natural children)
 eldl_albinauric_give_trait_effect = {
 	if = {
 		limit = {
 			exists = culture
-			culture = { has_cultural_pillar = heritage_albinauric }
-			NOT = { has_trait = albinauric }
+			culture = { has_cultural_pillar = heritage_albinauric_secondgen }
+			NOT = { has_trait = albinauric_second_gen }
 		}
-		add_trait = albinauric
+		add_trait = albinauric_second_gen
 	}
 }

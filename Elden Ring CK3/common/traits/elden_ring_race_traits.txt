@@ -232,6 +232,14 @@ manserpent = {
 	prowess = 5
 }
 
+albinauric_second_gen = {
+	category = health
+	icon = "albinauric_second_gen.dds"
+	ruler_designer_cost = 0
+	
+	diplomacy = -1
+}
+
 eldl_demihuman_race = {
 	category = health
 	icon = "eldl_demihuman_race.dds"
@@ -252,6 +260,8 @@ eldl_fire_giant = {
 	icon = "eldl_fire_giant.dds"
 	shown_in_ruler_designer = no
 	flag = can_not_marry
+	
+	can_have_children = no
 
 	prowess = 30
 	martial = 3
