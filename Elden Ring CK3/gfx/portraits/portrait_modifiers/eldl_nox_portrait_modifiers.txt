@@ -1,0 +1,202 @@
+﻿# Elden Lords - Nox race (Dec 2026)
+eldl_nox_skin = {
+	usage = game
+	selection_behavior = max
+	priority = 92
+
+	eldl_nox_skin_on = {
+		dna_modifiers = {
+			morph = { mode = replace gene = gene_eldl_nox_skin template = eldl_nox_skin value = 1.0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_nox_trigger = yes
+			}
+		}
+	}
+}
+
+eldl_nox_appearance = {
+	usage = game
+	selection_behavior = max
+	priority = 92
+
+	eldl_nox_look = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_nox_headgear template = eldl_nox_headgear value = 0 }
+			accessory = { mode = add gene = gene_eldl_nox_clothes template = eldl_nox_clothes value = 0 }
+			accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0 }
+			accessory = { mode = add gene = beards template = no_beard value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = no_legwear value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_nox_trigger = yes
+				is_adult = yes
+			}
+		}
+	}
+
+	eldl_nox_look_common = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_nox_headgear template = eldl_nox_headgear value = 0 }
+			accessory = { mode = add gene = gene_eldl_nox_clothes template = eldl_nox_clothes_common range = { 0 1 } }
+			accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0 }
+			accessory = { mode = add gene = beards template = no_beard value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = no_legwear value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				eldl_looks_nox_trigger = yes
+				is_adult = yes
+				eldl_nox_portrait_common_trigger = yes
+				portrait_wear_armor_trigger = no
+			}
+		}
+	}
+
+	eldl_nox_look_low_nobility = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_nox_headgear template = eldl_nox_headgear value = 0 }
+			accessory = { mode = add gene = gene_eldl_nox_clothes template = eldl_nox_clothes_low_nobility range = { 0 1 } }
+			accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0 }
+			accessory = { mode = add gene = beards template = no_beard value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = no_legwear value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				eldl_looks_nox_trigger = yes
+				is_adult = yes
+				eldl_nox_portrait_low_nobility_trigger = yes
+				portrait_wear_armor_trigger = no
+			}
+		}
+	}
+
+	eldl_nox_look_high_nobility = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_nox_headgear template = eldl_nox_headgear value = 0 }
+			accessory = { mode = add gene = gene_eldl_nox_clothes template = eldl_nox_clothes_high_nobility range = { 0 1 } }
+			accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0 }
+			accessory = { mode = add gene = beards template = no_beard value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = no_legwear value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				eldl_looks_nox_trigger = yes
+				is_adult = yes
+				eldl_nox_portrait_high_nobility_trigger = yes
+				portrait_wear_armor_trigger = no
+			}
+		}
+	}
+
+	eldl_nox_look_war = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_nox_headgear template = eldl_nox_headgear value = 0 }
+			accessory = { mode = add gene = gene_eldl_nox_clothes template = eldl_nox_clothes_war range = { 0 1 } }
+			accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0 }
+			accessory = { mode = add gene = beards template = no_beard value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = no_legwear value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				eldl_looks_nox_trigger = yes
+				is_adult = yes
+				portrait_wear_armor_trigger = yes
+			}
+		}
+	}
+}
+
+eldl_non_nox_reset = {
+	usage = game
+	selection_behavior = max
+	priority = 93
+
+	eldl_non_nox_clean = {
+		dna_modifiers = {
+			morph = { mode = replace gene = gene_eldl_nox_skin template = eldl_no_nox_skin value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				NOT = {
+					AND = {
+						exists = this
+						eldl_looks_nox_trigger = yes
+					}
+				}
+			}
+		}
+	}
+}

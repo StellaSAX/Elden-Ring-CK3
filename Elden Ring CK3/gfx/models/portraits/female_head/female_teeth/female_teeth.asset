@@ -1,0 +1,67 @@
+﻿# Copy of the CK3 1.21 base game file with lines added by Elden Lords (marked "# Elden Lords - ... race").
+pdxmesh = {
+	name = "female_teeth_mesh"
+	file = "female_teeth.mesh"
+	streaming = Never
+
+	meshsettings = {
+		name = "female_teethShape"
+		index = 0
+		texture_diffuse = "male_teeth_diffuse.dds"
+		texture_normal = "male_teeth_normal.dds"
+		texture_specular = "male_teeth_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_teeth"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	blend_shape = { id = "female_teeth_bs_lower_down"	type = "female_teeth_bs_lower_down.mesh"  }
+	blend_shape = { id = "female_teeth_bs_cheek_fat_neg"	type = "female_teeth_bs_cheek_fat_neg.mesh"  }
+	blend_shape = { id = "eldl_female_teeth_bs_demihuman"	type = "eldl_female_teeth_bs_demihuman.mesh" }  # Elden Lords - Demi-human race
+}
+
+entity = {
+	name = "female_teeth_entity"
+	pdxmesh = "female_teeth_mesh"
+
+	attribute = { name = "teeth_bs_lower_down"					blend_shape = "female_teeth_bs_lower_down" }
+	attribute = { name = "teeth_bs_cheek_fat_neg"					blend_shape = "female_teeth_bs_cheek_fat_neg" }
+	attribute = { name = "eldl_bs_demihuman_teeth_f"				blend_shape = "eldl_female_teeth_bs_demihuman" }  # Elden Lords - Demi-human race
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+entity = {
+	name = "female_teeth_ohaguro_entity"
+	pdxmesh = "female_teeth_mesh"
+
+	meshsettings = {
+		name = "female_teethShape"
+		index = 0
+		texture_diffuse = "female_teeth_ohaguro_diffuse.dds"
+		texture_normal = "male_teeth_normal.dds"
+		texture_specular = "male_teeth_properties.dds"
+		texture = { file = "male_teeth_ssao_color.dds" index = 3 }
+		shader = "portrait_teeth"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	attribute = { name = "teeth_bs_lower_down"					blend_shape = "female_teeth_bs_lower_down" }
+	attribute = { name = "teeth_bs_cheek_fat_neg"					blend_shape = "female_teeth_bs_cheek_fat_neg" }
+	attribute = { name = "eldl_bs_demihuman_teeth_f"				blend_shape = "eldl_female_teeth_bs_demihuman" }  # Elden Lords - Demi-human race
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+
+}

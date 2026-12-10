@@ -1,0 +1,22 @@
+﻿# Elden Lords - Necromancer Garris: portrait accessories
+# Head and facial hair follow the vanilla head skeleton (neck, jaw, eyelids).
+eldl_garris_head = {
+	entity = { required_tags = ""	shared_pose_entity = head	entity = "eldl_garris_head_entity" }
+}
+eldl_garris_facial_hair = {
+	entity = { required_tags = ""	shared_pose_entity = head	entity = "eldl_garris_facial_hair_entity" }
+}
+# Haircut: the vanilla male_hair_western_05 model (wavy chin-length bob), used directly,
+# without its vanilla "bald" or "under a hood" variants. Colour comes from the character's DNA.
+eldl_garris_hair = {
+	entity = { required_tags = ""	shared_pose_entity = head	entity = "male_hair_western_05_entity" }
+}
+# Body painted with the same skin as the head, on the body skeleton.
+eldl_garris_body = {
+	entity = { required_tags = ""	shared_pose_entity = torso	entity = "eldl_garris_body_entity" }
+}
+# Outfit on the body skeleton (skirt and sleeve bones animate the folds).
+eldl_garris_outfit = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""	shared_pose_entity = torso	entity = "eldl_garris_outfit_entity" }
+}

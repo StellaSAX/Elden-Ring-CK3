@@ -2,6 +2,75 @@
 character_view_bg = {
 
 	######################################
+	# Elden Lords - Fire Giant: snowy land with dead trees and embers under a stormy sky
+	texture = {
+		reference = "character_view/eldl_fire_giant_background.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			has_trait = eldl_fire_giant
+		}
+	}
+
+	######################################
+	# Elden Lords - Albinauric race, red variant: blood lake at night
+	texture = {
+		reference = "character_view/eldl_albinauric_red_background.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			eldl_looks_albinauric_trigger = yes
+			eldl_albinauric_is_red_trigger = yes
+		}
+	}
+
+	######################################
+	# Elden Lords - Albinauric race, white variant: snowfield
+	texture = {
+		reference = "character_view/eldl_albinauric_white_background.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			eldl_looks_albinauric_trigger = yes
+			eldl_albinauric_is_white_trigger = yes
+		}
+	}
+
+	######################################
+	# Elden Lords - Albinauric race: misty swamp with ruins
+	texture = {
+		reference = "character_view/eldl_albinauric_background.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			eldl_looks_albinauric_trigger = yes
+		}
+	}
+
+	######################################
+	# Elden Lords - Nox race: the Eternal City
+	texture = {
+		reference = "character_view/eldl_nox_eternal_city.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			eldl_looks_nox_trigger = yes
+		}
+	}
+
+	######################################
+	# Elden Lords - Demi-human race: rocky pass and ruins in the mist
+	texture = {
+		reference = "character_view/eldl_demihuman_background.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			eldl_looks_demihuman_trigger = yes
+		}
+	}
+
+
+	######################################
 
 	# Dead
 

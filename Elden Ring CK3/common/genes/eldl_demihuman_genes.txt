@@ -1,0 +1,625 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+morph_genes = {
+	gene_eldl_demihuman = {
+		inheritable = yes
+		group = face
+
+		eldl_human = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+
+		eldl_demihuman = {
+			index = 1
+			male = {
+				setting = { attribute = "eldl_bs_demihuman" value = { min = 1.0 max = 1.0 } }
+				setting = { attribute = "eldl_bs_demihuman_body" value = { min = 1.0 max = 1.0 } }
+				setting = { attribute = "body_hunchbacked" value = { min = 0.3 max = 0.38 } }
+				setting = { attribute = "head_hunchbacked" value = { min = 0.3 max = 0.38 } }
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/male_head/eldl_demihuman_head_diffuse.dds"
+					}
+					blend_modes = {
+						diffuse = replace
+					}
+					decal_apply_order = post_skin_color
+					priority = 20
+				}
+				decal = {
+					body_part = torso
+					textures = {
+						diffuse = "gfx/models/portraits/male_body/eldl_demihuman_body_diffuse.dds"
+					}
+					blend_modes = {
+						diffuse = replace
+					}
+					decal_apply_order = post_skin_color
+					priority = 20
+				}
+			}
+			female = {
+				setting = { attribute = "eldl_bs_demihuman_f" value = { min = 1.0 max = 1.0 } }
+				setting = { attribute = "eldl_bs_demihuman_body_f" value = { min = 1.0 max = 1.0 } }
+				setting = { attribute = "body_hunchbacked" value = { min = 0.18 max = 0.26 } }
+				setting = { attribute = "head_hunchbacked" value = { min = 0.18 max = 0.26 } }
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/male_head/eldl_demihuman_head_diffuse.dds"
+					}
+					blend_modes = {
+						diffuse = replace
+					}
+					decal_apply_order = post_skin_color
+					priority = 20
+				}
+				decal = {
+					body_part = torso
+					textures = {
+						diffuse = "gfx/models/portraits/male_body/eldl_demihuman_body_diffuse.dds"
+					}
+					blend_modes = {
+						diffuse = replace
+					}
+					decal_apply_order = post_skin_color
+					priority = 20
+				}
+			}
+			boy = {
+				setting = { attribute = "eldl_bs_demihuman" value = { min = 1.0 max = 1.0 } }
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/male_head/eldl_demihuman_head_diffuse.dds"
+					}
+					blend_modes = {
+						diffuse = replace
+					}
+					decal_apply_order = post_skin_color
+					priority = 20
+				}
+			}
+			girl = {
+				setting = { attribute = "eldl_bs_demihuman_f" value = { min = 1.0 max = 1.0 } }
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/male_head/eldl_demihuman_head_diffuse.dds"
+					}
+					blend_modes = {
+						diffuse = replace
+					}
+					decal_apply_order = post_skin_color
+					priority = 20
+				}
+			}
+		}
+	}
+	gene_eldl_dh_snout = {
+		inheritable = yes
+		group = face
+
+		eldl_dh_snout_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_snout_less = {
+			index = 1
+			male = { setting = { attribute = "eldl_bs_dh_snout_neg" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_snout_neg_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_snout_more = {
+			index = 2
+			male = { setting = { attribute = "eldl_bs_dh_snout_pos" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_snout_pos_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+	}
+
+	gene_eldl_dh_brow = {
+		inheritable = yes
+		group = face
+
+		eldl_dh_brow_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_brow_less = {
+			index = 1
+			male = { setting = { attribute = "eldl_bs_dh_brow_neg" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_brow_neg_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_brow_more = {
+			index = 2
+			male = { setting = { attribute = "eldl_bs_dh_brow_pos" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_brow_pos_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+	}
+
+	gene_eldl_dh_skull = {
+		inheritable = yes
+		group = face
+
+		eldl_dh_skull_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_skull_less = {
+			index = 1
+			male = { setting = { attribute = "eldl_bs_dh_skull_neg" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_skull_neg_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_skull_more = {
+			index = 2
+			male = { setting = { attribute = "eldl_bs_dh_skull_pos" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_skull_pos_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+	}
+	gene_eldl_dh_nose = {
+		inheritable = yes
+		group = face
+
+		eldl_dh_nose_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_nose_less = {
+			index = 1
+			male = { setting = { attribute = "eldl_bs_dh_nose_neg" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_nose_neg_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_nose_more = {
+			index = 2
+			male = { setting = { attribute = "eldl_bs_dh_nose_pos" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_nose_pos_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+	}
+
+	gene_eldl_dh_skin = {
+		inheritable = yes
+		group = face
+
+		eldl_dh_skin_grey = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_skin_ash = {
+			index = 1
+			male = {
+				decal = {
+					body_part = head
+					textures = { diffuse = "gfx/models/portraits/male_head/eldl_demihuman_head_ash_diffuse.dds" }
+					blend_modes = { diffuse = replace }
+					decal_apply_order = post_skin_color
+					priority = 21
+				}
+				decal = {
+					body_part = torso
+					textures = { diffuse = "gfx/models/portraits/male_body/eldl_demihuman_body_ash_diffuse.dds" }
+					blend_modes = { diffuse = replace }
+					decal_apply_order = post_skin_color
+					priority = 21
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_skin_pale = {
+			index = 2
+			male = {
+				decal = {
+					body_part = head
+					textures = { diffuse = "gfx/models/portraits/male_head/eldl_demihuman_head_pale_diffuse.dds" }
+					blend_modes = { diffuse = replace }
+					decal_apply_order = post_skin_color
+					priority = 21
+				}
+				decal = {
+					body_part = torso
+					textures = { diffuse = "gfx/models/portraits/male_body/eldl_demihuman_body_pale_diffuse.dds" }
+					blend_modes = { diffuse = replace }
+					decal_apply_order = post_skin_color
+					priority = 21
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+	}
+	gene_eldl_dh_ears = {
+		inheritable = yes
+		group = face
+
+		gene_eldl_dh_ears_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_ears_pointy = {
+			index = 1
+			male = { setting = { attribute = "eldl_bs_dh_ear_pointy" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_ear_pointy_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_ears_droopy = {
+			index = 2
+			male = { setting = { attribute = "eldl_bs_dh_ear_droopy" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_ear_droopy_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_ears_torn = {
+			index = 3
+			male = { setting = { attribute = "eldl_bs_dh_ear_torn" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_ear_torn_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+	}
+
+	gene_eldl_dh_face = {
+		inheritable = yes
+		group = face
+
+		gene_eldl_dh_face_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_face_cheekbones = {
+			index = 1
+			male = { setting = { attribute = "eldl_bs_dh_face_cheekbones" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_face_cheekbones_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_face_hollow = {
+			index = 2
+			male = { setting = { attribute = "eldl_bs_dh_face_hollow" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_face_hollow_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_face_full = {
+			index = 3
+			male = { setting = { attribute = "eldl_bs_dh_face_full" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_face_full_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_face_narrow = {
+			index = 4
+			male = { setting = { attribute = "eldl_bs_dh_face_narrow" value = { min = 0.0 max = 1.0 } } }
+			female = { setting = { attribute = "eldl_bs_dh_face_narrow_f" value = { min = 0.0 max = 1.0 } } }
+			boy = {}
+			girl = {}
+		}
+	}
+
+	gene_eldl_dh_marks = {
+		inheritable = yes
+		group = face
+
+		gene_eldl_dh_marks_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_marks_scar_a = {
+			index = 1
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_scar_a_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_scar_a_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 22
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_marks_scar_b = {
+			index = 2
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_scar_b_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_scar_b_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 22
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_marks_warts = {
+			index = 3
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_warts_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_warts_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 22
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_marks_scar_warts = {
+			index = 4
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_scar_warts_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_scar_warts_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 22
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+	}
+
+	gene_eldl_dh_grime = {
+		inheritable = yes
+		group = face
+
+		gene_eldl_dh_grime_none = {
+			index = 0
+			male = {}
+			female = male
+			boy = male
+			girl = male
+		}
+		eldl_dh_grime_dirt = {
+			index = 1
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_grime_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_grime_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 23
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_grime_wrinkles = {
+			index = 2
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_wrinkles_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_wrinkles_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 23
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_grime_sockets = {
+			index = 3
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_sockets_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_sockets_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 23
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+		eldl_dh_grime_dirt_wrinkles = {
+			index = 4
+			male = {
+				decal = {
+					body_part = head
+					textures = {
+						diffuse = "gfx/models/portraits/decals/eldl_dh_marks_grime_wrinkles_diffuse.dds"
+						normal = "gfx/models/portraits/decals/eldl_dh_marks_grime_wrinkles_normal.dds"
+					}
+					blend_modes = {
+						diffuse = hard_light
+						normal = overlay
+					}
+					decal_apply_order = post_skin_color
+					priority = 23
+				}
+			}
+			female = male
+			boy = {}
+			girl = {}
+		}
+	}
+}
+
+accessory_genes = {
+	gene_eldl_demihuman_hair = {
+		inheritable = yes
+
+		eldl_no_extra_hair = {
+			index = 0
+			male = {}
+			female = {}
+			boy = {}
+			girl = {}
+		}
+
+		eldl_long_stringy_hair = {
+			index = 1
+			male = {
+				3 = male_hair_northern_01
+				2 = male_hair_western_07
+				2 = male_hair_northern_02
+			}
+			female = {
+				3 = female_hair_northern_03
+				2 = female_hair_northern_01
+			}
+			boy = male
+			girl = female
+		}
+
+		eldl_demihuman_f_wild_hair = {
+			index = 2
+			male = {}
+			female = { 3 = eldl_demihuman_f_hair 2 = eldl_demihuman_f_short 2 = eldl_demihuman_f_matted 2 = eldl_demihuman_f_bald 2 = eldl_demihuman_f_mane 2 = eldl_demihuman_f_side }
+			boy = {}
+			girl = female
+		}
+
+		eldl_demihuman_m_wild_hair = {
+			index = 3
+			male = { 3 = eldl_demihuman_m_long 2 = eldl_demihuman_m_sparse 2 = eldl_demihuman_m_bald 3 = eldl_demihuman_m_mane }
+			female = {}
+			boy = {}
+			girl = {}
+		}
+	}
+
+	gene_eldl_demihuman_teeth = {
+		inheritable = yes
+
+		eldl_teeth_none = {
+			index = 0
+			male = {}
+			female = {}
+			boy = {}
+			girl = {}
+		}
+
+		eldl_teeth_crooked = {
+			index = 1
+			male = { 1 = "eldl_demihuman_teeth_a" }
+			female = {}
+			boy = male
+			girl = female
+		}
+
+		eldl_teeth_hidden = {
+			index = 2
+			male = { 1 = "eldl_demihuman_teeth_b" }
+			female = {}
+			boy = male
+			girl = female
+		}
+	}
+	gene_eldl_demihuman_crown = {
+		inheritable = yes
+
+		eldl_no_crown = {
+			index = 0
+			male = {}
+			female = {}
+			boy = {}
+			girl = {}
+		}
+		eldl_demihuman_crowns = {
+			index = 1
+			male = { 3 = eldl_demihuman_c_twig 2 = eldl_demihuman_c_thick 2 = eldl_demihuman_c_broken 3 = eldl_demihuman_c_none }
+			female = { 2 = eldl_demihuman_fc_twig 1 = eldl_demihuman_fc_thick 2 = eldl_demihuman_fc_broken 4 = eldl_demihuman_fc_none }
+			boy = {}
+			girl = {}
+		}
+	}
+}

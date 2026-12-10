@@ -1,0 +1,196 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+pdxmesh = {
+	name = "eldl_demihuman_m_long_mesh"
+	file = "eldl_demihuman_m_long.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_m_hairShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_m_hair_diffuse.dds"
+		texture_normal = "eldl_demihuman_m_hair_normal.dds"
+		texture_specular = "eldl_demihuman_m_hair_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_m_long_entity"
+	pdxmesh = "eldl_demihuman_m_long_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_m_sparse_mesh"
+	file = "eldl_demihuman_m_sparse.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_m_sparseShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_m_hair_diffuse.dds"
+		texture_normal = "eldl_demihuman_m_hair_normal.dds"
+		texture_specular = "eldl_demihuman_m_hair_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_m_sparse_entity"
+	pdxmesh = "eldl_demihuman_m_sparse_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_m_bald_mesh"
+	file = "eldl_demihuman_m_bald.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_m_baldShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_m_hair_diffuse.dds"
+		texture_normal = "eldl_demihuman_m_hair_normal.dds"
+		texture_specular = "eldl_demihuman_m_hair_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_m_bald_entity"
+	pdxmesh = "eldl_demihuman_m_bald_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_m_mane_mesh"
+	file = "eldl_demihuman_m_mane.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_m_maneShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_m_hair_diffuse.dds"
+		texture_normal = "eldl_demihuman_m_hair_normal.dds"
+		texture_specular = "eldl_demihuman_m_hair_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_m_mane_entity"
+	pdxmesh = "eldl_demihuman_m_mane_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_c_twig_mesh"
+	file = "eldl_demihuman_c_twig.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_crownShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_crown_diffuse.dds"
+		texture_normal = "eldl_demihuman_crown_normal.dds"
+		texture_specular = "eldl_demihuman_crown_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_c_twig_entity"
+	pdxmesh = "eldl_demihuman_c_twig_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_c_thick_mesh"
+	file = "eldl_demihuman_c_thick.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_c_thickShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_crown_diffuse.dds"
+		texture_normal = "eldl_demihuman_crown_normal.dds"
+		texture_specular = "eldl_demihuman_crown_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_c_thick_entity"
+	pdxmesh = "eldl_demihuman_c_thick_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_c_broken_mesh"
+	file = "eldl_demihuman_c_broken.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_c_brokenShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_crown_diffuse.dds"
+		texture_normal = "eldl_demihuman_crown_normal.dds"
+		texture_specular = "eldl_demihuman_crown_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_c_broken_entity"
+	pdxmesh = "eldl_demihuman_c_broken_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_c_none_mesh"
+	file = "eldl_demihuman_c_none.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_c_noneShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_crown_diffuse.dds"
+		texture_normal = "eldl_demihuman_crown_normal.dds"
+		texture_specular = "eldl_demihuman_crown_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_c_none_entity"
+	pdxmesh = "eldl_demihuman_c_none_mesh"
+}

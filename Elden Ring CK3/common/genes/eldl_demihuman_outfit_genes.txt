@@ -1,0 +1,28 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+special_genes = {
+	accessory_genes = {
+		gene_eldl_demihuman_outfit = {
+			eldl_no_demihuman_outfit = {
+				index = 0
+				male = {}
+				female = {}
+				boy = {}
+				girl = {}
+			}
+			eldl_demihuman_f_rags = {
+				index = 1
+				male = {}
+				female = { 1 = eldl_demihuman_f_rags }
+				boy = {}
+				girl = {}
+			}
+			eldl_demihuman_m_outfit = {
+				index = 2
+				male = { 1 = eldl_demihuman_m_outfit }
+				female = {}
+				boy = {}
+				girl = {}
+			}
+		}
+	}
+}

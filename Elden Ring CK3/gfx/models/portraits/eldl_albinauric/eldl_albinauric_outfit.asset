@@ -1,0 +1,64 @@
+﻿# Elden Lords - Albinauric race (Dec 2026)
+pdxmesh = {
+	name = "eldl_albinauric_mail_mesh"
+	file = "eldl_albinauric_mail.mesh"
+	meshsettings = { name = "eldl_albinaurique_mailShape" index = 0 texture_diffuse = "eldl_albinauric_mail_diffuse.dds" texture_normal = "eldl_albinauric_mail_normal.dds" texture_specular = "eldl_albinauric_mail_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_mail_entity"
+	pdxmesh = "eldl_albinauric_mail_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_mail_male_mesh"
+	file = "eldl_albinauric_mail_male.mesh"
+	meshsettings = { name = "eldl_albinaurique_mailShape" index = 0 texture_diffuse = "eldl_albinauric_mail_diffuse.dds" texture_normal = "eldl_albinauric_mail_normal.dds" texture_specular = "eldl_albinauric_mail_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_mail_male_entity"
+	pdxmesh = "eldl_albinauric_mail_male_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_cloth_mesh"
+	file = "eldl_albinauric_cloth.mesh"
+	meshsettings = { name = "eldl_albinaurique_clothShape" index = 0 texture_diffuse = "eldl_albinauric_cloth_diffuse.dds" texture_normal = "eldl_albinauric_cloth_normal.dds" texture_specular = "eldl_albinauric_cloth_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_clothShape" index = 1 texture_diffuse = "eldl_albinauric_cloth_diffuse.dds" texture_normal = "eldl_albinauric_cloth_normal.dds" texture_specular = "eldl_albinauric_cloth_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_cloth_entity"
+	pdxmesh = "eldl_albinauric_cloth_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_cloth_male_mesh"
+	file = "eldl_albinauric_cloth_male.mesh"
+	meshsettings = { name = "eldl_albinaurique_clothShape" index = 0 texture_diffuse = "eldl_albinauric_cloth_diffuse.dds" texture_normal = "eldl_albinauric_cloth_normal.dds" texture_specular = "eldl_albinauric_cloth_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_clothShape" index = 1 texture_diffuse = "eldl_albinauric_cloth_diffuse.dds" texture_normal = "eldl_albinauric_cloth_normal.dds" texture_specular = "eldl_albinauric_cloth_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_cloth_male_entity"
+	pdxmesh = "eldl_albinauric_cloth_male_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_belt_mesh"
+	file = "eldl_albinauric_belt.mesh"
+	meshsettings = { name = "eldl_albinaurique_beltShape" index = 0 texture_diffuse = "eldl_albinauric_belt_diffuse.dds" texture_normal = "eldl_albinauric_belt_normal.dds" texture_specular = "eldl_albinauric_belt_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_beltShape" index = 1 texture_diffuse = "eldl_albinauric_belt_diffuse.dds" texture_normal = "eldl_albinauric_belt_normal.dds" texture_specular = "eldl_albinauric_belt_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_belt_entity"
+	pdxmesh = "eldl_albinauric_belt_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_belt_male_mesh"
+	file = "eldl_albinauric_belt_male.mesh"
+	meshsettings = { name = "eldl_albinaurique_beltShape" index = 0 texture_diffuse = "eldl_albinauric_belt_diffuse.dds" texture_normal = "eldl_albinauric_belt_normal.dds" texture_specular = "eldl_albinauric_belt_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_beltShape" index = 1 texture_diffuse = "eldl_albinauric_belt_diffuse.dds" texture_normal = "eldl_albinauric_belt_normal.dds" texture_specular = "eldl_albinauric_belt_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_belt_male_entity"
+	pdxmesh = "eldl_albinauric_belt_male_mesh"
+}

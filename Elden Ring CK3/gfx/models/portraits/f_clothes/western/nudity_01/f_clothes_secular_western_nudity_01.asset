@@ -1,0 +1,39 @@
+﻿# Copy of the CK3 1.21 base game file with lines added by Elden Lords (marked "# Elden Lords - ... race").
+pdxmesh = {
+	name = "female_clothes_secular_western_nudity_01_mesh"
+	file = "f_clothes_secular_western_nudity_01.mesh"
+
+	blend_shape = { id = "female_clothes_secular_western_nudity_01_bs_infant"		type = "f_clothes_secular_western_nudity_01_bs_infant.mesh" }
+	blend_shape = { id = "female_clothes_secular_western_nudity_01_bs_fat"		type = "f_clothes_secular_western_nudity_01_bs_fat.mesh" }
+	blend_shape = { id = "female_clothes_secular_western_nudity_01_bs_gaunt"		type = "f_clothes_secular_western_nudity_01_bs_gaunt.mesh" }
+	blend_shape = { id = "female_clothes_secular_western_nudity_01_bs_muscular"		type = "f_clothes_secular_western_nudity_01_bs_muscular.mesh" }
+	blend_shape = { id = "female_clothes_secular_western_nudity_01_bs_old"		type = "f_clothes_secular_western_nudity_01_bs_old.mesh" }
+	blend_shape = { id = "female_clothes_secular_western_nudity_01_bs_pregnant"		type = "f_clothes_secular_western_nudity_01_bs_pregnant.mesh" }
+	blend_shape = { id = "female_clothes_secular_western_nudity_01_bs_dwarf"		type = "f_clothes_secular_western_nudity_01_bs_dwarf.mesh" }
+	blend_shape = { id = "eldl_female_clothes_nudity_01_bs_albinauric"		type = "eldl_f_clothes_nudity_01_bs_albinauric.mesh" }  # Elden Lords - Albinauric race
+
+	meshsettings = {
+		name = "female_clothes_secular_western_nudity_01Shape"
+		index = 0
+		texture_diffuse = "m_clothes_secular_western_nudity_01_diffuse.dds"
+		texture_normal = "m_clothes_secular_western_nudity_01_normal.dds"
+		texture_specular = "m_clothes_secular_western_nudity_01_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "female_clothes_secular_western_nudity_01_entity"
+	pdxmesh = "female_clothes_secular_western_nudity_01_mesh"
+
+	attribute = { name = "bs_body_infant_1"					blend_shape = "female_clothes_secular_western_nudity_01_bs_infant" }
+	attribute = { name = "bs_body_fat_1"					blend_shape = "female_clothes_secular_western_nudity_01_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1"					blend_shape = "female_clothes_secular_western_nudity_01_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1"					blend_shape = "female_clothes_secular_western_nudity_01_bs_muscular" }	
+	attribute = { name = "bs_body_old_1"					blend_shape = "female_clothes_secular_western_nudity_01_bs_old" }
+	attribute = { name = "bs_body_pregnant_1"					blend_shape = "female_clothes_secular_western_nudity_01_bs_pregnant" }
+	attribute = { name = "bs_body_dwarf_1"					blend_shape = "female_clothes_secular_western_nudity_01_bs_dwarf" }
+	attribute = { name = "eldl_bs_albinauric_body"					blend_shape = "eldl_female_clothes_nudity_01_bs_albinauric" }  # Elden Lords - Albinauric race
+
+}

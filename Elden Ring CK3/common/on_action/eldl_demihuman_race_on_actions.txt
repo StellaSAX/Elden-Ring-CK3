@@ -1,0 +1,57 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+on_game_start = {
+	on_actions = { eldl_demihuman_race_game_start }
+}
+
+on_game_start_after_lobby = {
+	on_actions = { eldl_demihuman_race_game_start }	# second pass, after the characters generated at game start
+}
+
+on_birth_child = {
+	on_actions = { eldl_demihuman_race_birth }
+}
+
+on_birthday = {
+	on_actions = { eldl_demihuman_race_birthday }
+}
+
+eldl_demihuman_race_game_start = {
+	effect = {
+		every_living_character = {
+			limit = {
+				culture = culture:cul_demihuman
+				NOT = { has_trait = eldl_demihuman_race }
+			}
+			add_trait = eldl_demihuman_race
+		}
+	}
+}
+
+eldl_demihuman_race_birth = {
+	trigger = {
+		NOT = { has_trait = eldl_demihuman_race }
+		OR = {
+			AND = {
+				exists = mother
+				mother = { has_trait = eldl_demihuman_race }
+			}
+			AND = {
+				exists = real_father
+				real_father = { has_trait = eldl_demihuman_race }
+			}
+		}
+	}
+	effect = {
+		add_trait = eldl_demihuman_race
+	}
+}
+
+eldl_demihuman_race_birthday = {
+	trigger = {
+		culture = culture:cul_demihuman
+		NOT = { has_trait = eldl_demihuman_race }
+	}
+	effect = {
+		add_trait = eldl_demihuman_race
+	}
+}

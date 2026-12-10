@@ -1,0 +1,547 @@
+﻿# Elden Lords - races (Dec 2026): council positions, races with a 3D model keep empty hands (Albinaurics, Fire Giant, Nox, Demi-humans).
+chancellor = {
+	default = {
+		default = { head = "council_chancellor" torso = "council_chancellor" }
+
+		eldl_fire_giant_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+
+		eldl_nox_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+				}
+			}
+		}
+
+		eldl_demihuman_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+				}
+			}
+		}
+
+		eldl_albinauric_council_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+				}
+			}
+		}
+
+		idle = {
+			animation = { head = "dead" torso = "dead" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 32767
+					character:33922 ?= this
+				}
+			}
+		}
+
+		portrait_modifier = {
+			trigger = { NOT = { character:33922 ?= this } NOT = { eldl_looks_albinauric_trigger = yes } }
+			animations = council_chancellor_decal
+			animations_props = chancellor_prop
+		}
+
+		council_chancellor_task = {
+			animation = { head = "writing" torso = "writing" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					is_performing_council_task = task_integrate_title
+				}
+			}
+			portrait_modifier_pack = open_book_w_writing_tool_left
+		}
+
+		council_chancellor_asia = {
+			animation = { head = "council_chancellor_asia" torso = "council_chancellor_asia" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					asian_variants = yes
+				}
+			}
+			portrait_modifier = {
+				animations_props = tgp_scroll
+			}
+		}
+
+		council_chancellor_fat = {
+			animation = { head = "council_chancellor" torso = "council_chancellorFat" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_animation = yes
+				}
+			}
+			portrait_modifier_pack = council_chancellor
+		}
+
+		council_chancellor_fat_dwarf = {
+			animation = { head = "council_chancellor" torso = "council_chancellorFatDwarf" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_dwarf_animation = yes
+				}
+			}
+			portrait_modifier_pack = council_chancellor
+		}
+
+		council_chancellor = {
+			animation = { head = "council_chancellor" torso = "council_chancellor" }
+			portrait_modifier_pack = council_chancellor
+		}
+	}
+}
+
+steward = {
+	default = {
+		default = { head = "council_steward" torso = "council_steward" }
+
+		eldl_fire_giant_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+
+		eldl_nox_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+				}
+			}
+		}
+
+		eldl_demihuman_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+				}
+			}
+		}
+
+		eldl_albinauric_council_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+				}
+			}
+		}
+
+		portrait_modifier = {
+			animations = council_steward_decal
+		}
+
+		council_steward_oversee_reconstruction = {
+			animation = { head = "survey_start" torso = "survey_start" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					any_great_project = {
+						great_project_owner = root.liege
+						exists = var:managing_councillor
+						var:managing_councillor = prev
+					}
+				}
+			}
+			portrait_modifier = {
+				animations_props = steward_prop
+				animations = female_prop_fix_additive
+			}
+		}
+
+		council_steward_task = {
+			animation = { head = "lute_active" torso = "lute_active" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					is_performing_council_task = task_promote_culture
+				}
+			}
+			portrait_modifier = {
+				animations_props = fp4_lute_prop
+				animations = female_prop_fix_additive
+			}
+		}
+
+		council_steward_fat_dwarf = {
+			animation = { head = "council_steward" torso = "council_stewardFatDwarf" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					OR = {
+						should_use_fat_animation = yes
+						should_use_fat_dwarf_animation = yes
+					}
+				}
+			}
+			portrait_modifier_pack = council_steward
+		}
+
+		council_steward = {
+			animation = { head = "council_steward" torso = "council_steward" }
+			portrait_modifier_pack = council_steward
+		}
+	}
+}
+
+spymaster = {
+	default = {
+		default = { head = "council_spymaster" torso = "council_spymaster" }
+
+		eldl_fire_giant_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+
+		eldl_nox_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+				}
+			}
+		}
+
+		eldl_demihuman_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+				}
+			}
+		}
+
+		eldl_albinauric_council_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+				}
+			}
+		}
+
+		portrait_modifier = {
+			animations = council_spymaster_decal
+		}
+
+		council_spymaster_task = {
+			animation = { head = "eavesdrop_entry" torso = "eavesdrop_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					is_performing_council_task = task_find_secrets
+				}
+			}
+		}
+
+		council_spymaster_asia = {
+			animation = { head = "council_spymaster_asia_action" torso = "council_spymaster_asia_action" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					asian_variants = yes
+				}
+			}
+			portrait_modifier = {
+				animations_props = tgp_bottle
+			}
+		}
+
+		council_spymaster_fat_dwarf = {
+			animation = { head = "council_spymaster" torso = "council_spymasterFatDwarf" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					OR = {
+						should_use_fat_animation = yes
+						should_use_fat_dwarf_animation = yes
+					}
+				}
+			}
+			portrait_modifier_pack = council_spymaster
+		}
+
+		council_spymaster = {
+			animation = { head = "council_spymaster" torso = "council_spymaster" }
+			portrait_modifier_pack = council_spymaster
+		}
+	}
+}
+
+chaplain = {
+	default = {
+		default = { head = "council_chaplain" torso = "council_chaplain" }
+
+		eldl_fire_giant_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+
+		eldl_nox_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+				}
+			}
+		}
+
+		eldl_demihuman_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+				}
+			}
+		}
+
+		eldl_albinauric_council_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+				}
+			}
+		}
+
+		council_chaplain_task = {
+			animation = { head = "kami_prayer" torso = "kami_prayer" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					religion = religion:shintoism_religion
+				}
+			}
+		}
+
+		council_chaplain_task = {
+			animation = { head = "reading_loop" torso = "reading_loop" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					is_performing_council_task = task_fabricate_claim
+				}
+			}
+			portrait_modifier_pack = open_book
+		}
+
+		council_chaplain_fat = {
+			animation = { head = "council_chaplain" torso = "council_chaplainFat" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_animation = yes
+				}
+			}
+		}
+
+		council_chaplain_fat_dwarf = {
+			animation = { head = "council_chaplain" torso = "council_chaplainFatDwarf" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_dwarf_animation = yes
+				}
+			}
+		}
+	}
+}
+
+marshal = {
+	default = {
+		default = { head = "council_marshal" torso = "council_marshal" }
+
+		eldl_fire_giant_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+
+		eldl_nox_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+				}
+			}
+		}
+
+		eldl_demihuman_council_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+				}
+			}
+		}
+
+		eldl_albinauric_council_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+				}
+			}
+		}
+
+		portrait_modifier = {
+			animations = council_marshal_decal
+		}
+
+		council_marshal_minister_of_war = {
+			animation = { head = "hunting_falcon_start_entry" torso = "hunting_falcon_start_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					liege = {
+						tgp_has_access_to_ministry_trigger = yes
+					}
+				}
+			}
+			portrait_modifier = {
+				animations_props = ep2_falcon_peregrine_01
+			}
+		}
+
+		council_marshal_task = {
+			animation = { head = "celebrateOneHanded2_entry" torso = "celebrateOneHanded2_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					is_performing_council_task = task_train_commanders
+				}
+			}
+			portrait_modifier_pack = council_marshal
+		}
+
+		council_marshal_asia = {
+			animation = { head = "marshal_asia" torso = "marshal_asia" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					asian_variants = yes
+				}
+			}
+			portrait_modifier_pack = throneRoom_two_handed_passive_1
+		}
+
+		council_marshal_fat = {
+			animation = { head = "council_marshal" torso = "council_marshalFat" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_animation = yes
+				}
+			}
+			portrait_modifier_pack = council_marshal
+		}
+
+		council_marshal_fat_dwarf = {
+			animation = { head = "council_marshal" torso = "council_marshalFatDwarf" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					should_use_fat_dwarf_animation = yes
+				}
+			}
+			portrait_modifier_pack = council_marshal
+		}
+
+		council_marshal = {
+			animation = { head = "council_marshal" torso = "council_marshal" }
+			portrait_modifier_pack = council_marshal
+		}
+	}
+}

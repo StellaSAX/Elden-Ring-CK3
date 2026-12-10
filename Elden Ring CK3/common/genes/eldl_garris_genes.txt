@@ -1,0 +1,119 @@
+﻿# Elden Lords - Necromancer Garris: special genes (never inherited)
+# Only the portrait modifier (gfx/portraits/portrait_modifiers/eldl_garris_portrait_modifiers.txt) turns them on.
+# Index 0 = nothing: this is the value for every other character. Do not change it.
+# No vanilla file is overridden (no male_head.asset copy), so there is no conflict with the races.
+
+special_genes = {
+	morph_genes = {
+		# Hides the vanilla head and body (bs_no_portrait / bs_body_no_portrait, vanilla attributes);
+		# Garris's head and painted body (accessories below) take their place. Vanilla eyes, teeth and eyelashes remain.
+		gene_eldl_garris = {
+			eldl_no_garris = {
+				index = 0
+				male = {}
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_garris = {
+				index = 1
+				male = {
+					setting = { attribute = "bs_no_portrait" value = { min = 1.0 max = 1.0 } }
+					setting = { attribute = "bs_body_no_portrait" value = { min = 1.0 max = 1.0 } }
+				}
+				female = { }	# male model only
+				boy = { }
+				girl = { }
+			}
+		}
+	}
+
+	accessory_genes = {
+		# Head: vanilla head reshaped into Garris's face, painted skin (pale grey, wrinkles, reddened eyelids).
+		gene_eldl_garris_head = {
+			eldl_no_garris_head = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_garris_head = {
+				index = 1
+				male = { 1 = eldl_garris_head }
+				female = { 1 = empty }
+				boy = { 1 = empty }
+				girl = boy
+			}
+		}
+		# Haircut: vanilla male_hair_western_05 (wavy chin-length bob).
+		gene_eldl_garris_hair = {
+			eldl_no_garris_hair = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_garris_hair = {
+				index = 1
+				male = { 1 = eldl_garris_hair }
+				female = { 1 = empty }
+				boy = { 1 = empty }
+				girl = boy
+			}
+		}
+		# Facial hair: beard, moustache, eyebrows.
+		gene_eldl_garris_facial_hair = {
+			eldl_no_garris_facial_hair = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_garris_facial_hair = {
+				index = 1
+				male = { 1 = eldl_garris_facial_hair }
+				female = { 1 = empty }
+				boy = { 1 = empty }
+				girl = boy
+			}
+		}
+		# Body: the vanilla body with the same skin as the head (hands and neck match the face).
+		# Under the outfit it is pulled in by 0.8 cm so it never pokes through the clothes.
+		gene_eldl_garris_body = {
+			eldl_no_garris_body = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_garris_body = {
+				index = 1
+				male = { 1 = eldl_garris_body }
+				female = { 1 = empty }
+				boy = { 1 = empty }
+				girl = boy
+			}
+		}
+		# Outfit: burgundy robe, black tunic, bell sleeves, red cape, collar, buttons, rope belt and gilded fittings.
+		gene_eldl_garris_outfit = {
+			eldl_no_garris_outfit = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_garris_outfit = {
+				index = 1
+				male = { 1 = eldl_garris_outfit }
+				female = { 1 = empty }
+				boy = { 1 = empty }
+				girl = boy
+			}
+		}
+	}
+}

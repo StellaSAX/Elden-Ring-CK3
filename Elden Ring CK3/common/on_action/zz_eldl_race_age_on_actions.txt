@@ -1,0 +1,31 @@
+﻿# Elden Lords - races (Dec 2026)
+# The rulers created at game start by the generators (Elden Lords and ours) are 16 years old.
+# The game keeps a child portrait (boy / girl) until 18: Albinaurics, Demi-humans and Nox of 16-17 then had
+# the child look (head only, human shirt, no race body or outfit).
+# The race rulers created at game start (landed, under 18, no known parents) get an adult age.
+# File named zz_ so that it runs after all the on_game_start generators.
+on_game_start = {
+	on_actions = { eldl_race_generated_ruler_age }
+}
+
+eldl_race_generated_ruler_age = {
+	effect = {
+		every_living_character = {
+			limit = {
+				is_landed = yes
+				age < 18
+				NOT = { exists = father }
+				NOT = { exists = mother }
+				exists = culture
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_albinauric
+						has_cultural_pillar = heritage_nightfolk
+						this = culture:cul_demihuman
+					}
+				}
+			}
+			set_age = eldl_generated_ruler_age
+		}
+	}
+}

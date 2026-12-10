@@ -1,0 +1,45 @@
+﻿# Elden Lords - Fire Giant (Dec 2026): the one and only Fire Giant, shown only for the character with the trait eldl_fire_giant.
+special_genes = {
+	morph_genes = {
+		gene_eldl_fire_giant = {
+			eldl_no_fire_giant = {
+				index = 0
+				male = {}
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_fire_giant = {
+				index = 1
+				male = {
+					setting = { attribute = "eldl_fire_giant_proportions" value = { min = 1.0 max = 1.0 } }
+					setting = { attribute = "bs_no_portrait" value = { min = 1.0 max = 1.0 } }
+					setting = { attribute = "bs_body_no_portrait" value = { min = 1.0 max = 1.0 } }
+					setting = { attribute = "eldl_bs_fire_giant_hide" value = { min = 1.0 max = 1.0 } }
+				}
+				female = { }
+				boy = { }
+				girl = { }
+			}
+		}
+	}
+
+	accessory_genes = {
+		gene_eldl_fire_giant_model = {
+			eldl_no_fire_giant_model = {
+				index = 0
+				male = { 1 = empty }
+				female = male
+				boy = male
+				girl = male
+			}
+			eldl_fire_giant_model = {
+				index = 1
+				male = { 1 = eldl_fire_giant }
+				female = { 1 = empty }
+				boy = { 1 = empty }
+				girl = { 1 = empty }
+			}
+		}
+	}
+}

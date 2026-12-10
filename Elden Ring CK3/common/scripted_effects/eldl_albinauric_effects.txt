@@ -1,0 +1,44 @@
+﻿# Elden Lords - Albinauric race (Dec 2026)
+# Picks the look of an Albinauric from where they live:
+#  - white in snowy lands (Consecrated Snowfield, Mountaintops of the Giants, Haligtree)
+#  - dark red with small horns in arid lands (Mt. Gelmir, Caelid, Jagged Peak)
+#  - grey everywhere else (Liurnia swamps, Scaduview...)
+eldl_albinauric_roll_variant_effect = {
+	add_character_flag = eldl_albinauric_variant_set
+	if = {
+		limit = {
+			location ?= {
+				OR = {
+					geographical_region = region_snowfields
+					geographical_region = region_gianttops
+					geographical_region = world_haligtree
+				}
+			}
+		}
+		add_character_flag = eldl_albinauric_white
+	}
+	else_if = {
+		limit = {
+			location ?= {
+				OR = {
+					geographical_region = region_gelmir
+					geographical_region = world_caelid
+					geographical_region = region_jagged_peak
+				}
+			}
+		}
+		add_character_flag = eldl_albinauric_red
+	}
+}
+
+# Characters of Albinauric heritage get the Albinauric trait of Elden Lords (look, ageing, no natural children)
+eldl_albinauric_give_trait_effect = {
+	if = {
+		limit = {
+			exists = culture
+			culture = { has_cultural_pillar = heritage_albinauric }
+			NOT = { has_trait = albinauric }
+		}
+		add_trait = albinauric
+	}
+}

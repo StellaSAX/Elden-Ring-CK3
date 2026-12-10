@@ -1,0 +1,56 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+pdxmesh = {
+	name = "eldl_demihuman_f_teeth_mesh"
+	file = "eldl_demihuman_f_teeth.mesh"
+	streaming = Never
+	meshsettings = {
+		name = "female_teethShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_teeth_diffuse.dds"
+		texture_normal = "male_teeth_normal.dds"
+		texture_specular = "male_teeth_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_teeth"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+pdxmesh = {
+	name = "eldl_demihuman_f_teeth_closed_mesh"
+	file = "eldl_demihuman_f_teeth_closed.mesh"
+	streaming = Never
+	meshsettings = {
+		name = "female_teethShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_teeth_diffuse.dds"
+		texture_normal = "male_teeth_normal.dds"
+		texture_specular = "male_teeth_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_teeth"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_f_teeth_entity"
+	pdxmesh = "eldl_demihuman_f_teeth_mesh"
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_f_teeth_closed_entity"
+	pdxmesh = "eldl_demihuman_f_teeth_closed_mesh"
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

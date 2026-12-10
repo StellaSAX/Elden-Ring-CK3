@@ -1,0 +1,94 @@
+﻿# Elden Lords - Albinauric race (Dec 2026)
+# 1. Characters of Albinauric heritage receive the Albinauric trait.
+# 2. Each Albinauric gets one of the three looks depending on where they live (see eldl_albinauric_roll_variant_effect).
+#    The look is stored as a character flag read by gfx/portraits/portrait_modifiers/eldl_albinauric_portrait_modifiers.txt
+#    and by the character background in gfx/interface/illustrations/scripted_illustrations/ingame.txt.
+#    Children of an Albinauric mother take her look.
+
+on_game_start = {
+	on_actions = { eldl_albinauric_variant_game_start }
+}
+
+on_game_start_after_lobby = {
+	on_actions = { eldl_albinauric_variant_game_start }	# second pass, after the characters generated at game start
+}
+
+on_birth_child = {
+	on_actions = { eldl_albinauric_variant_birth }
+}
+
+on_birthday = {
+	on_actions = { eldl_albinauric_variant_birthday }
+}
+
+eldl_albinauric_variant_game_start = {
+	effect = {
+		every_living_character = {
+			limit = {
+				exists = culture
+				culture = { has_cultural_pillar = heritage_albinauric }
+				NOT = { has_trait = albinauric }
+			}
+			eldl_albinauric_give_trait_effect = yes
+		}
+		every_living_character = {
+			limit = {
+				has_trait = albinauric
+				NOT = { has_character_flag = eldl_albinauric_variant_set }
+			}
+			eldl_albinauric_roll_variant_effect = yes
+		}
+	}
+}
+
+eldl_albinauric_variant_birth = {
+	effect = {
+		eldl_albinauric_give_trait_effect = yes
+		if = {
+			limit = {
+				has_trait = albinauric
+				NOT = { has_character_flag = eldl_albinauric_variant_set }
+			}
+			if = {
+				limit = {
+					exists = mother
+					mother = { has_character_flag = eldl_albinauric_white }
+				}
+				add_character_flag = eldl_albinauric_white
+				add_character_flag = eldl_albinauric_variant_set
+			}
+			else_if = {
+				limit = {
+					exists = mother
+					mother = { has_character_flag = eldl_albinauric_red }
+				}
+				add_character_flag = eldl_albinauric_red
+				add_character_flag = eldl_albinauric_variant_set
+			}
+			else_if = {
+				limit = {
+					exists = mother
+					mother = { has_trait = albinauric }
+				}
+				add_character_flag = eldl_albinauric_variant_set
+			}
+			else = {
+				eldl_albinauric_roll_variant_effect = yes
+			}
+		}
+	}
+}
+
+# Catches Albinaurics created during the game (courtiers, guests, generated local rulers)
+eldl_albinauric_variant_birthday = {
+	effect = {
+		eldl_albinauric_give_trait_effect = yes
+		if = {
+			limit = {
+				has_trait = albinauric
+				NOT = { has_character_flag = eldl_albinauric_variant_set }
+			}
+			eldl_albinauric_roll_variant_effect = yes
+		}
+	}
+}

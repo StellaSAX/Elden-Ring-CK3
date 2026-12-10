@@ -1,0 +1,59 @@
+﻿# Elden Lords - Nox race (Dec 2026)
+on_game_start = {
+	on_actions = { eldl_nox_race_game_start }
+}
+
+on_game_start_after_lobby = {
+	on_actions = { eldl_nox_race_game_start }	# second pass, after the characters generated at game start
+}
+
+on_birth_child = {
+	on_actions = { eldl_nox_race_birth }
+}
+
+on_birthday = {
+	on_actions = { eldl_nox_race_birthday }
+}
+
+eldl_nox_race_game_start = {
+	effect = {
+		every_living_character = {
+			limit = {
+				exists = culture
+				culture = { has_cultural_pillar = heritage_nightfolk }
+				NOT = { has_trait = eldl_nox_race }
+			}
+			add_trait = eldl_nox_race
+		}
+	}
+}
+
+eldl_nox_race_birth = {
+	trigger = {
+		NOT = { has_trait = eldl_nox_race }
+		OR = {
+			AND = {
+				exists = mother
+				mother = { has_trait = eldl_nox_race }
+			}
+			AND = {
+				exists = real_father
+				real_father = { has_trait = eldl_nox_race }
+			}
+		}
+	}
+	effect = {
+		add_trait = eldl_nox_race
+	}
+}
+
+eldl_nox_race_birthday = {
+	trigger = {
+		exists = culture
+		culture = { has_cultural_pillar = heritage_nightfolk }
+		NOT = { has_trait = eldl_nox_race }
+	}
+	effect = {
+		add_trait = eldl_nox_race
+	}
+}

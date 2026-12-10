@@ -1,0 +1,62 @@
+﻿# Elden Lords - Race settlements (Dec 2026)
+# Some counties are now home to Demi-humans or Albinaurics (see history/provinces).
+# If one of these counties has no ruler when the game starts, a local ruler of the county's culture
+# is created with the Elden Lords effect elden_ring_generate_local_ruler, so the race can be found on the map.
+# Demi-humans: Lux Ruins (Queen Gilika), Hermit Village (Queen Maggie), Volcano Cave (Queen Margot),
+#              Stormfoot Beach (Coastal Cave), Charo's Hidden Grave (Queen Marigga)
+# Albinaurics: Village of the Albinaurics, Albinauric Rise, Haligtree Town, Albinauric's Shack, Audience Pathway (red)
+# Nox: one Nox duke per Nox duchy (Nokstella, Nokron, Uhl Palace, Grand Cloister, Ainsel River, Lake of Rot).
+#      The ruler of the duchy capital becomes duke (or a new Nox ruler is created there if it has none),
+#      and the other Nox counts of the duchy become his vassals. See eldl_nox_duchy_effects.txt.
+
+on_game_start = {
+	on_actions = { eldl_race_settlements_game_start }
+}
+
+eldl_race_settlements_game_start = {
+	effect = {
+		every_county = {
+			limit = {
+				OR = {
+					this = title:c_limgrave_beach_west
+					this = title:c_R22G139B35
+					this = title:c_R114G116B204
+					this = title:c_fallingstar_crater
+					this = title:c_charchar
+					this = title:c_R91G34B176
+					this = title:c_R89G159B43
+					this = title:c_R84G41B234
+					this = title:c_R150G39B233
+					this = title:c_manor_lavalake	# Audience Pathway (Volcano Manor): red Albinaurics
+				}
+				NOT = { exists = holder }
+				exists = title_province
+			}
+			save_scope_as = county
+			elden_ring_generate_local_ruler = {
+				CULTURE = scope:county.title_province.culture
+				RITE = scope:county.title_province.rite
+				FEMALE_CHANCE = 50
+				USURPED = no
+				BECOME_INDEPENDENT = yes
+			}
+			clear_saved_scope = county
+		}
+		# --- Nox duchies ---
+		if = { limit = { exists = scope:ruler } clear_saved_scope = ruler }
+		eldl_nox_duchy_setup_effect = { DUCHY = d_nokstella CAPITAL = c_R20G178B183 }
+		eldl_nox_duchy_setup_effect = { DUCHY = d_nokron CAPITAL = c_R226G221B185 }
+		# Night's Sacred Ground (de jure in another duchy) goes to the Nokron duke if nobody holds it
+		if = {
+			limit = {
+				NOT = { exists = title:c_R85G79B69.holder }
+				exists = title:d_nokron.holder
+			}
+			title:d_nokron.holder = { get_title = title:c_R85G79B69 }
+		}
+		eldl_nox_duchy_setup_effect = { DUCHY = d_uhl_ruins CAPITAL = c_R202G183B81 }
+		eldl_nox_duchy_setup_effect = { DUCHY = d_grand_cloister CAPITAL = c_R61G79B7 }
+		eldl_nox_duchy_setup_effect = { DUCHY = d_ainsel_river_main CAPITAL = c_R16G33B125 }
+		eldl_nox_duchy_setup_effect = { DUCHY = d_rot_lake CAPITAL = c_R143G156B185 }
+	}
+}

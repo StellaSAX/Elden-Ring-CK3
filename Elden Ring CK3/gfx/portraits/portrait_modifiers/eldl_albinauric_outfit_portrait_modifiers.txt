@@ -1,0 +1,63 @@
+﻿# Elden Lords - Albinauric race (Dec 2026)
+eldl_albinauric_outfit_mail = {
+	usage = game
+	selection_behavior = max
+	priority = 95
+
+	eldl_albinauric_outfit_mail_entry = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_albinauric_mail template = eldl_albinauric_mail value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+			}
+		}
+	}
+}
+
+eldl_albinauric_outfit_cloth = {
+	usage = game
+	selection_behavior = max
+	priority = 96
+
+	eldl_albinauric_outfit_cloth_entry = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_albinauric_cloth template = eldl_albinauric_cloth value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+			}
+		}
+	}
+}
+
+eldl_albinauric_outfit_belt = {
+	usage = game
+	selection_behavior = max
+	priority = 97
+
+	eldl_albinauric_outfit_belt_entry = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_albinauric_belt template = eldl_albinauric_belt value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+			}
+		}
+	}
+}

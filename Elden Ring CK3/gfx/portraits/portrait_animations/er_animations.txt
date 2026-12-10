@@ -43,6 +43,55 @@
 			}
 		}
 
+		# Elden Lords - Fire Giant: never holds anything and keeps the posture of his model.
+		eldl_fire_giant_idle_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+
+		# Elden Lords - Nox race: adults keep a simple idle pose and never hold anything in their hands.
+		eldl_nox_idle_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
+		# Elden Lords - Demi-human race: adults keep a simple idle pose and never hold anything in their hands.
+		eldl_demihuman_idle_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
+		# Elden Lords - Albinauric race: adults keep a simple idle pose and never hold anything in their hands.
+		eldl_albinauric_idle_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
+
 		imprisoned_house_arrest = {
 			animation = { head = "misc_arrest" torso = "misc_arrest" }
 			portrait_modifier = {
@@ -2453,6 +2502,50 @@
 frontend_center_idle = {
 	default = {
 		default = { head = "frontEnd_middle_entry" torso = "frontEnd_middle_entry" }
+		# Elden Lords - races (Fire Giant, Albinaurics, Nox, Demi-humans): simple pose, nothing in the hands.
+		eldl_fire_giant_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+		eldl_albinauric_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
+		eldl_nox_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
+		eldl_demihuman_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
 
 		frontEnd_middle_infant = {
 			animation = { head = "frontEnd_infant" torso = "frontEnd_infant" }
@@ -2550,6 +2643,50 @@ frontend_center_idle = {
 
 	female = {
 		default = { head = "frontEnd_middle_entry" torso = "frontEnd_middle_entry" }
+		# Elden Lords - races (Fire Giant, Albinaurics, Nox, Demi-humans): simple pose, nothing in the hands.
+		eldl_fire_giant_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					has_trait = eldl_fire_giant
+				}
+			}
+		}
+		eldl_albinauric_empty_hands = {
+			animation = { head = "eldl_alb_idle_entry" torso = "eldl_alb_idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_albinauric_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
+		eldl_nox_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_nox_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
+		eldl_demihuman_empty_hands = {
+			animation = { head = "idle_entry" torso = "idle_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					eldl_looks_demihuman_trigger = yes
+					is_adult = yes
+				}
+			}
+		}
 		frontEnd_middle_infant = {
 			animation = { head = "frontEnd_infant" torso = "frontEnd_infant" }
 			weight = {
