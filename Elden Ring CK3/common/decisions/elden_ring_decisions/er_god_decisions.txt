@@ -7,6 +7,7 @@
 	decision_group_type = decisions
 
 	is_shown = {
+		always = no
 		has_trait = empyrean
 		highest_held_title_tier >= tier_kingdom
 	}
@@ -74,6 +75,7 @@ become_empyrean_elden_ring = {
 	decision_group_type = decisions
 
 	is_shown = {
+		always = no
 		NOR = {
 			has_trait = empyrean
 			is_demigod = yes
@@ -132,6 +134,7 @@ easy_become_conqueror_for_empyrean_decision = {
 	selection_tooltip = become_conqueror_decision_tooltip
 
 	is_shown = {
+		always = no
 		has_ep3_dlc_trigger = yes
 		government_has_flag = government_is_landless_adventurer
 		NOR = {
@@ -239,6 +242,7 @@ easy_become_conqueror_for_landed_empyrean_decision = {
 	selection_tooltip = become_conqueror_decision_tooltip
 
 	is_shown = {
+		always = no
 		NOR = {
 			has_character_flag = had_laamp_conq_decision
 			has_trait = conqueror
