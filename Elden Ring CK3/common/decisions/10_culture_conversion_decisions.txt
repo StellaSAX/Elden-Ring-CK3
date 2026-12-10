@@ -31,6 +31,14 @@ convert_to_local_culture_decision = {
 		NOT = {
 			root.capital_province ?= {
 				OR = {
+					culture = culture:cul_albinauric_secondgen
+					culture = { any_parent_culture_or_above = { this = culture:cul_albinauric_secondgen } }
+				}
+			}
+		}
+		NOT = {
+			root.capital_province ?= {
+				OR = {
 					culture = culture:cul_ancient_dragon
 					culture = { any_parent_culture_or_above = { this = culture:cul_ancient_dragon } }
 				}

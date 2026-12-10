@@ -145,6 +145,7 @@ is_dead_temporarily = {
 cannot_convert_culture = {
 	OR = {
 		culture = culture:cul_albinauric
+		culture = culture:cul_albinauric_secondgen
 		culture = culture:cul_ancient_dragon
 		culture = culture:cul_drake
 		culture = culture:cul_beastman
@@ -152,6 +153,7 @@ cannot_convert_culture = {
 		culture = culture:cul_misbegotten
 		culture = culture:cul_bloodfiend
 		culture = { any_parent_culture_or_above = { this = culture:cul_albinauric } }
+		culture = { any_parent_culture_or_above = { this = culture:cul_albinauric_secondgen } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_ancient_dragon } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_drake } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_beastman } }
