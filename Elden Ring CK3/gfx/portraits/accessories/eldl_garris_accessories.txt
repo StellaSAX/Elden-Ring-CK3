@@ -17,6 +17,6 @@ eldl_garris_body = {
 }
 # Outfit on the body skeleton (skirt and sleeve bones animate the folds).
 eldl_garris_outfit = {
-	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	set_tags = "shrink_chest,shrink_belly"
 	entity = { required_tags = ""	shared_pose_entity = torso	entity = "eldl_garris_outfit_entity" }
 }

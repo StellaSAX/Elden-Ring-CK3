@@ -49,4 +49,77 @@
 			}
 		}
 	}
+	
+	Garris_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_07
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_western_03
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = er_sage_robes
+				accessory = eldl_garris_outfit
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = all_legwear
+				accessory = male_legwear_secular_mena_nobility_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = no_mask
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_spectacles
+				template = no_spectacles
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:garris
+				this = character:garris
+			}
+		}
+	}
 }
