@@ -1,0 +1,52 @@
+﻿historical_characters_accessories = {
+	usage = game
+	selection_behavior = max
+	priority = 2
+
+	Malenia_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_christian_02
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_high_nobility_clothes
+				accessory = female_clothes_secular_western_nobility_01_high
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:malenia
+				this = character:malenia
+			}
+		}
+	}
+}

@@ -59,5 +59,15 @@ er_historical_artifacts.0001 = {
 				er_elden_lord_crown_effect = { OWNER = this }
 			}
 		}
+		
+		if = {
+			limit = {
+				current_date > 3945.5.18
+			}
+			character:malenia ?= {
+				er_malenia_armor_effect = { OWNER = this }
+				er_malenia_helmet_effect = { OWNER = this }
+			}
+		}
 	}
 }

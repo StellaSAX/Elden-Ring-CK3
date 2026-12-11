@@ -970,16 +970,6 @@ malenia = {
 	mother = marika
 	father = radagon
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp2_iberian_christian_02
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-			# Clothes and cloak: given by Malenia's appearance rule (gfx/portraits/portrait_modifiers/eldl_malenia_portrait_modifiers.txt)
-		}
-	}
-	
 	2020.8.23 = {
 		birth = yes
 		effect = {

@@ -29,3 +29,34 @@
 		decaying = no
 	}
 }
+
+er_malenia_armor_effect = {
+	$OWNER$ = {
+		save_scope_as = owner
+	}
+	set_artifact_rarity_illustrious = yes
+	create_artifact = {
+		name = malenia_armor_name
+		visuals = malenia_armor_visual
+		description = malenia_armor_description
+		type = armor_plate
+		wealth = scope:wealth
+		quality = scope:quality
+		template = malenia_armor_template
+		history = {
+			location = scope:location
+			actor = root
+			recipient = root
+			type = discovered
+		}
+		modifier = artifact_negate_prowess_penalty_add_5_modifier
+		modifier = artifact_dread_baseline_add_3_modifier
+		modifier = artifact_monthly_prestige_3_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+	scope:newly_created_artifact = {
+		set_variable = { name = malenia_armor_artifact value = yes }
+		equip_artifact_to_owner_replace = yes
+	}
+}

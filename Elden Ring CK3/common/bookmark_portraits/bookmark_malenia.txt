@@ -1,9 +1,8 @@
 # Auto generated file, do not edit manually. Created using console command dump_bookmark_portraits
 # History database id:malenia
-# Elden Lords - edited by hand: no base game clothes, cloak or eyes; Malenia's armor, cape, winged helmet, eyes, closed left eyelid and eyelashes (genes gene_eldl_malenia_*).
 bookmark_malenia={
 	type=female
-	id=73
+	id=74
 	random_seed=1725799107
 	age=0.264069
 	genes={ 		hair_color={ 251 134 217 101 }
@@ -93,12 +92,12 @@ bookmark_malenia={
  		face_detail_nose_tip_def={ "nose_tip_def" 208 "nose_tip_def" 219 }
  		face_detail_temple_def={ "temple_def" 156 "temple_def" 156 }
  		expression_brow_wrinkles={ "brow_wrinkles_03" 148 "brow_wrinkles_03" 21 }
- 		expression_eye_wrinkles={ "eye_wrinkles_03" 255 "eye_wrinkles_03" 242 }
+ 		expression_eye_wrinkles={ "eye_wrinkles_03" 184 "eye_wrinkles_03" 242 }
  		expression_forehead_wrinkles={ "forehead_wrinkles_02" 244 "forehead_wrinkles_02" 244 }
  		expression_other={ "cheek_wrinkles_both_01" 0 "cheek_wrinkles_both_01" 0 }
  		complexion={ "complexion_1" 148 "complexion_7" 217 }
  		gene_height={ "normal_height" 194 "normal_height" 131 }
- 		gene_bs_body_type={ "body_fat_head_fat_low" 58 "body_fat_head_fat_full" 134 }
+ 		gene_bs_body_type={ "body_fat_head_fat_low" 87 "body_fat_head_fat_full" 134 }
  		gene_bs_body_shape={ "body_shape_hourglass_half" 255 "body_shape_hourglass_half" 12 }
  		gene_bs_bust={ "bust_clothes" 35 "bust_default" 133 }
  		gene_age={ "old_1" 74 "old_1" 74 }
@@ -107,9 +106,23 @@ bookmark_malenia={
  		gene_body_hair={ "body_hair_sparse" 0 "body_hair_sparse" 151 }
  		gene_hair_type={ "hair_wavy" 136 "hair_wavy" 136 }
  		gene_baldness={ "male_pattern_baldness" 246 "male_pattern_baldness" 246 }
- 		eye_accessory={ "no_eyes" 0 "no_eyes" 0 }
+ 		eye_accessory={ "no_eyes" 0 "normal_eyes" 151 }
  		teeth_accessory={ "normal_teeth" 0 "normal_teeth" 0 }
- 		eyelashes_accessory={ "no_eyelashes" 0 "no_eyelashes" 0 }
+ 		eyelashes_accessory={ "no_eyelashes" 0 "normal_eyelashes" 212 }
+ 		gene_eldl_demihuman={ "eldl_human" 127 "eldl_human" 127 }
+ 		gene_eldl_dh_snout={ "eldl_dh_snout_none" 127 "eldl_dh_snout_none" 127 }
+ 		gene_eldl_dh_brow={ "eldl_dh_brow_none" 127 "eldl_dh_brow_none" 127 }
+ 		gene_eldl_dh_skull={ "eldl_dh_skull_none" 127 "eldl_dh_skull_none" 127 }
+ 		gene_eldl_dh_nose={ "eldl_dh_nose_none" 127 "eldl_dh_nose_none" 127 }
+ 		gene_eldl_dh_skin={ "eldl_dh_skin_grey" 127 "eldl_dh_skin_grey" 127 }
+ 		gene_eldl_dh_ears={ "gene_eldl_dh_ears_none" 127 "gene_eldl_dh_ears_none" 127 }
+ 		gene_eldl_dh_face={ "gene_eldl_dh_face_none" 127 "gene_eldl_dh_face_none" 127 }
+ 		gene_eldl_dh_marks={ "gene_eldl_dh_marks_none" 127 "gene_eldl_dh_marks_none" 127 }
+ 		gene_eldl_dh_grime={ "gene_eldl_dh_grime_none" 127 "gene_eldl_dh_grime_none" 127 }
+ 		gene_eldl_demihuman_hair={ "eldl_no_extra_hair" 0 "eldl_no_extra_hair" 0 }
+ 		gene_eldl_demihuman_teeth={ "eldl_teeth_none" 0 "eldl_teeth_none" 0 }
+ 		gene_eldl_demihuman_crown={ "eldl_no_crown" 0 "eldl_no_crown" 0 }
+ 		gene_eldl_nox_skin={ "eldl_no_nox_skin" 0 "eldl_no_nox_skin" 127 }
  		skin_color_hue_mhec={ "vanilla_skin_color_hue_mhec" 127 "vanilla_skin_color_hue_mhec" 127 }
  		skin_color_saturation_mhec={ "vanilla_skin_color_saturation_mhec" 127 "vanilla_skin_color_saturation_mhec" 127 }
  		skin_color_value_mhec={ "vanilla_skin_color_value_mhec" 127 "vanilla_skin_color_value_mhec" 127 }
@@ -119,47 +132,38 @@ bookmark_malenia={
  		hair_color_hue_mhec={ "hair_color_hue_mhec" 251 "vanilla_hair_color_hue_mhec" 127 }
  		hair_color_saturation_mhec={ "vanilla_hair_color_saturation_mhec" 127 "vanilla_hair_color_saturation_mhec" 127 }
  		hair_color_value_mhec={ "vanilla_hair_color_value_mhec" 127 "vanilla_hair_color_value_mhec" 127 }
- 		beards={ "no_beard" 255 "no_beard" 0 }
- 		cloaks={ "no_cloak" 0 "no_cloak" 0 }
- 		hairstyles={ "fp2_hairstyles_iberian_christian_straight" 127 "all_hairstyles" 0 }
+ 		beards={ "no_beard" 250 "no_beard" 0 }
+ 		hairstyles={ "all_hairstyles" 119 "all_hairstyles" 0 }
  		legwear={ "western_common_legwear" 5 "all_legwear" 0 }
  		gene_shrink_body={ "shrink_all" 255 "" 0 }
  		gene_ear_stretch={ "ear_stretch" 255 "ear_stretch" 0 }
- 		gene_bs_additive_headgears={ "additive_headgears" 255 "" 0 }
+ 		gene_bs_additive_headgears={ "additive_headgears" 255 "additive_headgears" 0 }
  		gene_bs_cloak_offset={ "cloak_offset" 255 "" 0 }
  		gene_bs_long_beard={ "long_beard" 255 "" 0 }
  		gene_enclosed_helmet={ "enclosed_helmet" 255 "enclosed_helmet" 0 }
- 		clothes={ "no_clothes" 0 "no_clothes" 0 }
- 		headgear={ "no_headgear" 255 "no_headgear" 0 }
  		clothes_hoods={ "no_clothes_hood" 0 "no_clothes_hood" 0 }
+ 		cloaks={ "no_cloak" 0 "no_cloak" 0 }
+ 		clothes={ "no_clothes" 66 "most_clothes" 0 }
+ 		headgear={ "no_headgear" 0 "no_headgear" 0 }
+ 		additive_headgear={ "no_additive" 0 "no_additive" 0 }
  		gene_balding_hair_effect={ "no_baldness" 255 "no_baldness" 0 }
- 		gene_cloak={ "cloak_additive" 255 "cloak_additive" 0 }
- 		gene_eldl_malenia_armor={ "eldl_armor_malenia" 0 "eldl_armor_malenia" 0 }
- 		gene_eldl_malenia_cape={ "eldl_cape_malenia" 0 "eldl_cape_malenia" 0 }
- 		gene_eldl_malenia_helmet={ "eldl_helmet_malenia" 0 "eldl_helmet_malenia" 0 }
- 		gene_eldl_malenia_eyes={ "eldl_eyes_malenia" 0 "eldl_eyes_malenia" 0 }
- 		gene_eldl_malenia_eyelid={ "eldl_eyelid_malenia" 0 "eldl_eyelid_malenia" 0 }
- 		gene_eldl_malenia_eyelashes={ "eldl_eyelashes_malenia" 0 "eldl_eyelashes_malenia" 0 }
+ 		gene_eldl_malenia_eyes={ "eldl_eyes_malenia" 0 "eldl_no_eyes_malenia" 0 }
+ 		gene_eldl_malenia_eyelid={ "eldl_eyelid_malenia" 0 "eldl_no_eyelid_malenia" 0 }
+ 		gene_eldl_malenia_eyelashes={ "eldl_eyelashes_malenia" 0 "eldl_no_eyelashes_malenia" 0 }
+ 		gene_eldl_malenia_armor={ "eldl_armor_malenia" 0 "eldl_no_armor_malenia" 0 }
+ 		gene_eldl_malenia_cape={ "eldl_cape_malenia" 0 "eldl_no_cape_malenia" 0 }
+ 		gene_eldl_malenia_helmet={ "eldl_helmet_lowered_malenia" 0 "eldl_no_helmet_malenia" 0 }
+ 		secondary_headgears={ "no_headgear" 0 "no_headgear" 0 }
+ 		special_headgear_face_mask={ "no_mask" 0 "no_mask" 0 }
+ 		special_headgear_spectacles={ "no_spectacles" 0 "no_spectacles" 0 }
  }
-	override={
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp2_iberian_christian_02
-			custom_beards=female_empty
-			custom_headgear=female_empty
-		}
-	}
-
-	entity={ 979141817 979141817 }
+	entity={ 616600735 616600735 }
 	tags={ {
 			hash=2125534279
 			invert=no
 		}
  {
-			hash=2670398845
-			invert=no
-		}
- {
-			hash=4280794887
+			hash=726151402
 			invert=no
 		}
  {
@@ -167,11 +171,23 @@ bookmark_malenia={
 			invert=no
 		}
  {
-			hash=2842715111
+			hash=4248726513
 			invert=no
 		}
  {
-			hash=4248726513
+			hash=1921638387
+			invert=no
+		}
+ {
+			hash=2670398845
+			invert=no
+		}
+ {
+			hash=3548283999
+			invert=no
+		}
+ {
+			hash=1563190100
 			invert=no
 		}
  }

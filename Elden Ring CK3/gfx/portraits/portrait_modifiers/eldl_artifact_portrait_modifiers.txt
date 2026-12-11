@@ -1,0 +1,56 @@
+﻿er_malenia_armor_appearance = {
+	usage = game
+	selection_behavior = max
+	priority = 97
+
+	er_malenia_armor_artifact = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_malenia_armor template = eldl_armor_malenia value = 0 }
+			accessory = { mode = add gene = gene_eldl_malenia_cape template = eldl_cape_malenia value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				is_adult = yes
+				any_equipped_character_artifact = {
+					has_variable = malenia_armor_artifact
+				}
+			}
+		}
+	}
+}
+
+er_malenia_helmet_appearance = {
+	usage = game
+	selection_behavior = max
+	priority = 98
+
+	er_malenia_helmet_artifact = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = gene_eldl_malenia_helmet template = eldl_helmet_lowered_malenia value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = special_headgear_face_mask template = no_mask value = 0 }
+			accessory = { mode = add gene = special_headgear_spectacles template = no_spectacles value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				is_adult = yes
+				any_equipped_character_artifact = {
+					has_variable = malenia_helmet_artifact
+				}
+			}
+		}
+	}
+}

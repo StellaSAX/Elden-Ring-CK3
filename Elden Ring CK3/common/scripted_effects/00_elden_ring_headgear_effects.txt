@@ -73,3 +73,34 @@ er_godrick_crown_effect = {
 		set_variable = { name = historical_unique_artifact value = yes }
 	}
 }
+
+er_malenia_helmet_effect = {
+	$OWNER$ = {
+		save_scope_as = owner
+	}
+	set_artifact_rarity_illustrious = yes
+	create_artifact = {
+		name = malenia_helmet_name
+		visuals = malenia_helmet_visual
+		description = malenia_helmet_description
+		type = helmet
+		wealth = scope:wealth
+		quality = scope:quality
+		template = malenia_helmet_template
+		history = {
+			location = scope:location
+			actor = root
+			recipient = root
+			type = discovered
+		}
+		modifier = artifact_negate_prowess_penalty_add_2_modifier
+		modifier = artifact_dread_baseline_add_2_modifier
+		modifier = artifact_monthly_prestige_2_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+	scope:newly_created_artifact = {
+		set_variable = { name = malenia_helmet_artifact value = yes }
+		equip_artifact_to_owner_replace = yes
+	}
+}
