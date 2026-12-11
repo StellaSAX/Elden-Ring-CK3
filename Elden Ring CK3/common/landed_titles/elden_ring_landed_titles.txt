@@ -7558,11 +7558,9 @@ h_lands_between = {
 
 		k_weeping_peninsula = {
 			color = { 35 147 92 }
-
 			capital = c_morne
 			d_morne = {
 				color = { 45 46 76 }
-
 				capital = c_morne
 				c_morne = {
 					color = { 52 82 165 }
@@ -8950,83 +8948,11 @@ h_lands_between = {
 
 				}
 
-				c_R156G65B150 = {
-					color = { 156 65 150 }
-					b_R55G7B41 = {
-						color = { 135 168 96 }
-						province = 753
-					}
-
-					b_R109G124B220 = {
-						color = { 57 159 197 }
-						province = 544
-					}
-
-					b_R90G103B198 = {
-						color = { 233 120 237 }
-						province = 1735
-					}
-
-					b_R230G186B13 = {
-						color = { 229 194 49 }
-						province = 2519
-					}
-
-					b_R104G34B137 = {
-						color = { 0 137 22 }
-						province = 2065
-					}
-
-					b_R113G213B211 = {
-						color = { 55 13 112 }
-						province = 1585
-					}
-
-				}
-
-				c_R77G91B217 = {
-					color = { 77 91 217 }
-					b_R153G30B218 = {
-						color = { 60 147 203 }
-						province = 1844
-					}
-
-					b_R197G34B41 = {
-						color = { 77 91 217 }
-						province = 1885
-					}
-
-					b_R116G180B151 = {
-						color = { 10 26 212 }
-						province = 1741
-					}
-
-				}
-
 			}
 
 			d_caelem = {
 				color = { 45 21 30 }
 				capital = c_R12G130B228
-				c_R175G9B27 = {
-					color = { 175 9 27 }
-					b_R109G12B159 = {
-						color = { 95 0 195 }
-						province = 1843
-					}
-
-					b_R190G86B151 = {
-						color = { 82 240 194 }
-						province = 1647
-					}
-
-					b_R40G154B126 = {
-						color = { 109 13 233 }
-						province = 2192
-					}
-
-				}
-
 				c_R255G44B24 = {
 					color = { 255 44 24 }
 					b_R87G144B217 = {
@@ -9136,11 +9062,6 @@ h_lands_between = {
 						province = 305
 					}
 
-					b_R122G224B154 = {
-						color = { 195 230 23 }
-						province = 89
-					}
-
 				}
 
 				c_R12G130B228 = {
@@ -9148,11 +9069,6 @@ h_lands_between = {
 					b_R217G175B24 = {
 						color = { 7 105 84 }
 						province = 981
-					}
-
-					b_R129G182B43 = {
-						color = { 114 92 169 }
-						province = 2167
 					}
 
 					b_R5G25B48 = {
@@ -9163,30 +9079,6 @@ h_lands_between = {
 					b_R240G110B149 = {
 						color = { 85 79 69 }
 						province = 470
-					}
-
-					b_R199G246B148 = {
-						color = { 71 179 202 }
-						province = 481
-					}
-
-				}
-
-				c_R73G200B132 = {
-					color = { 73 200 132 }
-					b_R60G222B148 = {
-						color = { 5 50 153 }
-						province = 823
-					}
-
-					b_R134G38B235 = {
-						color = { 252 211 157 }
-						province = 929
-					}
-
-					b_R20G170B8 = {
-						color = { 197 62 129 }
-						province = 582
 					}
 
 				}
@@ -9234,6 +9126,49 @@ h_lands_between = {
 
 				}
 
+			}
+
+			d_red_fringes = {
+				color = { 154 106 28 }
+				capital = c_R46G254B67
+				c_R46G254B67 = {
+					color = { 46 254 67 }
+					b_R231G56B123 = {
+						color = { 188 62 36 }
+						province = 1160
+					}
+
+					b_R191G176B236 = {
+						color = { 174 83 131 }
+						province = 460
+					}
+
+					b_R35G9B203 = {
+						color = { 255 44 24 }
+						province = 612
+					}
+
+				}
+
+				c_R175G9B27 = {
+					color = { 175 9 27 }
+					b_R109G12B159 = {
+						color = { 95 0 195 }
+						province = 1843
+					}
+
+					b_R190G86B151 = {
+						color = { 82 240 194 }
+						province = 1647
+					}
+
+					b_R40G154B126 = {
+						color = { 109 13 233 }
+						province = 2192
+					}
+
+				}
+
 				c_R195G230B23 = {
 					color = { 195 230 23 }
 					b_R17G133B145 = {
@@ -9256,23 +9191,28 @@ h_lands_between = {
 						province = 962
 					}
 
+					b_R122G224B154 = {
+						color = { 195 230 23 }
+						province = 89
+					}
+
 				}
 
-				c_R46G254B67 = {
-					color = { 46 254 67 }
-					b_R231G56B123 = {
-						color = { 188 62 36 }
-						province = 1160
+				c_R73G200B132 = {
+					color = { 73 200 132 }
+					b_R60G222B148 = {
+						color = { 5 50 153 }
+						province = 823
 					}
 
-					b_R191G176B236 = {
-						color = { 174 83 131 }
-						province = 460
+					b_R134G38B235 = {
+						color = { 252 211 157 }
+						province = 929
 					}
 
-					b_R35G9B203 = {
-						color = { 255 44 24 }
-						province = 612
+					b_R20G170B8 = {
+						color = { 197 62 129 }
+						province = 582
 					}
 
 				}
@@ -9326,112 +9266,6 @@ h_lands_between = {
 					b_lake29 = {
 						color = { 41 206 168 }
 						province = 3107
-					}
-
-				}
-
-				c_R182G50B30 = {
-					color = { 182 50 30 }
-					b_R201G118B208 = {
-						color = { 120 208 88 }
-						province = 2349
-					}
-
-					b_R55G165B225 = {
-						color = { 182 50 30 }
-						province = 154
-					}
-
-					b_R43G114B3 = {
-						color = { 134 99 93 }
-						province = 2453
-					}
-
-					b_R143G201B72 = {
-						color = { 21 93 21 }
-						province = 1177
-					}
-
-					b_R53G211B183 = {
-						color = { 171 178 62 }
-						province = 1135
-					}
-
-				}
-
-				c_R55G13B112 = {
-					color = { 55 13 112 }
-					b_R29G40B28 = {
-						color = { 82 240 194 }
-						province = 1495
-					}
-
-					b_R170G185B127 = {
-						color = { 204 47 173 }
-						province = 1015
-					}
-
-					b_R203G100B52 = {
-						color = { 174 48 85 }
-						province = 1821
-					}
-
-					b_R21G63B15 = {
-						color = { 156 65 150 }
-						province = 58
-					}
-
-					b_R197G45B121 = {
-						color = { 47 109 231 }
-						province = 1105
-					}
-
-					b_R146G122B204 = {
-						color = { 73 200 132 }
-						province = 1532
-					}
-
-				}
-
-				c_R244G82B221 = {
-					color = { 244 82 221 }
-					b_R192G76B41 = {
-						color = { 244 82 221 }
-						province = 1525
-					}
-
-					b_R82G110B250 = {
-						color = { 16 94 216 }
-						province = 1274
-					}
-
-					b_R50G21B53 = {
-						color = { 77 70 43 }
-						province = 721
-					}
-
-					b_R144G88B24 = {
-						color = { 132 21 228 }
-						province = 752
-					}
-
-					b_R214G44B145 = {
-						color = { 80 55 36 }
-						province = 2450
-					}
-
-				}
-
-				c_R188G62B36 = {
-					color = { 188 62 36 }
-					b_R254G199B41 = {
-						color = { 160 46 46 }
-						province = 1371
-					}
-
-					b_lake26 = {
-						color = { 42 9 76 }
-						province = 3104
 					}
 
 				}
@@ -9536,6 +9370,180 @@ h_lands_between = {
 					b_R169G191B22 = {
 						color = { 85 235 133 }
 						province = 26
+					}
+
+				}
+
+			}
+
+			d_inner_aeonia = {
+				color = { 122 40 40 }
+				capital = c_R244G82B221
+				c_R244G82B221 = {
+					color = { 244 82 221 }
+					b_R192G76B41 = {
+						color = { 244 82 221 }
+						province = 1525
+					}
+
+					b_R82G110B250 = {
+						color = { 16 94 216 }
+						province = 1274
+					}
+
+					b_R50G21B53 = {
+						color = { 77 70 43 }
+						province = 721
+					}
+
+					b_R144G88B24 = {
+						color = { 132 21 228 }
+						province = 752
+					}
+
+					b_R214G44B145 = {
+						color = { 80 55 36 }
+						province = 2450
+					}
+
+				}
+
+				c_R188G62B36 = {
+					color = { 188 62 36 }
+					b_R254G199B41 = {
+						color = { 160 46 46 }
+						province = 1371
+					}
+
+					b_lake26 = {
+						color = { 42 9 76 }
+						province = 3104
+					}
+
+				}
+
+				c_R182G50B30 = {
+					color = { 182 50 30 }
+					b_R201G118B208 = {
+						color = { 120 208 88 }
+						province = 2349
+					}
+
+					b_R55G165B225 = {
+						color = { 182 50 30 }
+						province = 154
+					}
+
+					b_R43G114B3 = {
+						color = { 134 99 93 }
+						province = 2453
+					}
+
+					b_R143G201B72 = {
+						color = { 21 93 21 }
+						province = 1177
+					}
+
+					b_R53G211B183 = {
+						color = { 171 178 62 }
+						province = 1135
+					}
+
+				}
+
+				c_R55G13B112 = {
+					color = { 55 13 112 }
+					b_R29G40B28 = {
+						color = { 82 240 194 }
+						province = 1495
+					}
+
+					b_R170G185B127 = {
+						color = { 204 47 173 }
+						province = 1015
+					}
+
+					b_R203G100B52 = {
+						color = { 174 48 85 }
+						province = 1821
+					}
+
+					b_R21G63B15 = {
+						color = { 156 65 150 }
+						province = 58
+					}
+
+					b_R197G45B121 = {
+						color = { 47 109 231 }
+						province = 1105
+					}
+
+					b_R146G122B204 = {
+						color = { 73 200 132 }
+						province = 1532
+					}
+
+				}
+
+				c_R156G65B150 = {
+					color = { 156 65 150 }
+					b_R55G7B41 = {
+						color = { 135 168 96 }
+						province = 753
+					}
+
+					b_R109G124B220 = {
+						color = { 57 159 197 }
+						province = 544
+					}
+
+					b_R90G103B198 = {
+						color = { 233 120 237 }
+						province = 1735
+					}
+
+					b_R230G186B13 = {
+						color = { 229 194 49 }
+						province = 2519
+					}
+
+					b_R104G34B137 = {
+						color = { 0 137 22 }
+						province = 2065
+					}
+
+					b_R113G213B211 = {
+						color = { 55 13 112 }
+						province = 1585
+					}
+
+					b_R199G246B148 = {
+						color = { 71 179 202 }
+						province = 481
+					}
+
+					b_R129G182B43 = {
+						color = { 114 92 169 }
+						province = 2167
+					}
+
+				}
+
+				c_R77G91B217 = {
+					color = { 77 91 217 }
+					b_R153G30B218 = {
+						color = { 60 147 203 }
+						province = 1844
+					}
+
+					b_R197G34B41 = {
+						color = { 77 91 217 }
+						province = 1885
+					}
+
+					b_R116G180B151 = {
+						color = { 10 26 212 }
+						province = 1741
 					}
 
 				}
