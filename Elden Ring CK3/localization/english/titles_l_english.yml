@@ -37,6 +37,8 @@
  
  goldenorder_m:0 "King"
  goldenorder_f:0 "Queen"
+ 
+ #Landless Camps
 
  d_laamp_miquella: "Followers of Miquella"
  d_laamp_miquella_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
@@ -77,89 +79,18 @@
  d_laamp_nightscavalry: "Night's Cavalry"
  d_laamp_nightscavalry_article: "$DEFAULT_TITLE_NAME_ARTICLE$"
  
- #Weeping Peninsula
- k_weeping_peninsula: "Weeping Peninsula"
- 
- d_tombsward_hill: "Tombsward Hill"
- 
- d_weeping_road: "Weeping Road"
- 
- b_sorrow_pass: "Sorrow's Pass"
- 
- c_tear_cliffs: "Tearstone Cliffs"
- b_orysis_tower: "Orysis's Rise"
- b_crater_glade: "Crater-Pocked Glade"
- 
- c_road_morne: "Road to Morne"
- b_outer_wall_gates: "Gates of Morne"
- b_morne_app: "Morne's Approach"
- b_cavalry_downs: "Night's Cavalry Downs"
- b_troll_pass: "Troll's Carriage Way"
- 
- c_east_lookout: "East Lookout"
- b_morne_outer_wall_w: "Harbor's Watch"
- b_morne_outer_wall_towers: "Castle Morne Rampart"
- b_cliffside_ascent: "Cliffside Ascent"
- 
- c_lookout_ascent: "Forest Lookout Ascent"
- 
- d_weeping_coast: "Weeping Coast"
- 
- c_west_lookout: "West Lookout"
- b_tower_of_return: "Tower of Return"
- 
- c_weeping_coast_south: "South Weeping Coast"
- c_weeping_coast_north: "North Weeping Coast"
- 
- d_morne: "Morne"
- 
- c_forgotten_barrows: "Forgotten Barrows"
- b_morne_watch: "Warden's Watch"
- b_deathbird_nest: "Deathbird's Eyrie"
- b_mis_moore: "Misbegotten Moor"
- b_shore_morne1: "The Tear-Soaked Sands"
- b_shore_morne2: "Ruin-Touched Shores"
- 
- c_morne_grief: "Morne Grief"
- b_grief_beach: "Lone Beach"
- b_grief_posion: "The Weeping Fen"
- b_grief_hills: "Grave Hills"
- 
- c_morne: "Castle Morne"
- b_morne: "Morne Keep"
- b_morne_gates: "Gates of Morne Keep"
- b_morne_swords: "Morne Greatsword Monument"
- b_morne_lookout_tower: "Morne Lookout Tower"
- b_morne_road: "Road to Morne Keep"
- b_morne_beach: "Keep Docks"
- b_morne_hills: "Morne's Shadow"
-
- c_morne_rear: "Morne Moangrave"
- b_moangrave: "Morne Moangrave"
- 
- c_mornevale: "Mornevale"
- b_morne_veil: "Morne's Veil"
- b_weep_cross: "Weeping Crossroads"
- 
- c_moor_mounds: "Grave-Moor Mounds"
- b_orydis_shadow: "Orydis's Shadow"
- b_mis_barrows: "Misbegotten Barrows"
- b_bramb_hollow: "Bramblethorn Hollow"
- b_leo_scru: "Leonine Scrubland"
+ #High-Tier Titles
  
  c_isolated_divinetower: "Isolated Divine Tower"
  c_eastaltus_divinetower: "Divine Tower of East Altus"
  c_westaltus_divinetower: "Divine Tower of West Altus"
  c_liurnia_divinetower: "Divine Tower of Liurnia"
- c_caelid_divinetower: "Divine Tower of Caelid"
- c_limgrave_divinetower: "Divine Tower of Limgrave"
  c_elden_throne: "Elden Throne"
- c_castellans_rock: "Castellan's Rock"
  c_shaded_bog: "Shaded Bog"
  c_caria_manor: "Carian Manor"
  c_raya_lucaria: "Academy Grounds"
  c_manor_area_two: "Eiglay"
- c_bestial_sanctum: "Bestial Sanctum"
+ 
  d_grand_cloister: "Grand Cloister"
  d_rot_lake: "Lake of Rot"
  d_nokstella: "Nokstella"
@@ -209,6 +140,7 @@
  d_worshippers_woods: "Worshippers Woods"
  d_stormveil: "Stormveil"
  d_stormhill: "Stormhill"
+ d_agheel_lake: "Agheelia"
  d_elleh: "Elleh"
  d_forlorn_hills: "Forlorn Hills"
  d_mistwood: "Mistwood"
@@ -217,6 +149,10 @@
  d_limgrave_colosseum: "Stormwoods"
  d_divinetower_limgrave: "Divine Tower of Limgrave"
  d_stranded_coast: "Stranded Coast"
+ d_tombsward_hill: "Tombsward Hill"
+ d_weeping_road: "Weeping Road"
+ d_weeping_coast: "Weeping Coast"
+ d_morne: "Morne"
  d_dragonbarrow: "Faroth's Pass"
  d_dragonbarrow_west: "Drake's Rest"
  d_bestial_sanctum: "Farum Roja"
@@ -224,7 +160,7 @@
  d_redmane_castle: "Redmane Castle"
  d_aeonia_highway: "Outer Aeonia"
  d_caelem: "Caelem"
- d_sellia: "Sellia"
+ d_sellia: "Inner Aeonia"
  d_wailing_dunes: "Wailing Dunes"
  d_glintstone_lake: "Glintstone Lake"
  d_crystal_lake: "Crystal Lake"
@@ -282,6 +218,7 @@
  d_haligtowers_west: "Western Watchtowers"
  d_haligtowers_east: "Eastern Watchtowers"
  d_halig_ring: "Inner Wall"
+ 
  k_golden_order: "Golden Order"
  k_ainsel: "Ainsel"
  k_farum_azula: "Farum Azula"
@@ -296,8 +233,9 @@
  k_rauh: "Rauh"
  k_siofra: "Siofra"
  k_stormveil: "Stormveil"
+ k_weeping_peninsula: "Weeping Peninsula"
  k_dragonbarrow: "Dragonbarrow"
- k_redmane: "Red Wastes"
+ k_redmane: "Bonebloom"
  k_rayalucaria: "Raya Lucaria"
  k_caria: "Caria"
  k_leyndell: "Leyndell"
@@ -311,19 +249,80 @@
  k_mohgwyn_dynasty: "Mohgwyn Dynasty"
  k_goldveil_dynasty: "Goldveil Dynasty"
  k_motharingia: "Motharingia"
+ 
  e_ainsel: "Great Ainsel"
  e_farum_azula: "Farum Azula"
  e_land_shadows: "Land of Shadows"
  e_siofra: "Great Siofra"
  e_limgrave: "Limgrave"
- e_caelid: "Caelid Wilds"
+ e_caelid: "Caelid"
  e_liurnia: "Liurnia of the Lakes"
  e_leyndell: "Leyndell"
  e_mountain_tops: "Mountaintop of the Giants"
  e_haligtree: "Haligtree"
  e_gelmir_empire: "Mount Gelmir"
  h_lands_between: "Lands Between"
- k_royal_capital: "Leyndell"
+ 
+ #Limgrave, Weeping Peninsula
+ 
+ b_sorrow_pass: "Sorrow's Pass"
+ 
+ c_tear_cliffs: "Tearstone Cliffs"
+ b_orysis_tower: "Orysis's Rise"
+ b_crater_glade: "Crater-Pocked Glade"
+ 
+ c_road_morne: "Road to Morne"
+ b_outer_wall_gates: "Gates of Morne"
+ b_morne_app: "Morne's Approach"
+ b_cavalry_downs: "Night's Cavalry Downs"
+ b_troll_pass: "Troll's Carriage Way"
+ 
+ c_east_lookout: "East Lookout"
+ b_morne_outer_wall_w: "Harbor's Watch"
+ b_morne_outer_wall_towers: "Castle Morne Rampart"
+ b_cliffside_ascent: "Cliffside Ascent"
+ 
+ c_lookout_ascent: "Forest Lookout Ascent"
+ 
+ c_west_lookout: "West Lookout"
+ b_tower_of_return: "Tower of Return"
+ 
+ c_weeping_coast_south: "Lower Weeping Coast"
+ c_weeping_coast_north: "Upper Weeping Coast"
+ 
+ c_forgotten_barrows: "Forgotten Barrows"
+ b_morne_watch: "Warden's Watch"
+ b_deathbird_nest: "Deathbird's Eyrie"
+ b_mis_moore: "Misbegotten Moor"
+ b_shore_morne1: "The Tear-Soaked Sands"
+ b_shore_morne2: "Ruin-Touched Shores"
+ 
+ c_morne_grief: "Morne Grief"
+ b_grief_beach: "Lone Beach"
+ b_grief_posion: "The Weeping Fen"
+ b_grief_hills: "Grave Hills"
+ 
+ c_morne: "Castle Morne"
+ b_morne: "Morne Keep"
+ b_morne_gates: "Gates of Morne Keep"
+ b_morne_swords: "Morne Greatsword Monument"
+ b_morne_lookout_tower: "Morne Lookout Tower"
+ b_morne_road: "Road to Morne Keep"
+ b_morne_beach: "Keep Docks"
+ b_morne_hills: "Morne's Shadow"
+
+ c_morne_rear: "Morne Moangrave"
+ b_moangrave: "Morne Moangrave"
+ 
+ c_mornevale: "Mornevale"
+ b_morne_veil: "Morne's Veil"
+ b_weep_cross: "Weeping Crossroads"
+ 
+ c_moor_mounds: "Grave-Moor Mounds"
+ b_orydis_shadow: "Orydis's Shadow"
+ b_mis_barrows: "Misbegotten Barrows"
+ b_bramb_hollow: "Bramblethorn Hollow"
+ b_leo_scru: "Leonine Scrubland"
 
  b_R94G94B46: "Orywod"
  b_lake54: "Nesyd"
@@ -468,8 +467,6 @@
  b_R60G37B244: "Shadestone"
  b_R236G42B49: "Mosscadu"
  b_R60G148B13: "Triny Glade"
-
- d_agheel_lake: "Agheelia"
 
  c_R229G196B45: "Livelfeld"
  b_R33G0B22: "Oldenbrig"
@@ -670,6 +667,7 @@
  b_R141G15B57: "Minnofall"
  b_R219G134B14: "Sophian Hill"
 
+ c_limgrave_divinetower: "Divine Tower of Limgrave"
  b_R72G35B228: "Divine Tower of Limgrave"
  b_lake6: "Stormend"
  b_R132G126B216: "Gravend"
@@ -896,6 +894,8 @@
  b_R209G43B175: "Vetumbra"
  b_R28G162B131: "Shatterbridge"
  b_R39G165B62: "Newegulf"
+ 
+ #Deeproot Depths
 
  c_R76G62B214: "The Hallowed Snag"
  b_R171G245B95: "The Crucible"
@@ -906,7 +906,7 @@
  c_R82G65B200: "Hollow's Edge"
  b_R64G172B59: "The Leaning Tower"
  b_R85G16B69: "Rootside"
- b_R247G54B159: "The upper Shallows"
+ b_R247G54B159: "The Upper Shallows"
  b_R149G187B205: "Adepua"
 
  c_R111G72B206: "The Corpse Cloud"
@@ -1114,3 +1114,213 @@
  b_R56G212B7: "Sel-Vacua"
  b_R202G138B63: "Iudos"
  b_R169G191B22: "Exulur"
+ 
+ c_sellia: "Sellia Metropol"
+ b_R42G165B47: "Sellia"
+ b_R158G220B47: "Sellia Keep"
+ b_R124G134B16: "Diggertown"
+ b_R226G167B139: "Lower Sellia"
+ b_lake29: "Glintwater"
+
+ c_nicerview: "Red Rise"
+ b_niceview: "Avissimus"
+ b_R249G92B189: "Turrin"
+
+ c_R196G163B77: "Glinting Valley"
+ b_R81G193B25: "Sellia Minor"
+ b_R37G78B30: "Canin Hill"
+ b_lake30: "Fulos"
+
+ c_R201G249B4: "Onus Ridge"
+ b_edgee_onus: "Sepulchus"
+ b_R42G49B46: "Fetstone"
+ b_moreedge: "Mooredge"
+
+ c_dunesea_lookout: "Dunesea Lookout"
+ b_R47G127B18: "Dunesee"
+ b_R20G114B136: "Screetoth"
+ b_R118G186B179: "Dracgrave"
+
+ c_R158G172B73: "Sepelire Top"
+ b_lake67: "Jeremal Decline"
+
+ c_R26G192B141: "The Glint Steps"
+ b_R40G155B156: "Novice"
+ b_R206G251B176: "Journeyman"
+ b_lake31: "Master"
+
+ c_castle_redmane: "Redmane Central"
+ b_R85G107B235: "Spartan Yard"
+ b_R28G82B59: "Honorfeld"
+ b_R161G73B115: "Lonelm"
+
+ c_redmane_bridge: "Redmane High"
+ b_R130G120B223: "Redmane Intersect"
+ b_R47G154B3: "Evocodus"
+ b_R41G226B209: "Julian Way"
+
+ c_redroad: "Red-Bridge"
+ b_R20G101B37: "Rubervend"
+ b_R66G209B76: "Silvenbol"
+ b_R192G183B238: "Redknee Howl"
+
+ c_castellans_rock: "Castellan's Rock"
+ b_R121G56B62: "Redmane Keep"
+ b_R163G173B104: "Redwind Yard"
+ b_R96G179B120: "Sending Way"
+
+ c_R130G237B162: "Wailing Strand"
+ b_R138G109B184: "Mourn Pile"
+ b_R131G221B175: "Sunderstand"
+ b_R83G160B174: "Bleakwave"
+ b_R79G176B135: "Dreadwash"
+ b_R64G126B2: "Wailshore"
+ b_R136G127B171: "Ashen Hill"
+ b_R77G65B232: "Bloodhaunt"
+
+ c_R241G90B120: "Redmane Roam"
+ b_R19G101B162: "Redhoof Hill"
+ b_R220G28B138: "Vigil"
+ b_R240G182B186: "Liongrave"
+ b_R179G91B146: "Spearsend"
+ b_R84G246B108: "Carrion Cloud"
+
+ c_R204G8B151: "Rustrock Coast"
+ b_R1G127B168: "Bloodfoot"
+ b_R143G144B108: "Redwave Meet"
+ b_R231G107B57: "Remembrance"
+ b_R154G113B237: "Sundershield"
+ b_R163G208B42: "Carrionwind"
+
+ c_R38G204B30: "Dashtaran"
+ b_R21G79B40: "Darash"
+ b_R160G124B196: "Khakram"
+ b_R230G57B209: "Zingarik"
+ b_R34G60B99: "Azravan"
+ b_R52G42B211: "Dazhir"
+ b_R85G179B40: "Soradan"
+ b_R190G27B244: "Ashtur"
+
+ c_R193G111B118: "Gewretir"
+ b_R149G148B72: "Khazran"
+ b_R87G59B103: "Kevirstirn"
+ b_R20G159B68: "Sangir"
+ b_R101G19B123: "Kharvik"
+ b_R35G109B123: "Zereven"
+ b_R241G204B96: "Sarad"
+
+ c_faroth: "Faroth"
+ b_R240G161B252: "Fort Faroth"
+ b_R142G40B204: "Wrymholt"
+ b_R59G137B150: "Cinderwood"
+ b_R54G174B208: "Taloncrag"
+ b_R12G31B231: "Elderest"
+ b_R174G89B248: "Broodrink"
+ b_R202G3G3B23: "Greynest"
+
+ c_cliif_barrowroad: "Barrowroad"
+ b_R18G160B250: "Goldspoke"
+ b_R96G20B165: "Barrowfork"
+ b_R11G129B177: "Deriysar"
+
+ c_bruuh: "Draketree"
+ b_R139G81B164: "Draketree Basin"
+ b_R202G28B108: "Winpot"
+ b_R204G219B136: "Redvine"
+
+ c_R154G210B198: "Beastward"
+ b_R18G241B21: "Lenne's Rise"
+ b_R207G67B141: "Magefild"
+ b_R179G88B222: "Farumfork"
+
+ c_R166G231B3: "Stonewold"
+ b_R169G241B7: "Drycombe"
+ b_R139G147B251: "Cragmere"
+ b_R230G138B69: "Drakewarth"
+
+ c_edging_road: "Dragehowl"
+ b_R67G142B129: "Karshek"
+ b_R250G183B123: "Marzavan"
+ b_R21G225B52: "Wrymward"
+
+ c_caelid_divinetower: "Divine Tower of Caelid"
+ b_R144G87B173: "Deiwind"
+ b_R35G89B0: "Remnt"
+ b_R140G202B156: "Rotroot"
+ b_R222G254B164: "Gloamtower"
+
+ c_dragonlake: "Dragonbarrow Fork"
+ b_R153G72B223: "Cinderock"
+ b_R112G109B212: "Wingshade"
+ b_R93G215B223: "Dragonlake"
+ b_R136G118B45: "Zenith"
+
+ c_R26G116B111: "Cranius Heights"
+ b_R37G91B81: "Bloomwatch"
+ b_R215G178B63: "Ordzan"
+ b_R37G97B190: "Emberwind"
+ b_R41G240B41: "Wrymidon"
+
+ c_R23G40B171: "Greyworl"
+ b_R230G193B173: "Farbarrow"
+ b_R202G247B230: "Gonscadu"
+ b_R31G107B154: "Ghostroots"
+ b_R155G234B44: "Gustbrace"
+ b_lake32: "Onhaigh"
+ b_R254G159B40: "Ardzavan"
+ b_R164G81B157: "Varkesh"
+
+ c_R18G197B254: "Drachome"
+ b_R196G157B107: "Denesis"
+ b_R120G156B70: "Tzeravan"
+ b_R121G186B57: "Kharzune"
+ b_R137G189B125: "Shardamir"
+ b_R201G47B83: "Dzorakar"
+ b_R248G201B248: "Vardwen"
+
+ c_R181G127B130: "Sanctumsent"
+ b_R236G107B86: "Sacral Stone"
+ b_R26G86B113: "Clawfork"
+ b_R132G74B41: "Votive Way"
+
+ c_R10G90B117: "Vardakar"
+ b_R91G22B53: "Dzorvank"
+ b_R120G1B149: "Ardzemar"
+ b_R164G213B106: "Kharzaff"
+ b_R217G157B19: "Berdavan"
+ b_lake70: "Krawsar"
+
+ c_R27G79B141: "Occidenia"
+ b_R224G124B18: "Beluapax"
+
+ c_R254G216B86: "Morscadu"
+ b_R197G21B100: "Onyxview"
+ b_R39G107B252: "Larrianus"
+ b_R168G72B209: "Exoscee"
+
+ c_bestial_sanctum: "Bestial Sanctum"
+ b_R173G109B238: "Farumgate"
+ b_R221G164B116: "Elderden"
+ b_R84G124B152: "Bestial Sanctum"
+ b_R103G0B206: "Floodstone"
+ b_R97G244B12: "Farumic Bottoms"
+ b_R126G17B145: "Runedrown"
+
+ c_R113G2B172: "Swordscar"
+ b_R161G218B127: "Cleft"
+ b_R196G239B64: "Black Gully"
+ b_R42G255B167: "Spearturn"
+ b_R73G90B35: "Kharavan"
+
+ c_R25G91B249: "Trialgate"
+ b_R119G134B194: "Vardek"
+ b_R135G252B47: "Oathdunt"
+ b_R80G151B89: "Golembed"
+
+ c_caelid_colosseum: "Laurelid"
+ b_R195G100B84: "Great Jar"
+ b_R245G147B49: "Spartius"
+ b_R206G188B169: "Ironloft"
+ b_R180G127B176: "Spatha"
+ b_R147G155B26: "Hoplion"
+ b_R75G24B44: "Caecolosseo"
