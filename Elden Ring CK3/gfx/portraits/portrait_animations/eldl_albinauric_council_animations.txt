@@ -14,17 +14,6 @@ chancellor = {
 			}
 		}
 
-		eldl_nox_council_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-				}
-			}
-		}
-
 		eldl_demihuman_council_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -136,17 +125,6 @@ steward = {
 			}
 		}
 
-		eldl_nox_council_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-				}
-			}
-		}
-
 		eldl_demihuman_council_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -244,17 +222,6 @@ spymaster = {
 			}
 		}
 
-		eldl_nox_council_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-				}
-			}
-		}
-
 		eldl_demihuman_council_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -343,17 +310,6 @@ chaplain = {
 			}
 		}
 
-		eldl_nox_council_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-				}
-			}
-		}
-
 		eldl_demihuman_council_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -434,17 +390,6 @@ marshal = {
 				modifier = {
 					add = 1000
 					has_trait = eldl_fire_giant
-				}
-			}
-		}
-
-		eldl_nox_council_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 				}
 			}
 		}

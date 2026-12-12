@@ -4411,6 +4411,66 @@
 				boy = male
 				girl = female
 			}
+			
+			er_nox_clothes_commoner = {
+				index = 237
+				male = {
+					10 = eldl_nox_clothes_ash
+					10 = eldl_nox_clothes_night
+					5 = eldl_nox_clothes
+				}
+				female = {
+					10 = eldl_nox_clothes_female_ash
+					10 = eldl_nox_clothes_female_night
+					5 = eldl_nox_clothes_female
+				}
+				boy = male
+				girl = female
+			}
+			
+			er_nox_clothes_low_nobility = {
+				index = 238
+				male = {
+					10 = eldl_nox_clothes
+					8 = eldl_nox_clothes_night
+					6 = eldl_nox_clothes_silver
+				}
+				female = {
+					10 = eldl_nox_clothes_female
+					8 = eldl_nox_clothes_female_night
+					6 = eldl_nox_clothes_female_silver
+				}
+				boy = male
+				girl = female
+			}
+			
+			er_nox_clothes_high_nobility = {
+				index = 239
+				male = {
+					10 = eldl_nox_clothes
+					10 = eldl_nox_clothes_silver
+				}
+				female = {
+					10 = eldl_nox_clothes_female
+					10 = eldl_nox_clothes_female_silver
+				}
+				boy = male
+				girl = female
+			}
+			
+			er_nox_clothes_war = {
+				index = 240
+				male = {
+					10 = eldl_nox_clothes_night
+					10 = eldl_nox_clothes_ash
+				}
+				female = {
+					10 = eldl_nox_clothes_female_night
+					10 = eldl_nox_clothes_female_ash
+				}
+				boy = male
+				girl = female
+			}
 		}
 	}
 }

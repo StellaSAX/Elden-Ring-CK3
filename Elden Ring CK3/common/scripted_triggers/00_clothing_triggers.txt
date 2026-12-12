@@ -625,6 +625,20 @@ portrait_ccp4_sami_travel_coat_trigger = {
 	}
 }
 
+portrait_nox_clothing_trigger = {
+	portrait_shared_clothing_contents_trigger = {
+		CULTURE_SCOPE = scope:culture
+		CULTURE_FLAG = nox
+	}
+}
+
+portrait_nox_clothing_spouse_trigger = {
+	portrait_shared_clothing_contents_trigger = {
+		CULTURE_SCOPE = culture
+		CULTURE_FLAG = nox
+	}
+}
+
 portrait_byzantine_clothing_trigger = {
 	portrait_shared_clothing_contents_trigger = {
 		CULTURE_SCOPE = scope:culture

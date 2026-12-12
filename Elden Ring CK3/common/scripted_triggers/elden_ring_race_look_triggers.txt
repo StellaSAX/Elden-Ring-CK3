@@ -1,17 +1,12 @@
-﻿# Elden Lords - race look triggers (Dec 2026)
-# Used by portraits, backgrounds and animations.
-# The race traits are given by on_actions, but characters generated at game start
-# can be shown (lobby, first days) before they get them: the culture is used as a fallback.
-
-eldl_looks_nox_trigger = {
-	OR = {
-		has_trait = eldl_nox_race
-		AND = {
-			exists = culture
-			culture = { has_cultural_pillar = heritage_nightfolk }
-		}
-	}
-}
+﻿#eldl_looks_nox_trigger = {
+#	OR = {
+#		has_trait = eldl_nox_race
+#		AND = {
+#			exists = culture
+#			culture = { has_cultural_pillar = heritage_nightfolk }
+#		}
+#	}
+#}
 
 eldl_looks_demihuman_trigger = {
 	OR = {
@@ -23,14 +18,11 @@ eldl_looks_demihuman_trigger = {
 	}
 }
 
-# Only characters of Albinauric heritage get the Albinauric look. Some characters of other cultures have the
-# albinauric trait for its rules (ex. Loretta, Liurnian knight of the Haligtree): they keep their own portrait.
 eldl_looks_albinauric_trigger = {
 	exists = culture
 	culture = { has_cultural_pillar = heritage_albinauric_secondgen }
 }
 
-# Variant: the flag once it is set, otherwise where the character lives
 eldl_albinauric_is_white_trigger = {
 	OR = {
 		has_character_flag = eldl_albinauric_white

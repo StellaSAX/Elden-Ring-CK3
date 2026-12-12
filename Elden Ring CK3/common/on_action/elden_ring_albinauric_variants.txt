@@ -1,11 +1,4 @@
-﻿# Elden Lords - Albinauric race (Dec 2026)
-# 1. Characters of Albinauric heritage receive the Albinauric trait.
-# 2. Each Albinauric gets one of the three looks depending on where they live (see eldl_albinauric_roll_variant_effect).
-#    The look is stored as a character flag read by gfx/portraits/portrait_modifiers/eldl_albinauric_portrait_modifiers.txt
-#    and by the character background in gfx/interface/illustrations/scripted_illustrations/ingame.txt.
-#    Children of an Albinauric mother take her look.
-
-on_game_start = {
+﻿on_game_start = {
 	on_actions = { eldl_albinauric_variant_game_start }
 }
 
@@ -79,7 +72,6 @@ eldl_albinauric_variant_birth = {
 	}
 }
 
-# Catches Albinaurics created during the game (courtiers, guests, generated local rulers)
 eldl_albinauric_variant_birthday = {
 	effect = {
 		eldl_albinauric_give_trait_effect = yes

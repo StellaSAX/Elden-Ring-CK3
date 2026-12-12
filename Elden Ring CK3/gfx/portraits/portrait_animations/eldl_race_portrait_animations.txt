@@ -27,17 +27,6 @@ frontend_left_idle = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -150,17 +139,6 @@ frontend_left_idle = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -320,17 +298,6 @@ frontend_right_idle = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -443,17 +410,6 @@ frontend_right_idle = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -613,17 +569,6 @@ personality_honorable = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -735,17 +680,6 @@ personality_dishonorable = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -864,17 +798,6 @@ personality_bold = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -999,17 +922,6 @@ personality_coward = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -1121,17 +1033,6 @@ personality_greedy = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -1254,17 +1155,6 @@ personality_content = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -1367,17 +1257,6 @@ personality_vengeful = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -1501,17 +1380,6 @@ personality_forgiving = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -1614,17 +1482,6 @@ personality_rational = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -1735,17 +1592,6 @@ personality_irrational = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -1849,17 +1695,6 @@ personality_compassionate = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}
@@ -1982,17 +1817,6 @@ personality_callous = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -2111,17 +1935,6 @@ personality_zealous = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -2224,17 +2037,6 @@ personality_cynical = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}

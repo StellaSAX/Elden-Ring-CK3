@@ -366,11 +366,11 @@ cul_sellia = {
 
 cul_leyndell = {
 	color = { 0.92 0.93 0.04 }
-	parents = { cul_numen cul_landsbetween }
+	parents = { cul_landsbetween cul_numen }
 	history_loc_override = created_long_ago_loc
 	created = 739.11.4
 	ethos = ethos_courtly
-	heritage = heritage_numen
+	heritage = heritage_lands_between
 	language = language_lands_between
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
@@ -685,7 +685,7 @@ cul_nox = {
 	ethos = ethos_courtly
 	heritage = heritage_nightfolk
 	language = language_nightfolk
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_female_only
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_sorcerous_metallurgy
@@ -699,7 +699,7 @@ cul_nox = {
 
 	coa_gfx = { german_group_coa_gfx }
 	building_gfx = { western_building_gfx }
-	clothing_gfx = { western_clothing_gfx }
+	clothing_gfx = { nox_clothing_gfx }
 	unit_gfx = { western_unit_gfx }
 	house_coa_frame = house_frame_05
 

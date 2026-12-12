@@ -1477,8 +1477,30 @@
 	#	}
 	#}
 	
+	# ELDEN LORDS
+	
 	add_accessory_modifiers = {
 		gene = clothes
 		template = er_sage_robes
+	}
+	
+	add_accessory_modifiers = {
+		gene = clothes
+		template = er_nox_clothes_commoner
+	}
+	
+	add_accessory_modifiers = {
+		gene = clothes
+		template = er_nox_clothes_low_nobility
+	}
+	
+	add_accessory_modifiers = {
+		gene = clothes
+		template = er_nox_clothes_high_nobility
+	}
+	
+	add_accessory_modifiers = {
+		gene = clothes
+		template = er_nox_clothes_war
 	}
 }

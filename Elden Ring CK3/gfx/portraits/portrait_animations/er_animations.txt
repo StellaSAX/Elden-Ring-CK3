@@ -55,18 +55,6 @@
 			}
 		}
 
-		# Elden Lords - Nox race: adults keep a simple idle pose and never hold anything in their hands.
-		eldl_nox_idle_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		# Elden Lords - Demi-human race: adults keep a simple idle pose and never hold anything in their hands.
 		eldl_demihuman_idle_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
@@ -2537,17 +2525,6 @@ frontend_center_idle = {
 				}
 			}
 		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
 		eldl_demihuman_empty_hands = {
 			animation = { head = "idle_entry" torso = "idle_entry" }
 			weight = {
@@ -2674,17 +2651,6 @@ frontend_center_idle = {
 				modifier = {
 					add = 1000
 					eldl_looks_albinauric_trigger = yes
-					is_adult = yes
-				}
-			}
-		}
-		eldl_nox_empty_hands = {
-			animation = { head = "idle_entry" torso = "idle_entry" }
-			weight = {
-				base = 0
-				modifier = {
-					add = 1000
-					eldl_looks_nox_trigger = yes
 					is_adult = yes
 				}
 			}

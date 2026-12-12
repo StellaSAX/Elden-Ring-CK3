@@ -4083,14 +4083,6 @@ godefroy_dna = {
 	enabled=yes
 }
 
-# Elden Lords - Necromancer Garris: DNA
-# Based on gideon_dna (an old man from the mod), with:
-#  - white-grey hair (vanilla palette, white corner), pale skin, dark red eyes (as in the reference image);
-#  - NEUTRAL head shape (127) for every gene that moves the face bones: Garris's 3D face
-#    follows those bones, so it keeps exactly its sculpted shape.
-# Face, beard, haircut and outfit come from the portrait modifier eldl_garris (gfx/portraits/portrait_modifiers).
-# Used by the line "dna = garris_dna" in history/characters/present_characters.txt.
-
 garris_dna={
 	portrait_info={
 		genes={

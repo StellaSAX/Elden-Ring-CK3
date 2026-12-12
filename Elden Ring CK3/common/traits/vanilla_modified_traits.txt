@@ -1,0 +1,128 @@
+﻿beauty_bad_1 = {
+	opposites = {
+		beauty_good
+		beauty_bad_2
+		beauty_bad_3
+	}
+	
+	diplomacy = -1
+	fertility = -0.1
+	
+	birth = 0.5
+	random_creation = 0.5
+	
+	attraction_opinion = -10
+
+	group = beauty_bad
+	level = 1
+	
+	genetic = yes
+	physical = yes
+	portrait_extremity_shift = 0.03
+	ugliness_portrait_extremity_shift = 0.2
+	
+	ruler_designer_cost = -10
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_beauty_bad_1_desc
+			}
+			desc = trait_beauty_bad_1_character_desc
+		}
+	}
+}
+
+beauty_bad_2 = {
+	rite_modifier = {
+		parameter = tenet_mystical_birthright_blessed_marks_severe
+		learning = 3
+		maa_toughness_mult = 0.1
+		legitimacy_gain_mult = 0.2
+		dread_baseline_add = 10
+	}
+	opposites = {
+		beauty_good
+		beauty_bad_3
+		beauty_bad_1
+	}
+	
+	diplomacy = -2
+	fertility = -0.2
+	
+	birth = 0.25
+	random_creation = 0.25
+	
+	attraction_opinion = -20
+
+	group = beauty_bad
+	level = 2
+	
+	genetic = yes
+	physical = yes
+	portrait_extremity_shift = 0.07
+	ugliness_portrait_extremity_shift = 0.3
+	
+	ruler_designer_cost = -20
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_beauty_bad_2_desc
+			}
+			desc = trait_beauty_bad_2_character_desc
+		}
+	}
+}
+
+beauty_bad_3 = {
+	rite_modifier = {
+		parameter = tenet_mystical_birthright_blessed_marks_grave
+		learning = 4
+		maa_toughness_mult = 0.2
+		legitimacy_gain_mult = 0.3
+		dread_baseline_add = 20
+		clergy_opinion = 15
+	}
+	opposites = {
+		beauty_good
+		beauty_bad_2
+		beauty_bad_1
+	}
+	
+	birth = 0.15
+	random_creation = 0.15
+	
+	diplomacy = -3
+	fertility = -0.3
+	
+	attraction_opinion = -30
+	
+	group = beauty_bad
+	level = 3
+	
+	genetic = yes
+	physical = yes
+	portrait_extremity_shift = 0.12
+	ugliness_portrait_extremity_shift = 0.4
+	
+	ruler_designer_cost = -30
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_beauty_bad_3_desc
+			}
+			desc = trait_beauty_bad_3_character_desc
+		}
+	}
+}
