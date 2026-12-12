@@ -1,8 +1,6 @@
 ﻿### Character interior background
 character_view_bg = {
 
-	######################################
-	# Elden Lords - Malenia: roots of the Haligtree and scarlet butterflies, for Malenia alive and free
 	texture = {
 		reference = "character_view/eldl_malenia_background.dds"
 		trigger = {
@@ -13,8 +11,6 @@ character_view_bg = {
 		}
 	}
 
-	######################################
-	# Elden Lords - Fire Giant: snowy land with dead trees and embers under a stormy sky
 	texture = {
 		reference = "character_view/eldl_fire_giant_background.dds"
 		trigger = {
@@ -24,8 +20,6 @@ character_view_bg = {
 		}
 	}
 
-	######################################
-	# Elden Lords - Albinauric race, red variant: blood lake at night
 	texture = {
 		reference = "character_view/eldl_albinauric_red_background.dds"
 		trigger = {
@@ -36,8 +30,6 @@ character_view_bg = {
 		}
 	}
 
-	######################################
-	# Elden Lords - Albinauric race, white variant: snowfield
 	texture = {
 		reference = "character_view/eldl_albinauric_white_background.dds"
 		trigger = {
@@ -48,8 +40,6 @@ character_view_bg = {
 		}
 	}
 
-	######################################
-	# Elden Lords - Albinauric race: misty swamp with ruins
 	texture = {
 		reference = "character_view/eldl_albinauric_background.dds"
 		trigger = {
@@ -59,19 +49,20 @@ character_view_bg = {
 		}
 	}
 
-	######################################
-	# Elden Lords - Nox race: the Eternal City
 	texture = {
 		reference = "character_view/eldl_nox_eternal_city.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
-			eldl_looks_nox_trigger = yes
+			culture = { has_cultural_pillar = heritage_nightfolk }
+			
+			exists = capital_province
+			root.capital_province ?= {
+				region = world_ainsel
+			}
 		}
 	}
 
-	######################################
-	# Elden Lords - Demi-human race: rocky pass and ruins in the mist
 	texture = {
 		reference = "character_view/eldl_demihuman_background.dds"
 		trigger = {
@@ -80,9 +71,6 @@ character_view_bg = {
 			eldl_looks_demihuman_trigger = yes
 		}
 	}
-
-
-	######################################
 
 	# Dead
 
