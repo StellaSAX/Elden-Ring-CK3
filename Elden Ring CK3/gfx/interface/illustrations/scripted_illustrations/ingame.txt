@@ -2,73 +2,153 @@
 character_view_bg = {
 
 	texture = {
-		reference = "character_view/eldl_malenia_background.dds"
+		reference = "character_view/eldl_malenia_haligroots.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
+			is_travelling = no
 			exists = character:malenia
 			this = character:malenia
+			
+			#OR = {
+			#	location.county ?= title:c_R246G55B83
+			#	location.county ?= title:c_R35G113B61
+			#}
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_R246G55B83
+			}
 		}
 	}
 
 	texture = {
-		reference = "character_view/eldl_fire_giant_background.dds"
+		reference = "character_view/eldl_flame_peak.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
+			is_travelling = no
 			has_trait = eldl_fire_giant
 		}
 	}
 
 	texture = {
-		reference = "character_view/eldl_albinauric_red_background.dds"
+		reference = "character_view/eldl_blood_lake.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
+			is_travelling = no
 			eldl_looks_albinauric_trigger = yes
 			eldl_albinauric_is_red_trigger = yes
 		}
 	}
 
 	texture = {
-		reference = "character_view/eldl_albinauric_white_background.dds"
+		reference = "character_view/eldl_freezing_lake.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
+			is_travelling = no
 			eldl_looks_albinauric_trigger = yes
 			eldl_albinauric_is_white_trigger = yes
 		}
 	}
 
 	texture = {
-		reference = "character_view/eldl_albinauric_background.dds"
+		reference = "character_view/eldl_liurnia_forest.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
+			is_travelling = no
 			eldl_looks_albinauric_trigger = yes
 		}
 	}
 
+	#Nox Background
 	texture = {
 		reference = "character_view/eldl_nox_eternal_city.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
-			culture = { has_cultural_pillar = heritage_nightfolk }
+			#is_travelling = no
+			#culture = { has_cultural_pillar = heritage_nightfolk }
+			
+			#capital_province = {
+			#	geographical_region = world_ainsel
+			#}
+			
+			location ?= {
+				geographical_region = graphical_nox
+			}
+		}
+	}
+	
+	#Carian Study Background
+	texture = {
+		reference = "character_view/eldl_carian_study.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			#location.county ?= title:c_raya_lucaria
 			
 			exists = capital_province
-			root.capital_province ?= {
-				region = world_ainsel
+			capital_county ?= {
+				this = title:c_raya_lucaria
 			}
 		}
 	}
 
 	texture = {
-		reference = "character_view/eldl_demihuman_background.dds"
+		reference = "character_view/eldl_altus_ruins.dds"
 		trigger = {
 			is_alive = yes
 			is_imprisoned = no
+			is_travelling = no
 			eldl_looks_demihuman_trigger = yes
+		}
+	}
+	
+	#Cavern Background - Ainsel
+	texture = {
+		reference = "character_view/eldl_cavern.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			#is_travelling = no
+			
+			location ?= {
+				geographical_region = graphical_cave_ainsel
+			}
+		}
+	}
+	
+	#Lake of Rot Background - Ainsel
+	texture = {
+		reference = "character_view/eldl_rot_lake.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			#is_travelling = no
+			
+			location ?= {
+				geographical_region = graphical_rotlake
+			}
+		}
+	}
+	
+	#Grand Cloister Background - Ainsel
+	texture = {
+		reference = "character_view/eldl_grand_cloister.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			#is_travelling = no
+			
+			location ?= {
+				geographical_region = graphical_grand_cloister
+			}
 		}
 	}
 

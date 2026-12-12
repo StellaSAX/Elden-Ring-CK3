@@ -222,3 +222,27 @@ graphical_east_asia = {
 	color = { 155 255 155 }
 	regions = {}
 }
+
+graphical_nox = {
+	graphical = yes
+	color = { 57 52 72 }
+	duchies = { d_nokstella d_nights_grounds d_nokron }
+}
+
+graphical_cave_ainsel = {
+	graphical = yes
+	color = { 80 91 92 }
+	duchies = { d_ainsel_river_main d_uhl_ruins }
+}
+
+graphical_rotlake = {
+	graphical = yes
+	color = { 143 37 32 }
+	duchies = { d_rot_lake }
+}
+
+graphical_grand_cloister = {
+	graphical = yes
+	color = { 132 64 71 }
+	duchies = { d_grand_cloister }
+}
