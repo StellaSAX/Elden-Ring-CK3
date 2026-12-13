@@ -547,12 +547,19 @@ tenet_live_in_death = {
 		has_doctrine = doctrine_death_affinity_virtuous
 	}
 	divergence_multiplier = 5
+	
 	parameters = {
 		death_sorcery_bonuses
 		clergy_can_fight
 		no_seek_indulgences
 		unattractive_for_character_conversions
 	}
+	
+	personal_tenet_modifier = {
+		undead_maintenance_mult = -0.15
+		undead_recruitment_cost_mult = -0.10
+	}
+	
 	personal_tenet_parameters = {
 		clergy_can_fight_personal
 	}
