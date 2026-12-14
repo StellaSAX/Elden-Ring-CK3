@@ -31,6 +31,8 @@ lordsworn_knight = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -80,6 +82,8 @@ godrick_footsoldier = {
 	toughness = 16
 	pursuit = 10
 	screen = 16
+	
+	control_value = 2
 
 	terrain_bonus = {
 		forest = { damage = 4 toughness = 6 }
@@ -129,6 +133,8 @@ godrick_soldier = {
 	toughness = 22
 	pursuit = 0
 	screen = 0
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -182,6 +188,8 @@ godrick_knight = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -238,6 +246,8 @@ redmane_footsoldier = {
 	toughness = 16
 	pursuit = 10
 	screen = 16
+	
+	control_value = 2
 
 	terrain_bonus = {
 		forest = { damage = 4 toughness = 6 }
@@ -287,6 +297,8 @@ redmane_soldier = {
 	toughness = 22
 	pursuit = 0
 	screen = 0
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -340,6 +352,8 @@ redmane_knight = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -396,6 +410,8 @@ rayalucaria_footsoldier = {
 	toughness = 16
 	pursuit = 10
 	screen = 16
+	
+	control_value = 2
 
 	terrain_bonus = {
 		forest = { damage = 4 toughness = 6 }
@@ -446,6 +462,8 @@ rayalucaria_soldier = {
 	toughness = 22
 	pursuit = 0
 	screen = 0
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -500,6 +518,8 @@ cuckoo_knight = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -557,6 +577,8 @@ glintstone_miner = {
 	pursuit = 0
 	screen = 0
 	
+	control_value = 2
+	
 	siege_tier = 3
 	siege_value = 0.4
 
@@ -583,6 +605,8 @@ glintstone_sorcerer = {
 	toughness = 20
 	pursuit = 40
 	screen = 0
+	
+	control_value = 6
 	
 	counters = {
 		heavy_infantry = 1
@@ -612,6 +636,8 @@ battlemage = {
 	toughness = 10
 	pursuit = 20
 	screen = 0
+	
+	control_value = 6
 	
 	siege_tier = 2
 	siege_value = 0.2
@@ -649,6 +675,8 @@ carian_knight = {
 	toughness = 52
 	pursuit = 2
 	screen = 2
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -708,6 +736,8 @@ troll_knight = {
 	pursuit = 0
 	screen = 0
 	
+	control_value = 8
+	
 	siege_tier = 3
 	siege_value = 0.4
 
@@ -742,6 +772,8 @@ gelmir_footsoldier = {
 	toughness = 16
 	pursuit = 10
 	screen = 16
+	
+	control_value = 2
 
 	terrain_bonus = {
 		forest = { damage = 4 toughness = 6 }
@@ -791,6 +823,8 @@ gelmir_soldier = {
 	toughness = 22
 	pursuit = 0
 	screen = 0
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -844,6 +878,8 @@ gelmir_knight = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -900,6 +936,8 @@ leyndell_footsoldier = {
 	toughness = 16
 	pursuit = 10
 	screen = 16
+	
+	control_value = 2
 
 	terrain_bonus = {
 		forest = { damage = 4 toughness = 6 }
@@ -949,6 +987,8 @@ leyndell_soldier = {
 	toughness = 22
 	pursuit = 0
 	screen = 0
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -988,6 +1028,8 @@ leyndell_knight = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -1030,6 +1072,8 @@ tree_sentinel = {
 	pursuit = 50
 	screen = 30
 	
+	control_value = 10
+	
 	counters = {
 		skirmishers = 1
 		heavy_infantry = 1
@@ -1069,6 +1113,8 @@ haligtree_footsoldier = {
 	toughness = 16
 	pursuit = 10
 	screen = 16
+	
+	control_value = 2
 
 	terrain_bonus = {
 		forest = { damage = 4 toughness = 6 }
@@ -1118,6 +1164,8 @@ haligtree_soldier = {
 	toughness = 22
 	pursuit = 0
 	screen = 0
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -1171,6 +1219,8 @@ haligtree_knight = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 6
 
 	counters = {
 		pikemen = 1
@@ -1227,6 +1277,8 @@ horned_warrior = {
 	toughness = 40
 	pursuit = 0
 	screen = 0
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -1236,12 +1288,13 @@ horned_warrior = {
 	}
 	
 	can_recruit = {
-		culture = {
-			has_cultural_parameter = convert_crucible_to_spiral
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_herder
 		}
 		OR = {
-			culture = culture:cul_hornsent
-			culture = { any_parent_culture_or_above = { this = culture:cul_hornsent } }
+			culture = { has_cultural_parameter = convert_crucible_to_spiral }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 	}
 
@@ -1263,6 +1316,8 @@ divine_bird_warrior = {
 	pursuit = 10
 	screen = 10
 	
+	control_value = 6
+	
 	siege_tier = 3
 	siege_value = 0.4
 	
@@ -1274,12 +1329,13 @@ divine_bird_warrior = {
 	}
 
 	can_recruit = {
-		culture = {
-			has_cultural_parameter = convert_crucible_to_spiral
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_herder
 		}
 		OR = {
-			culture = culture:cul_hornsent
-			culture = { any_parent_culture_or_above = { this = culture:cul_hornsent } }
+			culture = { has_cultural_parameter = convert_crucible_to_spiral }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 	}
 
@@ -1301,6 +1357,8 @@ hornsent_inquisitor = {
 	pursuit = 0
 	screen = 0
 	
+	control_value = 8
+	
 	siege_tier = 3
 	siege_value = 0.4
 	
@@ -1313,12 +1371,13 @@ hornsent_inquisitor = {
 	}
 	
 	can_recruit = {
-		culture = {
-			has_cultural_parameter = convert_crucible_to_spiral
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_herder
 		}
 		OR = {
-			culture = culture:cul_hornsent
-			culture = { any_parent_culture_or_above = { this = culture:cul_hornsent } }
+			culture = { has_cultural_parameter = convert_crucible_to_spiral }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 	}
 
@@ -1340,6 +1399,8 @@ hornsent_curseblade = {
 	pursuit = 50
 	screen = 50
 	
+	control_value = 6
+	
 	counters = {
 		heavy_infantry = 1
 		light_cavalry = 1
@@ -1348,12 +1409,13 @@ hornsent_curseblade = {
 	}
 
 	can_recruit = {
-		culture = {
-			has_cultural_parameter = convert_crucible_to_spiral
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_herder
 		}
 		OR = {
-			culture = culture:cul_hornsent
-			culture = { any_parent_culture_or_above = { this = culture:cul_hornsent } }
+			culture = { has_cultural_parameter = convert_crucible_to_spiral }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 	}
 
@@ -1375,6 +1437,8 @@ skeletal_militiaman = {
 	toughness = 12
 	pursuit = 6
 	screen = 8
+	
+	control_value = -2
 
 	counters = {
 		peasant_militia = 1
@@ -1414,6 +1478,8 @@ skeletal_crossbowman = {
 	toughness = 6
 	pursuit = 0
 	screen = 0
+	
+	control_value = -4
 
 	counters = {
 		skirmishers = 1
@@ -1453,53 +1519,6 @@ skeletal_crossbowman = {
 	icon = skeletal_crossbowman
 }
 
-grave_warden = {
-	type = undead
-
-	damage = 30
-	toughness = 16
-	pursuit = 10
-	screen = 0
-
-	counters = {
-		pikemen = 1
-		skirmishers = 2
-		peasant_militia = 3
-	}
-
-	can_recruit = {
-		NOT = {
-			government_has_flag = government_is_herder
-		}
-		#rite = {
-		#	rite_has_tenet = tenet_live_in_death
-		#}
-		has_trait_xp = {
-			trait = sorcery_death
-			value >= 40
-		}
-	}
-
-	should_show_when_unavailable = {
-		government_allows = subject_men_at_arms
-	}
-
-	buy_cost = { piety = 130 }
-	low_maintenance_cost = { piety = 0.40 }
-	high_maintenance_cost = { piety = 1.2 }
-	provision_cost = 0
-
-	holy_order_fallback = yes
-
-	stack = 100
-	ai_quality = {
-		value = culture_ai_weight_heavy_infantry
-		add = counter_synergy_ai_weight_heavy_infantry
-	}
-
- 	icon = grave_warden
-}
-
 skeletal_bandit = {
 	type = undead
 
@@ -1507,6 +1526,8 @@ skeletal_bandit = {
 	toughness = 14
 	pursuit = 0
 	screen = 0
+	
+	control_value = -4
 
 	counters = {
 		skirmishers = 2
@@ -1548,6 +1569,55 @@ skeletal_bandit = {
  	icon = skeletal_bandit
 }
 
+grave_warden = {
+	type = undead
+
+	damage = 30
+	toughness = 16
+	pursuit = 10
+	screen = 0
+	
+	control_value = -6
+
+	counters = {
+		pikemen = 1
+		skirmishers = 2
+		peasant_militia = 3
+	}
+
+	can_recruit = {
+		NOT = {
+			government_has_flag = government_is_herder
+		}
+		#rite = {
+		#	rite_has_tenet = tenet_live_in_death
+		#}
+		has_trait_xp = {
+			trait = sorcery_death
+			value >= 40
+		}
+	}
+
+	should_show_when_unavailable = {
+		government_allows = subject_men_at_arms
+	}
+
+	buy_cost = { piety = 130 }
+	low_maintenance_cost = { piety = 0.40 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	holy_order_fallback = yes
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+
+ 	icon = grave_warden
+}
+
 skeletal_knight = {
 	type = undead
 
@@ -1555,6 +1625,8 @@ skeletal_knight = {
 	toughness = 30
 	pursuit = 0
 	screen = 0
+	
+	control_value = -6
 
 	counters = {
 		pikemen = 2
@@ -1603,6 +1675,8 @@ skeletal_executioner = {
 	toughness = 28
 	pursuit = 0
 	screen = 0
+	
+	control_value = -8
 
 	counters = {
 		pikemen = 2
@@ -1652,6 +1726,8 @@ giant_skeleton = {
 	toughness = 50
 	pursuit = 4
 	screen = 0
+	
+	control_value = -10
 
 	counters = {
 		pikemen = 2
@@ -1703,6 +1779,8 @@ banished_knights = {
 	toughness = 30
 	pursuit = 15
 	screen = 20
+	
+	control_value = 4
 
 	counters = {
 		pikemen = 1
@@ -1738,6 +1816,8 @@ nights_cavalry = {
 	pursuit = 42
 	screen = 40
 	
+	control_value = 10
+	
 	counters = {
 		skirmishers = 2
 		heavy_infantry = 2
@@ -1763,6 +1843,44 @@ nights_cavalry = {
  	icon = nights_cavalry
 }
 
+nox_ant_rider = {
+	type = light_cavalry
+	
+	damage = 42
+	toughness = 24
+	pursuit = 20
+	screen = 18
+	
+	control_value = 4
+	
+	counters = {
+		skirmishers = 2
+		archers = 1
+		gunpowder = 1
+	}
+	
+	can_recruit = {
+		OR = {
+			culture = culture:cul_nox
+			culture = { any_parent_culture_or_above = { this = culture:cul_nox } }
+		}
+		
+		any_county_in_region = {
+			region = ant_recruitment_center
+			holder = root
+		}
+	}
+
+	buy_cost = { gold = 50 }
+	low_maintenance_cost = { gold = 0.2 }
+	high_maintenance_cost = { gold = 0.55 }
+
+	stack = 50
+	allowed_in_hired_troops = no
+	
+ 	icon = nox_ant_rider
+}
+
 #DLC RESHUFFLED
 rocket_carts = {
 	type = archers
@@ -1771,6 +1889,8 @@ rocket_carts = {
 	toughness = 12
 	pursuit = 0
 	screen = 0
+	
+	control_value = 1
 
 	siege_value = 0.1
 	

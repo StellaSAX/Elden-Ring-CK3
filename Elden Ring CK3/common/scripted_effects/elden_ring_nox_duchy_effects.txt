@@ -1,10 +1,4 @@
-﻿# Elden Lords - Nox duchies at game start (Dec 2026)
-# $DUCHY$ : the Nox duchy, $CAPITAL$ : its capital county
-# - the duchy must have no holder yet
-# - the ruler of the capital becomes duke if he is a count; if the capital has no ruler, a local ruler is created there
-# - the other Nox counties of the duchy: given to the duke if they have no ruler,
-#   otherwise their count swears fealty to the duke (only counts that are independent or have the same liege)
-eldl_nox_duchy_setup_effect = {
+﻿eldl_nox_duchy_setup_effect = {
 	if = {
 		limit = { NOT = { exists = title:$DUCHY$.holder } }
 		if = {

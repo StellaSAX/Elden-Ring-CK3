@@ -1,39 +1,9 @@
 ﻿#Many of these have too many traditions, keep it at 5-6, leave some space for the players to change their culture however they want
-cul_landsbetween = {
-	color = { 0.89 0.88 0.1 }
-
-	ethos = ethos_communal
-	heritage = heritage_lands_between
-	language = language_lands_between
-	martial_custom = martial_custom_male_only
-	head_determination = head_determination_domain
-	traditions = {
-		tradition_hard_working
-		tradition_storytellers
-		tradition_life_is_just_a_joke
-	}
-
-	name_list = name_list_frankish
-
-	coa_gfx = { german_group_coa_gfx }
-	building_gfx = { western_building_gfx }
-	clothing_gfx = { western_clothing_gfx }
-	unit_gfx = { western_unit_gfx }
-	house_coa_frame = house_frame_03
-
-	ethnicities = {
-		30 = caucasian_blond
-		30 = caucasian_ginger
-		30 = caucasian_brown_hair
-		30 = caucasian_dark_hair
-	}
-}
 
 ### LIMGRAVE REGION ###
 
 cul_limgrave = {
 	color = { 0.61 0.86 0.12 }
-	parents = { cul_landsbetween }
 	created = 576.11.4
 	history_loc_override = created_long_ago_loc
 	ethos = ethos_communal
@@ -178,7 +148,7 @@ cul_weeping_peninsula = {
 
 cul_liurnia = {
 	color = { 0.22 0.39 0.73 }
-	parents = { cul_astrologer cul_landsbetween }
+	parents = { cul_astrologer }
 	history_loc_override = created_long_ago_loc
 	created = 676.10.4
 	ethos = ethos_bureaucratic
@@ -216,7 +186,7 @@ cul_liurnia = {
 
 cul_caria = {
 	color = { 0.06 0.62 0.82 }
-	parents = { cul_astrologer cul_landsbetween }
+	parents = { cul_astrologer }
 	history_loc_override = created_long_ago_loc
 	created = 676.10.4
 	ethos = ethos_courtly
@@ -254,7 +224,6 @@ cul_caria = {
 
 cul_caelid = {
 	color = { 0.82 0.7 0.49 }
-	parents = { cul_landsbetween }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_bellicose
@@ -291,7 +260,6 @@ cul_caelid = {
 
 cul_dragonbarrow = {
 	color = { 0.55 0.41 0.22 }
-	parents = { cul_landsbetween }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_communal
@@ -366,7 +334,7 @@ cul_sellia = {
 
 cul_leyndell = {
 	color = { 0.92 0.93 0.04 }
-	parents = { cul_landsbetween cul_numen }
+	#parents = { cul_numen }
 	history_loc_override = created_long_ago_loc
 	created = 739.11.4
 	ethos = ethos_courtly
@@ -403,7 +371,6 @@ cul_leyndell = {
 
 cul_altus = {
 	color = { 0.86 0.72 0.09 }
-	parents = { cul_landsbetween cul_badlands }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_egalitarian
@@ -477,7 +444,7 @@ cul_gelmir = {
 
 cul_northerner = {
 	color = { 0.36 0.6 0.66 }
-	parents = { cul_giant cul_landsbetween }
+	parents = { cul_giant }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_communal
@@ -609,7 +576,6 @@ cul_fire_giant = {
 
 cul_zamor = {
 	color = { 0.52 0.56 0.57 }
-	parents = { cul_landsbetween }
 	history_loc_override = created_long_ago_loc
 	created = 476.11.4
 	ethos = ethos_stoic
@@ -692,6 +658,7 @@ cul_nox = {
 		tradition_philosopher_culture
 		tradition_adaptive_skirmishing
 		tradition_city_keepers
+		tradition_only_the_strong
 		tradition_nox
 	}
 
