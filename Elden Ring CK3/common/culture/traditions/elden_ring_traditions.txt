@@ -55,11 +55,17 @@ tradition_carian_royal = {
 	}
 	
 	is_shown = {
-		dynasty = dynasty:dynn_caria
+		OR = {
+			dynasty = dynasty:dynn_caria
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+		}
 	}
 
 	can_pick = {
-		dynasty = dynasty:dynn_caria
+		OR = {
+			dynasty = dynasty:dynn_caria
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+		}
 	}
 	
 	parameters = {
