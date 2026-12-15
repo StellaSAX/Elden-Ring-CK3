@@ -87,10 +87,9 @@ cul_stormhill = {
 		tradition_ruling_caste
 		tradition_stand_and_fight
 		tradition_reverence_for_veterans
-		#8 tradotions is too much
-		# tradition_eye_for_an_eye
-		# tradition_loyal_soldiers
-		# tradition_fp2_strategy_gamers
+		#tradition_eye_for_an_eye
+		#tradition_loyal_soldiers
+		#tradition_fp2_strategy_gamers
 	}
 
 	name_list = name_list_limgrave
@@ -154,7 +153,7 @@ cul_liurnia = {
 	ethos = ethos_bureaucratic
 	heritage = heritage_lands_between
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_liurnian_scholarship
@@ -192,7 +191,7 @@ cul_caria = {
 	ethos = ethos_courtly
 	heritage = heritage_astrologer
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_carian_royal
@@ -235,7 +234,6 @@ cul_caelid = {
 		tradition_dryland_dwellers
 		#tradition_pastoralists
 		#tradition_warriors_of_the_dry
-		
 		tradition_warriors_by_merit
 		tradition_warrior_culture
 		tradition_festivities
@@ -273,7 +271,6 @@ cul_dragonbarrow = {
 		tradition_hill_dwellers
 		tradition_battlefield_looters
 		tradition_sacred_mountains
-		#too many traditions
 		#tradition_warriors_of_the_dry
 		#tradition_xenophilic
 	}
@@ -302,7 +299,7 @@ cul_sellia = {
 	ethos = ethos_courtly
 	heritage = heritage_lands_between
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_carian_royal
@@ -419,7 +416,7 @@ cul_gelmir = {
 		tradition_staunch_traditionalists
 		tradition_battlefield_looters
 		tradition_highland_warriors
-		tradition_mt_gelmir #modified tradition_mountaineers
+		tradition_mt_gelmir
 		tradition_mountaineer_ruralism
 		#tradition_eye_for_an_eye
 		#tradition_by_the_sword
@@ -527,8 +524,11 @@ cul_kaiden = {
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
 	traditions = {
+		tradition_staunch_traditionalists
+		tradition_warrior_culture
 		tradition_horse_lords
-		tradition_highland_warriors
+		tradition_battlefield_looters
+		tradition_swords_for_hire
 	}
 
 	name_list = name_list_northerner
@@ -649,7 +649,7 @@ cul_haligtree = {
 	ethos = ethos_egalitarian
 	heritage = heritage_lands_between
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_golden_order
@@ -740,7 +740,7 @@ cul_astrologer = {
 	ethos = ethos_bureaucratic
 	heritage = heritage_astrologer
 	language = language_astrologer
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_sorcerous_metallurgy
@@ -770,7 +770,7 @@ cul_ancestral_follower = {
 	ethos = ethos_spiritual
 	heritage = heritage_ancestral_follower
 	language = language_ancestral_follower
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_tribe_unity
@@ -797,7 +797,7 @@ cul_albinauric = {
 	ethos = ethos_communal
 	heritage = heritage_albinauric
 	language = language_albinauric
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_female_only
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_sorcerous_metallurgy
@@ -859,8 +859,12 @@ cul_nomad = {
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
 	traditions = {
-		tradition_religion_blending
+		tradition_family_entrepreneurship
 		tradition_caravaneers
+		tradition_religion_blending
+		tradition_fortune_seekers
+		tradition_pacifism
+		tradition_binding_oaths
 	}
 
 	name_list = name_list_nomad

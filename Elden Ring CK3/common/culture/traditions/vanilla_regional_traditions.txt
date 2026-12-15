@@ -573,14 +573,14 @@ tradition_horse_lords = {
 		perk_tactician_archer_cavalry = yes
 		can_recruit_open_specialist = yes
 		unlock_horse_archer_paddocks_building = yes
-		steppe_hunt_success_chance = yes
+		#steppe_hunt_success_chance = yes
 		unlock_voluntary_laampdom = yes
 		training_grounds_cavalry_horse_need = yes
 	}
 
 	character_modifier = {
-		light_cavalry_damage_mult = 0.1
-		light_cavalry_screen_mult = 0.1
+		light_cavalry_damage_mult = 0.2
+		light_cavalry_screen_mult = 0.2
 		supply_duration = 1
 		movement_speed = 0.1
 		character_travel_speed_mult = 0.2
