@@ -4261,7 +4261,7 @@ template DistrictTypeTooltip {
 			text = "[DistrictType.GetNameNoTooltip]"
 		}
 		blockoverride "concept_link" {
-			text = "[district|E]"
+			text = "[DistrictType.GetDistrictTypeText]"
 		}
 		blockoverride "main_description" {
 			vbox = {
@@ -11418,7 +11418,7 @@ template trade_route_tooltip {
 					}
 
 					cooltip_paragraph = {
-						visible = "[TradeRoute.IsCommissionRoute]"
+						visible = "[TradeRoute.IsCommissionWithinPenaltyPeriod]"
 						text = "TRADE_ROUTE_COMMISSION_ENDS_IN"
 					}
 
@@ -11706,6 +11706,11 @@ template trade_monopoly_tooltip {
 				cooltip_paragraph = {
 					visible = "[Not( TradeMonopoly.IsComplete )]"
 					text = "TRADE_MONOPOLY_TOOLTIP_SPECIFIC_CATEGORY"
+				}
+				
+				cooltip_paragraph = {
+					visible = "[TradeMonopoly.IsDormant]"
+					text = "TRADE_MONOPOLY_TOOLTIP_DORMANT"
 				}
 
 				cooltip_paragraph = {

@@ -69,7 +69,8 @@ er_castle_01 = {
 		stationed_maa_toughness_mult = 0.10
 		stationed_maa_control_value_add = 2
 		travel_danger = -6
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_1
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_1
+		control_baseline_add = 1
 	}
 
 	province_terrain_modifier = {
@@ -1266,7 +1267,8 @@ er_castle_02 = {
 		stationed_siege_weapon_siege_value_mult = 0.10
 		stationed_maa_control_value_add = 3
 		travel_danger = -8
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_2
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_2
+		control_baseline_add = 2
 	}
 	
 	province_terrain_modifier = {
@@ -2433,7 +2435,8 @@ er_castle_03 = {
 		stationed_siege_weapon_siege_value_mult = 0.15
 		stationed_maa_control_value_add = 4
 		travel_danger = -10
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_3
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_3
+		control_baseline_add = 3
 	}
 
 	province_terrain_modifier = {
@@ -3597,7 +3600,8 @@ er_castle_04 = {
 		stationed_siege_weapon_siege_value_mult = 0.20
 		stationed_maa_control_value_add = 5
 		travel_danger = -12
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_4
+		control_baseline_add = 4
 	}
 	
 	province_terrain_modifier = {
@@ -4758,7 +4762,8 @@ er_castle_05 = {
 		stationed_siege_weapon_siege_value_mult = 0.25
 		stationed_maa_control_value_add = 7
 		travel_danger = -14
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_4
+		control_baseline_add = 5
 	}
 	
 	county_modifier = {
@@ -5923,7 +5928,8 @@ er_castle_06 = {
 		stationed_siege_weapon_siege_value_mult = 0.30
 		stationed_maa_control_value_add = 9
 		travel_danger = -16
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_4
+		control_baseline_add = 6
 	}
 	
 	county_modifier = {
@@ -7088,7 +7094,8 @@ er_castle_07 = {
 		stationed_siege_weapon_siege_value_mult = 0.35
 		stationed_maa_control_value_add = 12
 		travel_danger = -18
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_4
+		control_baseline_add = 7
 	}
 	
 	county_modifier = {
@@ -8252,7 +8259,8 @@ er_castle_08 = {
 		stationed_siege_weapon_siege_value_mult = 0.40
 		stationed_maa_control_value_add = 15
 		travel_danger = -20
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
+		province_size_baseline_add = castle_primary_province_size_baseline_tier_4
+		control_baseline_add = 8
 	}
 	
 	county_modifier = {

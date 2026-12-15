@@ -3,6 +3,8 @@
 ### Economy ###
 guild_district = {
 	primary_building = pb_guild_01
+	
+	district_track = urban
 
 	#Western Fallback
 	background = {
@@ -43,6 +45,8 @@ guild_district = {
 market_district = {
 	primary_building = pb_market_01
 	
+	district_track = urban
+	
 	#Western Fallback
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/market_west_crowd.dds"
@@ -69,6 +73,8 @@ market_district = {
 port_district = {
 	primary_building = pb_port_01
 	
+	district_track = urban
+	
 	#Western Fallback
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/docks.dds"
@@ -92,7 +98,10 @@ port_district = {
 		}
 	}
 	
-	unlocked_by = urban_housing_district
+	unlocked_by = {
+		urban_housing_district
+		tribal_holding_district
+	}
 
 	show_disabled = yes
 
@@ -123,14 +132,13 @@ border_forts_district = {
 	}
 
 	can_construct_potential = {
-		county = {
-			this != scope:holder.top_liege.capital_county
-			any_neighboring_county = {
-				exists = holder
-				holder.top_liege != scope:holder.top_liege
-			}
+		OR = {
+			has_holding_type = castle_holding
+			has_holding_type = temple_citadel_holding
 		}
 	}
+	
+	unlocked_by = villages_district
 
 	buildings = {
 		watchtowers_1
@@ -239,7 +247,7 @@ bureaucratic_district = {
 			text = bureaucratic_district_ledger_or_administrative_trigger
 			trigger_if = {
 				limit = {
-					province_owner = { NOT = { government_has_flag = government_is_administrative } }
+					province_owner = { NOT = { government_has_mechanic = administrative } }
 				}
 				culture = { has_innovation = innovation_ledger }
 			}
@@ -253,7 +261,7 @@ bureaucratic_district = {
 			text = bureaucratic_district_ledger_or_administrative_trigger
 			trigger_if = {
 				limit = {
-					province_owner = { NOT = { government_has_flag = government_is_administrative } }
+					province_owner = { NOT = { government_has_mechanic = administrative } }
 				}
 				culture = { has_innovation = innovation_ledger }
 			}
@@ -324,17 +332,19 @@ household_district = {
 temple_district = {
 	primary_building = pb_temple_01
 	
+	district_track = urban
+	
 	#Fallback
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/pam_gothic_cathedral_interior.dds"
 	}
 
-	#triggered_name = {
-	#	trigger = {
-	#		faith ?= { religion = religion:christianity_religion }
-	#	}
-	#	reference = "temple_district_christian"
-	#}
+	triggered_name = {
+		trigger = {
+			faith ?= { religion = religion:order_religion }
+		}
+		reference = "temple_district_christian"
+	}
 
 	can_be_replaced = yes
 
@@ -377,6 +387,8 @@ temple_district = {
 
 religious_community_district = {
 	primary_building = pb_religious_community_01
+	
+	district_track = rural
 	
 	#Western Fallback
 	background = {
@@ -452,6 +464,8 @@ mandala_district = {
 patrician_district = {
 	primary_building = pb_patrician_01
 	
+	district_track = urban
+	
 	#Western Fallback
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/gdp_merchant_domicile.dds"
@@ -488,6 +502,8 @@ patrician_district = {
 entertainment_district = {
 	primary_building = pb_entertainment_01
 	
+	district_track = urban
+	
 	#Western Fallback
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/tavern.dds"
@@ -520,6 +536,8 @@ entertainment_district = {
 urban_housing_district = {
 	primary_building = pb_urban_housing_01
 	
+	district_track = urban
+	
 	#Western Fallback
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/alley.dds"
@@ -549,6 +567,8 @@ urban_housing_district = {
 manor_houses_district = {
 	primary_building = pb_manor_houses_01
 	
+	district_track = rural
+	
 	#Western Fallback
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/bp2_courtyard.dds"
@@ -577,6 +597,8 @@ manor_houses_district = {
 
 villages_district = {
 	primary_building = pb_villages_01
+	
+	district_track = rural
 	
 	#Desert - Nomadic
 	background = {
