@@ -187,3 +187,23 @@ heritage_bloodfiend = {
 	}
 	audio_parameter = european
 }
+
+heritage_nomad = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			heritage = heritage_nomad
+		}
+	}
+	audio_parameter = european
+}
+
+heritage_badlands = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			heritage = heritage_badlands
+		}
+	}
+	audio_parameter = european
+}
