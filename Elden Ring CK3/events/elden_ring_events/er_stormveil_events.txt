@@ -16,17 +16,53 @@ er_stormveil.0001 = {
 		
 		remove_short_term_gold = 150
 		
-		add_unpressed_claim = scope:target_county
-		
-		character:haight = {
-            every_held_title = {
-                title_tier >= county
-                root = { add_unpressed_claim ?= prev }
-            }
-        }
+		if = {
+			limit = {
+				exists = character:haight
+				character:haight = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = root }
+				}
+			}
+			character:haight = {
+				if = {
+					limit = { highest_held_title_tier = tier_empire }
+					every_held_title = {
+						limit = { tier = tier_empire }
+						root = { add_unpressed_claim = prev }
+					}
+				}
+				else_if = {
+					limit = { highest_held_title_tier = tier_kingdom }
+					every_held_title = {
+						limit = { tier = tier_kingdom }
+						root = { add_unpressed_claim = prev }
+					}
+				}
+				else_if = {
+					limit = { highest_held_title_tier = tier_duchy }
+					every_held_title = {
+						limit = { tier = tier_duchy }
+						root = { add_unpressed_claim = prev }
+					}
+				}
+				else_if = {
+					limit = { highest_held_title_tier = tier_county }
+					every_held_title = {
+						limit = { tier = tier_county }
+						root = { add_unpressed_claim = prev }
+					}
+				}
+			}
+		}
 		
 		ai_chance = {
-			base = 50
+			base = 0
+			modifier = {
+				short_term_gold >= 150
+				add = 100
+			}
 		}
 	}
 	
@@ -34,7 +70,11 @@ er_stormveil.0001 = {
 		name = er_stormveil.0001.b
 		
 		ai_chance = {
-			base = 50
+			base = 100
+			modifier = {
+				short_term_gold >= 150
+				factor = 0
+			}
 		}
 	}
 }
