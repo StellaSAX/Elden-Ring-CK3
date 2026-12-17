@@ -1,0 +1,23 @@
+﻿### Elden Ring – Wilderness rite
+er_wilderness_rite = {
+	name = er_wilderness_rite
+	desc = er_wilderness_rite_desc
+	faith = faith_er_wilderness
+
+	# Nobody may convert to this rite (the scripted rules check this, and also check the faith directly)
+	convert = no
+
+	color = { 0.0314 0.0314 0.0314 } # transparent on the map
+	icon = custom_faith_tree_01
+
+	doctrines = {
+		unreformed_faith_doctrine
+		doctrine_diet_unrestricted
+		doctrine_alcohol_permitted
+	}
+	tenets = {
+		tenet_ancestor_worship
+		tenet_sanctity_of_nature
+		tenet_astrology
+	}
+}

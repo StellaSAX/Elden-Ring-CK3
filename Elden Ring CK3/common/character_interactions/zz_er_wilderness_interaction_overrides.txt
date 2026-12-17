@@ -1,0 +1,23 @@
+﻿### Elden Ring – Wilderness: vanilla interaction overrides
+# Copies of vanilla interactions with one extra check each, so the wilderness ruler can't use them.
+# Keep the keys identical to vanilla. Re-copy from vanilla after CK3 patches if they change.
+
+# From vanilla common/character_interactions/00_grant_titles_interaction.txt
+# This is the one the AI uses to create new vassals when over its domain limit.
+#This interaction is referenced in code! If it's renamed you have to ping a coder
+grant_title_to_new_random_character_interaction = {
+	hidden = yes
+	auto_accept = yes
+	special_interaction = grant_titles_interaction
+	use_diplomatic_range = no
+
+	is_valid_showing_failures_only = {
+		scope:puppet_or_actor = {
+			this != scope:recipient
+			any_held_title = {
+				count > 1
+			}
+			er_is_wilderness_ruler = no # Elden Ring wilderness
+		}
+	}
+}

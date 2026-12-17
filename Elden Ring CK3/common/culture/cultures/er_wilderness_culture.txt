@@ -1,0 +1,24 @@
+﻿### Elden Ring – Wilderness culture
+# Only held by the wilderness ruler and wilderness counties. Never meant to be played.
+cul_er_wilderness = {
+	color = { 0.0314 0.0314 0.0314 } # transparent on the map
+	ethos = ethos_stoic
+	heritage = heritage_er_wilderness
+	language = language_er_wilderness
+	martial_custom = martial_custom_equal
+	head_determination = head_determination_domain
+	traditions = {
+	}
+
+	name_list = name_list_er_wilderness
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+
+	ethnicities = {
+		30 = caucasian_brown_hair
+		30 = caucasian_dark_hair
+	}
+}

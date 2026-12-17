@@ -20,6 +20,7 @@ eldl_race_settlements_game_start = {
 				}
 				NOT = { exists = holder }
 				exists = title_province
+				er_is_starting_wilderness_county = no # Elden Ring wilderness
 			}
 			save_scope_as = county
 			elden_ring_generate_local_ruler = {

@@ -17,6 +17,8 @@ fp1_scandi_adventurer_conquest = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		always = yes
 	}
 	target_titles = all
@@ -313,6 +315,11 @@ diarch_vassalisation_cb = {
 	allowed_for_character = { always = yes }
 
 	target_titles = de_jure
+
+	# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+	allowed_against_character = {
+		scope:defender = { er_is_wilderness_ruler = no }
+	}
 
 	should_invalidate = {
 		scope:attacker = {

@@ -1,0 +1,66 @@
+﻿### Elden Ring – Wilderness government
+# Held only by the wilderness dummy ruler (character with er_wilderness_ruler_trait).
+# Everything the AI could do on its own is switched off here, so the dummy stays passive.
+
+er_wilderness_government = {
+	government_rules = {
+		create_cadet_branches = no
+		court_generate_spouses = no
+		council = no
+		rulers_should_have_dynasty = no
+		dynasty_named_realms = no
+		legitimacy = no
+		landless_playable = no
+		use_as_base_on_landed = no
+		use_as_base_on_rank_up = no
+		inherit_from_dynastic_government = no
+		use_title_tier_modifiers = no
+		allow_accolades = no
+		distribution_trade_routes = no
+		allow_as_base_for_baronies = no
+		sticky_government = yes
+	}
+
+	royal_court = none
+	court_generate_commanders = 0
+
+	primary_holding = er_wilderness_holding
+	valid_holdings = { castle_holding city_holding church_holding tribal_holding }
+
+	can_get_government = {
+		er_is_wilderness_ruler = yes
+	}
+
+	character_modifier = {
+		ai_war_chance = -1000
+		# Never be over the domain limit, or the AI starts handing counties out.
+		# (Stewardship is left alone on purpose: it raises domain limit.)
+		domain_limit = 1000
+		diplomacy = -100
+		martial = -100
+		intrigue = -100
+		learning = -100
+		prowess = -100
+		knight_limit = -100
+	}
+
+	ai = {
+		use_lifestyle = no
+		arrange_marriage = no
+		use_goals = no
+		use_decisions = no
+		use_scripted_guis = no
+		use_legends = no
+		perform_religious_reformation = no
+	}
+
+	# Check government_has_flag = government_is_er_wilderness rather than has_government
+	flags = {
+		government_is_er_wilderness
+		cannot_be_vassal_or_liege
+	}
+
+	color = { 8 8 8 } # transparent on the map
+	realm_mask_offset = { 0.0 0.0 }
+	realm_mask_scale = { 1 1 }
+}

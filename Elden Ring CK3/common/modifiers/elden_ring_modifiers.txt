@@ -1,5 +1,4 @@
-﻿
-grace_given = {
+﻿grace_given = {
 	icon = compass_mixed
 	monthly_prestige_gain_mult = 0.01
 	enemy_scheme_secrecy_add = -0.5
@@ -67,11 +66,8 @@ veteran_of_the_shattering = {
 	defender_advantage = 10
 }
 
-# Elden Lords - Necromancer Garris
-# "Hands behind the back" portrait pose (vanilla AI_content animation) WITHOUT overriding any animation file:
-# the game picks this pose for characters with very low greed (ai_greed strongly negative).
-# In-game effect: Garris's AI is not greedy (fits a hermit sorcerer). No other effect.
 garris_serenity = {
 	icon = stress_positive
+	stress_gain_mult = -0.2
 	ai_greed = -300
 }

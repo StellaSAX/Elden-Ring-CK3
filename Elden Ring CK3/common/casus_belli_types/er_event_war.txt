@@ -10,6 +10,11 @@
 	}
 
 	target_titles = all
+
+	# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+	allowed_against_character = {
+		scope:defender = { er_is_wilderness_ruler = no }
+	}
 	target_title_tier = all
 	target_de_jure_regions_above = yes
 	ignore_effect = change_title_holder

@@ -1,0 +1,88 @@
+﻿l_english:
+ er_wilderness_government:0 "Untamed Wilderness"
+ er_wilderness_government_with_icon:0 "$er_wilderness_government$"
+ er_wilderness_government_realm:0 "Untamed Wilderness"
+ er_wilderness_government_adjective:0 "Untamed"
+ er_wilderness_government_desc:0 "\nThese lands answer to no lord. Since the Shattering they lie empty, waiting for someone bold enough to settle them."
+
+ er_wilderness_ruler_trait:0 "Untamed Land"
+ er_wilderness_ruler_trait_desc:0 "This is not a person but the wilderness itself. Its lands can only be taken by colonizing them."
+
+ d_er_untamed_wilds:0 ""
+ d_er_untamed_wilds_adj:0 ""
+
+ er_untamed_wilds:0 "Untamed Wilderness"
+ er_untamed_wilds_desc:0 "This land is devoid of life, except for the chittering of small wildlife."
+ er_newly_settled:0 "New Settlement"
+ er_newly_settled_desc:0 "This holding has recently been raised on the empty wilderness. It will take time for it to fully grow and prosper."
+
+ ER_WILDERNESS_OVERLAY_TITLE:0 "Wilderness"
+ ER_WILDERNESS_COUNTY_DESC:0 "No lord has held these lands since the Shattering. Ruins and wild things are all that remain. A neighbouring ruler may settle them."
+ er_colonize_tt_not_wilderness:0 "This county must be wilderness"
+ er_colonize_tt_must_border:0 "Your realm must border this county"
+ er_colonize_effect_tt:0 "You gain [county.GetName]. Its culture and faith become your own, and it is #V Newly Settled#! for 10 years."
+ er_colonize_toast_title:0 "You have settled upon a plot of wild land"
+ er_colonize_toast_desc:0 "[county.GetName] has been settled."
+
+ # Culture
+ cul_er_wilderness:0 "Wilderness"
+ cul_er_wilderness_collective_noun:0 "Wilderness"
+ cul_er_wilderness_prefix:0 "Wild"
+ cul_er_wilderness_desc:0 "Not a people at all, but the emptiness left behind by the Shattering."
+ heritage_er_wilderness_name:0 "Wilderness"
+ heritage_er_wilderness_collective_noun:0 "Wilderness"
+ language_er_wilderness_name:0 "Silence"
+ name_list_er_wilderness:0 "Wilderness"
+
+ # Religion
+ er_wilderness_religion:0 "The Wilds"
+ er_wilderness_religion_adj:0 "Wild"
+ er_wilderness_religion_adherent:0 "Wilderness"
+ er_wilderness_religion_adherent_plural:0 "Wilderness"
+ er_wilderness_religion_desc:0 "Nothing is worshipped here. These lands have lost their gods along with their people."
+ faith_er_wilderness:0 "The Wilds"
+ faith_er_wilderness_adj:0 "Wild"
+ faith_er_wilderness_adherent:0 "Wilderness"
+ faith_er_wilderness_adherent_plural:0 "Wilderness"
+ faith_er_wilderness_desc:0 "Nothing is worshipped here. These lands have lost their gods along with their people."
+ er_wilderness_rite:0 "Wilderness"
+ er_wilderness_rite_adj:0 "Wild"
+ er_wilderness_rite_desc:0 "Nothing is worshipped here."
+ er_wilderness_rite_adherent:0 "Wilderness"
+ er_wilderness_rite_adherent_plural:0 "Wilderness"
+
+ # Hiding
+ GAME_OVER_CANNOT_PLAY_WILDERNESS:0 "You cannot play as the wilderness"
+ er_wilderness_faith_conversion_blocked_tt:0 "You cannot convert to the wild religion"
+ ER_WILDERNESS_FAITH_HEADER:0 "Faith"
+ ER_WILDERNESS_FAITH_HIDDEN:0 "Nothing is worshipped in the untamed wilds. Whatever gods were once honoured here were forgotten after the Shattering."
+ ER_WILDERNESS_CULTURE_HIDDEN:0 "No people live in the untamed wilds. Only ruins remain of those who once did."
+
+ # Wilderness holding
+ er_wilderness_holding:0 "Untamed Wilds"
+ er_wilderness_holding_concept_key:0 "Untamed Wilds"
+ er_wilderness_holding_district:0 "Untamed Wilds"
+ er_wilderness_holding_district_desc_flavor:0 "$building_type_er_wilderness_01_desc$"
+ building_type_er_wilderness_01:0 "Ruins"
+ building_type_er_wilderness_01_desc:0 "Crumbling walls and overgrown roads, all that is left of those who lived here before the Shattering."
+ er_wilderness_01:0 "$building_type_er_wilderness_01$"
+
+ # Colonize panel
+ ER_COLONIZE_PANEL_TITLE:0 "Colonize"
+ ER_COLONIZE_PANEL_COST:0 "@gold_icon! [EmptyScope.ScriptValue('er_colonize_gold_cost')|0]"
+ ER_COLONIZE_AS_CASTLE:0 "Castle"
+ ER_COLONIZE_AS_CITY:0 "City"
+ ER_COLONIZE_AS_TEMPLE:0 "Temple"
+ er_colonize_castle_holding_tt:0 "The settlers raise a #V Castle#! among the ruins."
+ er_colonize_city_holding_tt:0 "The settlers found a #V City#! among the ruins.\n@warning_icon! #X If your government can't hold cities, it gives you no taxes or levies.#!"
+ er_colonize_church_holding_tt:0 "The settlers build a #V Temple#! among the ruins.\n@warning_icon! #X If your government can't hold temples, it gives you no taxes or levies.#!"
+
+ # Character window
+ ER_WILDERNESS_CHARACTER_TITLE:0 "Wilderness"
+ ER_WILDERNESS_CHARACTER_DESC:0 "No one rules these lands. Since the Shattering they have stood empty, home only to ruins and wild things.\n\nA ruler whose realm borders it may colonize it from the county window."
+ ER_WILDERNESS_LOBBY_DESC:0 "No one rules these lands, and they can't be played. Since the Shattering they have stood empty.\n\nPick a realm that borders the wilds to colonize them during the game."
+ er_wilderness_visit_blocked:0 "There is nothing to visit here. These lands are untamed wilderness."
+ er_wilderness_cannot_be_attacked_tt:0 "The untamed wilds can't be attacked. They can only be colonized."
+ er_wilderness_no_factions:0 "No faction can be formed against the untamed wilds"
+ ER_COLONIZE_AS_TRIBE:0 "Tribe"
+ er_colonize_tribal_holding_tt:0 "The settlers raise a #V Tribe#! among the ruins."

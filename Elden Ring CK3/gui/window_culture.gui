@@ -34,6 +34,31 @@ window = {
 		on_start = "[GetVariableSystem.Clear( 'hide_bottom_left_HUD' )]"
 	}
 
+	### Elden Ring wilderness: placeholder for hidden cultures (culture_invis variable)
+	vbox = {
+		using = Window_Margins_Sidebar
+		visible = "[Culture.MakeScope.Var('culture_invis').IsSet]"
+
+		header_pattern = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "header_text"
+			{
+				text = "CULTURE_WINDOW_CULTURE"
+			}
+			blockoverride "button_close"
+			{
+				onclick = "[CultureWindow.Close]"
+			}
+		}
+
+		er_wilderness_hidden_panel = {
+			blockoverride "er_hidden_text"
+			{
+				text = "ER_WILDERNESS_CULTURE_HIDDEN"
+			}
+		}
+	}
+
 	vbox = {
 		using = Window_Margins_Sidebar
 		

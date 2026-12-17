@@ -1,0 +1,13 @@
+﻿### Elden Ring – Wilderness culture pillars (hidden from every culture creation choice)
+heritage_er_wilderness = {
+	type = heritage
+	is_shown = { always = no }
+	audio_parameter = european
+}
+
+language_er_wilderness = {
+	type = language
+	is_shown = { always = no }
+	ai_will_do = { value = 0 }
+	color = { 0.0314 0.0314 0.0314 } # transparent on the map
+}

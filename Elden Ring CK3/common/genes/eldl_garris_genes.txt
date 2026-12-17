@@ -1,9 +1,4 @@
-﻿# Elden Lords - Necromancer Garris: special genes (never inherited)
-# Only the portrait modifier (gfx/portraits/portrait_modifiers/eldl_garris_portrait_modifiers.txt) turns them on.
-# Index 0 = nothing: this is the value for every other character. Do not change it.
-# No vanilla file is overridden (no male_head.asset copy), so there is no conflict with the races.
-
-special_genes = {
+﻿special_genes = {
 	morph_genes = {
 		# Hides the vanilla head and body (bs_no_portrait / bs_body_no_portrait, vanilla attributes);
 		# Garris's head and painted body (accessories below) take their place. Vanilla eyes, teeth and eyelashes remain.

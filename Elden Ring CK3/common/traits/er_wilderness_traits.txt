@@ -1,0 +1,25 @@
+﻿### Elden Ring – Wilderness ruler marker trait
+# The single marker of the wilderness dummy. Use the er_is_wilderness_ruler trigger to check for it.
+# can_not_marry is a vanilla trait flag: vanilla's can_marry_trigger already refuses marriage for it.
+
+er_wilderness_ruler_trait = {
+	icon = "wild_oat.dds"
+	shown_in_ruler_designer = no
+	shown_in_encyclopedia = no
+
+	immortal = yes
+	can_have_children = no
+	inheritance_blocker = all
+	claim_inheritance_blocker = all
+	disables_combat_leadership = yes
+	# Counts as incapable: CK3's availability checks (incapable = no) then keep it out of
+	# nearly all events, schemes and its own AI actions. Regency is blocked in should_have_diarchy.
+	incapacitating = yes
+	
+	life_expectancy = 99999
+	health = 100
+
+	flag = can_not_marry
+
+	ai_war_chance = -1000
+}

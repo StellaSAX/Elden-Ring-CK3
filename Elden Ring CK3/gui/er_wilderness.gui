@@ -1,0 +1,235 @@
+﻿### Elden Ring – Wilderness GUI types
+# er_wilderness_colonize_panel is placed in gui/window_county_view.gui (search for "Elden Ring wilderness").
+# On wilderness counties it replaces the county info and holding/building sections with one large picture
+# and the Colonize button.
+
+types ERWilderness
+{
+	type er_wilderness_colonize_panel = vbox {
+		name = "er_wilderness_overlay"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		minimumsize = { 0 640 }
+		margin = { 12 12 }
+		visible = "[GetScriptedGui( 'er_wilderness_province_gui' ).IsShown( GuiScope.SetRoot( HoldingView.GetProvince.MakeScope ).End )]"
+
+		# Swap this path for your own artwork, e.g. gfx/interface/illustrations/er_wilderness.dds
+		background = {
+			texture = "gfx/interface/illustrations/event_scenes/bp1_plains.dds"
+			fittype = centercrop
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_rough_edges.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 25 25 }
+				blend_mode = alphamultiply
+			}
+		}
+
+		# darken the lower part so the text stays readable
+		background = {
+			texture = "gfx/interface/colors/black.dds"
+			alpha = 0.6
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		expand = {}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 20 16 }
+			spacing = 10
+
+			text_single = {
+				text = "ER_WILDERNESS_OVERLAY_TITLE"
+				using = Font_Size_Big
+				default_format = "#high;glow_color:{0.1,0.1,0.1,1.0}"
+				align = hcenter|nobaseline
+			}
+
+			text_multi = {
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				max_width = 600
+				text = "ER_WILDERNESS_COUNTY_DESC"
+				default_format = "#glow_color:{0.1,0.1,0.1,1.0}"
+				align = hcenter|nobaseline
+			}
+
+			# Colonize panel: pick what the settlers build
+			vbox = {
+				name = "er_colonize_panel"
+				layoutpolicy_horizontal = expanding
+				margin = { 10 10 }
+				spacing = 8
+				visible = "[GetScriptedGui( 'er_colonize_county_gui' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+
+				background = {
+					using = Background_Area_Dark
+					alpha = 0.85
+				}
+
+				text_single = {
+					text = "ER_COLONIZE_PANEL_TITLE"
+					using = Font_Size_Medium
+					default_format = "#high"
+					align = hcenter|nobaseline
+				}
+
+				text_single = {
+					# Elden Ring wilderness: gold cost depends on the terrain of the county capital
+					text = "@gold_icon! [HoldingView.GetCountyTitle.MakeScope.ScriptValue('er_colonize_gold_cost')|0]"
+					align = hcenter|nobaseline
+				}
+
+				hbox = {
+					spacing = 8
+				# Castle
+				button_standard = {
+					name = "er_colonize_castle_button"
+					visible = "[GetScriptedGui( 'er_colonize_castle_gui' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					size = { 170 64 }
+					enabled = "[GetScriptedGui( 'er_colonize_castle_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					tooltip = "[GetScriptedGui( 'er_colonize_castle_gui' ).BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					onclick = "[GetScriptedGui( 'er_colonize_castle_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
+
+					hbox = {
+						margin = { 8 4 }
+						spacing = 6
+						icon = {
+							size = { 44 44 }
+							texture = "gfx/interface/icons/holding_types_tab/castle_holding.dds"
+						}
+						text_single = {
+							text = "ER_COLONIZE_AS_CASTLE"
+							align = left|nobaseline
+						}
+						expand = {}
+					}
+				}
+				# City
+				button_standard = {
+					name = "er_colonize_city_button"
+					visible = "[GetScriptedGui( 'er_colonize_city_gui' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					size = { 170 64 }
+					enabled = "[GetScriptedGui( 'er_colonize_city_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					tooltip = "[GetScriptedGui( 'er_colonize_city_gui' ).BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					onclick = "[GetScriptedGui( 'er_colonize_city_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
+
+					hbox = {
+						margin = { 8 4 }
+						spacing = 6
+						icon = {
+							size = { 44 44 }
+							texture = "gfx/interface/icons/holding_types_tab/city_holding.dds"
+						}
+						text_single = {
+							text = "ER_COLONIZE_AS_CITY"
+							align = left|nobaseline
+						}
+						expand = {}
+					}
+				}
+				# Temple
+				button_standard = {
+					name = "er_colonize_temple_button"
+					visible = "[GetScriptedGui( 'er_colonize_temple_gui' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					size = { 170 64 }
+					enabled = "[GetScriptedGui( 'er_colonize_temple_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					tooltip = "[GetScriptedGui( 'er_colonize_temple_gui' ).BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					onclick = "[GetScriptedGui( 'er_colonize_temple_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
+
+					hbox = {
+						margin = { 8 4 }
+						spacing = 6
+						icon = {
+							size = { 44 44 }
+							texture = "gfx/interface/icons/holding_types_tab/church_holding.dds"
+						}
+						text_single = {
+							text = "ER_COLONIZE_AS_TEMPLE"
+							align = left|nobaseline
+						}
+						expand = {}
+					}
+				}
+				# Tribe (tribal rulers only)
+				button_standard = {
+					name = "er_colonize_tribal_button"
+					visible = "[GetScriptedGui( 'er_colonize_tribal_gui' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					size = { 170 64 }
+					enabled = "[GetScriptedGui( 'er_colonize_tribal_gui' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					tooltip = "[GetScriptedGui( 'er_colonize_tribal_gui' ).BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					onclick = "[GetScriptedGui( 'er_colonize_tribal_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'county', HoldingView.GetCountyTitle.MakeScope ).End )]"
+					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
+
+					hbox = {
+						margin = { 8 4 }
+						spacing = 6
+						icon = {
+							size = { 44 44 }
+							texture = "gfx/interface/icons/holding_types_tab/tribal_holding.dds"
+						}
+						text_single = {
+							text = "ER_COLONIZE_AS_TRIBE"
+							align = left|nobaseline
+						}
+						expand = {}
+					}
+				}
+				}
+			}
+		}
+	}
+
+	# Picture + text shown in place of the faith/culture window for the wilderness faith and culture
+	type er_wilderness_hidden_panel = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		margin = { 12 12 }
+
+		background = {
+			texture = "gfx/interface/illustrations/event_scenes/bp1_plains.dds"
+			fittype = centercrop
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_rough_edges.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 25 25 }
+				blend_mode = alphamultiply
+			}
+		}
+
+		background = {
+			texture = "gfx/interface/colors/black.dds"
+			alpha = 0.6
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		expand = {}
+
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			max_width = 500
+			margin = { 20 20 }
+			align = hcenter|nobaseline
+			default_format = "#glow_color:{0.1,0.1,0.1,1.0}"
+			block "er_hidden_text"
+			{
+				text = ""
+			}
+		}
+	}
+}

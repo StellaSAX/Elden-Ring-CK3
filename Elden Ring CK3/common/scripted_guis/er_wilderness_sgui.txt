@@ -1,0 +1,97 @@
+﻿### Elden Ring – Wilderness scripted GUIs
+# Used by the colonize panel in gui/er_wilderness.gui (shown in the county window).
+# root = the player, scope:county = the county title being viewed.
+
+# root = the province being viewed. Shown when its county is wilderness.
+# Used to swap the normal county window for the wilderness overlay.
+er_wilderness_province_gui = {
+	scope = province
+
+	is_shown = {
+		exists = county
+		county = { er_is_wilderness_county = yes }
+	}
+}
+
+# root = the player, scope:county = the county title being viewed.
+# Controls whether the colonize panel is shown at all.
+er_colonize_county_gui = {
+	scope = character
+	saved_scopes = { county }
+
+	is_shown = {
+		exists = scope:county
+		scope:county = { er_is_wilderness_county = yes }
+		er_is_wilderness_ruler = no
+	}
+}
+
+# The three colonize buttons: one per holding type the county can be settled as.
+er_colonize_castle_gui = {
+	scope = character
+	saved_scopes = { county }
+	is_shown = { NOT = { government_has_flag = government_is_tribal } } # tribal rulers only get the Tribe option
+	ai_is_valid = { always = no }
+	is_valid = { er_can_colonize_county_trigger = yes }
+	effect = { er_colonize_county_effect = { HOLDING = castle_holding } }
+}
+
+er_colonize_city_gui = {
+	scope = character
+	saved_scopes = { county }
+	is_shown = { NOT = { government_has_flag = government_is_tribal } } # tribal rulers only get the Tribe option
+	ai_is_valid = { always = no }
+	is_valid = { er_can_colonize_county_trigger = yes }
+	effect = { er_colonize_county_effect = { HOLDING = city_holding } }
+}
+
+er_colonize_temple_gui = {
+	scope = character
+	saved_scopes = { county }
+	is_shown = { NOT = { government_has_flag = government_is_tribal } } # tribal rulers only get the Tribe option
+	ai_is_valid = { always = no }
+	is_valid = { er_can_colonize_county_trigger = yes }
+	effect = { er_colonize_county_effect = { HOLDING = church_holding } }
+}
+
+# Tribal rulers can only settle the wilds as a tribe
+er_colonize_tribal_gui = {
+	scope = character
+	saved_scopes = { county }
+	is_shown = { government_has_flag = government_is_tribal }
+	ai_is_valid = { always = no }
+	is_valid = { er_can_colonize_county_trigger = yes }
+	effect = { er_colonize_county_effect = { HOLDING = tribal_holding } }
+}
+
+# root = a faith. Shown for the wilderness faith (used to swap the faith window for a placeholder).
+er_wilderness_faith_gui = {
+	scope = faith
+	is_shown = {
+		this = faith:faith_er_wilderness
+	}
+}
+
+# root = a faith. Shown for every faith except the wilderness one (used to filter faith lists).
+er_not_wilderness_faith_gui = {
+	scope = faith
+	is_shown = {
+		NOT = { this = faith:faith_er_wilderness }
+	}
+}
+
+# root = a culture. Shown for every culture except the wilderness one (used to filter culture lists).
+er_not_wilderness_culture_gui = {
+	scope = culture
+	is_shown = {
+		NOT = { this = culture:cul_er_wilderness }
+	}
+}
+
+# root = a character. Shown for the wilderness ruler (swaps its character window for a placeholder).
+er_wilderness_character_gui = {
+	scope = character
+	is_shown = {
+		er_is_wilderness_ruler = yes
+	}
+}

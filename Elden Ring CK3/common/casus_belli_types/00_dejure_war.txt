@@ -20,6 +20,8 @@
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker = {
 			has_de_jure_claim_on = scope:defender
 		}
@@ -283,6 +285,8 @@ individual_county_de_jure_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker = {
 			has_de_jure_claim_on = scope:defender
 		}
@@ -566,6 +570,8 @@ individual_duchy_de_jure_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker = {
 			has_de_jure_claim_on = scope:defender
 		}
@@ -854,6 +860,8 @@ imperial_reconquest_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		#scope:attacker = { #Not a regular de jure cb.
 			#has_de_jure_claim_on = scope:defender
 		#}
@@ -1036,6 +1044,8 @@ dismantle_holy_pretender_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		NOR = {
 			scope:defender = { target_is_liege_or_above = scope:attacker }
 			scope:attacker = { target_is_liege_or_above = scope:defender }
@@ -1178,6 +1188,8 @@ dismantle_byz_pretender_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		NOR = {
 			scope:defender = { target_is_liege_or_above = scope:attacker }
 			scope:attacker = { target_is_liege_or_above = scope:defender }

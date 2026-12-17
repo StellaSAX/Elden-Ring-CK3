@@ -1,0 +1,122 @@
+﻿### Elden Ring – Wilderness values
+
+# Gold cost of colonizing a wilderness county.
+# Scope: the county TITLE being colonized. Price is set by the terrain of its capital province.
+# Edit the numbers or move terrains between tiers freely. Any terrain not listed costs the fallback (500).
+er_colonize_gold_cost = {
+	value = 500 # fallback
+	if = { # Open land
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = plains
+					terrain = farmlands
+					terrain = floodplains
+					terrain = steppe
+					terrain = drylands
+					terrain = oasis
+				}
+			}
+		}
+		value = 500
+	}
+	else_if = { # Woods and cold
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = forest
+					terrain = taiga
+				}
+			}
+		}
+		value = 600
+	}
+	else_if = { # Desert
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = desert
+				}
+			}
+		}
+		value = 600
+	}
+	else_if = { # Rough land
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = hills
+					terrain = terraced_hills
+					terrain = wetlands
+					terrain = jungle
+				}
+			}
+		}
+		value = 750
+	}
+	else_if = { # Mountains and poison bogs
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = mountains
+					terrain = desert_mountains
+					terrain = bog_poison
+				}
+			}
+		}
+		value = 900
+	}
+	else_if = { # Narrow paths
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = narrow_path
+				}
+			}
+		}
+		value = 1000
+	}
+	else_if = { # Scarlet rot and the Abyss
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = scarlet_swamp
+					terrain = abyssal_woods
+				}
+			}
+		}
+		value = 1250
+	}
+	else_if = { # Lava
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = lava_lake
+				}
+			}
+		}
+		value = 1500
+	}
+}
+
+### AI colonization
+
+# Yearly chance (percent) that an AI ruler tries to colonize. Character scope (the AI ruler).
+# Ambitious / arrogant rulers are eager; content / craven / paranoid rulers hold back.
+er_ai_colonize_chance = {
+	value = 20
+	if = { limit = { has_trait = ambitious } add = 20 }
+	if = { limit = { has_trait = arrogant } add = 10 }
+	if = { limit = { has_trait = content } add = -15 }
+	if = { limit = { has_trait = craven } add = -8 }
+	if = { limit = { has_trait = paranoid } add = -5 }
+	min = 2
+	max = 60
+}
+
+# Gold the AI must have to colonize a county: the county's price plus a reserve, so it doesn't empty its treasury.
+# Scope: the county TITLE.
+er_ai_colonize_gold_needed = {
+	value = er_colonize_gold_cost
+	add = 100 # reserve
+}

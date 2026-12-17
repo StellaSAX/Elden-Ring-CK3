@@ -11,6 +11,9 @@
 	send_name = START_SCHEME
 
 	is_shown = {
+		# Elden Ring wilderness: no schemes by or against the wilderness ruler
+		scope:recipient = { er_is_wilderness_ruler = no }
+		scope:actor = { er_is_wilderness_ruler = no }
 		exists = scope:puppet_or_actor
 		scope:recipient != scope:puppet_or_actor
 		
@@ -270,6 +273,9 @@ start_abduct = {
 	}
 
 	is_shown = {
+		# Elden Ring wilderness: no schemes by or against the wilderness ruler
+		scope:recipient = { er_is_wilderness_ruler = no }
+		scope:actor = { er_is_wilderness_ruler = no }
 		scope:puppet_or_actor ?= {
 			OR = {
 				has_perk = kidnapper_perk  # Scheme unlocked by the Kidnapper Perk
@@ -677,6 +683,9 @@ seduce_interaction = {
 	}
 
 	is_shown = {
+		# Elden Ring wilderness: no schemes by or against the wilderness ruler
+		scope:recipient = { er_is_wilderness_ruler = no }
+		scope:actor = { er_is_wilderness_ruler = no }
 		scope:puppet_or_actor ?= {
 			is_adult = yes
 			NOT = { cannot_seduce = yes }
@@ -1348,6 +1357,9 @@ court_interaction = {
 	}
 
 	is_shown = {
+		# Elden Ring wilderness: no schemes by or against the wilderness ruler
+		scope:recipient = { er_is_wilderness_ruler = no }
+		scope:actor = { er_is_wilderness_ruler = no }
 		scope:puppet_or_actor ?= {
 			this != scope:recipient
 			is_adult = yes

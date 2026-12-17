@@ -50,6 +50,8 @@
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker.top_liege != scope:defender.top_liege
 	}
 	target_titles = all
@@ -347,6 +349,8 @@ clan_invasion_war = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker.top_liege != scope:defender.top_liege
 	}
 	target_titles = all
@@ -656,6 +660,8 @@ mongol_invasion_war = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker.top_liege != scope:defender.top_liege
 	}
 	target_titles = neighbor_land_or_water
@@ -907,6 +913,8 @@ mongol_realm_invasion_war = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:defender.top_liege != scope:attacker
 		scope:attacker.top_liege != scope:defender.top_liege
 	}
@@ -1251,6 +1259,8 @@ pax_romana_invasion_war = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker = { top_liege != scope:defender.top_liege }
 	}
 	target_titles = neighbor_land_or_water

@@ -23,6 +23,8 @@
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker.top_liege != scope:defender.top_liege
 		NAND = {
 			scope:attacker = { government_has_flag = government_is_nomadic }
@@ -268,6 +270,8 @@ duchy_conquest_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker.top_liege != scope:defender.top_liege
 		NAND = {
 			scope:attacker = { government_has_flag = government_is_nomadic }
@@ -527,6 +531,8 @@ ducal_conquest_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		# scope:attacker.top_liege != scope:defender.top_liege
 	}
 	target_titles = neighbor_land
@@ -799,6 +805,8 @@ ireland_laudabiliter_conquest_cb = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		scope:attacker.top_liege != scope:defender.top_liege
 	}
 	target_titles = all

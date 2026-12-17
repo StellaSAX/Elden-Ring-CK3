@@ -38,6 +38,11 @@ can_create_rite = {
 faith_conversion = {
 	is_adult = yes
 	faith.religious_head != root
+	# Elden Ring wilderness: nobody can convert to the wilderness faith
+	custom_tooltip = {
+		text = er_wilderness_faith_conversion_blocked_tt
+		NOT = { scope:new_faith = faith:faith_er_wilderness }
+	}
 	trigger_if = {
 		limit = { pam_is_antipope_trigger = yes }
 		custom_tooltip = {
@@ -97,6 +102,11 @@ faith_conversion = {
 rite_conversion = {
 	is_adult = yes
 	faith.religious_head != root
+	# Elden Ring wilderness: nobody can convert to the wilderness rite
+	custom_tooltip = {
+		text = er_wilderness_faith_conversion_blocked_tt
+		NOT = { scope:new_rite = rite:er_wilderness_rite }
+	}
 	trigger_if = {
 		limit = { pam_is_antipope_trigger = yes }
 		custom_tooltip = {
@@ -165,6 +175,11 @@ can_be_knight = {
 # Is a character allowed to be a player
 # (they might get changed once a player takes control, such as becoming a landless adventurer)
 is_character_allowed_to_be_player = {
+	# Elden Ring wilderness: the wilderness ruler can never be played
+	custom_description = {
+		text = "GAME_OVER_CANNOT_PLAY_WILDERNESS"
+		er_is_wilderness_ruler = no
+	}
 	trigger_if = {
 		limit = {
 			scope:will_override_government = no
@@ -296,6 +311,16 @@ passes_faction_hard_block = {
 		root != scope:target
 	}
 
+	# Elden Ring wilderness: no factions against the wilderness realm, and the wilderness ruler joins none
+	custom_description = {
+		text = "er_wilderness_no_factions"
+		er_is_wilderness_ruler = no
+		trigger_if = {
+			limit = { exists = scope:target }
+			scope:target = { er_is_wilderness_ruler = no }
+		}
+	}
+
 	custom_description = {
 		text = "FACTION_CANT_JOIN_CREATE_ADULT"
 		is_adult = yes
@@ -384,6 +409,9 @@ is_dangerous_faction = {
 # Root = First character of alliance reason
 # scope:second = Second character of alliance reason
 is_alliance_valid = {
+	# Elden Ring wilderness: nobody can be allied to the wilderness ruler
+	er_is_wilderness_ruler = no
+	scope:second = { er_is_wilderness_ruler = no }
 	NOT = {
 		has_title = title:h_china
 	}
@@ -585,7 +613,10 @@ can_traverse_river = {
 #Is this character hard blocked from backing a scheme?
 #Scope it to potential backer
 is_hard_blocked_from_schemes = {
-	is_incapable = yes
+	OR = {
+		is_incapable = yes
+		er_is_wilderness_ruler = yes # Elden Ring wilderness: can't back schemes
+	}
 }
 
 # Will AI for this character try to arrange matrilineal marriages?
@@ -901,6 +932,9 @@ can_potentially_call_ally = {
 # root: Character
 # scope:culture: The culture they want to hybridize with
 can_hybridize_culture = {
+	# Elden Ring wilderness: the wilderness culture can't be hybridized with
+	NOT = { scope:culture = culture:cul_er_wilderness }
+	NOT = { culture = culture:cul_er_wilderness }
 	can_hybridize_culture_trigger = {
 		CULTURE = scope:culture
 		CHARACTER = root
@@ -983,6 +1017,9 @@ ai_should_repair_artifact = {
 # root = character
 # scope:host = the activity host
 can_be_activity_guest = {
+	# Elden Ring wilderness: the wilderness ruler neither attends nor hosts activities
+	er_is_wilderness_ruler = no
+	scope:host ?= { er_is_wilderness_ruler = no }
 	is_available_allow_travelling = yes
 	# If travelling then it must be already to this activity after it has been created
 	trigger_if = {
@@ -1047,6 +1084,7 @@ is_diarch_valid = { is_diarch_valid_trigger = yes }
 # Used in code when people become landed or receive incapacitating traits
 # root - the liege who is tested for diarchy
 should_have_diarchy = {
+	er_is_wilderness_ruler = no # Elden Ring wilderness: the (incapable) wilderness ruler never gets a regent
 	basic_eligible_for_diarchy_trigger = yes
 	entrenched_regency_for_personal_reasons_trigger = yes
 }

@@ -1,0 +1,550 @@
+﻿### Elden Ring – Wilderness effects
+
+# Title scope (county). Gives the county and its baronies to NEW_HOLDER.
+er_wilderness_transfer_county_effect = {
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = er_change
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = $NEW_HOLDER$
+		change = scope:er_change
+		take_baronies = yes
+	}
+	resolve_title_and_vassal_change = scope:er_change
+	clear_saved_scope = er_change
+}
+
+# Title scope (county or barony). Gives the title back to the wilderness ruler WILD.
+er_wilderness_reclaim_title_effect = {
+	if = {
+		limit = { tier = tier_county }
+		er_wilderness_transfer_county_effect = { NEW_HOLDER = $WILD$ }
+		er_wilderness_mark_county_effect = yes
+	}
+	else = {
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = er_change
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $WILD$
+			change = scope:er_change
+		}
+		resolve_title_and_vassal_change = scope:er_change
+		clear_saved_scope = er_change
+	}
+}
+
+# Title scope (county). Makes sure a wilderness county carries the wilderness modifier.
+er_wilderness_mark_county_effect = {
+	if = {
+		limit = { NOT = { has_county_modifier = er_untamed_wilds } }
+		add_county_modifier = er_untamed_wilds
+	}
+	every_county_province = {
+		limit = {
+			has_holding = yes
+			NOT = { has_holding_type = er_wilderness_holding }
+		}
+		set_holding_type = er_wilderness_holding
+	}
+	if = {
+		limit = { NOT = { culture = culture:cul_er_wilderness } }
+		set_county_culture = culture:cul_er_wilderness
+	}
+	if = {
+		limit = { NOT = { faith = faith:faith_er_wilderness } }
+		set_county_faith = faith:faith_er_wilderness
+	}
+	set_county_rite = rite:er_wilderness_rite
+}
+
+# Character scope. Moves a character out of the wilderness and gives them a normal culture, faith and rite.
+# Used on characters the game generates in or for the wilderness (pool characters, guests, courtiers,
+# rulers created for wilderness titles). Landed characters are never moved.
+er_wilderness_rehome_character_effect = {
+	# Destination: a settled county next to where they are, otherwise any settled county
+	if = {
+		limit = {
+			location ?= {
+				county ?= {
+					any_neighboring_county = {
+						er_is_wilderness_county = no
+						exists = holder
+						exists = title_province
+					}
+				}
+			}
+		}
+		location.county = {
+			random_neighboring_county = {
+				limit = {
+					er_is_wilderness_county = no
+					exists = holder
+					exists = title_province
+				}
+				title_province = { save_scope_as = er_rehome_province }
+			}
+		}
+	}
+	else = {
+		random_county = {
+			limit = {
+				er_is_wilderness_county = no
+				exists = holder
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_rehome_province }
+		}
+	}
+
+	if = {
+		limit = { exists = scope:er_rehome_province }
+		if = {
+			limit = { culture = culture:cul_er_wilderness }
+			set_culture = scope:er_rehome_province.culture
+		}
+		if = {
+			limit = { faith = faith:faith_er_wilderness }
+			set_character_faith = scope:er_rehome_province.faith
+			set_character_rite = scope:er_rehome_province.rite
+		}
+		if = {
+			limit = {
+				is_landed = no
+				OR = {
+					location ?= { county ?= { er_is_wilderness_county = yes } }
+					employer ?= { er_is_wilderness_ruler = yes }
+				}
+			}
+			move_to_pool_at = scope:er_rehome_province
+		}
+		clear_saved_scope = er_rehome_province
+	}
+}
+
+# Any scope. Run once at game start: creates the wilderness ruler and gives it every starting wilderness county.
+er_wilderness_setup_effect = {
+	if = {
+		limit = {
+			NOT = { exists = global_var:er_wilderness_ruler }
+			any_county = {
+				er_is_starting_wilderness_county = yes
+				exists = title_province
+			}
+		}
+
+		# Pick a county to place the ruler in
+		random_county = {
+			limit = {
+				er_is_starting_wilderness_county = yes
+				exists = title_province
+			}
+			save_scope_as = er_wild_capital
+		}
+
+		er_wilderness_create_ruler_effect = { LOCATION = scope:er_wild_capital.title_province }
+
+		# Your culture window hides cultures with this variable (and shows the wilderness placeholder)
+		culture:cul_er_wilderness = { set_variable = culture_invis }
+
+		every_county = {
+			limit = {
+				er_is_starting_wilderness_county = yes
+				exists = title_province
+			}
+			er_wilderness_transfer_county_effect = { NEW_HOLDER = scope:er_wild }
+			er_wilderness_mark_county_effect = yes
+		}
+
+		scope:er_wild = {
+			get_title = title:d_er_untamed_wilds
+			er_wilderness_finish_ruler_effect = yes
+		}
+
+		clear_saved_scope = er_wild_capital
+		clear_saved_scope = er_wild
+	}
+}
+
+# Any scope. Creates a new wilderness ruler at LOCATION (a province), saves it as scope:er_wild
+# and records it in global_var:er_wilderness_ruler.
+er_wilderness_create_ruler_effect = {
+	create_character = {
+		name = "Untamed"
+		age = 50
+		gender_female_chance = 50
+		culture = culture:cul_er_wilderness
+		faith = faith:faith_er_wilderness
+		rite = rite:er_wilderness_rite
+		location = $LOCATION$
+		dynasty = none
+		random_traits = no
+		save_scope_as = er_wild
+		after_creation = {
+			add_trait = er_wilderness_ruler_trait
+		}
+	}
+	set_global_variable = {
+		name = er_wilderness_ruler
+		value = scope:er_wild
+	}
+}
+
+# Character scope (a wilderness ruler that now holds its titles). Makes it independent and gives it its government.
+er_wilderness_finish_ruler_effect = {
+	if = {
+		limit = { is_independent_ruler = no }
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = er_change
+			add_claim_on_loss = no
+		}
+		becomes_independent = { change = scope:er_change }
+		resolve_title_and_vassal_change = scope:er_change
+		clear_saved_scope = er_change
+	}
+	if = {
+		limit = { NOT = { government_has_flag = government_is_er_wilderness } }
+		change_government = er_wilderness_government
+	}
+}
+
+# Character scope: the wilderness ruler that is about to die (called from on_death, before succession).
+# A new wilderness ruler is created and immediately takes every title the old one holds,
+# so CK3's normal succession finds nothing to pass on.
+er_wilderness_succession_effect = {
+	save_scope_as = er_old_wild
+
+	# Place the new ruler where the old one ruled from
+	if = {
+		limit = { exists = capital_province }
+		capital_province = { save_scope_as = er_wild_location }
+	}
+	else_if = {
+		limit = { exists = location }
+		location = { save_scope_as = er_wild_location }
+	}
+	else = {
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_wild_location }
+		}
+	}
+
+	if = {
+		limit = { exists = scope:er_wild_location }
+
+		er_wilderness_create_ruler_effect = { LOCATION = scope:er_wild_location }
+
+		# Counties first (with their baronies), then everything else that is left (the titular title)
+		scope:er_old_wild = {
+			every_held_title = {
+				limit = { tier = tier_county }
+				er_wilderness_transfer_county_effect = { NEW_HOLDER = scope:er_wild }
+			}
+			every_held_title = {
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = er_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:er_wild
+					change = scope:er_change
+				}
+				resolve_title_and_vassal_change = scope:er_change
+				clear_saved_scope = er_change
+			}
+		}
+
+		scope:er_wild = {
+			er_wilderness_finish_ruler_effect = yes
+			# Safety net a day later, in case anything was still lost to succession
+			trigger_event = {
+				id = er_wilderness.0002
+				days = 1
+			}
+		}
+
+		clear_saved_scope = er_wild
+		clear_saved_scope = er_wild_location
+	}
+	clear_saved_scope = er_old_wild
+}
+
+# Any scope. Makes sure a living wilderness ruler exists, and gives it back every wilderness county
+# (recognised by the Untamed Wilds modifier) that someone else ended up holding, e.g. through succession.
+er_wilderness_repair_effect = {
+	# 1. Make sure there is a living wilderness ruler
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = global_var:er_wilderness_ruler }
+				global_var:er_wilderness_ruler = { is_alive = no }
+			}
+			any_county = { has_county_modifier = er_untamed_wilds }
+		}
+		random_county = {
+			limit = {
+				has_county_modifier = er_untamed_wilds
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_wild_location }
+		}
+		er_wilderness_create_ruler_effect = { LOCATION = scope:er_wild_location }
+		clear_saved_scope = er_wild_location
+		clear_saved_scope = er_wild
+	}
+
+	# 2. Every wilderness county belongs to the wilderness ruler
+	if = {
+		limit = {
+			exists = global_var:er_wilderness_ruler
+			global_var:er_wilderness_ruler = { is_alive = yes }
+		}
+		global_var:er_wilderness_ruler = { save_scope_as = er_wild }
+		every_county = {
+			limit = {
+				has_county_modifier = er_untamed_wilds
+				NOT = {
+					exists = holder
+					holder = scope:er_wild
+				}
+			}
+			holder ?= { save_scope_as = er_former_holder }
+			er_wilderness_reclaim_title_effect = { WILD = scope:er_wild }
+			scope:er_former_holder ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						is_ai = yes
+						er_needs_wilderness_rehome = yes
+					}
+					er_wilderness_rehome_character_effect = yes
+				}
+			}
+			clear_saved_scope = er_former_holder
+		}
+		# The titular realm title, if it ended up elsewhere
+		if = {
+			limit = {
+				exists = title:d_er_untamed_wilds.holder
+				NOT = { title:d_er_untamed_wilds.holder = scope:er_wild }
+			}
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = er_change
+				add_claim_on_loss = no
+			}
+			title:d_er_untamed_wilds = {
+				change_title_holder = {
+					holder = scope:er_wild
+					change = scope:er_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:er_change
+			clear_saved_scope = er_change
+		}
+		else_if = {
+			limit = { NOT = { exists = title:d_er_untamed_wilds.holder } }
+			scope:er_wild = { get_title = title:d_er_untamed_wilds }
+		}
+		scope:er_wild = { er_wilderness_finish_ruler_effect = yes }
+		clear_saved_scope = er_wild
+	}
+}
+
+# Any scope. Yearly clean-up of the wilderness ruler, in case anything slipped through.
+er_wilderness_maintenance_effect = {
+	er_wilderness_repair_effect = yes
+	er_wilderness_retire_if_empty_effect = yes
+	if = {
+		limit = {
+			exists = global_var:er_wilderness_ruler
+			global_var:er_wilderness_ruler = { is_alive = yes }
+		}
+		global_var:er_wilderness_ruler = {
+			if = {
+				limit = { NOT = { government_has_flag = government_is_er_wilderness } }
+				change_government = er_wilderness_government
+			}
+			er_wilderness_clear_schemes_effect = yes
+			if = {
+				limit = { gold > 0 }
+				remove_short_term_gold = gold
+			}
+			# The wilderness ruler must never have vassals: take back whatever they hold
+			save_scope_as = er_wild
+			every_vassal = {
+				every_held_title = {
+					limit = {
+						OR = {
+							tier = tier_county
+							tier = tier_barony
+						}
+					}
+					er_wilderness_reclaim_title_effect = { WILD = scope:er_wild }
+				}
+			}
+			clear_saved_scope = er_wild
+			every_held_title = {
+				limit = { tier = tier_county }
+				er_wilderness_mark_county_effect = yes
+			}
+		}
+	}
+}
+
+# Character scope (the colonizer). Requires scope:county. Takes the county from the wilderness.
+# HOLDING = the holding type the colonized county's wilderness holdings become (castle_holding, city_holding, church_holding)
+er_colonize_county_effect = {
+	remove_short_term_gold = scope:county.er_colonize_gold_cost
+
+	custom_tooltip = er_colonize_effect_tt
+	custom_tooltip = er_colonize_$HOLDING$_tt
+	hidden_effect = {
+		scope:county = {
+			set_variable = {
+				name = er_being_colonized
+				days = 10
+			}
+			er_wilderness_transfer_county_effect = { NEW_HOLDER = root }
+			# The settlers bring the colonizer's culture, faith and rite with them
+			set_county_culture = root.culture
+			set_county_faith = root.faith
+			if = {
+				limit = { exists = root.rite }
+				set_county_rite = root.rite
+			}
+			remove_county_modifier = er_untamed_wilds
+			# Every wilderness holding in the county is rebuilt as the chosen holding type
+			every_county_province = {
+				limit = { has_holding_type = er_wilderness_holding }
+				set_holding_type = $HOLDING$
+			}
+			add_county_modifier = {
+				modifier = er_newly_settled
+				years = 10
+			}
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = er_colonize_toast_title
+			left_icon = root
+			right_icon = scope:county
+			custom_tooltip = er_colonize_toast_desc
+		}
+		# The last wilderness county was just colonized: the wilderness ruler is no longer needed
+		er_wilderness_retire_if_empty_effect = yes
+	}
+}
+
+# Character scope. Undoes a conversion to the wilderness faith (safety net; conversion is blocked by the scripted rules).
+er_wilderness_undo_faith_conversion_effect = {
+	# Back to the faith they came from, if we know it
+	if = {
+		limit = {
+			exists = scope:old_faith
+			exists = scope:old_rite
+			NOT = { scope:old_faith = faith:faith_er_wilderness }
+		}
+		set_character_faith = scope:old_faith
+		set_character_rite = scope:old_rite
+	}
+	else_if = {
+		limit = {
+			is_landed = yes
+			exists = capital_province
+			capital_province = {
+				NOT = { faith = faith:faith_er_wilderness }
+			}
+		}
+		set_character_faith = capital_province.faith
+		set_character_rite = capital_province.rite
+	}
+	else = {
+		er_wilderness_rehome_character_effect = yes
+	}
+}
+
+# Character scope (the wilderness ruler). Ends every scheme it owns and every scheme aimed at it,
+# and dissolves every faction aimed at it.
+# Most scheme starts are already blocked; this catches the rest (e.g. scheme types started from other interactions).
+er_wilderness_clear_schemes_effect = {
+	every_scheme = {
+		end_scheme = yes
+	}
+	every_targeting_scheme = {
+		end_scheme = yes
+	}
+	# Any faction aimed at the wilderness realm (e.g. a peasant revolt from a wilderness county) is dissolved
+	every_targeting_faction = {
+		destroy_faction = yes
+	}
+}
+
+# Any scope. If no wilderness county is left on the map (all colonized), the wilderness ruler is no longer needed:
+# its realm title is destroyed and it quietly disappears. Its death does not trigger a new wilderness ruler,
+# because er_wilderness_on_death only runs while wilderness counties still exist.
+er_wilderness_retire_if_empty_effect = {
+	if = {
+		limit = {
+			exists = global_var:er_wilderness_ruler
+			global_var:er_wilderness_ruler = { is_alive = yes }
+			NOT = { any_county = { has_county_modifier = er_untamed_wilds } }
+		}
+		global_var:er_wilderness_ruler = { save_scope_as = er_wild }
+		remove_global_variable = er_wilderness_ruler
+		if = {
+			limit = { exists = title:d_er_untamed_wilds.holder }
+			destroy_title = title:d_er_untamed_wilds
+		}
+		scope:er_wild = {
+			death = { death_reason = death_disappearance }
+		}
+		clear_saved_scope = er_wild
+	}
+}
+
+### AI colonization
+
+# Character scope (an AI ruler). Picks a bordering wilderness county, preferring its home region, and colonizes it.
+# AI always settles a castle; tribal rulers settle a tribe.
+er_ai_colonize_effect = {
+	capital_county.kingdom ?= { save_scope_as = er_home_kingdom }
+	global_var:er_wilderness_ruler = {
+		if = {
+			limit = {
+				exists = scope:er_home_kingdom
+				any_held_title = { er_ai_colonize_home_candidate_trigger = yes }
+			}
+			random_held_title = {
+				limit = { er_ai_colonize_home_candidate_trigger = yes }
+				save_scope_as = county
+			}
+		}
+		else = {
+			random_held_title = {
+				limit = { er_ai_colonize_candidate_trigger = yes }
+				save_scope_as = county
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:county }
+		if = {
+			limit = { government_has_flag = government_is_tribal }
+			er_colonize_county_effect = { HOLDING = tribal_holding }
+		}
+		else = {
+			er_colonize_county_effect = { HOLDING = castle_holding }
+		}
+	}
+}

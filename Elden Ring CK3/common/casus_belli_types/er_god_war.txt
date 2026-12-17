@@ -12,6 +12,8 @@ kingdom_conquest_cb_elden_ring_empyrean = {
 	}
 
 	allowed_against_character = {
+		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
+		scope:defender = { er_is_wilderness_ruler = no }
 		
 	}
 	target_titles = all
