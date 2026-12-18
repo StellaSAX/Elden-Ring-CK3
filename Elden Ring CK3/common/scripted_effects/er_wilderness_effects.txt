@@ -418,7 +418,14 @@ er_colonize_county_effect = {
 			}
 			er_wilderness_transfer_county_effect = { NEW_HOLDER = root }
 			# The settlers bring the colonizer's culture, faith and rite with them
-			set_county_culture = root.culture
+			# Drakes are not meant to settle land themselves: counties colonized by drake rulers become Jagged
+			if = {
+				limit = { root.culture = culture:cul_drake }
+				set_county_culture = culture:cul_jagged
+			}
+			else = {
+				set_county_culture = root.culture
+			}
 			set_county_faith = root.faith
 			if = {
 				limit = { exists = root.rite }

@@ -418,6 +418,7 @@ er_ai_may_consider_colonizing_trigger = {
 	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_albinauric } }
 	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_ancestral_follower } }
 	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
+	NOT = { has_cultural_pillar = heritage_ancient_dragon }
 }
 
 # County title scope: a county root (the AI ruler) could colonize right now and afford with a reserve.
