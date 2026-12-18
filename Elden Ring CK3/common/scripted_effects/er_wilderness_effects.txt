@@ -174,9 +174,9 @@ er_wilderness_setup_effect = {
 # and records it in global_var:er_wilderness_ruler.
 er_wilderness_create_ruler_effect = {
 	create_character = {
-		name = "Untamed"
-		age = 50
-		gender_female_chance = 50
+		name = "Daniel"
+		age = 26
+		gender_female_chance = 0
 		culture = culture:cul_er_wilderness
 		faith = faith:faith_er_wilderness
 		rite = rite:er_wilderness_rite
@@ -186,6 +186,7 @@ er_wilderness_create_ruler_effect = {
 		save_scope_as = er_wild
 		after_creation = {
 			add_trait = er_wilderness_ruler_trait
+			give_nickname = nick_the_master
 		}
 	}
 	set_global_variable = {
