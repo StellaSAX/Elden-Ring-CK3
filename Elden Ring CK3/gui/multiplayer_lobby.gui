@@ -283,7 +283,7 @@
 				minimumsize = { 0 520 }
 
 				background = {
-					texture = "gfx/interface/illustrations/event_scenes/bp1_plains.dds"
+					texture = "[GetIllustration( 'er_wilderness_character_bg' ).GetTexture( Character.MakeScope )]" # Elden Ring wilderness
 					fittype = centercrop
 					using = Mask_Rough_Edges
 				}

@@ -15,7 +15,7 @@ types ERWilderness
 
 		# Swap this path for your own artwork, e.g. gfx/interface/illustrations/er_wilderness.dds
 		background = {
-			texture = "gfx/interface/illustrations/event_scenes/bp1_plains.dds"
+			texture = "[GetIllustration( 'er_wilderness_county_bg' ).GetTexture( HoldingView.GetProvince.MakeScope )]" # Elden Ring wilderness: picture depends on the region
 			fittype = centercrop
 
 			modify_texture = {
@@ -196,7 +196,7 @@ types ERWilderness
 		margin = { 12 12 }
 
 		background = {
-			texture = "gfx/interface/illustrations/event_scenes/bp1_plains.dds"
+			texture = "gfx/interface/illustrations/event_scenes/ep2_hunt_foggy_forest.dds"
 			fittype = centercrop
 
 			modify_texture = {

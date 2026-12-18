@@ -43,7 +43,7 @@ window = {
 			layoutpolicy_vertical = expanding
 
 			background = {
-				texture = "gfx/interface/illustrations/event_scenes/bp1_plains.dds"
+				texture = "[GetIllustration( 'er_wilderness_character_bg' ).GetTexture( CharacterWindow.GetCharacter.MakeScope )]" # Elden Ring wilderness
 				fittype = centercrop
 
 				modify_texture = {

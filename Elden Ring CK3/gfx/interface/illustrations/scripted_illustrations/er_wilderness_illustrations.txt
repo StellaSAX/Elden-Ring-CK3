@@ -1,0 +1,39 @@
+﻿### Elden Ring – wilderness background illustrations
+# Paths are relative to gfx/interface/illustrations/.
+# To give a region its own picture: drop er_wilderness_<region>.dds into gfx/interface/illustrations/event_scenes/
+# and add a texture block below. The first matching block wins; the last one is the fallback.
+
+# Province scope (the wilderness province shown in the county view).
+er_wilderness_county_bg = {
+	texture = {
+		reference = "event_scenes/ep2_hunt_foggy_forest.dds"
+		trigger = { geographical_region = world_limgrave }
+	}
+	texture = {
+		reference = "event_scenes/bp1_wetlands.dds"
+		trigger = { geographical_region = world_liurnia }
+	}
+	texture = {
+		reference = "event_scenes/ep2_hunt_forest_managed.dds"
+		trigger = { geographical_region = world_leyndell }
+	}
+	texture = {
+		reference = "event_scenes/bp3_mountain_winter.dds"
+		trigger = { geographical_region = world_mountaintops }
+	}
+	texture = {
+		reference = "event_scenes/drylands.dds"
+		trigger = { geographical_region = world_caelid }
+	}
+	texture = {
+		reference = "event_scenes/steppe.dds"
+		trigger = { geographical_region = world_shadowland }
+	}
+	texture = "event_scenes/ep2_hunt_foggy_forest.dds"
+}
+
+# Character scope (the wilderness ruler) for the character window and the lobby.
+# One ruler spans every region and the lobby does not expose the clicked county, so this uses the default picture.
+er_wilderness_character_bg = {
+	texture = "event_scenes/ep2_hunt_foggy_forest.dds"
+}
