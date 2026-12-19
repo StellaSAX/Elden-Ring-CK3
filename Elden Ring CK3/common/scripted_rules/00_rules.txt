@@ -3,6 +3,7 @@
 # scope:army_owner is who owns the army to command
 can_command_troops = {
 	can_be_commander_basic_trigger = { ARMY_OWNER = scope:army_owner }
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Determines who can command troops; will still show up in the list, with a breakdown explaining why they can't command
@@ -10,6 +11,7 @@ can_command_troops = {
 # scope:army_owner is who owns the army to command
 can_command_troops_now = {
 	can_be_commander_now_trigger = { ARMY_OWNER = scope:army_owner }
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Determines if a barony should be handed to a GHW beneficiary, or instead have a baron generated. If true, goes to a beneficiary
@@ -23,6 +25,7 @@ ghw_give_barony_to_beneficiary = {
 # Root is the rite editor
 can_edit_rite = {
 	can_edit_rite_trigger = yes
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Determines if a rite can be created, on top of the piety requirement, and the doctrine requirements
@@ -30,6 +33,7 @@ can_edit_rite = {
 # Root is the rite creator
 can_create_rite = {
 	can_create_rite_trigger = yes
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Determines if a character can convert faith via the convert faith UI, on top of the piety requirement
@@ -574,12 +578,15 @@ can_fire_councillor = {
 can_raid = {
 	#Scripted trigger used so that we can call on the same conditions in script.
 	can_raid_trigger = yes
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Can this character start a new raid right now? (can_raid will always get checked first)
 # root: the potential raider
 can_start_raid = {
 	is_at_war = no
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Can this character start bartering right now? (can_barter will always get checked first)
@@ -599,14 +606,11 @@ can_raid_across_water = { can_raid_across_water_trigger = yes }
 can_traverse_river = {
 	OR = {
 		culture = {
-			OR = {
-				has_innovation = innovation_longboats
-				has_innovation = innovation_african_canoes
-				has_cultural_parameter = can_travel_along_rivers
-			}
+			has_cultural_parameter = can_travel_along_rivers
 		}
+		has_character_modifier = land_of_shadows_passage
 		government_has_flag = government_enables_river_travel
-		dynasty ?= { has_dynasty_modifier = fp1_legacy_of_piracy_modifier }
+		#dynasty ?= { has_dynasty_modifier = fp1_legacy_of_piracy_modifier }
 	}
 }
 
@@ -951,6 +955,8 @@ can_diverge_culture = {
 			culture = root.culture
 		}
 	}
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Is this character allowed to add a tradition to their culture?
@@ -962,11 +968,14 @@ can_add_tradition = {
 			NOT = { has_variable = tradition_cooldown }
 		}
 	}
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Is this character allowed to replace a pillar of their culture?
 # root: Character
 can_replace_pillar = {
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Can we rename a character?
@@ -990,7 +999,7 @@ can_name_after_birth = {
 # scope:checking_native_language = are we scoring our own language?
 can_adopt_court_language = {
 	in_diplomatic_range = scope:target
-	NOT = { has_title = title:k_papal_state } # The Papacy always keeps Latin, so never let the AI shop around
+	NOT = { has_title = title:k_golden_order }
 }
 
 
@@ -1011,6 +1020,8 @@ ai_should_repair_artifact = {
 			}
 		}
 	}
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Can this character be a guest at any activity at all held by the host, checked in the UI and in the invite to activity special interaction type
@@ -1118,6 +1129,7 @@ is_hostage_valid = {
 # root = the character creating a legend
 can_create_legend = {
 	age >= 12
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # root = the character promoting a legend
@@ -1145,6 +1157,8 @@ can_promote_legend = {
 			}
 		}
 	}
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # If the ai character wants to create their own legend as well as just supporting another one
@@ -1453,6 +1467,8 @@ can_raze = {
 		}
 		top_liege = { government_has_flag = can_raze_holdings }
 	}
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Used when checking if a character can raze a holding in a province they own
@@ -1573,6 +1589,8 @@ ai_should_create_title = {
 		}
 		highest_held_title_tier > scope:title.tier
 	}
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Check if an AI ruler should increase the size of their Title MaA (or otherwise try and increase Personal MaA).
@@ -1611,6 +1629,8 @@ ai_should_hire_title_maa = {
 			}
 		}
 	}
+	
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 can_build_in_tributaries = {
@@ -1706,14 +1726,24 @@ can_build_external_trade_post = {
 #
 can_be_trader = {
 	gdp_can_be_trader_trigger = yes
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Should this character be able to hire mercenaries?
 #
 can_hire_mercenaries = {
+	NOT = { er_is_wilderness_ruler = yes }
 }
 
 # Should this character be able to hire holy orders?
 #
 can_hire_holy_orders = {
+	NOT = { er_is_wilderness_ruler = yes }
+}
+
+# Elden Ring wilderness: nobody may hold a court position for the wilderness ruler.
+# Rule is checked from code by every court position's valid_character (see _court_positions.info).
+# root = the candidate; scope:liege = the employer (the ?= keeps it harmless if that scope is not provided).
+is_eligible_for_court_positions = {
+	NOT = { scope:liege ?= { er_is_wilderness_ruler = yes } }
 }

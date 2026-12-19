@@ -162,6 +162,7 @@ er_wilderness_quarterly_pulse = {
 	}
 	effect = {
 		er_wilderness_clear_schemes_effect = yes
+		er_wilderness_clear_stories_effect = yes # safety net: no story cycles on the wilderness ruler
 	}
 }
 

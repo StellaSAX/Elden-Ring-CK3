@@ -20,7 +20,7 @@
  ER_WILDERNESS_COUNTY_DESC:0 "This land is devoid of life, except for the chittering of small animals. A neighbouring realm may decide to colonize counties belonging to this empty wilderness."
  er_colonize_tt_not_wilderness:0 "This county must be wilderness"
  er_colonize_tt_must_border:0 "Your realm must border this county"
- er_colonize_effect_tt:0 "You gain [county.GetName]. It will adopt your faith and culture. It will be a [GetModifier('er_newly_settled').GetNameWithTooltip] for 10 years."
+ er_colonize_effect_tt:0 "You gain the [county.GetName]. It will adopt your faith and culture. It will be a [GetModifier('er_newly_settled').GetNameWithTooltip] for 10 years."
  er_colonize_toast_title:0 "You have raised a new settlement from the wilderness"
  er_colonize_toast_desc:0 "[county.GetName] has been settled."
 

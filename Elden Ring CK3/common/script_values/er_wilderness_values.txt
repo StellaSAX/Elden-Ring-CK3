@@ -107,9 +107,11 @@ er_ai_colonize_chance = {
 	value = 20
 	if = { limit = { has_trait = ambitious } add = 20 }
 	if = { limit = { has_trait = arrogant } add = 10 }
-	if = { limit = { has_trait = content } add = -15 }
+	if = { limit = { has_trait = diligent } add = 8 }
+	if = { limit = { has_trait = greedy } add = 5 }
+	if = { limit = { has_trait = content } add = -5 }
 	if = { limit = { has_trait = craven } add = -8 }
-	if = { limit = { has_trait = paranoid } add = -5 }
+	if = { limit = { has_trait = lazy } add = -10 }
 	min = 2
 	max = 60
 }

@@ -488,6 +488,30 @@ er_wilderness_undo_faith_conversion_effect = {
 # Character scope (the wilderness ruler). Ends every scheme it owns and every scheme aimed at it,
 # and dissolves every faction aimed at it.
 # Most scheme starts are already blocked; this catches the rest (e.g. scheme types started from other interactions).
+# Character scope (the wilderness ruler). Safety net: ends any story cycle he owns (conqueror, house feud, etc.)
+# and strips leftovers a story can give its owner.
+er_wilderness_clear_stories_effect = {
+	every_owned_story = {
+		end_story = yes
+	}
+	if = {
+		limit = { has_trait = conqueror }
+		remove_trait = conqueror
+	}
+	if = {
+		limit = { has_character_modifier = ai_extreme_conqueror_modifier }
+		remove_character_modifier = ai_extreme_conqueror_modifier
+	}
+	if = {
+		limit = { has_character_modifier = ai_weak_conqueror_modifier }
+		remove_character_modifier = ai_weak_conqueror_modifier
+	}
+	if = {
+		limit = { has_variable = conqueror }
+		remove_variable = conqueror
+	}
+}
+
 er_wilderness_clear_schemes_effect = {
 	every_scheme = {
 		end_scheme = yes
