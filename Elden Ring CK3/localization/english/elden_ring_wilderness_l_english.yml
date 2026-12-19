@@ -17,18 +17,18 @@
  er_newly_settled_desc:0 "This holding has recently been raised on the empty wilderness. It will take time for it to fully grow and prosper."
 
  ER_WILDERNESS_OVERLAY_TITLE:0 "Wilderness"
- ER_WILDERNESS_COUNTY_DESC:0 "This land is devoid of life, except for the chittering of small animals. A neighbouring realm may decide to settle these lands."
+ ER_WILDERNESS_COUNTY_DESC:0 "This land is devoid of life, except for the chittering of small animals. A neighbouring realm may decide to colonize counties belonging to this empty wilderness."
  er_colonize_tt_not_wilderness:0 "This county must be wilderness"
  er_colonize_tt_must_border:0 "Your realm must border this county"
  er_colonize_effect_tt:0 "You gain [county.GetName]. It will adopt your faith and culture. It will be a [GetModifier('er_newly_settled').GetNameWithTooltip] for 10 years."
- er_colonize_toast_title:0 "You have settled upon a plot of wild land"
+ er_colonize_toast_title:0 "You have raised a new settlement from the wilderness"
  er_colonize_toast_desc:0 "[county.GetName] has been settled."
 
  # Culture
  cul_er_wilderness:0 ""
  cul_er_wilderness_collective_noun:0 ""
  cul_er_wilderness_prefix:0 ""
- cul_er_wilderness_desc:0 "Not a people at all, but the emptiness left behind by the Shattering."
+ cul_er_wilderness_desc:0 "This is the culture of grasshoppers."
  heritage_er_wilderness_name:0 "Wilderness"
  heritage_er_wilderness_collective_noun:0 "Wilderness"
  language_er_wilderness_name:0 "Silence"
@@ -59,12 +59,12 @@
  ER_WILDERNESS_CULTURE_HIDDEN:0 "No man lives here."
 
  # Wilderness holding
- er_wilderness_holding:0 "Untamed Wilds"
- er_wilderness_holding_concept_key:0 "Untamed Wilds"
- er_wilderness_holding_district:0 "Untamed Wilds"
+ er_wilderness_holding:0 "Wild Holding"
+ er_wilderness_holding_concept_key:0 "Wild Holding"
+ er_wilderness_holding_district:0 "Wild District"
  er_wilderness_holding_district_desc_flavor:0 "$building_type_er_wilderness_01_desc$"
  building_type_er_wilderness_01:0 "Ruins"
- building_type_er_wilderness_01_desc:0 "Crumbling walls and abandoned roads are all that is left of the people that once lived here."
+ building_type_er_wilderness_01_desc:0 "In here, touching grass is a lifestyle."
  er_wilderness_01:0 "$building_type_er_wilderness_01$"
 
  # Colonize panel
@@ -79,10 +79,10 @@
 
  # Character window
  ER_WILDERNESS_CHARACTER_TITLE:0 "Wilderness"
- ER_WILDERNESS_CHARACTER_DESC:0 "This land is devoid of life, except for the chittering of small animals. A neighbouring realm may decide to settle these lands."
- ER_WILDERNESS_LOBBY_DESC:0 "No one rules these lands, and they can't be played. Since the Shattering they have stood empty.\n\nPick a realm that borders the wilds to colonize them during the game."
- er_wilderness_visit_blocked:0 "There are no holdings to visit in unsettled lands."
- er_wilderness_cannot_be_attacked_tt:0 "Unsettled lands cannot be attacked."
- er_wilderness_no_factions:0 "Factions cannot be formed against unsettled lands."
+ ER_WILDERNESS_CHARACTER_DESC:0 "This land is devoid of life, except for the chittering of small animals. A neighbouring realm may decide to colonize counties belonging to this empty wilderness."
+ ER_WILDERNESS_LOBBY_DESC:0 "This land is devoid of life, except for the chittering of small animals. A neighbouring realm may decide to colonize counties belonging to this empty wilderness."
+ er_wilderness_visit_blocked:0 "There are no holdings that can be visited here."
+ er_wilderness_cannot_be_attacked_tt:0 "What are you trying to attack here? The grass?"
+ er_wilderness_no_factions:0 "Factions cannot be formed in wilderness."
  ER_COLONIZE_AS_TRIBE:0 "Tribe"
  er_colonize_tribal_holding_tt:0 "This county will turn into a [tribe|E] holding."
