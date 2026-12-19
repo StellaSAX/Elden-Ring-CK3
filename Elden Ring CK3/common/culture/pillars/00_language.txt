@@ -371,3 +371,10 @@ language_bloodfiend = {
 	}
 	color = { 0.18 0.15 0.69 }
 }
+
+language_er_wilderness = {
+	type = language
+	is_shown = { always = no }
+	ai_will_do = { value = 0 }
+	color = { 0.0314 0.0314 0.0314 }
+}

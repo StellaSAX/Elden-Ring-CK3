@@ -2,7 +2,7 @@
 
 # On every county held by the wilderness ruler: no taxes, no levies, dangerous to cross
 er_untamed_wilds = {
-	icon = county_modifier_prosperity_negative
+	icon = wilderness_uncolonized
 	all_tax_mult = -1
 	levy_size = -1
 	prosperity_growth_factor = -1
@@ -13,7 +13,7 @@ er_untamed_wilds = {
 
 # Added for 10 years after a county is colonized
 er_newly_settled = {
-	icon = county_modifier_prosperity_mixed
+	icon = wilderness_colonized
 	all_tax_mult = -0.5
 	levy_size = -0.5
 	popular_opinion_add = -10

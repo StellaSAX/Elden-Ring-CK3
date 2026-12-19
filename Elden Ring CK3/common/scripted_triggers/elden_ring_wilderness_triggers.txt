@@ -436,3 +436,15 @@ er_ai_colonize_home_candidate_trigger = {
 	exists = kingdom
 	kingdom = scope:er_home_kingdom
 }
+
+# Character scope: a freshly created character standing in a wilderness county who should get a regional identity.
+# Skips the wilderness ruler, including while he is being created.
+er_needs_wilderness_regional_identity = {
+	er_is_wilderness_ruler = no
+	NOT = { has_global_variable = er_creating_wilderness_ruler }
+	trigger_if = {
+		limit = { exists = global_var:er_wilderness_ruler }
+		NOT = { this = global_var:er_wilderness_ruler }
+	}
+	location ?= { county ?= { er_is_wilderness_county = yes } }
+}

@@ -173,6 +173,8 @@ er_wilderness_setup_effect = {
 # Any scope. Creates a new wilderness ruler at LOCATION (a province), saves it as scope:er_wild
 # and records it in global_var:er_wilderness_ruler.
 er_wilderness_create_ruler_effect = {
+	# Marks the creation so the regional culture/faith fix on character creation leaves the new ruler alone
+	set_global_variable = er_creating_wilderness_ruler
 	create_character = {
 		name = "Daniel"
 		age = 26
@@ -193,6 +195,7 @@ er_wilderness_create_ruler_effect = {
 		name = er_wilderness_ruler
 		value = scope:er_wild
 	}
+	remove_global_variable = er_creating_wilderness_ruler
 }
 
 # Character scope (a wilderness ruler that now holds its titles). Makes it independent and gives it its government.
@@ -554,5 +557,189 @@ er_ai_colonize_effect = {
 		else = {
 			er_colonize_county_effect = { HOLDING = castle_holding }
 		}
+	}
+}
+
+### Regional identity for characters created in the wilderness
+
+# Character scope. Gives a character created in a wilderness county a culture, faith and rite that fit the region.
+# Add a new else_if block per region. Order matters: the first matching region wins.
+# Regions not listed fall back to the culture and faith of a settled county next to the wilds.
+er_wilderness_regional_identity_effect = {
+	if = {
+		limit = { location ?= { geographical_region = region_stormveil } }
+		set_culture = culture:cul_limgrave
+		#set_character_faith = faith:faith_golden
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_weeping_peninsula } }
+		set_culture = culture:cul_weeping_peninsula
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_red_wastes } }
+		set_culture = culture:cul_caelid
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_dragonbarrow } }
+		set_culture = culture:cul_dragonbarrow
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_rayalucaria } }
+		set_culture = culture:cul_liurnia
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_caria } }
+		set_culture = culture:cul_caria
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_altus } }
+		set_culture = culture:cul_altus
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_royal_capital } }
+		set_culture = culture:cul_leyndell
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_gelmir } }
+		set_culture = culture:cul_gelmir
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_gianttops } }
+		set_culture = culture:cul_northerner
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_snowfields } }
+		set_culture = culture:cul_low_northerner
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_deeproot } }
+		set_culture = culture:cul_leyndell
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_haligtree } }
+		set_culture = culture:cul_haligtree
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_ainsel } }
+		set_culture = culture:cul_nox
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_siofra } }
+		set_culture = culture:cul_ancestral_follower
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_farum_azula } }
+		set_culture = culture:cul_beastman
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_hinterlands } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_scadu_altus } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_gravesite } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_rauh } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_jagged_peak } }
+		set_culture = culture:cul_jagged
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_abyssal_woods } }
+		set_culture = culture:cul_hornsent
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_cerulean_coast } }
+		set_culture = culture:cul_cerulean
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_charo_grave } }
+		set_culture = culture:cul_charolean
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_belurat } }
+		set_culture = culture:cul_hornsent
+		er_wilderness_random_rite_effect = yes
+	}
+	else = {
+		er_wilderness_neighbor_identity_effect = yes
+	}
+}
+
+# Character scope. Picks one of the faith_golden rites at random. Set the character's faith to faith_golden first.
+er_wilderness_random_rite_effect = {
+	random_list = {
+		10 = { set_character_rite = rite:golden_rite }
+		5 = { set_character_rite = rite:fundamentalist_rite }
+		1 = { set_character_rite = rite:st_trina_rite }
+		1 = { set_character_rite = rite:dragon_cult_rite }
+		1 = { set_character_rite = rite:moons_rite }
+		1 = { set_character_rite = rite:rot_rite }
+		1 = { set_character_rite = rite:academy_rite }
+		1 = { set_character_rite = rite:crucible_rite }
+		1 = { set_character_rite = rite:duskborn_rite }
+	}
+}
+
+# Character scope. Fallback: culture, faith and rite of a settled county next to the wilds (the character is not moved).
+er_wilderness_neighbor_identity_effect = {
+	location.county ?= {
+		random_neighboring_county = {
+			limit = {
+				er_is_wilderness_county = no
+				exists = holder
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_identity_province }
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:er_identity_province } }
+		random_county = {
+			limit = {
+				er_is_wilderness_county = no
+				exists = holder
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_identity_province }
+		}
+	}
+	if = {
+		limit = { exists = scope:er_identity_province }
+		set_culture = scope:er_identity_province.culture
+		set_character_faith = scope:er_identity_province.faith
+		set_character_rite = scope:er_identity_province.rite
+		clear_saved_scope = er_identity_province
 	}
 }

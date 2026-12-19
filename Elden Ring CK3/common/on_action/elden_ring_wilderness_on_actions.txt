@@ -44,7 +44,16 @@ er_wilderness_on_title_gain = {
 # root = newly created character, scope:creation_reason = why (flag:pool, flag:guests, ...)
 # Characters made by script (create_character) are left alone, including the wilderness ruler itself.
 on_character_created = {
-	on_actions = { er_wilderness_on_character_created }
+	on_actions = {
+		er_wilderness_regional_identity_on_created # first: fix culture/faith of anyone created in the wilds
+		er_wilderness_on_character_created
+	}
+}
+
+# Any character created in a wilderness county (events, scripts, births, pool) gets a culture/faith/rite that fits the region.
+er_wilderness_regional_identity_on_created = {
+	trigger = { er_needs_wilderness_regional_identity = yes }
+	effect = { er_wilderness_regional_identity_effect = yes }
 }
 
 er_wilderness_on_character_created = {
