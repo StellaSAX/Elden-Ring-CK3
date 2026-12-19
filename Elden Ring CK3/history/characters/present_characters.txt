@@ -562,7 +562,6 @@ gostoc = {
 		}
 		employer = godrick
 		give_council_position = councillor_steward
-		
 	}
 }
 
@@ -773,6 +772,14 @@ jolan = {
 	700.1.1 = {
 		effect = {
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
+		}
+	}
+	1364.4.12 = {
+		employer = ymir
+		give_council_position = councillor_marshal
+		appoint_court_position = {
+			recipient = character:ymir
+			court_position = bodyguard_court_position
 		}
 	}
 }
@@ -1064,6 +1071,10 @@ iji = {
 			modifier = gift_from_the_eternal
 		}
 	}
+	3855.2.13 = {
+		employer = ranni
+		give_council_position = councillor_chancellor
+	}
 }
 
 seluvis = {
@@ -1108,6 +1119,10 @@ seluvis = {
 		effect = {
 			add_trait_xp = { trait = sorcery_glintstone value=60 }
 		}
+	}
+	8300.1.1 = {
+		employer = ranni
+		give_council_position = councillor_spymaster
 	}
 }
 
@@ -1459,6 +1474,10 @@ blaidd = {
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
 		}
+	}
+	8300.1.1 = {
+		employer = ranni
+		give_council_position = councillor_marshal
 	}
 }
 
@@ -2488,6 +2507,9 @@ therolina = {
 			modifier = gift_from_the_eternal
 		}
 	}
+	8184.5.11 = {
+		employer = seluvis
+	}
 }
 
 ghiza = {
@@ -2523,6 +2545,9 @@ ghiza = {
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
 		}
+	}
+	7426.9.16 = {
+		employer = rykard
 	}
 }
 
@@ -2613,6 +2638,10 @@ moongrum = {
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
 		}
 	}
+	1152.7.21 = {
+		employer = rennala
+		give_council_position = councillor_marshal
+	}
 }
 
 nameless_white_mask = {
@@ -2654,6 +2683,9 @@ nameless_white_mask = {
 		effect = {
 			add_trait_xp = { trait = incantation_blood value=20 }
 		}
+	}
+	8300.1.1 = {
+		employer = mohg
 	}
 }
 
@@ -2917,6 +2949,10 @@ tanith_knight = {
 		effect = {
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
 		}
+	}
+	8000.1.1 = {
+		employer = rykard
+		give_council_position = councillor_marshal
 	}
 }
 
@@ -3239,6 +3275,10 @@ gaius = {
 		effect = {
 			add_trait_xp = { trait = sorcery_gravity value=100 }
 		}
+	}
+	1763.1.1 = {
+		employer = messmer
+		give_council_position = councillor_marshal
 	}
 }
 
@@ -3596,6 +3636,9 @@ kood = {
 			add_trait_xp = { trait = incantation_messmers_flame value=80 }
 		}
 	}
+	1664.1.1 = {
+		employer = messmer
+	}
 }
 
 queelign = {
@@ -3639,6 +3682,9 @@ queelign = {
 			add_trait_xp = { trait = lifestyle_blademaster value=50 }
 			add_trait_xp = { trait = incantation_messmers_flame value=40 }
 		}
+	}
+	1664.1.1 = {
+		employer = messmer
 	}
 }
 
@@ -3687,6 +3733,9 @@ salza = {
 			add_trait_xp = { trait = incantation_messmers_flame value=80 }
 		}
 	}
+	1664.1.1 = {
+		employer = messmer
+	}
 }
 
 wego = {
@@ -3734,6 +3783,9 @@ wego = {
 			add_trait_xp = { trait = lifestyle_mystic value=100 }
 			add_trait_xp = { trait = incantation_messmers_flame value=80 }
 		}
+	}
+	1664.1.1 = {
+		employer = messmer
 	}
 }
 
@@ -4067,6 +4119,10 @@ moonrithyll = {
 			add_trait_xp = { trait = sorcery_carian value=80 }
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
 		}
+	}
+	1184.6.4 = {
+		employer = rellana
+		give_council_position = councillor_marshal
 	}
 }
 

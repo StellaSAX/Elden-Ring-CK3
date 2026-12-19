@@ -510,6 +510,11 @@ boggart = {
 			modifier = gift_from_the_eternal
 		}
 	}
+	8301.1.1 = {
+		effect = {
+			add_character_flag = { flag = gdp_starting_company_size_fixed days = 1 }
+		}
+	}
 }
 
 corhyn = {
@@ -720,6 +725,9 @@ dolores = {
 			modifier = gift_from_the_eternal
 		}
 	}
+	8184.5.11 = {
+		employer = seluvis
+	}
 }
 
 dungeater = {
@@ -867,7 +875,7 @@ fia = {
 	rite = duskborn_rite
 	culture = cul_leyndell
 	
-	trait = lustful
+	#trait = lustful
 	trait = zealous
 	trait = gregarious
 	trait = calm
