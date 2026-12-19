@@ -3,7 +3,7 @@
 # scope:army_owner is who owns the army to command
 can_command_troops = {
 	can_be_commander_basic_trigger = { ARMY_OWNER = scope:army_owner }
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Determines who can command troops; will still show up in the list, with a breakdown explaining why they can't command
@@ -11,7 +11,7 @@ can_command_troops = {
 # scope:army_owner is who owns the army to command
 can_command_troops_now = {
 	can_be_commander_now_trigger = { ARMY_OWNER = scope:army_owner }
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Determines if a barony should be handed to a GHW beneficiary, or instead have a baron generated. If true, goes to a beneficiary
@@ -25,7 +25,7 @@ ghw_give_barony_to_beneficiary = {
 # Root is the rite editor
 can_edit_rite = {
 	can_edit_rite_trigger = yes
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Determines if a rite can be created, on top of the piety requirement, and the doctrine requirements
@@ -33,7 +33,7 @@ can_edit_rite = {
 # Root is the rite creator
 can_create_rite = {
 	can_create_rite_trigger = yes
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Determines if a character can convert faith via the convert faith UI, on top of the piety requirement
@@ -416,9 +416,7 @@ is_alliance_valid = {
 	# Elden Ring wilderness: nobody can be allied to the wilderness ruler
 	er_is_wilderness_ruler = no
 	scope:second = { er_is_wilderness_ruler = no }
-	NOT = {
-		has_title = title:h_china
-	}
+	#NOT = { has_title = title:h_china }
 	OR = {
 		any_spouse = {
 			this = scope:second
@@ -472,7 +470,6 @@ is_alliance_valid = {
 can_designate_heir = {
 	can_designate_heir_trigger = yes
 }
-
 
 # Does the character care about having a council position? Used for powerful vassals that have no council position for whether they should get the opinion penalty
 cares_about_powerful_vassal_council_position = {
@@ -579,14 +576,14 @@ can_raid = {
 	#Scripted trigger used so that we can call on the same conditions in script.
 	can_raid_trigger = yes
 	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Can this character start a new raid right now? (can_raid will always get checked first)
 # root: the potential raider
 can_start_raid = {
 	is_at_war = no
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Can this character start bartering right now? (can_barter will always get checked first)
@@ -955,8 +952,7 @@ can_diverge_culture = {
 			culture = root.culture
 		}
 	}
-	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Is this character allowed to add a tradition to their culture?
@@ -968,14 +964,13 @@ can_add_tradition = {
 			NOT = { has_variable = tradition_cooldown }
 		}
 	}
-	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Is this character allowed to replace a pillar of their culture?
 # root: Character
 can_replace_pillar = {
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Can we rename a character?
@@ -1021,7 +1016,7 @@ ai_should_repair_artifact = {
 		}
 	}
 	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Can this character be a guest at any activity at all held by the host, checked in the UI and in the invite to activity special interaction type
@@ -1129,7 +1124,7 @@ is_hostage_valid = {
 # root = the character creating a legend
 can_create_legend = {
 	age >= 12
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # root = the character promoting a legend
@@ -1157,8 +1152,7 @@ can_promote_legend = {
 			}
 		}
 	}
-	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # If the ai character wants to create their own legend as well as just supporting another one
@@ -1467,8 +1461,7 @@ can_raze = {
 		}
 		top_liege = { government_has_flag = can_raze_holdings }
 	}
-	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Used when checking if a character can raze a holding in a province they own
@@ -1550,7 +1543,8 @@ can_raze_own_holding = {
 #	scope:title ( title )
 #		the title to create or not
 can_create_title = {
-	always = yes
+	#always = yes
+	er_is_wilderness_ruler = no
 }
 
 # Used to restrict a character from destroying titles, in addition to any title-specific limitation from the can_destroy block in the title definition.
@@ -1562,7 +1556,8 @@ can_create_title = {
 #	scope:title ( title )
 #		the title to destroy or not
 can_destroy_title = {
-	always = yes
+	#always = yes
+	er_is_wilderness_ruler = no
 }
 
 # check if the AI ruler in scope should evaluate creating the target title. Available scope:
@@ -1590,7 +1585,7 @@ ai_should_create_title = {
 		highest_held_title_tier > scope:title.tier
 	}
 	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Check if an AI ruler should increase the size of their Title MaA (or otherwise try and increase Personal MaA).
@@ -1630,7 +1625,7 @@ ai_should_hire_title_maa = {
 		}
 	}
 	
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 can_build_in_tributaries = {
@@ -1726,19 +1721,19 @@ can_build_external_trade_post = {
 #
 can_be_trader = {
 	gdp_can_be_trader_trigger = yes
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Should this character be able to hire mercenaries?
 #
 can_hire_mercenaries = {
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Should this character be able to hire holy orders?
 #
 can_hire_holy_orders = {
-	NOT = { er_is_wilderness_ruler = yes }
+	er_is_wilderness_ruler = no
 }
 
 # Elden Ring wilderness: nobody may hold a court position for the wilderness ruler.

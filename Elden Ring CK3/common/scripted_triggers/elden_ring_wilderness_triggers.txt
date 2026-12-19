@@ -380,6 +380,10 @@ er_can_colonize_county_trigger = {
 	is_landed = yes
 	is_imprisoned = no
 	custom_tooltip = {
+		text = er_colonize_tt_blocked_culture
+		culture = { NOT = { has_cultural_pillar = heritage_giant } }
+	}
+	custom_tooltip = {
 		text = er_colonize_tt_not_wilderness
 		scope:county = { er_is_wilderness_county = yes }
 	}
@@ -406,6 +410,8 @@ er_ai_may_consider_colonizing_trigger = {
 	is_adult = yes
 	is_imprisoned = no
 	is_independent_ruler = yes
+	is_travelling = no
+	is_incapable = no
 	er_is_wilderness_ruler = no
 	highest_held_title_tier >= tier_county
 	exists = capital_county
@@ -418,7 +424,8 @@ er_ai_may_consider_colonizing_trigger = {
 	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_albinauric } }
 	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_ancestral_follower } }
 	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
-	NOT = { has_cultural_pillar = heritage_ancient_dragon }
+	culture = { NOT = { has_cultural_pillar = heritage_ancient_dragon } }
+	culture = { NOT = { has_cultural_pillar = heritage_giant } }
 }
 
 # County title scope: a county root (the AI ruler) could colonize right now and afford with a reserve.

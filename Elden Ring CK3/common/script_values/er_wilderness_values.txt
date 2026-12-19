@@ -106,12 +106,15 @@ er_colonize_gold_cost = {
 er_ai_colonize_chance = {
 	value = 20
 	if = { limit = { has_trait = ambitious } add = 20 }
-	if = { limit = { has_trait = arrogant } add = 10 }
-	if = { limit = { has_trait = diligent } add = 8 }
+	if = { limit = { has_trait = diligent } add = 10 }
+	if = { limit = { has_trait = arrogant } add = 8 }
 	if = { limit = { has_trait = greedy } add = 5 }
+	if = { limit = { has_trait = brave } add = 3 }
+	if = { limit = { has_trait = craven } add = -3 }
 	if = { limit = { has_trait = content } add = -5 }
-	if = { limit = { has_trait = craven } add = -8 }
 	if = { limit = { has_trait = lazy } add = -10 }
+	if = { limit = { has_trait = depressed_1 } add = -15 }
+	if = { limit = { has_trait = depressed_genetic } add = -15 }
 	min = 2
 	max = 60
 }
