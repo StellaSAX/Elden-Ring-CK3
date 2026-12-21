@@ -170,6 +170,13 @@ is_dead_temporarily = {
 	has_trait = death_nonpermanent
 }
 
+forbidden_from_gaming = {
+	OR = {
+		has_trait = death_nonpermanent
+		has_trait = crucified_erdtree
+	}
+}
+
 cannot_convert_culture = {
 	OR = {
 		culture = culture:cul_albinauric

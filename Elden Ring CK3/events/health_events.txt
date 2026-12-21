@@ -4718,7 +4718,7 @@ health.1115 = {
 	immediate = {
 		play_music_cue = "mx_cue_peace_ensues"
 		hidden_effect = {
-			#recover_from_disease_effect = { DISEASE = scarlet_rot }
+			recover_from_disease_effect = { DISEASE = scarlet_rot }
 			add_character_flag = { flag = disease_immunity_scarlet_rot years = 1 }
 			remove_disease_treatment_effect = yes
 			if = {
