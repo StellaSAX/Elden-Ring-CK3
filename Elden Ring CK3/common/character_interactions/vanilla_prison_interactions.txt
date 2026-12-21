@@ -121,7 +121,7 @@
 			}
 		}
 		scope:recipient = {
-			NOT = { cannot_be_imprisoned = yes }
+			cannot_be_imprisoned = no
 		}
 		# Scope:recipient can't be visiting elsewhere.
 		trigger_if = {
@@ -178,6 +178,9 @@
 				}
 				has_imprisonment_reason = scope:recipient
 			}
+		}
+		scope:recipient = {
+			cannot_be_imprisoned = no
 		}
 		imprison_neutral_is_valid_showing_failures_only_triggers_trigger = yes
 		trigger_if = {
@@ -2056,6 +2059,10 @@ execute_prisoner_interaction = {
 				NOT = { has_character_flag = is_being_tortured }
 			}
 		}
+		
+		scope:recipient = {
+			cannot_be_imprisoned = no
+		}
 
 		# Blocked by current struggle phase
 		custom_tooltip = {
@@ -2779,6 +2786,9 @@ torture_interaction = {
 				NOT = { has_character_flag = is_being_tortured }
 			}
 		}
+		scope:recipient = {
+			cannot_be_imprisoned = no
+		}
 		cannot_release_former_regent_whilst_old_regent_holds_power_trigger = {
 			PRISONER = scope:recipient
 			REGENT = scope:recipient.var:imprisoned_by_diarch
@@ -2993,6 +3003,9 @@ castrate_interaction = {
 				NOT = { has_character_flag = is_being_tortured }
 			}
 		}
+		scope:recipient = {
+			cannot_be_imprisoned = no
+		}
 		cannot_release_former_regent_whilst_old_regent_holds_power_trigger = {
 			PRISONER = scope:recipient
 			REGENT = scope:recipient.var:imprisoned_by_diarch
@@ -3167,6 +3180,9 @@ blind_interaction = {
 				text = "currently_being_tortured"
 				NOT = { has_character_flag = is_being_tortured }
 			}
+		}
+		scope:recipient = {
+			cannot_be_imprisoned = no
 		}
 		cannot_release_former_regent_whilst_old_regent_holds_power_trigger = {
 			PRISONER = scope:recipient
@@ -3368,6 +3384,9 @@ systematically_maim_character_interaction = {
 				text = "currently_being_tortured"
 				NOT = { has_character_flag = is_being_tortured }
 			}
+		}
+		scope:recipient = {
+			cannot_be_imprisoned = no
 		}
 		scope:recipient = { is_imprisoned_by = scope:puppet_or_actor }
 		# There's literally nothing left to remove.

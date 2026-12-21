@@ -97,8 +97,8 @@
 
 #Yearly chance for AI colonization, base chance is 30, certain traits can increase or decrease said chance
 er_ai_colonize_chance = {
-	value = 30
-	if = { limit = { has_trait = ambitious } add = 20 }
+	value = 20
+	if = { limit = { has_trait = ambitious } add = 15 }
 	if = { limit = { has_trait = diligent } add = 10 }
 	if = { limit = { has_trait = arrogant } add = 8 }
 	if = { limit = { has_trait = greedy } add = 5 }
@@ -109,7 +109,7 @@ er_ai_colonize_chance = {
 	if = { limit = { has_trait = depressed_1 } add = -15 }
 	if = { limit = { has_trait = depressed_genetic } add = -15 }
 	min = 5
-	max = 80
+	max = 60
 }
 
 #AI will colonize if it has the required money for it plus 100 gold on reserve so it has spare money left
