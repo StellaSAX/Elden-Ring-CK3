@@ -25,7 +25,9 @@ er_wilderness_government = {
 	court_generate_commanders = 0
 
 	primary_holding = er_wilderness_holding
-	valid_holdings = { castle_holding city_holding church_holding tribal_holding }
+	# er_wilderness_holding must be listed: otherwise the engine treats every non-capital wilderness barony as an
+	# invalid holding, keeps giving it away, and er_wilderness.0001 keeps taking it back (very slow)
+	valid_holdings = { er_wilderness_holding castle_holding city_holding church_holding tribal_holding }
 
 	can_get_government = {
 		er_is_wilderness_ruler = yes

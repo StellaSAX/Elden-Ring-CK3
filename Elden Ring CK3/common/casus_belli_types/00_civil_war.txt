@@ -7,6 +7,8 @@ independence_faction_war = {
 	target_titles = independence_domain
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_leading_faction_type = independence_faction
 			gdp_merchant_may_wage_independence_war_trigger = yes
@@ -348,6 +350,8 @@ liberty_faction_war = {
 	ai_only_against_liege = yes
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_leading_faction_type = liberty_faction
 		}
@@ -553,6 +557,8 @@ populist_war = {
 	target_titles = claim
 	allow_hostages = no
 	allowed_for_character =	{
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			OR = {
 				is_leading_faction_type = populist_faction
@@ -795,6 +801,8 @@ claimant_faction_war = {
 	allow_hostages = no
 	target_top_liege_if_outside_realm = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_leading_faction_type = claimant_faction
 		}
@@ -927,6 +935,8 @@ depose_war = {
 	target_titles = none
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 	}
 
 	allowed_against_character = {
@@ -1134,6 +1144,8 @@ refused_liege_demand_war = {
 	ai_only_against_liege = yes
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_leading_faction_type = liberty_faction
 		}
@@ -1386,6 +1398,8 @@ independence_war = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			gdp_merchant_may_wage_independence_war_trigger = yes
 			NOT = { government_has_mechanic = administrative }
@@ -1618,6 +1632,8 @@ nation_fracturing_faction_war = {
 	target_top_liege_if_outside_realm = no # In case of Adventurers starting this war
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_ai = no
 		}
@@ -1862,6 +1878,8 @@ nomadic_war = {
 	target_titles = all
 	allow_hostages = no
 	allowed_for_character =	{
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_leading_faction_type = nomadic_faction
 		}

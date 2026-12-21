@@ -8,6 +8,8 @@
 	allow_hostages = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		ep3_adventurer_invasion_allowed_for_character_trigger = yes
 		scope:defender.highest_held_title_tier >= tier_county
 	}
@@ -420,6 +422,8 @@ ep3_laamp_adventurer_duchy_invasion = {
 	allow_hostages = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		ep3_adventurer_invasion_allowed_for_character_trigger = yes
 		scope:defender.highest_held_title_tier >= tier_duchy
 	}
@@ -858,6 +862,8 @@ ep3_laamp_adventurer_kingdom_invasion = {
 	allow_hostages = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		ep3_adventurer_invasion_allowed_for_character_trigger = yes
 		#Ensure they actually have a kingdom title
 		scope:defender.highest_held_title_tier >= tier_kingdom
@@ -1310,6 +1316,8 @@ ep3_laamp_adventurer_empire_invasion = {
 	allow_hostages = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		ep3_adventurer_invasion_allowed_for_character_trigger = yes
 		#Ensure they actually have an empire title
 		scope:defender.highest_held_title_tier >= tier_empire
@@ -1767,6 +1775,8 @@ ep3_laamp_raid_contract_cb = {
 	# scope:attacker is the attacker
 	# scope:defender is the defender
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		any_character_active_contract = {
 			task_contract_type = laamp_raid_contract
 		}
@@ -2279,6 +2289,10 @@ ep3_laamp_raid_contract_cb = {
 }
 
 crusading_claim_cb = {
+	# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+	allowed_for_character = {
+		er_is_wilderness_ruler = no
+	}
 	icon = undirected_great_holy_war
 	group = religious_script_only
 
@@ -2662,7 +2676,10 @@ ep3_hasan_assassin_war = {
 	icon = dissolution_war
 	group = event
 	allow_hostages = no
-	allowed_for_character = {}
+	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
+	}
 	valid_to_start = {
 		always = no
 	}
@@ -2860,6 +2877,8 @@ imperial_expedition_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		top_liege != this
 		liege ?= { has_diarchy_active_parameter = unlock_diarch_requests_military_expedition_interaction }
 		is_diarch_of_target = liege
@@ -3217,6 +3236,8 @@ ep3_pillaging_foray = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_character_flag = warmongering_admin
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
@@ -3502,6 +3523,8 @@ ep3_roman_empire_border_war = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		OR = {
 			title:h_roman_empire ?= { is_title_created = yes }
 			title:h_eastern_roman_empire ?= { is_title_created = yes }
@@ -3740,7 +3763,10 @@ ep3_laamp_apprehend_adventurer_cb = {
 
 	target_top_liege_if_outside_realm = no
 
-	allowed_for_character = {}
+	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
+	}
 	allowed_against_character = {}
 
 	valid_to_start = { always = no }
@@ -3913,6 +3939,8 @@ greek_anarchy_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		#This counter determines whether the collapse is still relatively fresh
 		exists = global_var:byz_collapse_counter
 		#Either the character is under the Latin Emperor or the Byzantine Emperor doesn't exist
@@ -4400,6 +4428,8 @@ ep3_laamp_peasant_war = {
 	target_de_jure_regions_above = yes
 	ignore_effect = change_title_holder
 	allowed_for_character =	{
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_flag = government_is_landless_adventurer
 		has_variable_list = war_supported_counties_list
 	}
@@ -4921,6 +4951,8 @@ admin_barbarian_conquest_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
 		}

@@ -7,6 +7,8 @@
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_flag = government_is_nomadic
 		has_realm_law_flag = access_to_nomadic_county_conquest
 	}
@@ -224,6 +226,8 @@ nomadic_conquest_duchy_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_flag = government_is_nomadic
 		has_realm_law_flag = access_to_nomadic_duchy_conquest
 	}

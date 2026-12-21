@@ -14,6 +14,8 @@ japan_install_bloc_member_cb = {
 
 	# scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_tgp_dlc_trigger = yes
 		is_landed = yes
 		highest_held_title_tier >= tier_county
@@ -262,6 +264,8 @@ japan_soryo_conquest_county_landless_cb = {
 
 	# scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_tgp_dlc_trigger = yes
 		is_landed = no
 		government_is_japanese_trigger = yes
@@ -520,6 +524,8 @@ japan_soryo_conquest_county_cb = {
 
 	# scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_tgp_dlc_trigger = yes
 		is_landed = yes
 		# Attacker must be Japanese Feudal, or have the Bushido tradition
@@ -759,6 +765,8 @@ japan_demand_administrative_cb = {
 
 	# scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_flag = government_is_japan_administrative
 		top_liege = { government_has_flag = government_is_japan_administrative } # Cannot enforce admin in a Soryo realm
 		tgp_is_ceremonial_liege_trigger = no
@@ -1036,6 +1044,8 @@ japan_imperial_expansion_cb = {
 
 	# root = scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		japan_imperial_expansion_cb_allowed_for_character_trigger = yes
 	}
 
@@ -1368,6 +1378,8 @@ japan_imperial_reconquest_cb = {
 
 	# root = scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		japan_imperial_reconquest_cb_allowed_for_character_trigger = yes
 	}
 
@@ -1584,6 +1596,8 @@ japan_refused_ritsuryo_cb = {
 	ai_only_against_liege = yes
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			liege = scope:defender
 			NOT = { government_has_flag = government_is_japan_administrative }
@@ -1801,6 +1815,8 @@ eradicate_house_cb = {
 
 	# scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		#Display so once a player has bad house relations they can be tempted to make them worse to validate cb
 		trigger_if = {
 			limit = {
@@ -2095,6 +2111,8 @@ japan_establish_soryo_administration_cb = {
 
 	# scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_tgp_dlc_trigger = yes
 		always = no # Started by script
 	}
@@ -2298,6 +2316,8 @@ japan_bloc_war_cb = {
 
 	# scope:attacker
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_tgp_dlc_trigger = yes
 		# Soryo Bloc leader checks
 		tgp_soryo_or_bushido_trigger = yes

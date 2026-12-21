@@ -1,11 +1,6 @@
-﻿### Elden Ring – Wilderness values
-
-# Gold cost of colonizing a wilderness county.
-# Scope: the county TITLE being colonized. Price is set by the terrain of its capital province.
-# Edit the numbers or move terrains between tiers freely. Any terrain not listed costs the fallback (500).
-er_colonize_gold_cost = {
-	value = 500 # fallback
-	if = { # Open land
+﻿er_colonize_gold_cost = {
+	value = 300
+	if = {
 		limit = {
 			title_province ?= {
 				OR = {
@@ -18,9 +13,9 @@ er_colonize_gold_cost = {
 				}
 			}
 		}
-		value = 500
+		value = 300
 	}
-	else_if = { # Woods and cold
+	else_if = {
 		limit = {
 			title_province ?= {
 				OR = {
@@ -29,19 +24,17 @@ er_colonize_gold_cost = {
 				}
 			}
 		}
-		value = 600
+		value = 400
 	}
-	else_if = { # Desert
+	else_if = {
 		limit = {
 			title_province ?= {
-				OR = {
-					terrain = desert
-				}
+				terrain = desert
 			}
 		}
-		value = 600
+		value = 450
 	}
-	else_if = { # Rough land
+	else_if = {
 		limit = {
 			title_province ?= {
 				OR = {
@@ -52,31 +45,36 @@ er_colonize_gold_cost = {
 				}
 			}
 		}
-		value = 750
+		value = 500
 	}
-	else_if = { # Mountains and poison bogs
+	else_if = {
 		limit = {
 			title_province ?= {
 				OR = {
 					terrain = mountains
 					terrain = desert_mountains
-					terrain = bog_poison
 				}
 			}
 		}
-		value = 900
+		value = 600
 	}
-	else_if = { # Narrow paths
+	else_if = {
 		limit = {
 			title_province ?= {
-				OR = {
-					terrain = narrow_path
-				}
+				terrain = bog_poison
 			}
 		}
-		value = 1000
+		value = 700
 	}
-	else_if = { # Scarlet rot and the Abyss
+	else_if = {
+		limit = {
+			title_province ?= {
+				terrain = narrow_path
+			}
+		}
+		value = 750
+	}
+	else_if = {
 		limit = {
 			title_province ?= {
 				OR = {
@@ -85,26 +83,21 @@ er_colonize_gold_cost = {
 				}
 			}
 		}
-		value = 1250
+		value = 850
 	}
-	else_if = { # Lava
+	else_if = {
 		limit = {
 			title_province ?= {
-				OR = {
-					terrain = lava_lake
-				}
+				terrain = lava_lake
 			}
 		}
-		value = 1500
+		value = 1000
 	}
 }
 
-### AI colonization
-
-# Yearly chance (percent) that an AI ruler tries to colonize. Character scope (the AI ruler).
-# Ambitious / arrogant rulers are eager; content / craven / paranoid rulers hold back.
+#Yearly chance for AI colonization, base chance is 30, certain traits can increase or decrease said chance
 er_ai_colonize_chance = {
-	value = 20
+	value = 30
 	if = { limit = { has_trait = ambitious } add = 20 }
 	if = { limit = { has_trait = diligent } add = 10 }
 	if = { limit = { has_trait = arrogant } add = 8 }
@@ -115,13 +108,19 @@ er_ai_colonize_chance = {
 	if = { limit = { has_trait = lazy } add = -10 }
 	if = { limit = { has_trait = depressed_1 } add = -15 }
 	if = { limit = { has_trait = depressed_genetic } add = -15 }
-	min = 2
-	max = 60
+	min = 5
+	max = 80
 }
 
-# Gold the AI must have to colonize a county: the county's price plus a reserve, so it doesn't empty its treasury.
-# Scope: the county TITLE.
+#AI will colonize if it has the required money for it plus 100 gold on reserve so it has spare money left
 er_ai_colonize_gold_needed = {
 	value = er_colonize_gold_cost
-	add = 100 # reserve
+	add = 100
+}
+
+#Cheap pre-check before the AI searches for a county: the cheapest colonize price (open land) plus the 100 gold reserve.
+#Keep this in step with the lowest price in er_colonize_gold_cost.
+er_ai_colonize_min_gold = {
+	value = 300
+	add = 100
 }

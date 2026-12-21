@@ -1,0 +1,217 @@
+﻿gather_fire_pots_caelid = {
+	ai_check_interval = 0
+
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_burn_caelid.dds" }
+
+	decision_group_type = major
+
+	is_shown = {
+		has_game_rule = yes_scarlet_rot_in_caelid
+		NOT = { has_global_variable = er_scarlet_rot_caelid_burned }
+		
+		OR = {
+			AND = {
+				is_landed = yes
+				capital_province ?= { geographical_region = world_caelid }
+			}
+			AND = {
+				is_landed = no
+				OR = {
+					location ?= { geographical_region = world_caelid }
+					domicile ?= {
+						domicile_location ?= { geographical_region = world_caelid }
+					}
+				}
+			}
+		}
+		
+		OR = {
+			has_trait = eccentric
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+		}
+	}
+	
+	is_valid = {
+		
+	}
+	
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_adult = yes
+		is_at_war = no
+		is_travelling = no
+	}
+	
+	cost = {
+		gold = 20000
+	}
+
+	effect = {
+		set_global_variable = {
+			name = er_scarlet_rot_caelid_burned
+			value = yes
+		}
+		custom_tooltip = gather_fire_pots_caelid_effect_tt
+		give_nickname = nick_destroyer_of_caelid
+		add_character_flag = had_nickname_event
+		
+		custom_tooltip = {
+			text = burn_down_caelid_tt
+			every_county_in_region = {
+				region = scarlet_rot_caelid
+				add_county_modifier = { modifier = caelid_burned years = 300 }
+			}
+		}
+		
+		#every_county_in_region = {
+		#	region = scarlet_rot_caelid
+		#	add_county_modifier = { modifier = caelid_burned years = 300 }
+		#}
+		
+		hidden_effect = {
+			every_county_in_region = {
+				region = world_caelid
+				every_in_de_jure_hierarchy = {
+					limit = {
+						OR = {
+							tier = tier_county
+							tier = tier_barony
+						}
+						exists = holder
+						holder = {
+							NOT = { this = root }
+							NOT = { er_is_wilderness_ruler = yes }
+							NOT = { is_in_list = er_scorched_caelid_rulers }
+						}
+					}
+					holder = { add_to_temporary_list = er_scorched_caelid_rulers }
+				}
+			}
+		}
+		every_in_list = {
+			list = er_scorched_caelid_rulers
+			custom = gather_fire_pots_caelid_opinion_tt
+			add_opinion = {
+				target = root
+				modifier = scorched_caelid_opinion
+			}
+		}
+	}
+	
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+gather_unalloyed_gold_caelid = {
+	ai_check_interval = 0
+
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_create_unalloyed_gold.dds" }
+
+	decision_group_type = major
+
+	is_shown = {
+		has_game_rule = yes_scarlet_rot_in_caelid
+		NOT = { has_global_variable = er_scarlet_rot_caelid_burned }
+		
+		OR = {
+			AND = {
+				is_landed = yes
+				capital_province ?= { geographical_region = world_caelid }
+			}
+			AND = {
+				is_landed = no
+				OR = {
+					location ?= { geographical_region = world_caelid }
+					domicile ?= {
+						domicile_location ?= { geographical_region = world_caelid }
+					}
+				}
+			}
+		}
+	}
+	
+	is_valid = {
+		custom_tooltip = {
+			text = must_be_master_cleric
+			OR = {
+				has_trait_xp = {
+					trait = incantation_erdtree
+					value = 100
+				}
+				has_trait_xp = {
+					trait = incantation_two_fingers
+					value = 100
+				}
+				has_trait_xp = {
+					trait = incantation_order
+					value = 100
+				}
+			}
+		}
+		
+		custom_tooltip = {
+			text = has_gold_producing_county_tt
+			any_realm_county = {
+				tier = tier_county
+				has_potential_for_trade_good = trade_good_type:trade_good_gold
+			}
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_adult = yes
+		is_at_war = no
+		is_travelling = no
+	}
+	
+	cost = {
+		gold = 20000
+	}
+
+	effect = {
+		set_global_variable = {
+			name = er_scarlet_rot_caelid_burned
+			value = yes
+		}
+		custom_tooltip = destroy_rot_unalloyed_tt
+		give_nickname = nick_restorer_of_caelid
+		add_character_flag = had_nickname_event
+		
+		add_prestige = 5000
+		dynasty = { add_dynasty_prestige = 1000 }
+		
+		hidden_effect = {
+			every_county_in_region = {
+				region = world_caelid
+				every_in_de_jure_hierarchy = {
+					limit = {
+						OR = {
+							tier = tier_county
+							tier = tier_barony
+						}
+						exists = holder
+						holder = {
+							NOT = { this = root }
+							NOT = { er_is_wilderness_ruler = yes }
+							NOT = { is_in_list = er_scorched_caelid_rulers }
+						}
+					}
+					holder = { add_to_temporary_list = er_scorched_caelid_rulers }
+				}
+			}
+		}
+		every_in_list = {
+			list = er_scorched_caelid_rulers
+			custom = cure_caelid_opinion_tt
+			add_opinion = {
+				target = root
+				modifier = cured_caelid_opinion
+			}
+		}
+	}
+	
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

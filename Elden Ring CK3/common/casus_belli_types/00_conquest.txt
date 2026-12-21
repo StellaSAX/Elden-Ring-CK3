@@ -7,6 +7,8 @@
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		can_use_conquest_cbs_trigger = yes
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
@@ -244,6 +246,8 @@ duchy_conquest_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		can_use_conquest_cbs_trigger = yes
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
@@ -520,6 +524,8 @@ ducal_conquest_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_perk = ducal_conquest_perk
 		can_use_conquest_cbs_trigger = no
 		NOR = {
@@ -798,6 +804,8 @@ ireland_laudabiliter_conquest_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		exists = scope:attacker.house
 		scope:attacker.house = { #Laudabiliter modifier allows conquest on Ireland region.
 			has_house_modifier = ireland_laudabiliter_modifier

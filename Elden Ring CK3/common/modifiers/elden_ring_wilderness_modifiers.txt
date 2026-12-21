@@ -1,7 +1,4 @@
-﻿### Elden Ring – Wilderness county modifiers
-
-# On every county held by the wilderness ruler: no taxes, no levies, dangerous to cross
-er_untamed_wilds = {
+﻿er_untamed_wilds = {
 	icon = wilderness_uncolonized
 	all_tax_mult = -1
 	levy_size = -1
@@ -11,7 +8,6 @@ er_untamed_wilds = {
 	#popular_opinion_add = 100
 }
 
-# Added for 10 years after a county is colonized
 er_newly_settled = {
 	icon = wilderness_colonized
 	all_tax_mult = -0.5

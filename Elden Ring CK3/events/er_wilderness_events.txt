@@ -24,8 +24,29 @@ er_wilderness.0001 = {
 	immediate = {
 		save_scope_as = er_wild
 		scope:er_lost_title.holder = { save_scope_as = er_former_holder }
-		scope:er_lost_title = {
-			er_wilderness_reclaim_title_effect = { WILD = scope:er_wild }
+		if = {
+			# A non-capital barony of a wilderness county: remove its holding instead of taking it back
+			# (the wilderness ruler cannot keep these; reclaiming them caused an endless daily loop)
+			limit = {
+				scope:er_lost_title = {
+					tier = tier_barony
+					title_province ?= {
+						is_county_capital = no
+						county ?= { has_county_modifier = er_untamed_wilds }
+					}
+				}
+			}
+			scope:er_lost_title.title_province = {
+				if = {
+					limit = { has_holding = yes }
+					remove_holding = yes
+				}
+			}
+		}
+		else = {
+			scope:er_lost_title = {
+				er_wilderness_reclaim_title_effect = { WILD = scope:er_wild }
+			}
 		}
 		# If the game generated someone to hold this land, send them out of the wilderness
 		scope:er_former_holder ?= {

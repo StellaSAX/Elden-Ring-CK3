@@ -1,0 +1,40 @@
+yearly_global_pulse = {
+	on_actions = {
+		er_scarlet_rot_caelid_yearly_maintenance
+		er_scarlet_rot_recovery_pulse
+	}
+}
+
+er_scarlet_rot_recovery_pulse = {
+	effect = {
+		every_living_character = {
+			limit = { has_trait = scarlet_rot }
+			random = {
+				chance = 10
+				modifier = {
+					add = 5
+					has_trait = cleanrot_knight
+				}
+				modifier = {
+					add = 15
+					has_trait = rot_affinity
+				}
+				modifier = {
+					add = 25
+					has_trait = scarlet_rot_child
+				}
+				modifier = {
+					factor = 0
+					is_radahn = yes
+				}
+				trigger_event = { id = health.1115 days = { 1 360 } }
+			}
+		}
+	}
+}
+
+er_scarlet_rot_caelid_yearly_maintenance = {
+	effect = {
+		er_scarlet_rot_caelid_maintenance_effect = yes
+	}
+}

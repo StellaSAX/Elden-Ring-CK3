@@ -7,6 +7,8 @@
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		gdp_is_assembly_head_trigger = yes
 		gdp_is_trade_league_head_trigger = yes
 	}
@@ -331,6 +333,8 @@ trade_league_monopoly_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		gdp_is_assembly_head_trigger = yes
 		gdp_is_trade_league_head_trigger = yes
 		gdp_league_can_enforce_monopolies_trigger = yes
@@ -614,6 +618,8 @@ trade_league_trade_war_cb = {
 	should_show_war_goal_subview = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		gdp_is_assembly_head_trigger = yes
 		gdp_is_trade_league_head_trigger = yes
 	}
@@ -848,6 +854,8 @@ trade_county_conquest_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		gdp_is_assembly_head_trigger = yes
 	}
 

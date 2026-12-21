@@ -15,6 +15,8 @@ fp2_border_raid = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		# Attacker must be Involved in Struggle during correct phase
 		any_character_struggle = {
 			involvement = involved
@@ -272,6 +274,8 @@ fp2_expel_interloper = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		# Attacker must be Involved in Struggle during correct phase
 		any_character_struggle = {
 			involvement = involved
@@ -616,6 +620,8 @@ fp2_mediterranean_conquest_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_landed = yes
 			house ?= { has_house_modifier = fp2_controls_the_mediterranean_house_modifier }

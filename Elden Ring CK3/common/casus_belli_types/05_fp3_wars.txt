@@ -56,6 +56,8 @@
 	}
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		has_trait = fp3_struggle_supporter
 		exists = title:d_sunni.holder
 		OR = {
@@ -398,7 +400,11 @@ fp3_turkic_invasion_cb = {
 	target_de_jure_regions_above = yes
 	ignore_effect = change_title_holder
 
-	allowed_for_character = { always = no }
+	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
+		always = no
+	}
 
 	attacker_score_from_occupation_scale = 150
 	attacker_score_from_battles_scale = 150
@@ -723,7 +729,11 @@ fp3_seljuk_invasion_cb = {
 	war_name_base = "INVASION_WAR_NAME_BASE"
 	cb_name = "fp3_seljuk_invasion_cb_name"
 
-	allowed_for_character = { is_ai = yes }
+	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
+		is_ai = yes
+	}
 	allowed_against_character = { is_landed = yes }
 	valid_to_start = { always = no }
 	cost = {}
@@ -960,6 +970,8 @@ fp3_free_house_member_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		is_house_head = yes
 		OR = {
 			government_has_flag = government_uses_house_unity
@@ -1097,6 +1109,8 @@ fp3_unify_house_cb = {
 	ai_only_against_neighbors = yes
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		is_house_head = yes
 		OR = {
 			government_has_flag = government_uses_house_unity
@@ -1273,6 +1287,8 @@ fp3_zanj_rebellion_war = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		is_ai = yes
 	}
 

@@ -4,6 +4,8 @@
 	should_check_for_interface_availability = no # Covered by the county dejure cb
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			culture = {
 				has_innovation = innovation_divine_right
@@ -272,6 +274,8 @@ individual_county_de_jure_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			culture = {
 				has_innovation = innovation_casus_belli
@@ -557,6 +561,8 @@ individual_duchy_de_jure_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			culture = {
 				has_innovation = innovation_casus_belli
@@ -854,6 +860,8 @@ imperial_reconquest_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_roman_emperor_excluding_byzantium_trigger = yes
 		}
@@ -1038,6 +1046,8 @@ dismantle_holy_pretender_cb = {
 	group = de_jure
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			has_character_flag = flag_emperor_challenging_hre
 		}
@@ -1182,6 +1192,8 @@ dismantle_byz_pretender_cb = {
 	group = de_jure
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			has_character_flag = flag_emperor_challenging_byz
 		}

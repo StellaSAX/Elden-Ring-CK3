@@ -4695,6 +4695,50 @@ health.1114 = {
 	}
 }
 
+#Recover from scarlet rot
+health.1115 = {
+	type = character_event
+	title = health.1115.t
+	desc = health.1115.desc
+	theme = recovery
+	override_background = {
+		trigger = { is_travelling = yes }
+		reference = terrain
+	}
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+
+	trigger = {
+		has_trait = scarlet_rot
+	}
+
+
+	immediate = {
+		play_music_cue = "mx_cue_peace_ensues"
+		hidden_effect = {
+			recover_from_disease_effect = { DISEASE = scarlet_rot } #Removes the trait, sends event "health.2202" to those who care & liege/host/imprisoner, adds immunity flag
+			remove_disease_treatment_effect = yes
+			if = {
+				limit = { is_ai = no }
+				add_achievement_global_variable_effect = {
+					VARIABLE = ce1_not_today_achievement_unlocked
+					VALUE = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = health.1115.a
+		custom_tooltip = health.1115.a.tt
+		show_as_tooltip = { #show the trait actually shows up in the tooltip
+			remove_trait_force_tooltip = scarlet_rot
+		}
+	}
+}
+
 
 ####################
 # STDs CONTAGION EVENTS # Mathilda Bjarnehed
@@ -6399,6 +6443,10 @@ health.2202 = {
 				trigger = { scope:disease_type = flag:dysentery }
 				desc = disease_dysentery
 			}
+			triggered_desc = {
+				trigger = { scope:disease_type = flag:scarlet_rot }
+				desc = disease_scarlet_rot
+			}
 			desc = missing_illness
 		}
 		first_valid = { #Are you happy about this?
@@ -6512,6 +6560,10 @@ health.2202 = {
 			else_if = {
 				limit = { scope:disease_type = flag:ergotism }
 				scope:sick_character = { remove_trait_force_tooltip = ergotism }
+			}
+			else_if = {
+				limit = { scope:disease_type = flag:scarlet_rot }
+				scope:sick_character = { remove_trait_force_tooltip = scarlet_rot }
 			}
 		}
 	}

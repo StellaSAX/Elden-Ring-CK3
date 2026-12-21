@@ -1,7 +1,4 @@
-﻿### Elden Ring – Wilderness on_actions
-# These only append to the vanilla on_actions lists; no vanilla effect blocks are replaced.
-
-on_game_start = {
+﻿on_game_start = {
 	on_actions = { er_wilderness_game_start }
 }
 
@@ -11,9 +8,7 @@ er_wilderness_game_start = {
 	}
 }
 
-# root = new holder, scope:title = the title, scope:previous_holder = old holder
-# If the wilderness ruler loses a county or barony any way other than colonization
-# (granting it away, war, scripts), it takes it back the next day.
+#Wilderness takes back a county if said county is lost in any means other than colonization
 on_title_gain = {
 	on_actions = { er_wilderness_on_title_gain }
 }
@@ -39,18 +34,14 @@ er_wilderness_on_title_gain = {
 	}
 }
 
-# --- Keep people out of the wilderness ---
-
-# root = newly created character, scope:creation_reason = why (flag:pool, flag:guests, ...)
-# Characters made by script (create_character) are left alone, including the wilderness ruler itself.
 on_character_created = {
 	on_actions = {
-		er_wilderness_regional_identity_on_created # first: fix culture/faith of anyone created in the wilds
+		er_wilderness_regional_identity_on_created
 		er_wilderness_on_character_created
 	}
 }
 
-# Any character created in a wilderness county (events, scripts, births, pool) gets a culture/faith/rite that fits the region.
+#Created characters get a regional based culture and a random rite
 er_wilderness_regional_identity_on_created = {
 	trigger = { er_needs_wilderness_regional_identity = yes }
 	effect = { er_wilderness_regional_identity_effect = yes }
@@ -67,7 +58,7 @@ er_wilderness_on_character_created = {
 	}
 }
 
-# Pool characters that wander into the wilderness are moved back out
+#If a wandering character wanders in the wilderness, he wanders out because what is bro doing there otherwise
 three_year_pool_pulse = {
 	on_actions = { er_wilderness_pool_pulse }
 }
@@ -81,7 +72,7 @@ er_wilderness_pool_pulse = {
 	}
 }
 
-# A guest that shows up at the wilderness ruler's "court" is sent away again
+#A guest arrived to marvel the court of the tree king, then he was whisked away
 on_guest_arrived_from_pool = {
 	on_actions = { er_wilderness_guest_arrived }
 }
@@ -95,7 +86,7 @@ er_wilderness_guest_arrived = {
 	}
 }
 
-# Safety net: anyone (but the wilderness ruler) who still ends up converting to the wilderness faith is converted back
+#The wilderness faith is illegal to anyone but the wilderness ruler
 on_faith_conversion = {
 	on_actions = { er_wilderness_on_faith_conversion }
 }
@@ -110,8 +101,7 @@ er_wilderness_on_faith_conversion = {
 	}
 }
 
-# The wilderness ruler is about to die (root, still holding its titles): a new wilderness ruler takes over
-# the whole wilderness realm right away, before CK3's normal succession runs.
+#Create duplicate wilderness ruler in case old one dies for any reason
 on_death = {
 	on_actions = { er_wilderness_on_death }
 }
@@ -119,7 +109,6 @@ on_death = {
 er_wilderness_on_death = {
 	trigger = {
 		er_is_wilderness_ruler = yes
-		# Only while there is still wilderness to rule; once everything is colonized the ruler is simply gone
 		any_county = { has_county_modifier = er_untamed_wilds }
 	}
 	effect = {
@@ -127,8 +116,7 @@ er_wilderness_on_death = {
 	}
 }
 
-# Safety net for wars started directly by script (start_war), which skip the normal war checks:
-# any war involving the wilderness ruler as attacker or defender is ended the next day.
+#If someone somehow declared war on the wilderness, they will find out that there is no-one there to fight and everyone will go home
 on_war_started = {
 	on_actions = { er_wilderness_on_war_started }
 }
@@ -151,7 +139,7 @@ er_wilderness_on_war_started = {
 	}
 }
 
-# Every quarter: the wilderness ruler drops any scheme it owns or is targeted by
+#No schemes for the wilderness
 quarterly_playable_pulse = {
 	on_actions = { er_wilderness_quarterly_pulse }
 }
@@ -162,7 +150,7 @@ er_wilderness_quarterly_pulse = {
 	}
 	effect = {
 		er_wilderness_clear_schemes_effect = yes
-		er_wilderness_clear_stories_effect = yes # safety net: no story cycles on the wilderness ruler
+		er_wilderness_clear_stories_effect = yes
 	}
 }
 
@@ -176,7 +164,7 @@ er_wilderness_yearly_maintenance = {
 	}
 }
 
-# AI colonization: once a year each AI ruler may try to colonize a bordering wilderness county.
+#AI rulers have a yearly pulse for colonization chance
 yearly_playable_pulse = {
 	on_actions = { er_wilderness_ai_colonize_pulse }
 }

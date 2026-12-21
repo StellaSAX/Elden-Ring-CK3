@@ -6,6 +6,8 @@ replace_ceremonial_regent_faction_war = {
 	allow_hostages = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = { is_leading_faction_type = replace_ceremonial_regent_faction }
 	}
 
@@ -182,6 +184,8 @@ restore_ceremonial_liege_faction_war = {
 	ai_only_against_liege = yes
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = { is_leading_faction_type = restore_ceremonial_liege_faction }
 	}
 
@@ -350,6 +354,8 @@ ceremonial_claimant_faction_war = {
 	allow_hostages = no
 	target_top_liege_if_outside_realm = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_leading_faction_type = ceremonial_claimant_faction
 		}
@@ -521,6 +527,8 @@ imperial_policy_faction_war = {
 	ai_only_against_liege = yes
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_leading_faction_type = imperial_policy_faction
 		}

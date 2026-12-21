@@ -18,6 +18,8 @@
 
 	# Already defined in 00_casus_belli_groups.txt
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker.faith = {
 			NOT = { has_doctrine_parameter = unreformed }
 			NOT = { has_doctrine_parameter = holy_wars_forbidden }
@@ -337,6 +339,8 @@ religious_war = {
 
 	# Additional requirements to the defines in 00_casus_belli_groups.txt
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker.faith = {
 			NOR = {
 				has_doctrine_parameter = unreformed
@@ -699,6 +703,8 @@ major_religious_war = {
 
 	# Additional requirements to the defines in 00_casus_belli_groups.txt
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker.faith = {
 			NOT = { has_doctrine_parameter = unreformed }
 		}
@@ -1055,6 +1061,10 @@ major_religious_war = {
 }
 
 excommunication_war = {
+	# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+	allowed_for_character = {
+		er_is_wilderness_ruler = no
+	}
 	icon = excommunication
 	group = religious
 	ai_only_against_neighbors = yes
@@ -1314,6 +1324,8 @@ flowery_war_cb = {
 	allow_hostages = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		rite = { rite_has_parameter = flower_war_cb_active }
 		NOT = {	#Must not have any leftover sacrificial prisoners/easy ability to get any.
 			any_prisoner = { has_character_modifier = designated_human_sacrifice_modifier }
@@ -2244,6 +2256,8 @@ undirected_great_holy_war = {
 	white_peace_possible = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		always = yes
 	}
 
@@ -3077,6 +3091,8 @@ directed_great_holy_war = {
 	transfer_behavior = transfer
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		faith = {
 			exists = religious_head
 			suitable_faith_for_directed_ghw_trigger = yes #Right Doctrines

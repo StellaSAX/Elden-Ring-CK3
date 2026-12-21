@@ -231,6 +231,45 @@ holds_deathrune = {
 	}
 }
 
+cannot_catch_scarlet_rot = {
+	OR = {
+		#has_trait = scarlet_rot_child
+		has_trait = scarlet_rot_malenia
+		has_trait = god
+	}
+}
+
+er_province_has_scarlet_rot_trigger = {
+	any_province_epidemic = {
+		epidemic_type = epidemic_type:scarlet_rot
+	}
+}
+
+er_scarlet_rot_caelid_gap_trigger = {
+	er_scarlet_rot_caelid_is_permanent_trigger = yes
+	has_holding = yes
+	er_province_has_scarlet_rot_trigger = no
+}
+
+er_scarlet_rot_caelid_county_needs_seed_trigger = {
+	title_province = { er_scarlet_rot_caelid_is_permanent_trigger = yes }
+	OR = {
+		title_province = { er_scarlet_rot_caelid_gap_trigger = yes }
+		AND = {
+			title_province = { has_holding = no }
+			NOT = {
+				any_county_province = { er_province_has_scarlet_rot_trigger = yes }
+			}
+		}
+	}
+}
+
+er_scarlet_rot_caelid_is_permanent_trigger = {
+	geographical_region = scarlet_rot_caelid
+	has_game_rule = yes_scarlet_rot_in_caelid
+	NOT = { has_global_variable = er_scarlet_rot_caelid_burned }
+}
+
 is_magic_studies_location = {
 	has_building_with_flag = magic_studies_location
 }

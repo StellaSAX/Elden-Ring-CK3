@@ -8,6 +8,8 @@
 	allow_hostages = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		OR = {
 			government_has_flag = government_is_tribal
 			government_has_flag = government_is_nomadic
@@ -308,6 +310,8 @@ clan_invasion_war = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_flag = government_uses_house_unity
 		NAND = {
 			house ?= {
@@ -650,6 +654,8 @@ mongol_invasion_war = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		this = title:e_mongol_empire.holder
 		prestige_level >= 1
 		has_mpo_dlc_trigger = no
@@ -903,6 +909,8 @@ mongol_realm_invasion_war = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		this = title:e_mongol_empire.holder
 		is_ai = yes # To keep it clean and simple for players
 		prestige_level >= 1
@@ -1248,6 +1256,8 @@ pax_romana_invasion_war = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		is_roman_emperor_excluding_byzantium_trigger = yes
 		government_has_flag = government_is_administrative
 		any_owned_story = { type = ep3_story_cycle_restoring_rome }

@@ -1,4 +1,8 @@
 ﻿claim_cb = {
+	# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+	allowed_for_character = {
+		er_is_wilderness_ruler = no
+	}
 	icon = claim_cb
 	group = claim
 	mutually_exclusive_titles = {

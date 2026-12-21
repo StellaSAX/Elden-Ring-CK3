@@ -1,20 +1,16 @@
-﻿### Elden Ring – Wilderness triggers
-
-# Character scope: is this the wilderness dummy ruler?
+﻿
+#The character is considered a wilderness ruler if it has the trait for it
 er_is_wilderness_ruler = {
 	has_trait = er_wilderness_ruler_trait
 }
 
-# Title scope (county): is this county currently wilderness?
 er_is_wilderness_county = {
 	tier = tier_county
 	exists = holder
 	holder = { er_is_wilderness_ruler = yes }
 }
 
-# Title scope (county): should this county start the game as wilderness?
-# EDIT THIS LIST to choose the wilderness. Whole duchies or single counties both work.
-# Counties with a holder in history/titles should not be listed.
+#What counties should be considered wilderness on game start
 er_is_starting_wilderness_county = {
 	tier = tier_county
 	limit = { game_start_date >= 8301 }
@@ -350,7 +346,6 @@ er_is_starting_wilderness_county = {
 	}
 }
 
-# Title scope (county): does this county border (by land or across water) land held by CHARACTER or their vassals?
 er_county_borders_realm_of = {
 	OR = {
 		any_neighboring_county = {
@@ -363,7 +358,7 @@ er_county_borders_realm_of = {
 }
 
 # Character scope: was this character generated in or for the wilderness?
-# (wilderness culture or faith, standing in a wilderness county, or serving the wilderness ruler)
+# wilderness culture or faith, standing in a wilderness county, or serving the wilderness ruler
 er_needs_wilderness_rehome = {
 	er_is_wilderness_ruler = no
 	is_landed = no
@@ -375,7 +370,7 @@ er_needs_wilderness_rehome = {
 	}
 }
 
-# Character scope (the would-be colonizer). Requires scope:county.
+#Requirements for colonization
 er_can_colonize_county_trigger = {
 	is_landed = yes
 	is_imprisoned = no
@@ -394,7 +389,6 @@ er_can_colonize_county_trigger = {
 	gold >= scope:county.er_colonize_gold_cost
 }
 
-# Province scope: is this province part of the wilderness (wilderness holding, or a county held by the wilderness ruler)?
 er_province_is_wilderness = {
 	OR = {
 		has_holding_type = er_wilderness_holding
@@ -402,11 +396,11 @@ er_province_is_wilderness = {
 	}
 }
 
-### AI colonization
+### AI Colonization
 
-# Character scope: an AI ruler who may consider colonizing this year.
 er_ai_may_consider_colonizing_trigger = {
 	is_ai = yes
+	gold >= er_ai_colonize_min_gold
 	is_adult = yes
 	is_imprisoned = no
 	is_independent_ruler = yes
@@ -428,20 +422,19 @@ er_ai_may_consider_colonizing_trigger = {
 	culture = { NOT = { has_cultural_pillar = heritage_giant } }
 }
 
-# County title scope: a county root (the AI ruler) could colonize right now and afford with a reserve.
 er_ai_colonize_candidate_trigger = {
-	tier = tier_county
+	# Cheapest checks first; the neighbour search is the expensive one, so it runs last
 	er_is_wilderness_county = yes
-	er_county_borders_realm_of = { CHARACTER = root }
 	root = { gold >= prev.er_ai_colonize_gold_needed }
+	er_county_borders_realm_of = { CHARACTER = root }
 }
 
-# County title scope: candidate inside the AI ruler's home region (the de jure kingdom of its capital,
-# which is what every region_* in map_data/geographical_regions is). Needs scope:er_home_kingdom.
+#AI should prioritize the region they belong to to colonize it first
 er_ai_colonize_home_candidate_trigger = {
-	er_ai_colonize_candidate_trigger = yes
+	# Region check first: it rules out most counties before the expensive checks
 	exists = kingdom
 	kingdom = scope:er_home_kingdom
+	er_ai_colonize_candidate_trigger = yes
 }
 
 # Character scope: a freshly created character standing in a wilderness county who should get a regional identity.

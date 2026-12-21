@@ -12,26 +12,40 @@
 	}
 
 	name = scarlet_rot
-	
+
 	on_start = {
-		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+		if = {
+			limit = {
+				NOT = { outbreak_intensity = apocalyptic }
+			}
+			epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+		}
 	}
 
 	on_monthly = {
-		#this thing will stay permanently, no reason to spam normal events, maybe make special events for living
-		#trigger_event = {
-		#	on_action = epidemic_ongoing_events
-		#}
+		
 	}
 
 	character_infection_chance = {
 		value = character_infection_chance_default_value
-		multiply = 0.02 #The only way we can make it not kill every single character in the game
+		multiply = 0.02
+		if = {
+			limit = { has_trait = cleanrot_knight }
+			multiply = 0.2
+		}
+		if = {
+			limit = { has_trait = rot_affinity }
+			multiply = 0.5
+		}
+		if = {
+			limit = { has_trait = scarlet_rot_child }
+			multiply = 0.7
+		}
 	}
 
 	can_infect_character = {
 		can_contract_disease_trigger = { DISEASE = scarlet_rot }
-		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		cannot_catch_scarlet_rot = no
 	}
 
 	on_character_infected = {
@@ -98,12 +112,12 @@
 				value = outbreak_chance_minor_default_value
 				multiply = outbreak_chance_minor_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				multiply = 0.0005 #should almost never be minor
+				multiply = 0.0005 # should almost never be minor
 				if = {
 					limit = {
 						has_game_rule = epidemic_frequency_disabled
 					}
-					multiply = 0
+					factor = 0
 				}
 			}
 			spread_chance = {
@@ -130,12 +144,12 @@
 				value = outbreak_chance_major_default_value
 				multiply = outbreak_chance_major_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				multiply = 0.005 #should almost never be major
+				multiply = 0.005 # should almost never be major
 				if = {
 					limit = {
 						has_game_rule = epidemic_frequency_disabled
 					}
-					multiply = 0
+					factor = 0
 				}
 			}
 			spread_chance = {
@@ -146,79 +160,83 @@
 			max_provinces = { 540 900 }
 
 			infection_duration = {
-				#months = { 12 24 }
-				years = { 100 101 }
+				months = { 12 24 }
 			}
 
 			infection_progress_duration = {
-				#days = { 25 35 }
-				years = { 100 101 }
+				days = { 25 35 }
 			}
 
 			infection_recovery_duration = {
-				#days = { 50 70 }
-				years = { 100 101 }
+				days = { 50 70 }
 			}
 		}
 
-		apocalyptic = { 
-		
+		apocalyptic = {
+			notification = {
+				global = no
+			}
+
 			outbreak_chance = 0
+
 			spread_chance = {
 				value = spread_chance_epidemics_default_value
 				multiply = spread_chance_epidemics_mult_value
-
 				if = {
 					limit = {
-						NOT = { geographical_region = world_caelid }
+						geographical_region = scarlet_rot_caelid
 					}
+					multiply = 5
+				}
+				else = {
 					multiply = 0
 				}
-				if = {
-					limit = {
-						province = 1525
-					}
-					multiply = 10
-				}
 			}
-			max_provinces = { 300 400 }
+
+			max_provinces = { 200 200 }
 
 			infection_duration = {
-				years = { 1000 1001 }
+				years = { 2 3 }
 			}
-			
+
 			infection_progress_duration = {
-				#days = { 5 9 }
-				years = { 100 101 }
+				days = { 1 2 }
 			}
 
 			infection_recovery_duration = {
-				years = { 100 101 }
+				days = { 7 14 }
 			}
 		}
 	}
-	
+
 	on_province_infected = {
 		county = {
 			apply_infection_prosperity_loss = { BASE = 5 }
 		}
 		apply_infection_trade_disruption = yes
 	}
-	
+
 	on_province_recovered = {
 		county = {
 			remove_isolated_capital_modifiers_effect = yes
 		}
-		add_to_variable_list = {
-			name = epidemic_cooldown
-			target = scope:epidemic.epidemic_type
-			years = 5
+		county = {
+			er_scarlet_rot_caelid_maintenance_county_effect = yes
 		}
-		set_variable = {
-			name = epidemic_cooldown_general
-			years = 15
+		if = {
+			limit = {
+				er_scarlet_rot_caelid_is_permanent_trigger = no
+			}
+			add_to_variable_list = {
+				name = epidemic_cooldown
+				target = scope:epidemic.epidemic_type
+				years = 5
+			}
+			set_variable = {
+				name = epidemic_cooldown_general
+				years = 15
+			}
+			plague_recovery_event_effect = yes
 		}
-		# Prosperity event
-		plague_recovery_event_effect = yes
 	}
 }

@@ -20,6 +20,8 @@ migration_cb = {
 	white_peace_possible = no
 	target_de_jure_regions_above = yes
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_flag = government_is_nomadic
 	}
 
@@ -259,6 +261,8 @@ mpo_nomad_invasion_cb = {
 	attacker_score_from_occupation_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		is_independent_ruler = yes
 		government_has_flag = government_is_nomadic
 		trigger_if = {
@@ -1525,6 +1529,8 @@ mpo_nomad_duchy_invasion_cb = {
 	attacker_score_from_occupation_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		is_independent_ruler = yes
 		government_has_flag = government_is_nomadic
 		trigger_if = {
@@ -2504,6 +2510,8 @@ humiliation_cb = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_flag = government_is_nomadic
 		is_landed = yes
 	}
@@ -2792,6 +2800,8 @@ retaliation_cb = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_allows = obedience
 		has_variable_list = retaliation_cb_var_list
 		exists = scope:defender
@@ -3141,6 +3151,8 @@ domination_cb = {
 	should_show_war_goal_subview = yes
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		always = no
 	}
 
@@ -3346,6 +3358,8 @@ de_jure_cb_nomadic = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			trigger_if = {
 				limit = {
@@ -3694,6 +3708,8 @@ sovereignty_cb = {
 	should_check_for_interface_availability = no
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_landed = yes
 			trigger_if = {
@@ -3975,6 +3991,10 @@ sovereignty_cb = {
 
 #THE WAR THAT FORGES THE GREATEST OF KHANS
 mpo_great_war_of_defiance_cb = {
+	# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+	allowed_for_character = {
+		er_is_wilderness_ruler = no
+	}
 	icon = migration_cb
 	group = event
 
@@ -4517,6 +4537,8 @@ mpo_gok_onslaught_cb = {
 
 	allow_hostages = no
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		any_owned_story = {
 			OR = {
 				story_type = story_greatest_of_khans

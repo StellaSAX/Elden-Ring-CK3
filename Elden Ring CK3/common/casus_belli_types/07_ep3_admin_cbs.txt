@@ -13,6 +13,8 @@ expansion_cb = {
 	}
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		OR = {
 			government_has_mechanic = administrative
 			house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
@@ -263,6 +265,8 @@ duchy_expansion_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_mechanic = administrative
 		vassal_contract_has_flag = admin_duchy_expansion_unlocked
 		NOT = {
@@ -535,6 +539,8 @@ naval_expansion_cb = {
 	}
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		OR = {
 			government_has_mechanic = administrative
 			house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
@@ -782,6 +788,8 @@ naval_duchy_expansion_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_mechanic = administrative
 		any_sub_realm_county = {
 			is_coastal_county = yes
@@ -1059,6 +1067,8 @@ influence_war_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
+		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
+		er_is_wilderness_ruler = no
 		government_has_mechanic = administrative
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
