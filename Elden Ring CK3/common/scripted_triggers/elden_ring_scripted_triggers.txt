@@ -57,12 +57,39 @@ is_demigod = {
 	}
 }
 
+is_god_or_demigod = {
+	OR = {
+		has_trait = god
+		has_trait = demigod_tier_4
+		has_trait = demigod_tier_3
+		has_trait = demigod_tier_2
+		has_trait = demigod_tier_1
+	}
+}
+
 has_special_body = {
 	OR = {
 		has_trait = god_serpent
 		has_trait = bodiless
 		has_trait = shadowbound_beast
 		has_trait = ranni_doll_body
+	}
+}
+
+can_be_injured = {
+	OR = {
+		has_trait = god
+		has_trait = demigod_tier_4
+		has_trait = demigod_tier_3
+		has_trait = demigod_tier_2
+		has_trait = demigod_tier_1
+		has_trait = god_serpent
+		has_trait = bodiless
+		has_trait = shadowbound_beast
+		has_trait = ranni_doll_body
+		has_trait = crucified_erdtree
+		has_trait = imprisoned_evergaol
+		has_trait = death_nonpermanent
 	}
 }
 

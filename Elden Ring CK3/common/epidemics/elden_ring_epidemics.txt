@@ -28,7 +28,7 @@
 
 	character_infection_chance = {
 		value = character_infection_chance_default_value
-		multiply = 0.02
+		multiply = 0.1
 		if = {
 			limit = { has_trait = cleanrot_knight }
 			multiply = 0.2
@@ -44,11 +44,19 @@
 	}
 
 	can_infect_character = {
-		can_contract_disease_trigger = { DISEASE = scarlet_rot }
+		#can_contract_disease_trigger = { DISEASE = scarlet_rot }
+		#immune_to_epidemic = { EPIDEMIC = scope:epidemic }
 		cannot_catch_scarlet_rot = no
+		NOT = { has_character_flag = disease_immunity_scarlet_rot }
 	}
 
 	on_character_infected = {
+		if = {
+			limit = {
+				NOT = { has_trait = scarlet_rot }
+			}
+			add_trait = scarlet_rot
+		}
 		contract_disease_notify_effect = { DISEASE = scarlet_rot }
 	}
 
@@ -175,6 +183,12 @@
 		apocalyptic = {
 			notification = {
 				global = no
+				holder_event = ""
+				liege_event = ""
+				realm_event = ""
+				holder_notification = ""
+				liege_notification = ""
+				realm_notification = ""
 			}
 
 			outbreak_chance = 0

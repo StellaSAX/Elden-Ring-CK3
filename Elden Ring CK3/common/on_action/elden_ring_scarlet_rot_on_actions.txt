@@ -10,7 +10,7 @@ er_scarlet_rot_recovery_pulse = {
 		every_living_character = {
 			limit = { has_trait = scarlet_rot }
 			random = {
-				chance = 10
+				chance = 50
 				modifier = {
 					add = 5
 					has_trait = cleanrot_knight

@@ -8000,6 +8000,7 @@ harm.1111 = {
 		harm_1111_saved_by_court_amenities_trigger = yes
 		# Some characters wouldn't be caught near people like this.
 		harm_1111_traits_filter_trigger = yes
+		cannot_be_murdered = no
 	}
 
 	weight_multiplier = {
@@ -9130,11 +9131,11 @@ harm.2041 = {
 		}
 		days_of_continuous_war >= 36525
 		
-		is_god = no
-		is_demigod = no
-		has_special_body = no
+		#is_god = no
+		#is_demigod = no
+		#has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		cannot_be_murdered = no
 	}
 
 	weight_multiplier = {

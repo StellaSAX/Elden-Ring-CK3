@@ -44,12 +44,13 @@ scarlet_rot = {
 	martial_mult = -0.1
 	prowess_mult = -0.5
 	health = -6
-	elderly_health = -2
-	fertility = -0.2
+	elderly_health = -10
+	fertility = -0.5
 
 	category = health
+	flag = lowers_health
 
-	attraction_opinion = -10
+	attraction_opinion = -20
 	
 	ruler_designer_cost = -20
 
@@ -58,18 +59,6 @@ scarlet_rot = {
 	flag = contagious_deadly_disease
 	flag = epidemic_disease
 	flag = blocks_getting_non_epidemic_disease
-
-	# desc = {
-		# first_valid = {
-			# triggered_desc = {
-				# trigger = {
-					# NOT = { exists = this }
-				# }
-				# desc = scarlet_rot_desc
-			# }
-			# desc = scarlet_rot_character_desc
-		# }
-	# }
 
 	ai_energy = -80
 }
