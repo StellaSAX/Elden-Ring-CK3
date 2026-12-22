@@ -12,9 +12,9 @@
 		quality = scope:quality
 		template = ruins_greatsword_template
 		history = {
-			location = scope:location
-			actor = root
-			recipient = root
+			location = scope:owner.location
+			actor = scope:owner
+			recipient = scope:owner
 			type = discovered
 		}
 		modifier = artifact_prowess_20_modifier
@@ -76,7 +76,7 @@ er_axe_of_godfrey_effect = {
 			type = created
 			date = 734.5.11
 			recipient = character:hoarah_loux
-			location = scope:location
+			location = scope:owner.location
 			actor = character:hoarah_loux
 		}
 		modifier = artifact_prowess_18_modifier
@@ -139,7 +139,7 @@ er_axe_of_godrick_effect = {
 			type = created
 			date = 7202.8.3
 			recipient = character:godrick
-			location = scope:location
+			location = scope:owner.location
 			actor = character:godrick
 		}
 		modifier = artifact_prowess_10_modifier

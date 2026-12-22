@@ -198,7 +198,6 @@ er_on_game_start = {
 			limit = { game_start_date >= 8301 }
 			character:miquella = {
 				set_immortal_age = 13
-				set_visual_age = 13
 			}
 		}
 		
@@ -207,7 +206,6 @@ er_on_game_start = {
 			character:trina = {
 				#these currently dont work since trina isnt functionally immortal, ill keep them here in case we figure out trina's situation further -Lester
 				set_immortal_age = 13
-				set_visual_age = 13
 			}
 		}
 		
@@ -308,19 +306,7 @@ on_action_make_everyone_immortal_at_start = {
 			}
 			every_living_character = {
 				limit = {
-					culture = {
-						NOR = {
-							has_cultural_pillar = heritage_albinauric
-							has_cultural_pillar = heritage_albinauric_secondgen
-							has_cultural_pillar = heritage_ancient_dragon
-							has_cultural_pillar = heritage_misbegotten
-							has_cultural_pillar = heritage_demihuman
-							has_cultural_pillar = heritage_giant
-							has_cultural_pillar = heritage_beastman
-							has_cultural_pillar = heritage_ancestral_follower
-							has_cultural_pillar = heritage_er_wilderness
-						}
-					}
+					can_receive_eternal_gift = yes
 				}
 				add_character_modifier = gift_from_the_eternal
 			}

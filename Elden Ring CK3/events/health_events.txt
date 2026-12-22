@@ -1821,6 +1821,7 @@ health.1004 = {
 		has_special_body = no
 		is_tarnished = no
 		is_dead_temporarily = no
+		is_dragon = no
 	}
 
 	immediate = {
@@ -2428,6 +2429,7 @@ health.1007 = {
 		has_special_body = no
 		is_tarnished = no
 		is_dead_temporarily = no
+		is_dragon = no
 	}
 
 	weight_multiplier = {
@@ -2644,6 +2646,7 @@ health.1008 = {
 		has_special_body = no
 		is_grace_tarnished = no
 		is_dead_temporarily = no
+		is_dragon = no
 	}
 
 	weight_multiplier = {
@@ -12081,6 +12084,7 @@ health.7000 = {
 			is_tarnished = yes
 			has_eternal_gift = yes
 			is_dead_temporarily = yes
+			is_dragon = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12305,6 +12309,7 @@ health.7200 = {
 			is_tarnished = yes
 			has_eternal_gift = yes
 			is_dead_temporarily = yes
+			is_dragon = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12534,6 +12539,7 @@ health.7300 = {
 			is_tarnished = yes
 			has_eternal_gift = yes
 			is_dead_temporarily = yes
+			is_dragon = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12701,6 +12707,7 @@ health.7400 = {
 			is_tarnished = yes
 			has_eternal_gift = yes
 			is_dead_temporarily = yes
+			is_dragon = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12910,6 +12917,7 @@ health.7500 = {
 			is_tarnished = yes
 			has_eternal_gift = yes
 			is_dead_temporarily = yes
+			is_dragon = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}

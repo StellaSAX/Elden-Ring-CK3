@@ -948,7 +948,7 @@ archery_ranges_3 = {
 	can_construct_showing_failures_only = {
 		OR = {
 			culture = { has_innovation = innovation_advanced_bowmaking }
-			culture = { has_cultural_era_or_later = culture_era_late_medieval }
+			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
 		}
 	}
 	is_enabled = {
@@ -1041,7 +1041,7 @@ archery_ranges_4 = {
 	can_construct_showing_failures_only = {
 		OR = {
 			culture = { has_innovation = innovation_advanced_bowmaking }
-			culture = { has_cultural_era_or_later = culture_era_late_medieval }
+			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
 		}
 	}
 	is_enabled = {
@@ -1133,7 +1133,7 @@ archery_ranges_5 = {
 	can_construct_showing_failures_only = {
 		OR = {
 			culture = { has_innovation = innovation_advanced_bowmaking }
-			culture = { has_cultural_era_or_later = culture_era_late_medieval }
+			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
 		}
 	}
 	is_enabled = {

@@ -173,7 +173,7 @@ tradition_liurnian_scholarship = {
 								count >= 5
 								culture = prev
 								primary_title.tier >= tier_county
-								has_trait = scholar
+								has_trait = erudite
 							}
 						}
 					}
@@ -853,7 +853,7 @@ tradition_frenzied_flame = {
 		stress_gain_mult = -0.1
 		hostile_county_attrition_raiding = -0.3
 		different_faith_opinion = -25
-		different_faith_county_opinion_mult = -0.25
+		different_faith_popular_opinion_mult = -0.25
 	}
 	
 	cost = {

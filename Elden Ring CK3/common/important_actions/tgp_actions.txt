@@ -125,24 +125,8 @@ action_hegemonic_tributary_has_low_subject_standing_tributary = {
 
 	effect = {
 		if = {
-			limit = { suzerain.primary_title = title:h_china }
-			decision:tribute_mission_decision_china = { open_view_data = decision_detail }
-		}
-		else_if = {
-			limit = { suzerain.primary_title = title:h_roman_empire }
+			limit = { suzerain.primary_title = title:h_lands_between }
 			decision:tribute_mission_decision_roman_empire = { open_view_data = decision_detail }
-		}
-		else_if = {
-			limit = { suzerain.primary_title = title:h_eastern_roman_empire }
-			decision:tribute_mission_decision_eastern_roman_empire = { open_view_data = decision_detail }
-		}
-		else_if = {
-			limit = { suzerain.primary_title = title:h_dar_al_islam }
-			decision:tribute_mission_decision_dar_al_islam = { open_view_data = decision_detail }
-		}
-		else_if = {
-			limit = { suzerain.primary_title = title:h_india }
-			decision:tribute_mission_decision_india = { open_view_data = decision_detail }
 		}
 	}
 }
@@ -1132,12 +1116,6 @@ action_start_great_project = { # Only non-important ones, Important GPs get thei
 			limit = {
 				root = {
 					OR = {
-						can_plan_great_project = great_project_type:minister_project_culture
-						can_plan_great_project = great_project_type:minister_project_prosperity
-						can_plan_great_project = great_project_type:minister_project_establish_control
-						can_plan_great_project = great_project_type:minister_project_train_troops
-						can_plan_great_project = great_project_type:minister_project_conduct_census
-						can_plan_great_project = great_project_type:minister_compel_religious_uniformity
 						can_plan_great_project = great_project_type:construct_great_barracks
 						can_plan_great_project = great_project_type:strengthen_capital
 						can_plan_great_project = great_project_type:great_wall

@@ -12992,21 +12992,21 @@ scripted_trigger bp2_yearly_6170_hostage_trigger = {
 		#OR warden culture is in an earlier cultural era
 		AND = {
 			NOT = {
-				warden.culture = { has_cultural_era_or_later = culture_era_early_medieval }
+				warden.culture = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 			}
-			root.culture = { has_cultural_era_or_later = culture_era_early_medieval }
+			root.culture = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 		}
 		AND = {
 			NOT = {
-				warden.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+				warden.culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
 			}
-			root.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+			root.culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
 		}
 		AND = {
 			NOT = {
-				warden.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+				warden.culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
 			}
-			root.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+			root.culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
 		}
 		#Or root has more innovations than the warden in the given era and a nicer capital
 		AND = {

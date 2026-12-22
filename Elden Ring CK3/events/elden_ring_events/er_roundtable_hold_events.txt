@@ -15,6 +15,35 @@
 			# gold = scope:host.minor_gold_value
 		# }
 
+scripted_trigger er_roundtable_irrational_traits = {
+	OR = {
+		has_trait = eccentric
+		has_trait = lunatic
+		has_trait = possessed
+	}
+}
+
+scripted_trigger er_roundtable_standoffish_traits = {
+	OR = {
+		has_trait = shy
+		has_trait = craven
+		has_trait = humble
+		has_trait = paranoid
+	}
+}
+
+scripted_trigger er_roundtable_uninterested_traits = {
+	OR = {
+		has_trait = callous
+		has_trait = cynical
+		has_trait = arrogant
+		has_trait = fickle
+		has_trait = arbitrary
+		has_trait = patient
+		has_trait = sadistic
+	}
+}
+
 #get to the table
 er_roundtable_hold.0001 = {
 	type = character_event
@@ -28,15 +57,15 @@ er_roundtable_hold.0001 = {
 	center_portrait = {
 		character = root
 		triggered_animation = {
-			trigger = { 1010_has_irrational_traits = yes }
+			trigger = { er_roundtable_irrational_traits = yes }
 			animation = personality_irrational
 		}
 		triggered_animation = {
-			trigger = { 1010_has_standoffish_traits = yes }
+			trigger = { er_roundtable_standoffish_traits = yes }
 			animation = personality_coward
 		}
 		triggered_animation = {
-			trigger = { 1010_has_uninterested_traits = yes }
+			trigger = { er_roundtable_uninterested_traits = yes }
 			animation = personality_callous
 		}
 		animation = personality_content
@@ -83,8 +112,6 @@ er_roundtable_hold.0001 = {
 		name = er_roundtable_hold.1000.d
 		custom_tooltip = er_roundtable_hold.1000.d.tt
 		#For loc reasons
-		1000_remember_settlement_effect = yes
-		1000_clean_up_effect = yes
 		ai_chance = { base = 50 }
 	}
 }
@@ -409,15 +436,15 @@ er_roundtable_hold.0003 = {
 	center_portrait = {
 		character = root
 		triggered_animation = {
-			trigger = { 1010_has_irrational_traits = yes }
+			trigger = { er_roundtable_irrational_traits = yes }
 			animation = personality_irrational
 		}
 		triggered_animation = {
-			trigger = { 1010_has_standoffish_traits = yes }
+			trigger = { er_roundtable_standoffish_traits = yes }
 			animation = personality_coward
 		}
 		triggered_animation = {
-			trigger = { 1010_has_uninterested_traits = yes }
+			trigger = { er_roundtable_uninterested_traits = yes }
 			animation = personality_callous
 		}
 		animation = personality_content
@@ -446,8 +473,6 @@ er_roundtable_hold.0003 = {
 		name = er_roundtable_hold.1000.d
 		custom_tooltip = er_roundtable_hold.1000.d.tt
 		#For loc reasons
-		1000_remember_settlement_effect = yes
-		1000_clean_up_effect = yes
 		ai_chance = { base = 50 }
 	}
 }
@@ -495,7 +520,6 @@ er_roundtable_hold.0004 = {
 		custom_tooltip = er_roundtable_hold.1000.i.tt
 		#For loc reasons
 		trigger_event = er_roundtable_hold.0001
-		1000_clean_up_effect = yes
 		ai_chance = { base = 50 }
 	}
 	# after = {
@@ -524,18 +548,16 @@ er_roundtable_hold.0005 = {
 		trigger = { gold >= 150 }
 		show_as_unavailable = { always = yes }
 		remove_short_term_gold = 150
-		
-		#elden_steel_create_artifact_WP_A_0203_effect = yes
 		create_artifact = {
-			name = WP_A_0203_name
-			description = WP_A_0203_description
-			visuals = WP_A_0203
+			name = banished_knight_greatsword_name
+			description = banished_knight_greatsword_description
+			visuals = banished_knight_greatsword_visual
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
 			rarity = masterwork
 			template = general_unique_template
-			modifier = WP_A_0203_modifier
+			modifier = banished_knight_greatsword_modifier
 			save_scope_as = newly_created_artifact
 			decaying = yes
 		}
@@ -565,17 +587,16 @@ er_roundtable_hold.0005 = {
 		trigger = { gold >= 500 }
 		show_as_unavailable = { always = yes }
 		remove_short_term_gold = 500
-		#elden_steel_create_artifact_WP_A_0211_effect = yes
 		create_artifact = {
-			name = WP_A_0211_name
-			description = WP_A_0211_description
-			visuals = WP_A_0211
+			name = noble_slender_sword_name
+			description = noble_slender_sword_description
+			visuals = noble_slender_sword_visual
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
 			template = general_unique_template
 			rarity = masterwork
-			modifier = WP_A_0211_modifier
+			modifier = noble_slender_sword_modifier
 			save_scope_as = newly_created_artifact
 			decaying = yes
 		}
@@ -598,20 +619,19 @@ er_roundtable_hold.0005 = {
 	#Knight's Greatsword
 	option = {
 		name = er_roundtable_hold.0005.c
-		#elden_steel_create_artifact_WP_A_0609_effect = yes
 		trigger = { gold >= 200 }
 		show_as_unavailable = { always = yes }
 		remove_short_term_gold = 200
 		create_artifact = {
-			name = WP_A_0609_name
-			description = WP_A_0609_description
-			visuals = WP_A_0609
+			name = knight_greatsword_name
+			description = knight_greatsword_description
+			visuals = knight_greatsword_visual
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
 			rarity = masterwork
 			template = general_unique_template
-			modifier = WP_A_0609_modifier
+			modifier = knight_greatsword_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
 		}
@@ -639,7 +659,6 @@ er_roundtable_hold.0005 = {
 		trigger = { gold >= 400 }
 		show_as_unavailable = { always = yes }
 		remove_short_term_gold = 400
-		#elden_steel_create_artifact_WP_A_0211_effect = yes
 		create_artifact = {
 			name = er_knight_armor_name
 			description = er_knight_armor_desc
@@ -669,7 +688,6 @@ er_roundtable_hold.0005 = {
 	#chain armor
 	option = {
 		name = er_roundtable_hold.0005.e
-		#elden_steel_create_artifact_WP_A_0609_effect = yes
 		trigger = { gold >= 200 }
 		show_as_unavailable = { always = yes }
 		remove_short_term_gold = 200
@@ -865,7 +883,6 @@ er_roundtable_hold.0006 = {
 		custom_tooltip = er_roundtable_hold.1000.i.tt
 		#For loc reasons
 		trigger_event = er_roundtable_hold.0001
-		1000_clean_up_effect = yes
 		ai_chance = { base = 50 }
 	}
 	

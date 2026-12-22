@@ -11,10 +11,7 @@ er_establish_rise = {
 	is_shown = {
 		is_landed = yes
 		culture = {
-			OR = {
-				has_cultural_tradition = tradition_carian_royal
-				has_cultural_tradition = tradition_magic_sorcery_carian
-			}
+			has_cultural_tradition = tradition_carian_royal
 		}
 		NOT = { has_variable = er_rise_owned }
 	}

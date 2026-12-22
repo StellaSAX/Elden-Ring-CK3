@@ -5720,7 +5720,13 @@ moon_princess = {
 	fertility = -0.2
 	no_prowess_loss_from_age = yes
 	
+	flag = immune_to_disease
+	
 	ai_greed = very_high_positive_ai_value
 	ai_energy = very_high_positive_ai_value
 	ai_boldness = high_positive_ai_value
+	
+	opposites = {
+		incapable
+	}
 }

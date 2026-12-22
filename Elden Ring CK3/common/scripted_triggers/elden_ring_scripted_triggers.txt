@@ -100,6 +100,28 @@ is_tarnished = {
 	}
 }
 
+is_dragon = {
+	culture = {
+		has_cultural_pillar = heritage_ancient_dragon
+	}
+}
+
+can_receive_eternal_gift = {
+	culture = {
+		NOR = {
+			has_cultural_pillar = heritage_albinauric
+			has_cultural_pillar = heritage_albinauric_secondgen
+			has_cultural_pillar = heritage_ancient_dragon
+			has_cultural_pillar = heritage_misbegotten
+			has_cultural_pillar = heritage_demihuman
+			has_cultural_pillar = heritage_giant
+			has_cultural_pillar = heritage_beastman
+			has_cultural_pillar = heritage_ancestral_follower
+			has_cultural_pillar = heritage_er_wilderness
+		}
+	}
+}
+
 has_eternal_gift = {
 	has_character_modifier = gift_from_the_eternal
 }

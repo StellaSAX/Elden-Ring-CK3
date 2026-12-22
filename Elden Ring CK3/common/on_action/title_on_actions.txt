@@ -180,8 +180,6 @@ on_title_destroyed = {
 					save_scope_as = loser
 				}
 			}
-			# Either way, trigger the maintenance event.
-			trigger_event = british_isles.1041
 		}
 		# Safety against invalid house bloc members
 		else_if = {
@@ -1942,7 +1940,6 @@ on_title_gain = {
 						}
 						NOT = { has_trait = augustus }
 					}
-					trigger_event = roman_restoration.0005
 				}
 				#Mongol empire and GoK should lose other empires
 				if = {
@@ -2151,10 +2148,6 @@ on_title_gain = {
 					# And you must now hold both titles.
 					this = title:k_england.holder
 					this = title:k_danelaw.holder
-				}
-				trigger_event = {
-					id = british_isles.1032
-					days = 1
 				}
 			}
 			# Lil Johnny Lackland changes his nickname.
@@ -3712,10 +3705,6 @@ on_title_gain_usurpation = {
 # scope:title = the title that changes hands
 # scope:new_holder = new holder.
 on_title_lost = {
-	events = {
-		british_isles.1033	# Danelaw-England partition calc.
-	}
-
 	on_actions = {
 		gdp_league_focus_on_title_lost
 	}
@@ -3741,7 +3730,7 @@ on_title_lost = {
 			limit = {
 				#We only want to grab tribal cultures.
 				culture = {
-					NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+					NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 				}
 				#Must have lost their last piece of land.
 				is_playable_character = no

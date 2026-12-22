@@ -3380,18 +3380,12 @@ portrait_religious_head_ruler_trigger = {
 }
 
 portrait_religious_head_caliph_trigger = {
-	exists = this
-	is_ruler = yes
+	always = no
 	religion = religion:$RELIGION_INPUT$_religion
-	any_held_title = {
-		any_controlled_faith = {
-			religion = religion:$RELIGION_INPUT$_religion
-		}
-	}
-	NOT = { portrait_wear_armor_trigger = yes }
 }
 
 portrait_religious_faith_or_foundational_trigger = {
+	always = no
 	OR = {
 		this = $FAITH$
 		var:foundational_faith ?= $FAITH$
@@ -3404,7 +3398,7 @@ portrait_religious_christian_trigger = {
 
 portrait_religious_catholic_trigger = {
 	faith = {
-		portrait_religious_faith_or_foundational_trigger = { FAITH = faith:catholic }
+		portrait_religious_faith_or_foundational_trigger = { FAITH = faith:faith_golden }
 	}
 }
 

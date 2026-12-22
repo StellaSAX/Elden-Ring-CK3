@@ -310,30 +310,7 @@ er_artifacts.0003 = { #special weapon(with 3d model)
 			}
 			add_trait = sleep_cleric
 		}
-		create_artifact = {
-			name = WP_A_0230_name
-			description = WP_A_0230_description
-			visuals = WP_A_0230
-			type = sword
-			wealth = scope:wealth
-			quality = scope:quality
-			rarity = famed
-			template = general_unique_template
-			modifier = WP_A_0230_modifier
-			save_scope_as = newly_created_artifact
-			decaying = no
-		}
-		scope:newly_created_artifact ?= {
-			equip_artifact_to_owner_replace = yes
-			set_variable = {
-				name = crafted_special_sword_elden_ring
-				value = yes
-			}
-			set_variable = {
-				name = historical_unique_artifact
-				value = yes
-			}
-		}
+		er_sword_of_st_trina_effect = { OWNER = this CREATOR = this }
 		
 		ai_chance = {
 			base = 10 
@@ -361,30 +338,7 @@ er_artifacts.0003 = { #special weapon(with 3d model)
 			}
 			add_trait = sorcerous_knight
 		}
-		create_artifact = {
-			name = WP_A_0227_name
-			description = WP_A_0227_description
-			visuals = WP_A_0227
-			type = sword
-			wealth = scope:wealth
-			quality = scope:quality
-			rarity = famed
-			template = general_unique_template
-			modifier = WP_A_0227_modifier
-			save_scope_as = newly_created_artifact
-			decaying = no
-		}
-		scope:newly_created_artifact ?= {
-			equip_artifact_to_owner_replace = yes
-			set_variable = {
-				name = crafted_special_sword_elden_ring
-				value = yes
-			}
-			set_variable = {
-				name = historical_unique_artifact
-				value = yes
-			}
-		}
+		er_carian_knight_sword_effect = { OWNER = this CREATOR = this }
 		
 		ai_chance = {
 			base = 10 
@@ -393,36 +347,12 @@ er_artifacts.0003 = { #special weapon(with 3d model)
 	
 	option = {
 		name = er_artifacts.0003.c
-		#elden_steel_create_artifact_WP_A_0229_effect = yes
 		trigger = {
-			faith = {
-				has_doctrine = tenet_unalloyed_order
+			rite = {
+				rite_has_tenet = tenet_unalloyed_order
 			}
 		}
-		create_artifact = {
-			name = WP_A_0229_name
-			description = WP_A_0229_description
-			visuals = WP_A_0229
-			type = sword
-			wealth = scope:wealth
-			quality = scope:quality
-			rarity = famed
-			template = general_unique_template
-			modifier = WP_A_0229_modifier
-			save_scope_as = newly_created_artifact
-			decaying = no
-		}
-		scope:newly_created_artifact ?= {
-			equip_artifact_to_owner_replace = yes
-			set_variable = {
-				name = crafted_special_sword_elden_ring
-				value = yes
-			}
-			set_variable = {
-				name = historical_unique_artifact
-				value = yes
-			}
-		}
+		er_miquellan_knight_sword_effect = { OWNER = this CREATOR = this }
 		
 		ai_chance = {
 			base = 10 

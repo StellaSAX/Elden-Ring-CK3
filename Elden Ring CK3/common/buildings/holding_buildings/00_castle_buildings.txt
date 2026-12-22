@@ -2376,7 +2376,7 @@ er_castle_02 = {
 		}
 		modifier = {
 			add = 1
-			scope:holder.culture = { has_cultural_era_or_later = culture_era_high_medieval }
+			scope:holder.culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
 		}
 		#We lower this at game start so the AI spends free construction on buildings, not holding upgrades
 		modifier = {
@@ -3546,7 +3546,7 @@ er_castle_03 = {
 		}
 		modifier = {
 			add = 1
-			scope:holder.culture = { has_cultural_era_or_later = culture_era_late_medieval }
+			scope:holder.culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
 		}
 		ai_capital_preference_modifier = yes
 		ai_holding_district_upgrade_modifier = { LEVEL = 3 }

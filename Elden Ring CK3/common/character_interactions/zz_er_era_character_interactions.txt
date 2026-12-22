@@ -1,0 +1,2983 @@
+﻿# Vanilla character interactions with the medieval eras swapped for the mod's eras
+# early medieval = eight millenium late, high = ninth early, late = ninth late, tribal = eight early
+
+### From 00_tradition_interactions.txt
+
+appoint_podesta_interaction = {
+	icon = grant_titles_interaction
+	interface_priority = 30
+	common_interaction = yes
+	category = interaction_category_vassal
+	ai_min_reply_days = 0
+	ai_max_reply_days = 0
+	popup_on_receive = yes
+	pause_on_receive = yes
+	desc = appoint_podesta_desc
+
+	greeting = positive
+	notification_text = REQUEST_REPUBLIC_TEXT
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			culture ?= {
+				has_cultural_era_or_later = culture_era_ninth_millenium_early
+				has_cultural_parameter = can_make_republican_vassals
+			}
+			primary_title.tier > tier_county
+		}
+		culture ?= {
+			has_cultural_parameter = can_make_republican_vassals
+		}
+		any_held_title = {
+			count > 1
+		}
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient # Can't make yourself a Podesta.
+		scope:recipient = {
+			is_ai = yes
+			is_landed = yes
+			target_is_liege_or_above = scope:actor
+			NOT = { government_has_flag = government_is_republic }
+			
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = { can_be_granted_titles_by = { RULER = scope:actor } }
+		NOT = { scope:actor = { is_at_war_with = scope:recipient } }
+
+		custom_description = {
+			text = too_many_republics
+			scope:actor = {
+				any_vassal = {
+					count < 4 #Use Script Value
+					highest_held_title_tier >= tier_county
+					government_has_flag = government_is_republic
+				}
+			}
+		}
+
+		
+		scope:recipient = {
+			target_is_liege_or_above = scope:actor
+			NOT = { government_has_flag = government_is_republic }
+			is_claimant = no
+
+			custom_description = {
+				text = must_be_one_county_count
+				any_held_title = {
+					count = 1
+					title_tier = county
+				}
+			}
+
+			custom_description = {
+				text = must_not_have_landed_relatives
+				NOT = {
+					any_close_or_extended_family_member = {
+						is_landed_or_landless_administrative = yes
+					}
+				}
+			}
+			
+			custom_description = {
+				text = must_not_be_heir_to_any_title
+				scope:recipient = {
+					any_heir_title = {
+						count < 1
+						tier >= tier_county
+					}
+				}
+			}
+
+			custom_description = {	#The county must be developed or have at least one city
+				text = county_must_have_city
+				any_held_title = {
+					count = 1
+					title_tier = county
+					OR = {
+						any_county_province = {
+							has_holding_type = city_holding
+						}
+						prosperity_level > 20
+					}
+				}
+			}
+			custom_description = { #County must be of a culture that has the tradition parameter
+				text = county_must_have_culture
+				any_held_title = {
+					count = 1
+					title_tier = county
+					any_county_province = {
+						culture = {
+							has_cultural_parameter = can_make_republican_vassals
+						}
+					}
+				}
+			}			
+		}
+
+		custom_tooltip = {
+			text = clergy_unable_to_change_government_desc
+			NOT = {
+				scope:recipient = {
+					OR = {
+						holds_religious_office_trigger = yes
+						pam_is_clergy_ruler_trigger = yes
+					}
+				}
+			}
+		}
+
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					is_ruler = no
+				}
+			}
+			scope:recipient = {
+				is_imprisoned = no
+			}
+		}
+	}
+
+	cost = { prestige = minor_prestige_value }
+	cooldown = { years = 5 }
+	cooldown_against_recipient = { years = 10 }
+
+	on_accept = {
+		scope:actor = {
+			hidden_effect = {
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = appoint_podesta_interaction_notification
+
+					left_icon = scope:actor					
+					right_icon = scope:recipient
+
+					scope:recipient = {
+						show_as_tooltip = {
+							change_government = republic_government
+							create_title_and_vassal_change = {
+								type = returned
+								save_scope_as = change
+								add_claim_on_loss = no
+							}
+							every_vassal = {
+								limit = {
+									government_has_flag = government_is_republic
+								}
+								every_held_title = { 
+									change_title_holder = {
+										holder = scope:recipient
+										change = scope:change
+										take_baronies = yes
+									}
+								}
+							}
+							resolve_title_and_vassal_change = scope:change
+						}
+					}
+				}
+			}
+		}
+		scope:recipient = {
+			change_government = republic_government
+			create_title_and_vassal_change = {
+				type = returned
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			every_vassal = {
+				limit = {
+					government_has_flag = government_is_republic
+				}
+				every_held_title = { 
+					change_title_holder = {
+						holder = scope:recipient
+						change = scope:change
+						take_baronies = yes
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient
+			VALUE = minor_unity_gain
+			DESC = clan_unity_podesta.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+
+	auto_accept = yes
+
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_targets = {
+		ai_recipients = vassals
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 240
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+### From 06_ep3_laamp_interactions.txt
+
+contact_list_request_interaction = { # make a request, make_a_request
+	category = interaction_category_laamp
+	interface_priority = 110
+	icon = icon_scheme_befriend
+	desc = contact_list_request_interaction_desc
+	notification_text = contact_list_request_interaction_notification
+	common_interaction = yes
+
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	ai_min_reply_days = 0
+	ai_max_reply_days = 0
+
+	cooldown_against_recipient = { months = 8 }
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_is_landless_adventurer
+		}
+	}
+
+	is_shown = {
+		scope:actor = { government_has_flag = government_is_landless_adventurer }
+		has_playable_adventurer_dlc_trigger = yes
+		scope:actor != scope:recipient
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+			NOR = {
+				is_at_war_with = scope:actor
+				has_relation_rival = scope:actor
+				has_opinion_modifier = {
+					target = scope:actor
+					modifier = released_from_prison
+				}
+				has_opinion_modifier = {
+					target = scope:actor
+					modifier = eviction_ignored_opinion
+				}
+				house_has_feud_relation_with_trigger = { TARGET = scope:actor }
+			}
+		}
+		scope:actor = {
+			NOT = { has_truce = scope:recipient }
+		}
+		scope:recipient = {
+			trigger_if = {
+				limit = {
+					NOR = {
+						is_contact_of = scope:actor
+						is_close_or_extended_family_of = scope:actor
+						is_consort_of = scope:actor
+						AND = {
+							OR = {
+								capital_province ?= scope:actor.domicile.domicile_location
+								any_held_title = {
+									title_tier = county
+									any_county_province = {
+										this = scope:actor.domicile.domicile_location
+									}
+								}
+							}
+							scope:actor = { has_perk = embassies_perk }
+						}
+					}
+				}
+				is_contact_of = scope:actor
+			}
+		}
+		scope:recipient = {
+			custom_tooltip = {
+				text = RULER_DESIGNER_ACHIEVEMENTS_NOT_AVAILABLE
+				OR = {
+					is_landed = yes
+					gold > 20
+					AND = {
+						is_landed_or_landless_administrative_or_theocratic = yes
+						scope:actor.maa_regiments_count < scope:actor.maa_regiments_max_count
+					}
+					AND = {
+						#Recipient can marry the actor
+						can_marry_character_trigger = { CHARACTER = scope:actor }
+						#To account for a person marrying their concubines
+						trigger_if = {
+							limit = {
+								is_concubine = yes
+							}
+							is_concubine_of = scope:actor
+							can_marry_character_trigger = { CHARACTER = scope:actor }
+						}
+					}
+				}
+			}
+		}
+	}
+	is_highlighted = {
+		scope:actor = {
+			is_character_interaction_potentially_accepted = {
+				recipient = scope:recipient
+				interaction = contact_list_request_interaction
+			}
+		}
+	}
+	can_send = {
+		#Has to be used instead of diplo range checks in laamp to landed interactions
+		ep3_laamp_diplo_range_trigger = {
+			TARGET = scope:recipient
+			LAAMP = scope:actor
+		}
+	}
+	#request provisions
+	send_option = {
+		flag = request_provisions
+		is_valid = {
+			scope:recipient = {
+				is_landed = yes
+			}
+		}
+	}
+	#request gold
+	send_option = {
+		flag = request_gold
+		is_valid = {
+			custom_tooltip = {
+				scope:recipient.gold > 20
+				text = contact_list_request_interaction.request_gold_recipient_not_enough_gold
+			}
+		}
+	}
+	#request men-at-arms regiment
+	send_option = {
+		flag = request_maa
+		is_valid = {
+			scope:recipient = {
+				is_landed_or_landless_administrative_or_theocratic = yes
+			}
+			custom_tooltip = {
+				scope:actor.maa_regiments_count < scope:actor.maa_regiments_max_count
+				text = contact_list_request_interaction.request_maa_actor_too_many_regiments
+			}
+		}
+	}
+	#request a knight
+	send_option = {
+		flag = request_knights
+		is_shown = {
+			scope:recipient = { is_ai = yes }
+		}
+		is_valid = {
+			custom_tooltip = {
+				scope:recipient = {
+					any_knight = {
+						is_ruler = no
+						can_be_knight_trigger = { ARMY_OWNER = scope:actor }
+						count > 1
+					}
+				}
+				text = contact_list_request_interaction.request_knights_recipient_not_enough_knights
+			}
+		}
+	}
+	#request to arrange a marriage
+	send_option = {
+		flag = request_marriage
+		is_valid = {
+			#There is an available marriage, copied from 00_marriage_interactions is_valid_showing_failures_only
+			custom_description = {
+				text = "basic_can_marry_check_recipient"
+				subject = scope:actor
+				object = scope:recipient
+				scope:recipient = {
+					OR = {
+						AND = {
+							#Recipient can marry the actor
+							can_marry_character_trigger = { CHARACTER = scope:actor }
+							#To account for a person marrying their concubines
+							trigger_if = {
+								limit = {
+									is_concubine = yes
+								}
+								is_concubine_of = scope:actor
+								can_marry_character_trigger = { CHARACTER = scope:actor }
+							}
+						}
+						AND = {
+							is_ruler = yes #(Following are only for rulers)
+							OR = {
+								any_child = {
+									matchmaker = scope:actor
+									OR = {
+										#Any of recipient's children can marry
+										AND = {
+											can_marry_trigger = yes
+											#To account for a person marrying their concubines
+											trigger_if = {
+												limit = {
+													is_concubine = yes
+												}
+												is_concubine_of = scope:actor
+											}
+										}
+										#Any of recipient's children are ready to marry their betrothed
+										AND = {
+											ready_to_marry_betrothed_trigger = yes
+											betrothed.matchmaker = scope:actor
+										}
+									}
+								}
+								any_courtier = {
+									OR = {
+										#Any of recipient's courtiers can marry
+										AND = {
+											can_marry_trigger = yes
+											#To account for a person marrying their concubines
+											trigger_if = {
+												limit = {
+													is_concubine = yes
+												}
+												is_concubine_of = scope:actor
+											}
+										}
+										#Any of recipient's courtiers are ready to marry their betrothed
+										AND = {
+											ready_to_marry_betrothed_trigger = yes
+											betrothed.matchmaker = scope:actor
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	#request new contract
+	send_option = {
+		flag = request_contract
+		is_shown = {
+			scope:recipient = { is_ai = yes }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = contact_list_request_interaction.create_contracts.already_has_contract
+				scope:actor = {
+					any_character_task_contract = {
+						count = all
+						exists = task_contract_employer
+						task_contract_employer != scope:recipient
+					}
+					is_ai = no
+				}
+			}
+			custom_description = {
+				text = contact_list_request_interaction_create_contracts
+				object = scope:recipient
+				scope:actor = {
+					OR = {
+						can_create_task_contract = {
+							type_name = laamp_raid_contract
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_join_war_contract
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_steal_artifact_contract
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_construction_contract
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_treasure_hunting_contract
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_transport_vip
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_transport_artifact
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_transport_gold
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_transport_ward
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_transport_explorer
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_transport_animal
+							employer = scope:recipient
+						}
+						can_create_task_contract = {
+							type_name = laamp_join_faction_contract
+							employer = scope:recipient
+						}
+					}
+				}
+			}
+		}
+	}
+	#request feast
+	send_option = {
+		flag = request_feast
+		is_shown = {
+			scope:actor = {
+				has_perk = inspiring_rule_perk
+			}
+			scope:recipient = {
+				is_landed_or_landless_administrative_or_theocratic = yes
+				capital_province ?= {
+					squared_distance = {
+						target = scope:actor.capital_province
+						value < define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
+					}
+				}
+			}
+			scope:recipient = { is_ai = yes }
+		}
+		is_valid = {
+			scope:recipient = {
+				highest_held_title_tier > tier_barony
+				is_at_war = no
+				is_available_adult = yes
+			}
+			scope:actor = {
+				custom_tooltip = {
+					text = contact_list_request_interaction.request_feast_cooldown
+					NOT = { has_character_flag = laamp_recently_requested_feast }
+				}
+			}
+		}
+	}
+	#request tournament
+	send_option = {
+		flag = request_tournament
+		is_shown = {
+			has_ep2_dlc_trigger = yes
+			scope:actor = {
+				has_perk = stalwart_leader_perk
+			}
+			scope:recipient = {
+				is_landed = yes
+				NOT = { has_variable = conqueror }
+				capital_province ?= {
+					squared_distance = {
+						target = scope:actor.capital_province
+						value < define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
+					}
+				}
+			}
+			scope:recipient = { is_ai = yes }
+		}
+		is_valid = {
+			scope:recipient = {
+				highest_held_title_tier > tier_barony
+				is_at_war = no
+				is_available_adult = yes
+			}
+			scope:actor = {
+				custom_tooltip = {
+					text = contact_list_request_interaction.request_tournament_cooldown
+					NOT = { has_character_flag = laamp_recently_requested_tourney }
+				}
+			}
+		}
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	cost = {
+		prestige = {
+			add = 100
+			# Upgrade for tier.
+			multiply = {
+				value = scope:recipient.highest_held_title_tier
+				# Discount barons.
+				add = -1
+			}
+			# Upgrade for the more egregious requests.
+			## Marriage.
+			if = {
+				limit = { scope:request_marriage = yes }
+				multiply = 1.5
+			}
+			## Activities.
+			### Tournament.
+			if = {
+				limit = { scope:request_tournament = yes }
+				multiply = 2
+			}
+			### Feast.
+			if = {
+				limit = { scope:request_feast = yes }
+				multiply = 1.25
+			}
+			min = 100
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			switch = {
+				trigger = yes
+				scope:request_tournament ?= {
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion_special
+							target = scope:actor
+							opinion = -50
+						}
+						custom_tooltip = contact_list_request_interaction.request_tournament
+					}
+					hidden_effect = {
+						scope:recipient = {
+							add_character_flag = {
+								flag = tournament_ai_override
+							}
+							ai_attempt_to_host_activity = activity_tournament
+						}
+						scope:actor = {
+							add_character_flag = {
+								flag = laamp_recently_requested_tourney
+								days = 3650
+							}
+						}
+					}
+				}
+				scope:request_feast ?= {
+					scope:actor = { custom_tooltip = contact_list_request_interaction.request_feast_honor }
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -30
+						}
+						custom_tooltip = contact_list_request_interaction.request_feast
+					}
+					hidden_effect = {
+						scope:recipient = {
+							add_character_flag = {
+								flag = feast_ai_override
+							}
+							ai_attempt_to_host_activity = activity_feast
+						}
+						scope:actor = {
+							add_character_flag = {
+								flag = laamp_recently_requested_feast
+								days = 1875
+							}
+						}
+					}
+				}
+				scope:request_provisions ?= {
+					save_scope_value_as = {
+						name = provisions_to_add_value
+						value = {
+							if = {
+								limit = { scope:recipient.highest_held_title_tier >= tier_empire }
+								add = monumental_provisions_gain
+							}
+							else_if = {
+								limit = { scope:recipient.highest_held_title_tier >= tier_kingdom }
+								add = massive_provisions_gain
+							}
+							else_if = {
+								limit = { scope:recipient.highest_held_title_tier >= tier_duchy }
+								add = major_provisions_gain
+							}
+							else_if = {
+								limit = { scope:recipient.highest_held_title_tier >= tier_county }
+								add = medium_provisions_gain
+							}
+							else = { add = minor_provisions_gain }
+						}
+					}
+					if = {
+						limit = {
+							scope:actor.domicile.max_provisions < {
+								value = {
+									value = scope:provisions_to_add_value
+									add = scope:actor.domicile.provisions
+								}
+							}
+						}
+						save_scope_value_as = {
+							name = gained_provisions_value
+							value = {
+								value = scope:actor.domicile.max_provisions
+								subtract = scope:actor.domicile.provisions
+							}
+						}
+						save_scope_value_as = {
+							name = provisions_overflow_value
+							value = {
+								value = scope:provisions_to_add_value
+								subtract = scope:gained_provisions_value
+							}
+						}
+						save_scope_value_as = {
+							name = provisions_transformed_to_gold_value
+							value = {
+								value = scope:provisions_overflow_value
+								multiply = 0.02
+							}
+						}
+					}
+					else = {
+						save_scope_value_as = {
+							name = gained_provisions_value
+							value = scope:provisions_to_add_value
+						}
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = contact_list_request_interaction.request_provisions_tt
+						left_icon = scope:actor
+						right_icon = scope:recipient
+						scope:recipient = {
+							add_opinion = {
+								modifier = laamp_used_contact_opinion_special
+								target = scope:actor
+								opinion = -20
+							}
+							if = {
+								limit = {
+									capital_county.holder ?= scope:recipient
+								}
+								hidden_effect = {
+									capital_county = {
+										add_county_modifier = {
+											modifier = ep3_gave_out_provisions
+											years = 3
+										}
+										#save it for loc in custom tooltip
+										save_scope_as = capital_county
+									}
+								}
+								custom_tooltip = contact_list_request_interaction.capital_county_modifier
+							}
+						}
+						scope:actor = {
+							custom_tooltip = contact_list_request_interaction.gained_provisions_value
+							hidden_effect = {
+								domicile = {
+									change_provisions = scope:gained_provisions_value
+								}
+							}
+							if = {
+								limit = {
+									exists = scope:provisions_transformed_to_gold_value
+								}
+								custom_tooltip = {
+									text = overflowing_provisions_to_gold.tt
+									add_gold = scope:provisions_transformed_to_gold_value
+								}
+							}
+						}
+					}
+				}
+				scope:request_gold ?= {
+					save_scope_value_as = {
+						name = requested_gold_value
+						value = {
+							value = scope:recipient.gold
+							divide = 8
+							multiply = {
+								value = scope:recipient.ai_greed
+								divide = -300
+								add = 1
+							}
+							if = {
+								limit = {
+									scope:recipient = {
+										has_any_best_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
+									}
+								}
+								multiply = 1.5
+							}
+							else_if = {
+								limit = {
+									scope:recipient = {
+										has_any_moderate_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
+									}
+								}
+								multiply = 1.25
+							}
+							max = {
+								scope:recipient.culture = {
+									if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_ninth_millenium_late
+										}
+										value = 250
+									}
+									else_if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_ninth_millenium_early
+										}
+										value = 200
+									}
+									else_if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_eight_millenium_late
+										}
+										value = 150
+									}
+									else_if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_eight_millenium_early
+										}
+										value = 100
+									}
+									else = {
+										value = 50
+									}
+								}
+							}
+							floor = yes
+							min = 5
+						}
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = contact_list_request_interaction.request_gold_tt
+						left_icon = scope:actor
+						right_icon = scope:recipient
+						scope:actor = {
+							show_as_tooltip = {
+								add_gold = scope:requested_gold_value
+							}
+						}
+						scope:recipient = {
+							pay_short_term_gold = {
+								target = scope:actor
+								gold = scope:requested_gold_value
+							}
+							add_opinion = {
+								modifier = laamp_used_contact_opinion
+								target = scope:actor
+								opinion = -40
+							}
+						}
+					}
+				}
+				scope:request_maa ?= {
+					custom_tooltip = contact_list_request_interaction.request_maa
+					hidden_effect = {
+						ep3_pick_random_maa_regiment_effect = {
+							OWNER = scope:recipient
+							INCLUDE_BASIC_MAA = no
+							INCLUDE_SIEGE_MAA = no
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = contact_list_request_interaction.request_maa_tt
+							left_icon = scope:actor
+							right_icon = scope:recipient
+							ep3_create_random_maa_regiment_effect = {
+								OWNER = scope:actor
+								SIZE = 1
+							}
+						}
+					}
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -40
+						}
+					}
+				}
+				scope:request_knights ?= {
+					scope:actor = {
+						custom_tooltip = contact_list_request_interaction.request_knights
+						trigger_event = ep3_interactions_events.0101
+					}
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -30
+						}
+					}
+				}
+				scope:request_marriage ?= {
+					scope:actor = {
+						custom_tooltip = contact_list_request_interaction.request_marriage
+						custom_tooltip = contact_list_request_interaction.request_marriage.marriagable_women
+						custom_tooltip = contact_list_request_interaction.request_marriage.marriagable_men
+						custom_tooltip = contact_list_request_interaction.request_marriage.warning
+						if = {
+							limit = { is_ai = no }
+							open_interaction_window = {
+								interaction = arrange_marriage_interaction
+								actor = scope:actor
+								recipient = scope:recipient
+							}
+						}
+						add_to_variable_list = {
+							name = contact_list_marriage
+							target = scope:recipient
+						}
+					}
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -50
+						}
+					}
+				}
+				scope:request_contract ?= {
+					scope:actor = {
+						custom_tooltip = contact_list_request_interaction.request_contract
+						hidden_effect = {
+							random_list = {
+								#laamp_raid_contract
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_raid_contract
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_mercenaries
+									}
+									create_task_contract = {
+										task_contract_type = laamp_raid_contract
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_raid_contract
+										value = yes
+									}
+								}
+								#laamp_join_war_contract
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_join_war_contract
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_mercenaries
+									}
+									create_task_contract = {
+										task_contract_type = laamp_join_war_contract
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_join_war_contract
+										value = yes
+									}
+								}
+								#laamp_steal_artifact_contract
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_steal_artifact_contract
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_brigands
+									}
+									create_task_contract = {
+										task_contract_type = laamp_steal_artifact_contract
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_steal_artifact_contract
+										value = yes
+									}
+								}
+								#laamp_construction_contract
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_construction_contract
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_scholars
+									}
+									create_task_contract = {
+										task_contract_type = laamp_construction_contract
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_construction_contract
+										value = yes
+									}
+								}
+								#laamp_treasure_hunting_contract
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_treasure_hunting_contract
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										OR = {
+											has_realm_law = camp_purpose_brigands
+											has_realm_law = camp_purpose_explorers
+										}
+									}
+									create_task_contract = {
+										task_contract_type = laamp_treasure_hunting_contract
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_treasure_hunting_contract
+										value = yes
+									}
+								}
+								#laamp_transport_vip
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_transport_vip
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_explorers
+									}
+									create_task_contract = {
+										task_contract_type = laamp_transport_vip
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_transport_vip
+										value = yes
+									}
+								}
+								#laamp_transport_artifact
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_transport_artifact
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										OR = {
+											has_realm_law = camp_purpose_brigands
+											has_realm_law = camp_purpose_explorers
+										}
+									}
+									create_task_contract = {
+										task_contract_type = laamp_transport_artifact
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_transport_artifact
+										value = yes
+									}
+								}
+								#laamp_transport_gold
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_transport_gold
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										OR = {
+											has_realm_law = camp_purpose_brigands
+											has_realm_law = camp_purpose_explorers
+										}
+									}
+									create_task_contract = {
+										task_contract_type = laamp_transport_gold
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_transport_gold
+										value = yes
+									}
+								}
+								#laamp_transport_ward
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_transport_ward
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_explorers
+									}
+									create_task_contract = {
+										task_contract_type = laamp_transport_ward
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_transport_ward
+										value = yes
+									}
+								}
+								#laamp_transport_explorer
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_transport_explorer
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_explorers
+									}
+									create_task_contract = {
+										task_contract_type = laamp_transport_explorer
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_transport_explorer
+										value = yes
+									}
+								}
+								#laamp_transport_animal
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_transport_animal
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_explorers
+									}
+									create_task_contract = {
+										task_contract_type = laamp_transport_animal
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_transport_animal
+										value = yes
+									}
+								}
+								#laamp_join_faction_contract
+								1 = {
+									trigger = {
+										can_create_task_contract = {
+											type_name = laamp_join_faction_contract
+											employer = scope:recipient
+										}
+									}
+									modifier = {
+										add = 10
+										has_realm_law = camp_purpose_mercenaries
+									}
+									create_task_contract = {
+										task_contract_type = laamp_join_faction_contract
+										location = scope:recipient.capital_province
+										task_contract_employer = scope:recipient
+										task_contract_tier = scope:recipient.task_contract_tier_value
+										save_scope_as = new_contract
+									}
+									save_scope_value_as = {
+										name = create_laamp_join_faction_contract
+										value = yes
+									}
+								}
+							}
+							scope:new_contract = {
+								open_view_data = {
+									view = task_contract
+									player = scope:actor
+								}
+							}
+						}
+					}
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -5
+						}
+						show_as_tooltip = {
+							custom_description_no_bullet = { text = contact_list_request_interaction_possible_outcomes }
+							if = {
+								limit = {
+									scope:create_laamp_raid_contract ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_raid_contract
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_join_war_contract ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_join_war_contract
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_construction_contract ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_construction_contract
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_steal_artifact_contract ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_steal_artifact_contract
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_treasure_hunting_contract ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_treasure_hunting_contract
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_transport_vip ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_transport_vip
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_transport_artifact ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_transport_artifact
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_transport_gold ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_transport_gold
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_transport_ward ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_transport_ward
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_transport_explorer ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_transport_explorer
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_transport_animal ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_transport_animal
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+							if = {
+								limit = {
+									scope:create_laamp_join_faction_contract ?= yes
+								}
+								create_task_contract = {
+									task_contract_type = laamp_join_faction_contract
+									location = scope:recipient.location
+									task_contract_employer = scope:recipient
+									task_contract_tier = scope:recipient.task_contract_tier_value
+								}
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_usable_hook = scope:recipient
+					scope:recipient = { is_ai = yes }
+				}
+				use_hook = scope:recipient
+				custom_tooltip = contact_list_request_interaction.tt.hook_auto_used
+			}
+		}
+		scope:recipient = {
+			add_prestige = {
+				value = scope:actor.prestige_level
+				multiply = 100
+			}
+		}
+	}
+
+	can_send_despite_rejection = no
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 3
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	ai_targets = { ai_recipients = contacts }
+	ai_targets = { ai_recipients = hooked_characters }
+	ai_target_quick_trigger = { adult = yes }
+	auto_accept = {
+		scope:actor = { has_usable_hook = scope:recipient }
+		scope:recipient = { is_ai = yes }
+	}
+	ai_accept = {
+		base = 0
+
+		modifier = {
+			add = -50
+			scope:recipient = {
+				NOR = {
+					is_contact_of = scope:actor
+					is_close_or_extended_family_of = scope:actor
+					is_consort_of = scope:actor
+				}
+			}
+			desc = contact_list_request_interaction.no_contact
+		}
+
+		opinion_modifier = { # Opinion Factor
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+
+		modifier = {
+			add = -50
+			scope:recipient = {
+				has_opinion_modifier = {
+					modifier = laamp_used_contact_opinion
+					target = scope:actor
+				}
+			}
+			desc = contact_list_request_interaction.repeated_request
+		}
+
+		ai_value_modifier = {
+			ai_compassion = -0.5
+			ai_greed = -0.5
+			min = -50
+			max = 50
+		}
+
+		modifier = {
+			add = 30
+			desc = contact_list_request_interaction.request_gold.contract
+			scope:request_contract ?= yes
+		}
+
+		modifier = {
+			add = -30
+			desc = contact_list_request_interaction.request_gold.poor_recipient
+			scope:request_gold ?= yes
+			scope:recipient = {
+				gold < major_gold_value
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_gold.stewardship
+			OR = {
+				scope:request_provisions ?= yes
+				scope:request_gold ?= yes
+			}
+			scope:recipient = {
+				has_trait = education_stewardship
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_gold.martial
+			OR = {
+				scope:request_maa ?= yes
+				scope:request_knights ?= yes
+			}
+			scope:recipient = {
+				has_trait = education_martial
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request.defensive_negotiations_perk
+			OR = {
+				scope:request_maa ?= yes
+				scope:request_knights ?= yes
+			}
+			scope:actor = {
+				has_perk = defensive_negotiations_perk
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.relevant_focus
+			scope:request_marriage ?= yes
+			scope:recipient = {
+				OR = {
+					has_focus = diplomacy_family_focus
+					has_focus = intrigue_temptation_focus
+					has_focus = martial_chivalry_focus
+				}
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.relevant_focus
+			OR = {
+				scope:request_maa ?= yes
+				scope:request_knights ?= yes
+			}
+			scope:recipient = {
+				OR = {
+					has_focus = martial_strategy_focus
+					has_focus = martial_chivalry_focus
+					has_focus = martial_authority_focus
+				}
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_knights.plenty
+			scope:request_knights ?= yes
+			scope:recipient = {
+				number_of_knights > 6
+			}
+		}
+
+		modifier = {
+			add = -25
+			desc = contact_list_request_interaction.request_knights.little
+			scope:request_knights ?= yes
+			scope:recipient = {
+				number_of_knights <= 6
+			}
+		}
+
+		modifier = {
+			add = -25
+			desc = contact_list_request_interaction.powerful
+			scope:request_maa ?= yes
+			scope:actor = {
+				max_military_strength >= 400
+				max_military_strength < 800
+			}
+		}
+
+		modifier = {
+			add = -50
+			desc = contact_list_request_interaction.very_powerful
+			scope:request_maa ?= yes
+			scope:actor.max_military_strength >= 800
+		}
+
+		modifier = {
+			add = -30
+			desc = contact_list_request_interaction.stronger_than_me
+			scope:request_maa ?= yes
+			scope:actor.max_military_strength > scope:recipient.max_military_strength
+		}
+
+		modifier = {
+			add = -25
+			desc = contact_list_request_interaction.traveler
+			scope:request_provisions ?= yes
+			scope:recipient = {
+				has_trait = lifestyle_traveler
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.adventurer
+			scope:recipient = {
+				has_trait = adventurer
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.adventurer_follower
+			scope:recipient = {
+				has_trait = adventurer_follower
+			}
+		}
+
+		modifier = {
+			add = 20
+			desc = contact_list_request_interaction.flexible_truces_perk
+			scope:actor = {
+				has_perk = flexible_truces_perk
+			}
+		}
+
+		# Your level of prestige.
+		## Impotent
+		modifier = {
+			add = -10
+			desc = AI_OPINION_PRESTIGE_LEVEL_DISGRACED
+			scope:actor.prestige_level = 0
+		}
+		## Influential
+		### Would be zero, so it wouldn't appear.
+		## Persuasive
+		modifier = {
+			add = 5
+			desc = AI_OPINION_PRESTIGE_LEVEL_DISTINGUISHED
+			scope:actor.prestige_level = 2
+			scope:actor = {
+				NOT = {
+					has_perk = true_ruler_perk
+				}
+			}
+		}
+		## Controlling
+		modifier = {
+			add = 10
+			desc = AI_OPINION_PRESTIGE_LEVEL_ILLUSTRIOUS
+			scope:actor.prestige_level = 3
+			scope:actor = {
+				NOT = {
+					has_perk = true_ruler_perk
+				}
+			}
+		}
+		## Authoritative
+		modifier = {
+			add = 20
+			desc = AI_OPINION_PRESTIGE_LEVEL_EXALTED
+			scope:actor.prestige_level = 4
+			scope:actor = {
+				NOT = {
+					has_perk = true_ruler_perk
+				}
+			}
+		}
+		## Imperious
+		modifier = {
+			add = 30
+			desc = AI_OPINION_PRESTIGE_LEVEL_LEGENDARY
+			scope:actor.prestige_level = 5
+			scope:actor = {
+				NOT = {
+					has_perk = true_ruler_perk
+				}
+			}
+		}
+
+		## Persuasive
+		modifier = {
+			add = 6
+			desc = AI_OPINION_PRESTIGE_LEVEL_DISTINGUISHED
+			scope:actor.prestige_level = 2
+			scope:actor = { has_perk = true_ruler_perk }
+		}
+		## Controlling
+		modifier = {
+			add = 12
+			desc = AI_OPINION_PRESTIGE_LEVEL_ILLUSTRIOUS
+			scope:actor.prestige_level = 3
+			scope:actor = { has_perk = true_ruler_perk }
+		}
+		## Authoritative
+		modifier = {
+			add = 24
+			desc = AI_OPINION_PRESTIGE_LEVEL_EXALTED
+			scope:actor.prestige_level = 4
+			scope:actor = { has_perk = true_ruler_perk }
+		}
+		## Imperious
+		modifier = {
+			add = 36
+			desc = AI_OPINION_PRESTIGE_LEVEL_LEGENDARY
+			scope:actor.prestige_level = 5
+			scope:actor = { has_perk = true_ruler_perk }
+		}
+	}
+
+	ai_will_do = {
+		base = 50
+
+		# Set up the AI so that they actually know how to use the send_options.
+		## Troops, if they don't have gold.
+		modifier = {
+			add = 50
+			scope:recipient.gold < 50
+			scope:request_maa = yes
+		}
+		## Gold is always good.
+		modifier = {
+			add = 50
+			scope:recipient.gold >= 30
+			scope:request_gold = yes
+		}
+		## Feasts are especially attractive for some adventurers.
+		modifier = {
+			add = 50
+			scope:request_feast = yes
+			OR = {
+				prestige <= 500
+				has_trait = arrogant
+				has_trait = gluttonous
+				has_trait = gregarious
+				has_trait = drunkard
+			}
+		}
+		## Provisions are fine, but nothing special for the AI.
+		modifier = {
+			add = 5
+			scope:request_provisions = yes
+			scope:actor.domicile.provisions < scope:actor.domicile.max_provisions
+		}
+		## Don't go crazy with tournaments
+		modifier = {
+			factor = 0
+			scope:request_tournament = yes
+		}
+		modifier = {
+			factor = 0
+			NOR = {
+				scope:request_provisions = yes
+				scope:request_gold = yes
+				scope:request_maa = yes
+				scope:request_knights = yes
+				scope:request_marriage = yes
+				scope:request_contract = yes
+				scope:request_feast = yes
+				scope:request_tournament = yes
+			}
+		}
+	}
+}
+
+### From 10_tgp_interactions.txt
+
+celestial_request_elders_support_interaction = {
+	icon = icon_scheme_befriend
+	interface_priority = 50
+	category = interaction_category_friendly
+	common_interaction = no
+	desc = celestial_request_elders_support_interaction_desc
+
+	cooldown_against_recipient = { years = 5 }
+	cooldown = { years = 1 }
+
+	notification_text = REQUEST_ELDERS_SUPPORT_NOTIFICATION
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_flag = government_has_merit
+			OR = {
+				num_of_relation_elder > 0
+				num_of_relation_disciple > 0
+				num_of_relation_fellow_disciple > 0
+				top_participant_group:dynastic_cycle ?= { exists = var:movement_leader }
+				is_in_pro_hegemon_or_hegemon_movement = yes
+			}
+		}
+	}
+
+	is_shown = {
+		scope:recipient = {
+			this != scope:actor
+			OR = {
+				has_relation_disciple = scope:actor
+				has_relation_elder = scope:actor
+				has_relation_fellow_disciple = scope:actor
+				AND = {
+					is_any_movement_leader = yes
+					is_in_same_movement_as = {
+						TARGET = scope:actor
+					}
+				}
+			}
+		}
+	}
+
+	can_send = {
+		scope:actor = {
+			trigger_if = {
+				limit = {
+					is_ai = no
+				}
+				custom_tooltip = {
+					text = "SELECT_VALID_OPTION"
+					OR = {
+						scope:request_gold ?= yes
+						scope:request_score ?= yes
+						scope:request_artifacts ?= yes
+						scope:request_scholars ?= yes
+						scope:request_maa ?= yes
+						scope:request_random_knight ?= yes
+						scope:request_feast ?= yes
+					}
+				}
+			}
+			trigger_else = {
+				always = yes
+			}
+		}
+	}
+
+	#request gold
+	send_option = {
+		flag = request_gold
+		is_valid = {
+			custom_tooltip = {
+				scope:recipient.gold > 20
+				text = contact_list_request_interaction.request_gold_recipient_not_enough_gold
+			}
+			trigger_if = {
+				limit = {
+					scope:actor = {
+						is_ai = yes
+					}
+				}
+				scope:actor.gold < 0
+				scope:recipient.gold > 300
+			}
+		}
+	}
+	#request immediate boost to score
+	send_option = {
+		flag = request_score
+		is_shown = {
+			scope:actor = { government_has_flag = government_has_merit }
+		}
+		is_valid = {
+			custom_tooltip = {
+				scope:recipient.influence > major_influence_value
+				text = contact_list_request_interaction.request_score_recipient_not_enough_influence
+			}
+			custom_description = {
+				scope:recipient.top_liege = scope:actor.top_liege
+				subject = scope:puppet_or_actor
+				text = "same_realm_as"
+			}
+		}
+	}
+	#request an artifact
+	send_option = {
+		flag = request_artifacts
+		is_valid = {
+			custom_tooltip = {
+				scope:recipient = {
+					any_character_artifact = {
+						artifact_can_be_gift_to_trigger = { RECIPIENT = scope:actor }
+						NOR = {
+							rarity = illustrious
+							is_equipped = yes
+						}
+						scope:actor = { can_benefit_from_artifact = prev }
+					}
+				}
+				text = contact_list_request_interaction.request_artifacts_recipient_not_enough_artifacts
+			}
+		}
+	}
+	#request men-at-arms regiment
+	send_option = {
+		flag = request_maa
+		is_valid = {
+			scope:recipient = {
+				is_landed_or_landless_administrative_or_theocratic = yes
+			}
+			custom_tooltip = {
+				scope:actor.maa_regiments_count < scope:actor.maa_regiments_max_count
+				text = contact_list_request_interaction.request_maa_actor_too_many_regiments
+			}
+		}
+	}
+	#request a knight
+	send_option = {
+		flag = request_random_knight
+		is_valid = {
+			custom_tooltip = {
+				text = celestial_request_elders_support_interaction.unlocked_expansion
+				OR = {
+					situation:dynastic_cycle ?= {
+						situation_participant_group:expansion_movement = {
+							participant_group_has_character = scope:actor
+						}
+					}
+					scope:actor = {
+						is_in_pro_hegemon_or_hegemon_movement = yes
+					}
+				}
+			}
+			custom_tooltip = {
+				scope:recipient = {
+					any_knight = {
+						is_ai = yes
+						is_landed = no
+						NOR = {
+							is_spouse_of = scope:recipient
+							is_close_family_of = scope:recipient
+						}
+					}
+				}
+				text = contact_list_request_interaction.request_knights_recipient_not_enough_knights
+			}
+		}
+	}
+	#request a confucian scholar
+	send_option = {
+		flag = request_scholars
+		is_valid = {
+			custom_tooltip = {
+				text = celestial_request_elders_support_interaction.unlocked_advancement
+				OR = {
+					situation:dynastic_cycle ?= {
+						situation_participant_group:advancement_movement = {
+							participant_group_has_character = scope:actor
+						}
+					}
+					scope:actor = {
+						is_in_pro_hegemon_or_hegemon_movement = yes
+					}
+				}
+			}
+			custom_tooltip = {
+				scope:recipient = {
+					any_courtier = {
+						is_ai = yes
+						is_landed = no
+						has_trait = confucian_education
+						NOR = {
+							is_spouse_of = scope:recipient
+							is_close_family_of = scope:recipient
+						}
+					}
+				}
+				text = contact_list_request_interaction.request_scholars_recipient_not_enough_scholars
+			}
+		}
+	}
+	#request feast
+	send_option = {
+		flag = request_feast
+		is_shown = {
+			scope:recipient = {
+				is_landed_or_landless_administrative_or_theocratic = yes
+				capital_province ?= {
+					squared_distance = {
+						target = scope:actor.capital_province
+						value < define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
+					}
+				}
+			}
+			scope:recipient = { is_ai = yes }
+		}
+		is_valid = {
+			scope:recipient = {
+				highest_held_title_tier > tier_barony
+				is_at_war = no
+				is_available_adult = yes
+			}
+			custom_tooltip = {
+				text = celestial_request_elders_support_interaction.unlocked_conservative
+				OR = {
+					situation:dynastic_cycle ?= {
+						situation_participant_group:conservative_movement = {
+							participant_group_has_character = scope:actor
+						}
+					}
+					scope:actor = {
+						is_in_pro_hegemon_or_hegemon_movement = yes
+					}
+				}
+			}
+			scope:actor = {
+				custom_tooltip = {
+					text = ACTIVITY_SUMMARY_COOLDOWN_HEADER
+					NOT = { has_character_flag = laamp_recently_requested_feast }
+				}
+			}
+		}
+	}
+	localization_values = {
+		MAJOR_INFLUENCE_OPTION = scope:actor.career_score_major_total_value
+		MEDIUM_INFLUENCE_OPTION = scope:actor.career_score_medium_total_value
+		MINOR_INFLUENCE_OPTION = scope:actor.career_score_minor_total_value
+	}
+
+	auto_accept = {
+		scope:actor = { has_usable_hook = scope:recipient }
+		scope:recipient = { is_ai = yes }
+	}
+	on_accept = {
+		scope:actor = {
+			switch = {
+				trigger = yes
+				scope:request_feast ?= {
+					scope:actor = { custom_tooltip = contact_list_request_interaction.request_feast_honor }
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -30
+						}
+						custom_tooltip = contact_list_request_interaction.request_feast
+					}
+					hidden_effect = {
+						scope:recipient = {
+							add_character_flag = {
+								flag = feast_ai_override
+							}
+							ai_attempt_to_host_activity = activity_feast
+						}
+						scope:actor = {
+							add_character_flag = {
+								flag = laamp_recently_requested_feast
+								days = 1875
+							}
+						}
+					}
+				}
+				scope:request_gold ?= {
+					save_scope_value_as = {
+						name = requested_gold_value
+						value = {
+							value = scope:recipient.gold
+							divide = 4
+							multiply = {
+								value = scope:recipient.ai_greed
+								divide = -300
+								add = 1
+							}
+							if = {
+								limit = {
+									scope:recipient = {
+										has_any_best_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
+									}
+								}
+								multiply = 1.5
+							}
+							else_if = {
+								limit = {
+									scope:recipient = {
+										has_any_moderate_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
+									}
+								}
+								multiply = 1.25
+							}
+							max = {
+								scope:recipient.culture = {
+									if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_ninth_millenium_late
+										}
+										value = 250
+									}
+									else_if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_ninth_millenium_early
+										}
+										value = 200
+									}
+									else_if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_eight_millenium_late
+										}
+										value = 150
+									}
+									else_if = {
+										limit = {
+											has_cultural_era_or_later = culture_era_eight_millenium_early
+										}
+										value = 100
+									}
+									else = {
+										value = 50
+									}
+								}
+							}
+							floor = yes
+							min = 5
+						}
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = contact_list_request_interaction.request_gold_tt
+						left_icon = scope:actor
+						right_icon = scope:recipient
+						scope:actor = {
+							show_as_tooltip = {
+								add_gold = scope:requested_gold_value
+							}
+						}
+						scope:recipient = {
+							pay_short_term_gold = {
+								target = scope:actor
+								gold = scope:requested_gold_value
+							}
+							add_opinion = {
+								modifier = laamp_used_contact_opinion
+								target = scope:actor
+								opinion = -40
+							}
+						}
+					}
+				}
+				scope:request_maa ?= {
+					custom_tooltip = contact_list_request_interaction.request_maa
+					hidden_effect = {
+						ep3_pick_random_maa_regiment_effect = {
+							OWNER = scope:recipient
+							INCLUDE_BASIC_MAA = no
+							INCLUDE_SIEGE_MAA = no
+						}
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = contact_list_request_interaction.request_maa_tt
+							left_icon = scope:actor
+							right_icon = scope:recipient
+							ep3_create_random_maa_regiment_effect = {
+								OWNER = scope:actor
+								SIZE = 1
+							}
+						}
+					}
+					scope:recipient = {
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -40
+						}
+					}
+				}
+				scope:request_random_knight ?= {
+					scope:recipient = {
+						random_knight = {
+							limit = {
+								is_ai = yes
+								is_landed = no
+								NOR = {
+									is_spouse_of = scope:recipient
+									is_close_family_of = scope:recipient
+								}
+							}
+							save_scope_as = knight
+						}
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -30
+						}
+					}
+					scope:actor = {
+						add_courtier = scope:knight
+						scope:knight = {
+							set_knight_status = force
+							add_opinion = {
+								modifier = recruited_me_opinion
+								target = scope:actor
+							}
+							add_character_flag = blocked_from_leaving
+							hidden_effect = {
+								every_traveling_family_member = {
+									limit = { NOT = { liege_or_court_owner ?= scope:actor } }
+									save_temporary_scope_as = family_to_bring
+									scope:actor = { add_courtier = scope:family_to_bring }
+								}
+							}
+						}
+					}
+				}
+				scope:request_scholars ?= {
+					scope:recipient = {
+						random_courtier = {
+							limit = {
+								is_ai = yes
+								is_landed = no
+								has_trait = confucian_education
+								NOR = {
+									is_spouse_of = scope:recipient
+									is_close_family_of = scope:recipient
+								}
+							}
+							save_scope_as = scholar
+						}
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -30
+						}
+					}
+					scope:actor = {
+						add_courtier = scope:scholar
+						scope:scholar = {
+							add_opinion = {
+								modifier = recruited_me_opinion
+								target = scope:actor
+							}
+							add_character_flag = blocked_from_leaving
+							hidden_effect = {
+								every_traveling_family_member = {
+									limit = {
+										NOT = {
+											is_courtier_of = scope:actor
+										}
+									}
+									save_temporary_scope_as = family_to_bring
+									scope:actor = { add_courtier = scope:family_to_bring }
+								}
+							}
+						}
+					}
+				}
+				scope:request_artifacts ?= {
+					scope:recipient = {
+						ordered_character_artifact = {
+							limit = {
+								artifact_can_be_gift_to_trigger = { RECIPIENT = scope:actor }
+								NOR = {
+									rarity = illustrious
+									is_equipped = yes
+								}
+								scope:actor = { can_benefit_from_artifact = prev }
+							}
+							position = 0
+							order_by = artifact_rarity
+							save_scope_as = artifact_to_take
+
+						}
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -30
+						}
+					}
+					scope:actor = {
+						scope:artifact_to_take ?= { # None of their artifacts may qualify
+							set_owner = {
+								target = scope:actor
+								history = {
+									type = given
+									actor = scope:recipient
+									recipient = scope:actor
+									location = scope:recipient.location
+								}
+							}
+						}
+					}
+				}
+				scope:request_score ?= {
+					scope:recipient = {
+						save_scope_value_as = {
+							name = increased_career_score
+							value = career_score_medium_base_value
+						}
+						change_influence = {
+							value = scope:increased_career_score
+							multiply = -1
+						}
+						add_opinion = {
+							modifier = laamp_used_contact_opinion
+							target = scope:actor
+							opinion = -30
+						}
+					}
+					scope:actor = {
+						# Update the score for the target character
+						hidden_effect = {
+							if = {
+								limit = {
+									is_military_candidate_trigger = yes
+								}
+								if = {
+									limit = {
+										has_variable = merit_military_career_score_bonus
+									}
+									change_variable = {
+										name = merit_military_career_score_bonus
+										add = scope:increased_career_score
+									}
+								}
+								else = {
+									set_variable = {
+										name = merit_military_career_score_bonus
+										value = scope:increased_career_score
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = {
+										has_variable = merit_civilian_career_score_bonus
+									}
+									change_variable = {
+										name = merit_civilian_career_score_bonus
+										add = scope:increased_career_score
+									}
+								}
+								else = {
+									set_variable = {
+										name = merit_civilian_career_score_bonus
+										value = scope:increased_career_score
+									}
+								}
+							}
+						}
+						# Display the relevant information
+						if = {
+							limit = {
+								is_military_candidate_trigger = yes
+							}
+							custom_tooltip = influence_meritorious_career_effect_military_actor_desc
+						}
+						else = {
+							custom_tooltip = influence_meritorious_career_effect_civilian_actor_desc
+						}
+						custom_tooltip = influence_meritorious_career_effect_warning_desc
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_usable_hook = scope:recipient
+					scope:recipient = { is_ai = yes }
+				}
+				use_hook = scope:recipient
+				custom_tooltip = contact_list_request_interaction.tt.hook_auto_used
+			}
+		}
+		scope:recipient = {
+			if = {
+				limit = {
+					top_liege != this
+				}
+				change_merit = {
+					value = scope:actor.merit_level
+					multiply = 10
+					min = 10
+				}
+			}
+			else = {
+				add_prestige = {
+					value = scope:actor.merit_level
+					multiply = 10
+					min = 10
+				}
+			}
+			if = {
+				limit = {
+					is_ai = no
+				}
+				set_variable = {
+					name = used_for_favors
+					value = yes
+					years = 3
+				}
+			}
+		}
+	}
+	ai_targets = {
+		ai_recipients = scripted_relations
+	}
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = situation_participant_group
+		parameter = dynastic_cycle
+		max = 10
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 24
+		kingdom = 12
+		empire = 12
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = 10
+
+		# Set up the AI so that they actually know how to use the send_options.
+		## Troops, if they don't have gold.
+		modifier = {
+			add = 50
+			scope:request_maa = yes
+			scope:recipient.gold < 50
+		}
+		## Book if you have non and they have some
+		modifier = {
+			add = 50
+			scope:request_artifacts = yes
+			scope:actor = {
+				any_character_artifact = {
+					artifact_slot_type = book
+					count = 0
+				}
+			}
+			scope:recipient = {
+				any_character_artifact = {
+					artifact_slot_type = book
+					count >= 1
+				}
+			}
+		}
+		## Scholar if you have non and they have some
+		modifier = {
+			add = 50
+			scope:request_scholars = yes
+			scope:actor = {
+				any_courtier = {
+					has_trait = confucian_education
+					count = 0
+				}
+			}
+			scope:recipient = {
+				any_courtier = {
+					is_landed = no
+					has_trait = confucian_education
+					trigger_if = {
+						limit = {
+							exists = scope:recipient.dynasty
+						}
+						NOT = { dynasty ?= scope:recipient.dynasty }
+					}
+					count >= 1
+				}
+			}
+		}
+		## Don't increase score if you already have it boosted.
+		modifier = {
+			factor = 0
+			scope:actor = {
+				has_variable = {
+					name = merit_military_career_score_bonus
+					name = merit_civilian_career_score_bonus
+				}
+			}
+			scope:request_score = yes
+		}
+		modifier = {
+			factor = 0
+			NOR = {
+				scope:request_gold = yes
+				scope:request_maa = yes
+				scope:request_random_knight = yes
+				scope:request_scholars = yes
+				scope:request_artifacts = yes
+				scope:request_feast = yes
+				scope:request_score = yes
+			}
+		}
+		# Don't spam the Player
+		modifier = {
+			factor = 0
+			scope:recipient = {
+				has_variable = used_for_favors
+			}
+		}
+	}
+	ai_accept = {
+		base = -10
+
+		opinion_modifier = { # Opinion Factor
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+
+		modifier = {
+			has_relation_disciple = scope:actor
+			is_any_movement_leader = yes
+			is_in_same_movement_as = {
+				TARGET = scope:actor
+			}
+			add = 5
+			desc = AI_YOUR_ELDER
+		}
+
+		modifier = {
+			add = -50
+			scope:recipient = {
+				has_opinion_modifier = {
+					modifier = laamp_used_contact_opinion
+					target = scope:actor
+				}
+			}
+			desc = contact_list_request_interaction.repeated_request
+		}
+
+		ai_value_modifier = {
+			ai_compassion = 0.5
+			ai_greed = -0.5
+			min = -50
+			max = 50
+		}
+
+		modifier = {
+			add = -30
+			desc = contact_list_request_interaction.request_gold.poor_recipient
+			scope:request_gold ?= yes
+			scope:recipient = {
+				gold < major_gold_value
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_gold.stewardship
+			scope:request_gold ?= yes
+			scope:recipient = {
+				has_trait = education_stewardship
+			}
+		}
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_gold.learning
+			OR = {
+				scope:request_artifacts ?= yes
+				scope:request_scholars ?= yes
+			}
+			scope:recipient = {
+				has_trait = education_learning
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_gold.martial
+			OR = {
+				scope:request_maa ?= yes
+				scope:request_random_knight ?= yes
+			}
+			scope:recipient = {
+				has_trait = education_martial
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request.defensive_negotiations_perk
+			OR = {
+				scope:request_maa ?= yes
+				scope:request_random_knight ?= yes
+			}
+			scope:actor = {
+				has_perk = defensive_negotiations_perk
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.relevant_focus
+			OR = {
+				scope:request_maa ?= yes
+				scope:request_random_knight ?= yes
+			}
+			scope:recipient = {
+				OR = {
+					has_focus = martial_strategy_focus
+					has_focus = martial_chivalry_focus
+					has_focus = martial_authority_focus
+				}
+			}
+		}
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_artifacts.plenty
+			scope:request_artifacts ?= yes
+			scope:recipient = {
+				any_character_artifact = {
+					count >= 4
+				}
+			}
+		}
+
+		modifier = {
+			add = -25
+			desc = contact_list_request_interaction.request_artifacts.little
+			scope:request_artifacts ?= yes
+			scope:recipient = {
+				any_character_artifact = {
+					count < 4
+				}
+			}
+		}
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_scholars.plenty
+			scope:request_scholars ?= yes
+			scope:recipient = {
+				any_courtier = {
+					is_landed = no
+					has_trait = confucian_education
+					save_temporary_scope_as = temp_scholar
+					scope:recipient = {
+						any_spouse = {
+							this != scope:temp_scholar
+						}
+						trigger_if = {
+							limit = {
+								exists = scope:temp_scholar.dynasty
+							}
+							dynasty ?= scope:temp_scholar.dynasty
+						}
+					}
+					count > 2
+				}
+			}
+		}
+
+		modifier = {
+			add = -25
+			desc = contact_list_request_interaction.request_scholars.little
+			scope:request_scholars ?= yes
+			scope:recipient = {
+				any_courtier = {
+					is_landed = no
+					has_trait = confucian_education
+					save_temporary_scope_as = temp_scholar
+					scope:recipient = {
+						any_spouse = {
+							this != scope:temp_scholar
+						}
+						trigger_if = {
+							limit = {
+								exists = scope:temp_scholar.dynasty
+							}
+							dynasty ?= scope:temp_scholar.dynasty
+						}
+					}
+					count = 1
+				}
+			}
+		}
+
+		modifier = {
+			add = 5
+			desc = contact_list_request_interaction.request_score.plenty
+			scope:request_score ?= yes
+			scope:recipient = {
+				influence > monumental_influence_value
+			}
+		}
+
+		modifier = {
+			add = -50
+			desc = contact_list_request_interaction.request_score.little
+			scope:request_score ?= yes
+			scope:recipient = {
+				influence <= massive_influence_value
+			}
+		}
+
+		modifier = {
+			add = 25
+			desc = contact_list_request_interaction.request_knights.plenty
+			scope:request_random_knight ?= yes
+			scope:recipient = {
+				number_of_knights > 6
+			}
+		}
+
+		modifier = {
+			add = -25
+			desc = contact_list_request_interaction.request_knights.little
+			scope:request_random_knight ?= yes
+			scope:recipient = {
+				number_of_knights <= 6
+			}
+		}
+
+		modifier = {
+			add = -25
+			desc = contact_list_request_interaction.powerful
+			scope:request_maa ?= yes
+			scope:actor = {
+				max_military_strength >= 400
+				max_military_strength < 800
+			}
+		}
+
+		modifier = {
+			add = -50
+			desc = contact_list_request_interaction.very_powerful
+			scope:request_maa ?= yes
+			scope:actor.max_military_strength >= 800
+		}
+
+		modifier = {
+			add = -30
+			desc = contact_list_request_interaction.stronger_than_me
+			scope:request_maa ?= yes
+			scope:actor.max_military_strength > scope:recipient.max_military_strength
+		}
+		modifier = { # Difference in merit level
+			scope:actor.merit_level != scope:recipient.merit_level
+			title:h_china.holder ?= {
+				this != scope:actor
+			}
+			add = {
+				add = scope:actor.merit_level
+				subtract = scope:recipient.merit_level
+			}
+			desc = difference_in_merit_level_reason
+		}
+		# Your level of influence.
+		## Impotent
+		modifier = {
+			add = -10
+			desc = AI_OPINION_INFLUENCE_LEVEL_IMPOTENT
+			scope:actor.influence_level = 0
+		}
+		## Influential
+		### Would be zero, so it wouldn't appear.
+		## Persuasive
+		modifier = {
+			add = 10
+			desc = AI_OPINION_INFLUENCE_LEVEL_PERSUASIVE
+			scope:actor.influence_level = 2
+		}
+		## Controlling
+		modifier = {
+			add = 20
+			desc = AI_OPINION_INFLUENCE_LEVEL_CONTROLLING
+			scope:actor.influence_level = 3
+		}
+		## Authoritative
+		modifier = {
+			add = 30
+			desc = AI_OPINION_INFLUENCE_LEVEL_AUTHORITATIVE
+			scope:actor.influence_level = 4
+		}
+		## Imperious
+		modifier = {
+			add = 40
+			desc = AI_OPINION_INFLUENCE_LEVEL_IMPERIOUS
+			scope:actor.influence_level = 5
+		}
+		modifier = {
+			add = 10
+			desc = celestial_request_elders_support_interaction.request_score
+			scope:actor = {
+				is_landed = no
+			}
+			scope:request_score = yes
+		}
+		modifier = {
+			add = 10
+			desc = celestial_request_elders_support_interaction.province_military
+			scope:actor = {
+				vassal_contract_has_flag = celestial_military_appointment
+			}
+			OR = {
+				scope:request_gold = yes
+				scope:request_maa = yes
+				scope:request_random_knight = yes
+			}
+		}
+		modifier = {
+			add = 10
+			desc = celestial_request_elders_support_interaction.province_civilian
+			scope:actor = {
+				vassal_contract_has_flag = celestial_civil_appointment
+			}
+			OR = {
+				scope:request_scholars = yes
+				scope:request_artifacts = yes
+				scope:request_feast = yes
+			}
+		}
+		modifier = {
+			add = -10
+			desc = celestial_request_elders_support_interaction.province_civilian
+			scope:actor = {
+				vassal_contract_has_flag = celestial_civil_appointment
+			}
+			OR = {
+				scope:request_gold = yes
+				scope:request_maa = yes
+				scope:request_random_knight = yes
+			}
+		}
+		modifier = {
+			add = -10
+			desc = celestial_request_elders_support_interaction.province_military
+			scope:actor = {
+				vassal_contract_has_flag = celestial_military_appointment
+			}
+			OR = {
+				scope:request_scholars = yes
+				scope:request_artifacts = yes
+				scope:request_feast = yes
+			}
+		}
+	}
+}
+
+### From pam_interactions.txt
+
+filial_piety_request_child_gold_interaction = {
+	category = interaction_category_friendly
+	icon = icon_gold
+	interface_priority = 30
+	common_interaction = yes
+	ai_maybe = no
+	popup_on_receive = yes
+	use_diplomatic_range = yes
+
+	desc = filial_piety_request_child_gold_interaction_desc
+	notification_text = filial_piety_request_child_gold_notification
+
+	cooldown_against_recipient = { years = 5 }
+
+	is_shown = {
+		scope:actor = {
+			has_personal_tenet_flag = tenet_filial_piety_child_gold_request
+			is_available_adult = yes
+		}
+		scope:recipient = {
+			is_child_of = scope:actor
+			is_available_adult = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_available_adult = yes
+			NOT = { is_at_war_with = scope:recipient }
+		}
+		scope:recipient = {
+			is_available_adult = yes
+			custom_tooltip = {
+				text = filial_piety_request_child_gold_not_enough_gold
+				gold > 20
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		save_scope_value_as = {
+			name = requested_gold_value
+			value = {
+				value = scope:recipient.gold
+				divide = 4
+				multiply = {
+					value = scope:recipient.ai_greed
+					divide = -300
+					add = 1
+				}
+				if = {
+					limit = {
+						scope:recipient = {
+							has_any_best_good_relationship_with_character_trigger = {
+								CHARACTER = scope:actor
+							}
+						}
+					}
+					multiply = 1.5
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							has_any_moderate_good_relationship_with_character_trigger = {
+								CHARACTER = scope:actor
+							}
+						}
+					}
+					multiply = 1.25
+				}
+				max = {
+					scope:recipient.culture = {
+						if = {
+							limit = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
+							value = 250
+						}
+						else_if = {
+							limit = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+							value = 200
+						}
+						else_if = {
+							limit = { has_cultural_era_or_later = culture_era_eight_millenium_late }
+							value = 150
+						}
+						else_if = {
+							limit = { has_cultural_era_or_later = culture_era_eight_millenium_early }
+							value = 100
+						}
+						else = {
+							value = 50
+						}
+					}
+				}
+				floor = yes
+				min = 5
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = filial_piety_request_child_gold_actor_toast
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				show_as_tooltip = {
+					add_gold = scope:requested_gold_value
+				}
+			}
+		}
+		scope:recipient = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = filial_piety_request_child_gold_recipient_toast
+				left_icon = scope:recipient
+				right_icon = scope:actor
+				pay_short_term_gold = {
+					target = scope:actor
+					gold = scope:requested_gold_value
+				}
+			}
+		}
+	}
+}

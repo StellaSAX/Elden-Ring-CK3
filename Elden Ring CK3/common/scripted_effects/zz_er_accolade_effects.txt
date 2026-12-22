@@ -1,0 +1,5153 @@
+﻿# Accolades adapted to the mod's cultures
+# Overrides the effects of the same name in vanilla 00_accolades_scripted_effects.txt
+
+# Which culture a new squire comes from, based on the accolade type
+save_type_specific_successor_culture_effect = {
+	random_culture_global = {
+		limit = {
+			OR = {
+				# Marauder
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:marauder_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_tradition = tradition_ruling_caste
+						has_cultural_tradition = tradition_eye_for_an_eye
+					}
+				}
+				# Idealist
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:idealist_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_egalitarian
+						has_cultural_tradition = tradition_charitable
+						has_cultural_tradition = tradition_loyal_soldiers
+						has_cultural_tradition = tradition_chivalry
+					}
+				}
+				# Charmer
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:charmer_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_courtly
+						has_cultural_tradition = tradition_welcoming
+					}
+				}
+				# Thug
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:thug_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_tradition = tradition_battlefield_looters
+						has_cultural_tradition = tradition_ruling_caste
+						has_cultural_tradition = tradition_quarrelsome
+					}
+				}
+				# Disciplinarian
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:disciplinarian_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_stoic
+						has_cultural_pillar = ethos_bureaucratic
+						has_cultural_tradition = tradition_hard_working
+						has_cultural_tradition = tradition_staunch_traditionalists
+						has_cultural_tradition = tradition_formation_fighting
+					}
+				}
+				# Valiant
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:valiant_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_tradition = tradition_talent_acquisition
+						has_cultural_tradition = tradition_only_the_strong
+						has_cultural_tradition = tradition_stand_and_fight
+						has_cultural_tradition = tradition_warrior_culture
+						has_cultural_tradition = tradition_fp1_performative_honour
+						has_cultural_tradition = tradition_fp1_the_right_to_prove
+					}
+				}
+				# Stalwart
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:stalwart_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_stoic
+						has_cultural_pillar = ethos_communal
+						has_cultural_tradition = tradition_stalwart_defenders
+                        has_cultural_tradition = tradition_stand_and_fight
+                        has_cultural_tradition = tradition_druzhina
+                        has_cultural_tradition = tradition_hird
+                        has_cultural_tradition = tradition_fp1_coastal_warriors
+					}
+					NOT = {
+						has_cultural_tradition = tradition_hit_and_run
+					}
+				}
+				# Scoundrel
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:scoundrel_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_tradition = tradition_hit_and_run
+                        has_cultural_tradition = tradition_quarrelsome
+                        has_cultural_tradition = tradition_swords_for_hire
+                        has_cultural_tradition = tradition_ep3_audacious_cadets
+                        has_cultural_tradition = tradition_fp1_coastal_warriors
+                        has_cultural_tradition = tradition_fp2_state_ransoming
+                        has_cultural_tradition = tradition_practiced_pirates
+					}
+					NOT = {
+						has_cultural_tradition = tradition_hit_and_run
+					}
+				}
+				# Politicker
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:politicker_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_courtly
+						has_cultural_pillar = ethos_egalitarian
+						has_cultural_parameter = facilitate_alliance_acceptance
+						has_cultural_parameter = can_make_republican_vassals
+						has_cultural_parameter = learns_more_languages
+						has_cultural_parameter = diplomacy_education_better_outcomes
+						has_cultural_parameter = eunuch_trait_bonuses
+					}
+					NOT = {
+						has_cultural_parameter = ai_doesnt_marry_outside_culture
+					}
+				}
+				# Tactician
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:tactician_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_pillar = ethos_bureaucratic
+						has_cultural_tradition = tradition_adaptive_skirmishing
+						has_cultural_tradition = tradition_formation_fighting
+						has_cultural_parameter = better_knights_from_decision
+						has_cultural_tradition = tradition_hit_and_run
+					}
+				}
+				# Reeve
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:reeve_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_bureaucratic
+						has_cultural_pillar = ethos_egalitarian
+						has_cultural_parameter = martial_education_worse_outcomes
+						has_cultural_parameter = poorly_educated_leaders_distrusted
+						has_cultural_parameter = just_trait_more_common
+						has_cultural_tradition = tradition_hard_working
+					}
+				}
+				# Manipulator
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:manipulator_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_courtly
+						has_cultural_pillar = ethos_communal
+						has_cultural_parameter = eunuch_trait_bonuses
+						has_cultural_parameter = rivalries_more_common
+					}
+					NOR = {
+						has_cultural_tradition = tradition_stand_and_fight
+						has_cultural_parameter = honest_trait_more_common
+						has_cultural_parameter = good_faith_traits_more_common
+					}
+				}
+				# Mentor
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:mentor_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_communal
+						has_cultural_pillar = ethos_spiritual
+						has_cultural_parameter = guardians_can_transfer_commander_traits
+						has_cultural_parameter = generous_trait_more_common
+						has_cultural_parameter = patient_trait_more_common
+						has_cultural_parameter = innovation_from_learning_traits
+						has_cultural_parameter = better_ward_education
+					}
+					NOT = {
+						has_cultural_parameter = minimum_prowess_for_knights
+					}
+				}
+				# Contender
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:contender_attribute
+					}
+					OR = {
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_pillar = ethos_stoic
+						has_cultural_parameter = high_prowess_ignores_knight_restrictions
+						has_cultural_parameter = prowess_from_martial_education
+						has_cultural_parameter = martial_education_more_valued
+						has_cultural_parameter = strong_traits_more_valued
+						has_cultural_parameter = better_knights_from_decision
+						has_cultural_parameter = minimum_prowess_for_knights
+						has_cultural_parameter = has_access_to_trials_by_combat
+					}
+				}
+				# Archer
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:archer_attribute
+					}
+					OR = {
+						has_cultural_pillar = heritage_ancestral_follower
+						has_cultural_pillar = heritage_nightfolk
+						has_cultural_pillar = heritage_albinauric_secondgen
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree }
+					}
+				}
+				# Skirmisher
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:skirmisher_attribute
+					}
+					OR = {
+						has_cultural_pillar = heritage_demihuman
+						has_cultural_pillar = heritage_misbegotten
+						has_cultural_pillar = heritage_badlands
+						has_cultural_pillar = heritage_reedlander
+					}
+				}
+				# Pike
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:pike_attribute
+					}
+					OR = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					}
+				}
+				# Outrider
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:outrider_attribute
+					}
+					OR = {
+						has_cultural_pillar = heritage_nomad
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+					}
+				}
+				# Vanguard
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:vanguard_attribute
+					}
+					OR = {
+						has_cultural_pillar = heritage_giant
+						has_cultural_pillar = heritage_beastman
+						has_cultural_pillar = heritage_hornsent
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
+					}
+				}
+				# Lancer
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:lancer_attribute
+					}
+					OR = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+						has_cultural_pillar = heritage_draconian
+					}
+				}
+				# Besieger
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:besieger_attribute
+					}
+					has_innovation = innovation_mangonel
+					OR = {
+						has_cultural_tradition = tradition_castle_keepers
+						has_cultural_tradition = tradition_hereditary_hierarchy
+						has_cultural_tradition = tradition_hard_working
+						has_cultural_tradition = tradition_swords_for_hire
+						has_cultural_tradition = tradition_ep3_audacious_cadets
+						has_cultural_tradition = tradition_malleable_invaders
+						has_cultural_tradition = tradition_metal_craftsmanship
+					}
+				}
+				# Crossbowman
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:crossbowmen_attribute
+					}
+					OR = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					}
+				}
+				# Horse Archer
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:horse_archer_attribute
+					}
+					OR = {
+						has_cultural_pillar = heritage_nomad
+					}
+				}
+				# Huntsmaster
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:huntsmaster_attribute
+					}
+					OR = {
+						has_cultural_tradition = tradition_bush_hunting
+						has_cultural_tradition = tradition_hunters
+						has_cultural_tradition = tradition_sacred_hunts
+						has_cultural_tradition = tradition_forest_fighters
+						has_cultural_tradition = tradition_jungle_warriors
+						has_cultural_tradition = tradition_land_of_the_bow
+						has_cultural_tradition = tradition_bush_hunting
+						has_cultural_tradition = tradition_hunters
+						has_cultural_tradition = tradition_sacred_hunts
+					}
+					NOT = {
+						has_cultural_tradition = tradition_vegetarianism
+					}
+				}
+				# Blademaster
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:blademaster_attribute
+					}
+					OR = {
+						has_cultural_tradition = tradition_druzhina
+						has_cultural_tradition = tradition_futuwaa
+						has_cultural_tradition = tradition_khadga_puja
+						has_cultural_tradition = tradition_talent_acquisition
+						has_cultural_tradition = tradition_swords_for_hire
+						has_cultural_tradition = tradition_warriors_by_merit
+						has_cultural_tradition = tradition_only_the_strong
+						has_cultural_tradition = tradition_martial_admiration
+						has_cultural_tradition = tradition_fp1_trials_by_combat
+						has_cultural_tradition = tradition_chanson_de_geste
+						has_cultural_tradition = tradition_fp1_performative_honour
+						has_cultural_tradition = tradition_chivalry
+						has_cultural_tradition = tradition_warrior_culture
+						has_cultural_tradition = tradition_fp1_the_right_to_prove
+						has_cultural_tradition = tradition_garuda_warriors
+					}
+				}
+				# Master of Revels
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:master_of_revels_attribute
+					}
+					OR = {
+						has_cultural_tradition = tradition_esteemed_hospitality
+						has_cultural_tradition = tradition_wedding_ceremonies
+						has_cultural_tradition = tradition_welcoming
+						has_cultural_tradition = tradition_music_theory
+						has_cultural_tradition = tradition_festivities
+						has_cultural_tradition = tradition_culinary_art
+					}
+				}
+				# Gunpowder
+				AND = {
+					scope:accolade_in_need = {
+						initial_type = accolade_type:gunpowder_attribute
+					}
+					OR = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+					}
+				}
+			}
+			trigger_if = {
+				limit = {
+					exists = scope:owner.capital_county
+					scope:owner = {
+						highest_held_title_tier >= tier_duchy
+					}
+				}
+				any_culture_county = {
+					OR = {
+						holder = {
+							this = scope:owner
+						}
+						holder.liege = {
+							this = scope:owner
+						}
+						holder.top_liege = {
+							this = scope:owner
+						}
+						empire = scope:owner.capital_county.empire
+					}
+				}
+			}
+			trigger_else = {
+				exists = scope:owner.capital_county
+				any_culture_county = {
+					OR = {
+						holder = {
+							this = scope:owner
+						}
+						holder.liege = {
+							this = scope:owner
+						}
+						holder.top_liege = {
+							this = scope:owner
+						}
+						kingdom = scope:owner.capital_county.kingdom
+					}
+				}
+			}
+			culture_number_of_counties > 0
+			cultural_acceptance = {
+				target = scope:owner.culture
+				value >= 15
+			}
+		}
+		save_scope_as = type_specific_culture
+	}
+}
+
+# Troops a retiring acclaimed knight gets for their mercenary company
+create_type_appropriate_maa_effect = {
+
+	random_list = {
+			### Elden Ring troops
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:skirmisher_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = godrick_footsoldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = godrick_footsoldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = godrick_footsoldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_quilted_armor
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = godrick_soldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = godrick_soldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = godrick_soldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elite_knights
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = godrick_knight
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = godrick_knight
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = godrick_knight
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:skirmisher_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = redmane_footsoldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = redmane_footsoldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = redmane_footsoldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_quilted_armor
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = redmane_soldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = redmane_soldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = redmane_soldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elite_knights
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = redmane_knight
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = redmane_knight
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = redmane_knight
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:skirmisher_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = rayalucaria_footsoldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = rayalucaria_footsoldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = rayalucaria_footsoldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_quilted_armor
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = rayalucaria_soldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = rayalucaria_soldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = rayalucaria_soldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elite_knights
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = cuckoo_knight
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = cuckoo_knight
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = cuckoo_knight
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:skirmisher_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = gelmir_footsoldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = gelmir_footsoldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = gelmir_footsoldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_quilted_armor
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = gelmir_soldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = gelmir_soldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = gelmir_soldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elite_knights
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = gelmir_knight
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = gelmir_knight
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = gelmir_knight
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:skirmisher_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = leyndell_footsoldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = leyndell_footsoldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = leyndell_footsoldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_quilted_armor
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = leyndell_soldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = leyndell_soldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = leyndell_soldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elite_knights
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = leyndell_knight
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = leyndell_knight
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = leyndell_knight
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:skirmisher_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = haligtree_footsoldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = haligtree_footsoldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = haligtree_footsoldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_quilted_armor
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = haligtree_soldier
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = haligtree_soldier
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = haligtree_soldier
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elite_knights
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = haligtree_knight
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = haligtree_knight
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = haligtree_knight
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elite_knights
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = carian_knight
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = carian_knight
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = carian_knight
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_pillar = heritage_hornsent
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:vanguard_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = horned_warrior
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = horned_warrior
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = horned_warrior
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_pillar = heritage_hornsent
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:skirmisher_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = hornsent_curseblade
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = hornsent_curseblade
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = hornsent_curseblade
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:lancer_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = tree_sentinel
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = tree_sentinel
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = tree_sentinel
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_nox }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:outrider_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = nox_ant_rider
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = nox_ant_rider
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = nox_ant_rider
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						OR = {
+							has_cultural_pillar = heritage_astrologer
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+						}
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:archer_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = glintstone_sorcerer
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = glintstone_sorcerer
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = glintstone_sorcerer
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			50 = {
+				trigger = {
+					culture = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+					}
+				}
+				modifier = {
+					factor = 100
+					any_in_list = {
+						list = accolade_types
+						this = accolade_type:archer_attribute
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = battlemage
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = battlemage
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = battlemage
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			### Vanilla troops
+			#WAR ELEPHANTS... I mean, come on
+			200 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_elephantry
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:elephantry_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = war_elephant
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = war_elephant
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = war_elephant
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Abudrar
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_abudrar
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:skirmisher_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = abudrar
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = abudrar
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = abudrar
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Ayyar
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_ayyar
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = ayyar
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = ayyar
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = ayyar
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Druzhina
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_druzhina
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = druzhina
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = druzhina
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = druzhina
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+
+			#Guinean Uplanders
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_guinea_warrior
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:skirmisher_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = guinea_warrior
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = guinea_warrior
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = guinea_warrior
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Khandayat
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_khandayat
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = khandayat
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = khandayat
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = khandayat
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Lenkas
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_garudas
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = garudas
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = garudas
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = garudas
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Mountaineers
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_mountaineer
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = mountaineer
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = mountaineer
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = mountaineer
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Mulathanum
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_mulaththamun
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:outrider_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = mulaththamun
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = mulaththamun
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = mulaththamun
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Nile Archers
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_archers_of_the_nile
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = archers_of_the_nile
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = archers_of_the_nile
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = archers_of_the_nile
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Palace Guards
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_palace_guards
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = palace_guards
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = palace_guards
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = palace_guards
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+
+			#Shomer
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_shomer
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:skirmisher_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = shomer
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = shomer
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = shomer
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Zbrojnosh
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_zbrojnosh
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = zbrojnosh
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = zbrojnosh
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = zbrojnosh
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Bondi
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_bondi
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:pike_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = bondi
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = bondi
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = bondi
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Vigmen
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_vigmen
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = vigmen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = vigmen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = vigmen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Tarkhans
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_tarkhan
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:lancer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = tarkhan
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = tarkhan
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = tarkhan
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Tawashi
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_tawashi
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:outrider_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = tawashi
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = tawashi
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = tawashi
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Zupin Spearmen
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_zupin_warrior
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:pike_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = zupin_warrior
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = zupin_warrior
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = zupin_warrior
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#WARBAND
+			#Bush Hunters
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_bush_hunter
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = bush_hunter
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = bush_hunter
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = bush_hunter
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Horn Warriors
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_horn_warrior
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:skirmisher_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = horn_warrior
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = horn_warrior
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = horn_warrior
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Metsanvartija
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_metsanvartija
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = metsanvartija
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = metsanvartija
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = metsanvartija
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+
+			#Greeks
+			300 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_cataphract
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:lancer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = cataphract
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = cataphract
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = cataphract
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_ballistrai
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:besieger_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = ballistrai
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = ballistrai
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = ballistrai
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_skoutatoi
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:pike_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = skoutatoi
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = skoutatoi
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = skoutatoi
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_akritai
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:skirmisher_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = akritai
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = akritai
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = akritai
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Armenians
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_ayrudzi
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:outrider_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = ayrudzi
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = ayrudzi
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = ayrudzi
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Georgians
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_monaspa
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:lancer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = monaspa
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = monaspa
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = monaspa
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Cataphract archers
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_cataphract_archers
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:horse_archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = cataphract_archers
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = cataphract_archers
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = cataphract_archers
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Konni folk get konni
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_hussar
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:outrider_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = hussar
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = hussar
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = hussar
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Varangians
+			100 = {
+				trigger = {
+					OR = {
+						culture = {
+							has_cultural_parameter = unlock_maa_varangian_veterans
+						}
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = varangian_veterans
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = varangian_veterans
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = varangian_veterans
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Horse archers
+			2 = {
+				trigger = {
+					culture = {
+						culture_has_archer_cavalry_maa = yes
+					}
+				}
+				modifier = {
+					culture = {
+						culture_specializes_in_archer_cavalry_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:horse_archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = horse_archers
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = horse_archers
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = horse_archers
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Crossbowmen
+			5 = {
+				trigger = {
+					culture = {
+						OR = {
+							has_innovation = innovation_advanced_bowmaking
+						}
+					}
+				}
+				modifier = {
+					culture = {
+						culture_specializes_in_archer_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:crossbowmen_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = crossbowmen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = crossbowmen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = crossbowmen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Norman knights
+			500 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_conrois
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:lancer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = conrois
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = conrois
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = conrois
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Longbowmen
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_longbowmen
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = longbowmen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = longbowmen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = longbowmen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Huscarls
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_huscarls
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = huscarl
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = huscarl
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = huscarl
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Camels
+			10 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_war_camels
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:camelry_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = camel_rider
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = camel_rider
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = camel_rider
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Heavy cav
+			3 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_arched_saddle
+					}
+				}
+				modifier = {
+					culture = {
+						culture_specializes_in_heavy_cavalry_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:lancer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = armored_horsemen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = armored_horsemen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = armored_horsemen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Heavy Infantry
+			1 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_quilted_armor
+					}
+				}
+				modifier = {
+					culture = {
+						culture_specializes_in_heavy_infantry_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = armored_footmen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = armored_footmen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = armored_footmen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Pikemen
+			1 = {
+				modifier = {
+					culture = {
+						culture_specializes_in_pikemen_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:pike_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = pikemen_unit
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = pikemen_unit
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = pikemen_unit
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Archers
+			1 = {
+				modifier = {
+					culture = {
+						culture_specializes_in_archer_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = bowmen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = bowmen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = bowmen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Light Horsemen
+			1 = {
+				modifier = {
+					culture = {
+						culture_specializes_in_light_cavalry_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:outrider_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = light_horsemen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = light_horsemen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = light_horsemen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Light Footmen
+			1 = {
+				modifier = {
+					culture = {
+						culture_specializes_in_skirmisher_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:skirmisher_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = light_footmen
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = light_footmen
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = light_footmen
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Steppe Raiders
+			2 = {
+				trigger = {
+					mpo_can_recruit_nomad_maa_trigger = yes
+				}
+				modifier = {
+					culture = {
+						culture_specializes_in_light_cavalry_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:outrider_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = steppe_raiders
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = steppe_raiders
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = steppe_raiders
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Heavy Horse Archers
+			10 = {
+				trigger = {
+					mpo_can_recruit_nomad_maa_trigger = yes
+				}
+				modifier = {
+					culture = {
+						culture_specializes_in_archer_cavalry_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:horse_archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = heavy_horse_archers
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = heavy_horse_archers
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = heavy_horse_archers
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Nomad Lancers
+			2 = {
+				trigger = {
+					mpo_can_recruit_nomad_maa_trigger = yes
+				}
+				modifier = {
+					culture = {
+						culture_specializes_in_heavy_cavalry_maa = yes
+					}
+					factor = 2
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:lancer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = nomad_lancers
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = nomad_lancers
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = nomad_lancers
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Mangudai
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_mangudai
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:horse_archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = mangudai
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = mangudai
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = mangudai
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Maturkan Warriors
+			100 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_maa_maturkan_warriors
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:archer_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = maturkan_warriors
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = maturkan_warriors
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = maturkan_warriors
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Handgunners
+			100 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_late_medieval_gunpowder_units }
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:gunpowder_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = handgunners
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = handgunners
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = handgunners
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Rocket carts
+			100 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_rocket_carts
+					}
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:besieger_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = rocket_carts
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = rocket_carts
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = rocket_carts
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+			#Mubarizun
+			50 = {
+				trigger = {
+					valid_for_maa_trigger = { PARAMETER = unlock_maa_mubarizun }
+				}
+				modifier = {
+					factor = 100
+					AND = {
+						any_in_list = {
+							list = accolade_types
+							this = accolade_type:vanguard_attribute
+						}
+					}
+				}
+				if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 5
+					}
+					create_maa_regiment = {
+						type = mubarizun
+						check_can_recruit = no
+						size = 6
+					}
+				}
+				else_if = {
+					limit = {
+						accolade_mercenary_maa_size_value >= 3
+					}
+					create_maa_regiment = {
+						type = mubarizun
+						check_can_recruit = no
+						size = 4
+					}
+				}
+				else = {
+					create_maa_regiment = {
+						type = mubarizun
+						check_can_recruit = no
+						size = 2
+					}
+				}
+			}
+		}
+}
+
+# Same as vanilla, without the East Asian siege weapons
+accolade_to_mercenary_effect = {
+	scope:accolade_owner = {
+		custom_tooltip = accolade_destruction_warning_tt
+		dynasty ?= {
+			save_scope_as = owner_dynasty
+		}
+		if = {
+			limit = {
+				scope:accolade_rank_value >= 6
+			}
+			custom_tooltip = accolade_renown_gain_major_tt
+			hidden_effect = {
+				dynasty = { add_dynasty_prestige = major_dynasty_prestige_gain }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:accolade_rank_value >= 5
+			}
+			custom_tooltip = accolade_renown_gain_medium_tt
+			hidden_effect = {
+				dynasty = { add_dynasty_prestige = medium_dynasty_prestige_gain }
+			}
+			custom_tooltip = accolade_mercenary_reduced_reward_tt
+		}
+		else = {
+			custom_tooltip = accolade_renown_gain_minor_tt
+			hidden_effect = {
+				dynasty = { add_dynasty_prestige = minor_dynasty_prestige_gain }
+			}
+			custom_tooltip = accolade_mercenary_reduced_reward_tt
+		}
+	}
+	#gain maa and renown modifier, scaled by glory level
+	if = {
+		limit = {
+			scope:accolade_rank_value >= 6
+		}
+		add_character_modifier = {
+			modifier = glorious_accolade_mercenary
+		}
+	}
+	else_if = {
+		limit = {
+			scope:accolade_rank_value >= 5
+		}
+		add_character_modifier = {
+			modifier = august_accolade_mercenary
+		}
+	}
+	else = {
+		add_character_modifier = {
+			modifier = lionized_accolade_mercenary
+		}
+	}
+	if = {
+		limit = {
+			is_landed = yes
+		}
+		force_step_down_landed_titles = yes
+	}
+	hidden_effect = { scope:acclaimed_knight.accolade = { retire_accolade = yes } }
+	create_landless_adventurer_title_tooltip_effect = yes
+	add_character_modifier = {
+		modifier = ep3_voluntary_laamp_character_modifier
+		years = 5
+	}
+	if = {
+		limit = {
+			exists = root
+		}
+		hidden_effect = {
+			# Create Adventurer
+			create_landless_adventurer_title_effect = {
+				REASON = flag:acclaimed_mercenary
+				FLAVOR_CHAR = scope:acclaimed_knight
+			}
+			domicile ?= {
+				change_provisions = major_provisions_gain
+			}
+		}
+	}
+
+	add_realm_law = camp_purpose_mercenaries
+	# Debug tracking
+	if = {
+		limit = {
+			is_ai = yes
+			debug_only = yes
+		}
+		if = {
+			limit = { exists = global_var:ai_voluntary_laamp_count }
+			change_global_variable = {
+				name = ai_voluntary_laamp_count
+				add = 1
+			}
+		}
+		else = {
+			set_global_variable = {
+				name = ai_voluntary_laamp_count
+				value = 1
+			}
+		}
+		debug_log = "AI became adventurer voluntarily"
+		debug_log_scopes = yes
+	}
+
+	hidden_effect = {
+		add_gold = scope:accolade_owner.medium_gold_value
+	}
+	add_opinion = {
+		modifier = perk_negotiated_alliance_opinion
+		target = scope:accolade_owner
+		opinion = 50
+	}
+	hidden_effect = {
+		reverse_add_opinion = {
+			modifier = event_negotiated_alliance_opinion
+			target = scope:accolade_owner
+		}
+	}
+	custom_tooltip = accolade_gain_alliance_tt
+	create_alliance = {
+		target = scope:accolade_owner
+		allied_through_owner = scope:acclaimed_knight
+		allied_through_target = scope:accolade_owner
+	}
+
+	#MEN AT ARMS GAINING
+
+	#NOMADIC MAA
+	if = {
+		limit = {
+			OR = {
+				culture = { has_cultural_parameter = unlock_maa_horse_archers }
+				mpo_can_recruit_nomad_maa_trigger = yes
+			}
+		}
+		if = {
+			limit = {
+				accolade_mercenary_maa_size_value >= 5
+			}
+			create_maa_regiment = {
+				type = horse_archers
+				check_can_recruit = no
+				size = 6
+			}
+		}
+		else_if = {
+			limit = {
+				accolade_mercenary_maa_size_value >= 3
+			}
+			create_maa_regiment = {
+				type = horse_archers
+				check_can_recruit = no
+				size = 4
+			}
+		}
+		else = {
+			create_maa_regiment = {
+				type = horse_archers
+				check_can_recruit = no
+				size = 2
+			}
+		}
+		if = {
+			limit = {
+				has_mpo_dlc_trigger = yes
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = heavy_horse_archers
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = heavy_horse_archers
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = heavy_horse_archers
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = horse_archers
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = horse_archers
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = horse_archers
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+	}
+	else = {
+		#Generic maa in order of cost
+		if = {
+			limit = {
+				culture = {
+					has_innovation = innovation_arched_saddle
+					culture_specializes_in_heavy_cavalry_maa = yes
+					culture_has_heavy_cavalry_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = armored_horsemen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = armored_horsemen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = armored_horsemen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					has_innovation = innovation_quilted_armor
+					culture_specializes_in_heavy_infantry_maa = yes
+					culture_has_heavy_infantry_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = armored_footmen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = armored_footmen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = armored_footmen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					culture_specializes_in_light_cavalry_maa = yes
+					culture_has_light_cavalry_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = light_horsemen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = light_horsemen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = light_horsemen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					culture_specializes_in_pikemen_maa = yes
+					culture_has_pikemen_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = pikemen_unit
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = pikemen_unit
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = pikemen_unit
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					culture_specializes_in_archer_maa = yes
+					culture_has_archer_maa = no
+					OR = {
+						has_innovation = innovation_advanced_bowmaking
+					}
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = crossbowmen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = crossbowmen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = crossbowmen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					culture_specializes_in_archer_maa = yes
+					culture_has_archer_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					culture_specializes_in_skirmisher_maa = yes
+					culture_has_skirmisher_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = light_footmen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = light_footmen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = light_footmen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					has_innovation = innovation_arched_saddle
+					culture_has_heavy_cavalry_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = armored_horsemen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = armored_horsemen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = armored_horsemen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					has_innovation = innovation_quilted_armor
+					culture_has_heavy_infantry_maa = no
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = armored_footmen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = armored_footmen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = armored_footmen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 5
+				}
+				create_maa_regiment = {
+					type = light_horsemen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = light_horsemen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = light_horsemen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+		#SIEGE MAA - based on owner's cultural unlocks
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = unlock_late_medieval_gunpowder_units
+				}
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 3
+				}
+				create_maa_regiment = {
+					type = bombard
+					check_can_recruit = no
+					size = 3
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 1.5
+				}
+				create_maa_regiment = {
+					type = bombard
+					check_can_recruit = no
+					size = 2
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = bombard
+					check_can_recruit = no
+					size = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:accolade_owner.culture = { has_innovation = innovation_trebuchet }
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 3
+				}
+				create_maa_regiment = {
+					type = trebuchet
+					check_can_recruit = no
+					size = 3
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 1.5
+				}
+				create_maa_regiment = {
+					type = trebuchet
+					check_can_recruit = no
+					size = 2
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = trebuchet
+					check_can_recruit = no
+					size = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:accolade_owner.culture = { has_innovation = innovation_mangonel }
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 3
+				}
+				create_maa_regiment = {
+					type = mangonel
+					check_can_recruit = no
+					size = 3
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 1.5
+				}
+				create_maa_regiment = {
+					type = mangonel
+					check_can_recruit = no
+					size = 2
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = mangonel
+					check_can_recruit = no
+					size = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:accolade_owner.culture = { has_innovation = innovation_catapult }
+			}
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 3
+				}
+				create_maa_regiment = {
+					type = onager
+					check_can_recruit = no
+					size = 3
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value_halved >= 1.5
+				}
+				create_maa_regiment = {
+					type = onager
+					check_can_recruit = no
+					size = 2
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = onager
+					check_can_recruit = no
+					size = 1
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 3
+				}
+				create_maa_regiment = {
+					type = light_footmen
+					check_can_recruit = no
+					size = 6
+				}
+			}
+			else_if = {
+				limit = {
+					accolade_mercenary_maa_size_value >= 1.5
+				}
+				create_maa_regiment = {
+					type = light_footmen
+					check_can_recruit = no
+					size = 4
+				}
+			}
+			else = {
+				create_maa_regiment = {
+					type = light_footmen
+					check_can_recruit = no
+					size = 2
+				}
+			}
+		}
+	}
+	custom_tooltip = accolade_mercenary_regiment_tt
+	hidden_effect = { create_type_appropriate_maa_effect = yes }
+
+	#Secretly give them a few starting knights
+	custom_tooltip = acclaimed_mercenary_knights_tt
+	hidden_effect = {
+		create_character = {
+			template = knight
+			location = root.location
+			culture = root.culture
+			faith = root.faith
+			rite = root.rite
+			gender_female_chance = root_soldier_female_chance
+			age = { 16 30 }
+			save_scope_as = knight_1
+		}
+		create_character = {
+			template = wandering_knight_character
+			dynasty = none
+			location = root.location
+			culture = scope:acclaimed_knight.culture
+			faith = scope:acclaimed_knight.faith
+			rite = scope:acclaimed_knight.rite
+			gender_female_chance = root_soldier_female_chance
+			age = { 18 35 }
+			save_scope_as = knight_2
+		}
+		create_character = {
+			template = new_warrior_character
+			dynasty = none
+			location = root.location
+			culture = scope:acclaimed_knight.culture
+			faith = scope:acclaimed_knight.faith
+			rite = scope:acclaimed_knight.rite
+			gender_female_chance = root_soldier_female_chance
+			age = { 20 40 }
+			save_scope_as = knight_4
+		}
+		create_character = {
+			template = great_mercenary
+			dynasty = none
+			location = root.location
+			culture = root.capital_county.culture
+			faith = root.capital_county.faith
+			rite = root.capital_county.rite
+			gender_female_chance = root_soldier_female_chance
+			age = { 20 40 }
+			save_scope_as = knight_3
+		}
+		scope:acclaimed_knight = { add_courtier = scope:knight_1 }
+		scope:acclaimed_knight = { add_courtier = scope:knight_2 }
+		scope:acclaimed_knight = { add_courtier = scope:knight_3 }
+		scope:acclaimed_knight = { add_courtier = scope:knight_4 }
+	}
+	scope:accolade_owner = {
+		if = {
+			limit = {
+				has_character_flag = switching_to_knight
+			}
+			hidden_effect = {
+				set_player_character = scope:acclaimed_knight
+				scope:acclaimed_knight = {
+					populate_location_with_contracts_effect = {
+						AREA_CHAR = scope:acclaimed_knight
+						AMOUNT = 3
+					}
+				}
+			}
+		}
+	}
+}
+
+# Kaiden sellswords serving emperors (vanilla: Varangians). Scope name kept, vanilla templates use it
+save_varangian_successor_culture_effect = {
+	if = {
+		limit = {
+			scope:owner = {
+				highest_held_title_tier >= tier_empire
+			}
+		}
+		random_culture_global = {
+			limit = {
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+			}
+			save_scope_as = varangian_culture
+		}
+	}
+}
+
+# Nomads serving settled kings (vanilla: Turkic warriors). Scope name kept, vanilla templates use it
+save_turkic_successor_culture_effect = {
+	if = {
+		limit = {
+			scope:owner = {
+				highest_held_title_tier >= tier_kingdom
+				culture = { NOT = { has_cultural_pillar = heritage_nomad } }
+			}
+		}
+		random_culture_global = {
+			limit = {
+				has_cultural_pillar = heritage_nomad
+				culture_number_of_counties > 0
+				any_culture_county = {
+					holder = {
+						in_diplomatic_range = scope:owner
+					}
+				}
+			}
+			weight = {
+				modifier = {
+					add = 100
+					any_culture_county = {
+						empire = scope:owner.capital_county.empire
+					}
+				}
+				modifier = {
+					add = 50
+					any_culture_county = {
+						kingdom = scope:owner.capital_county.kingdom
+					}
+				}
+			}
+			save_scope_as = turkic_culture
+		}
+	}
+}
+
+# Picks the squire's culture and template. Only change: any emperor instead of the holder of Byzantium
+accolade_character_creation_effect = {
+	#don't want AI using our performance intensive checks
+	if = {
+		limit = {
+			OR = {
+				is_ai = no
+				highest_held_title_tier >= tier_empire
+			}
+		}
+		#save a general knight-y culture that can randomly be used
+		save_general_accolade_successor_culture_effect = yes
+		#varangians if relevant
+		save_varangian_successor_culture_effect = yes
+		#turkic warriors if relevant
+		save_turkic_successor_culture_effect = yes
+		#save one specific to the accolade type
+		save_type_specific_successor_culture_effect = yes
+	}
+	save_scope_as = value_target #needed for gender chance
+	#let's get creating - but needs to be the right type of knight
+	#Marauder
+	if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:marauder_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_marauder_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Idealist
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:idealist_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_idealist_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Charmer
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:charmer_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_charmer_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Thug
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:thug_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_thug_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Disciplinarian
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:disciplinarian_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_disciplinarian_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Fanatic
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:fanatic_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_fanatic_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Valiant
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:valiant_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_valiant_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Stalwart
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:stalwart_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_stalwart_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Scoundrel
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:scoundrel_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_scoundrel_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Politicker
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:politicker_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_politicker_character
+			save_scope_as = chosen_knight
+		}
+		if = {
+			limit = {
+				scope:chosen_knight = { diplomacy < 12 }
+			}
+			scope:chosen_knight = {
+				add_diplomacy_skill = {
+					value = 12
+					subtract = diplomacy
+				}
+			}
+		}
+	}
+	#Tactician
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:tactician_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_tactician_character
+			save_scope_as = chosen_knight
+		}
+		if = {
+			limit = {
+				scope:chosen_knight = { martial < 12 }
+			}
+			scope:chosen_knight = {
+				add_martial_skill = {
+					value = 12
+					subtract = martial
+				}
+			}
+		}
+	}
+	#Reeve
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:reeve_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_reeve_character
+			save_scope_as = chosen_knight
+		}
+		if = {
+			limit = {
+				scope:chosen_knight = { stewardship < 12 }
+			}
+			scope:chosen_knight = {
+				add_stewardship_skill = {
+					value = 12
+					subtract = stewardship
+				}
+			}
+		}
+	}
+	#Manipulator
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:manipulator_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_manipulator_character
+			save_scope_as = chosen_knight
+		}
+		if = {
+			limit = {
+				scope:chosen_knight = { intrigue < 12 }
+			}
+			scope:chosen_knight = {
+				add_intrigue_skill = {
+					value = 12
+					subtract = intrigue
+				}
+			}
+		}
+	}
+	#Mentor
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:mentor_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_mentor_character
+			save_scope_as = chosen_knight
+		}
+		if = {
+			limit = {
+				scope:chosen_knight = { learning < 12 }
+			}
+			scope:chosen_knight = {
+				add_learning_skill = {
+					value = 12
+					subtract = learning
+				}
+			}
+		}
+	}
+	#Contender
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:contender_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_contender_character
+			save_scope_as = chosen_knight
+		}
+		if = {
+			limit = {
+				scope:chosen_knight = { prowess < 15 }
+			}
+			scope:chosen_knight = {
+				add_prowess_skill = {
+					value = 15
+					subtract = prowess
+				}
+			}
+		}
+	}
+	#Archer
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:archer_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_archer_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Skirmisher
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:skirmisher_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_skirmisher_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Pike
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:pike_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_pike_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Outrider
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:outrider_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_outrider_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Vanguard
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:vanguard_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_vanguard_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Lancer
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:lancer_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_lancer_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Besieger
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:besieger_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_besieger_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Crossbowman
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:crossbowmen_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_crossbowmen_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Camel Rider
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:camelry_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_camelry_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Elephant Rider
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:elephantry_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_elephantry_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Horse Archer
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:horse_archer_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_horse_archer_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Huntsmaster
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:huntsmaster_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_huntsmaster_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Blademaster
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:blademaster_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_blademaster_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#Reveler
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:master_of_revels_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_master_of_revels_character
+			save_scope_as = chosen_knight
+		}
+	}
+	#House Knight... we'll do our best
+	else_if = {
+		limit = {
+			scope:accolade_in_need = {
+				initial_type = {
+					this = accolade_type:house_knight_attribute
+				}
+			}
+		}
+		create_character = {
+			location = capital_province
+			template = accolade_house_knight_character
+			save_scope_as = chosen_knight
+		}
+	}
+}

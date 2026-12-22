@@ -102,8 +102,7 @@ er_knights.0001 = { #become a knight
 		name = er_knights.0001.c
 		trigger = {
 			OR = {
-				has_trait = crucible_affinity
-				has_trait = misbegotten_trait
+				has_trait = incantation_crucible
 				has_trait = omen_horned
 				has_trait = omen_hornless
 				has_trait = diligent
@@ -114,11 +113,7 @@ er_knights.0001 = { #become a knight
 			base = 50 
 			modifier = {  
 				add = 100
-				has_trait = crucible_affinity
-			}
-			modifier = {  
-				add = 30
-				has_trait = misbegotten_trait
+				has_trait = incantation_crucible
 			}
 			modifier = {  
 				add = 30

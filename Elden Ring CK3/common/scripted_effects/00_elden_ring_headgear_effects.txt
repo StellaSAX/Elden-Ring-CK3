@@ -15,7 +15,7 @@
 			type = created
 			date = 733.1.1
 			recipient = character:hoarah_loux
-			location = scope:location
+			location = scope:owner.location
 			actor = character:hoarah_loux
 		}
 		modifier = artifact_monthly_prestige_20_modifier
@@ -57,7 +57,7 @@ er_godrick_crown_effect = {
 			type = created
 			date = 7202.8.3
 			recipient = character:godrick
-			location = scope:location
+			location = scope:owner.location
 			actor = character:godrick
 		}
 		modifier = artifact_monthly_prestige_10_modifier
@@ -88,9 +88,9 @@ er_malenia_helmet_effect = {
 		quality = scope:quality
 		template = malenia_helmet_template
 		history = {
-			location = scope:location
-			actor = root
-			recipient = root
+			location = scope:owner.location
+			actor = scope:owner
+			recipient = scope:owner
 			type = discovered
 		}
 		modifier = artifact_negate_prowess_penalty_add_2_modifier

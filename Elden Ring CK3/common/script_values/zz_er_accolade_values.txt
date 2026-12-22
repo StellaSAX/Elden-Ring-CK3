@@ -1,0 +1,147 @@
+﻿# Vanilla values with the medieval eras swapped for the mod's eras
+
+accolade_weighted_up_in_earlier_eras_value = {
+	value = 0
+	culture ?= {
+		# If we're in the TE, weight this attribute up a bit.
+		if = {
+			limit = {
+				NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
+			}
+			add = 50
+		}
+		# If we're in the EME, weight this attribute up even further.
+		if = {
+			limit = {
+				NOT = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			}
+			add = 100
+		}
+	}
+}
+
+accolade_weighted_up_in_later_eras_value = {
+	value = 0
+	culture ?= {
+		# If we're in the HME, weight this attribute up a bit.
+		if = {
+			limit = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			add = 100
+		}
+		# If we're in the LME, weight this attribute up even further.
+		if = {
+			limit = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
+			add = 200
+		}
+	}
+}
+
+accolade_mercenary_maa_size_value = {
+	value = 1
+	if = {
+		limit = {
+			scope:accolade_rank_value = 5
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_rank_value = 6
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				highest_held_title_tier >= tier_empire
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				NOT = {
+					culture = { has_cultural_era_or_later = culture_era_eight_millenium_late }
+				}
+				OR = {
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				culture = {
+					has_cultural_era_or_later = culture_era_eight_millenium_late
+				}
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				culture = {
+					has_cultural_era_or_later = culture_era_ninth_millenium_early
+				}
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				culture = {
+					has_cultural_era_or_later = culture_era_ninth_millenium_late
+				}
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				any_maa_regiment = {
+					count >= 3
+					maa_size >= 3
+				}
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				any_maa_regiment = {
+					count >= 6
+					maa_size >= 3
+				}
+			}
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			scope:accolade_owner = {
+				any_maa_regiment = {
+					count >= 2
+					maa_size >= 8
+				}
+			}
+		}
+		add = 0.5
+	}
+	min = 1
+}
