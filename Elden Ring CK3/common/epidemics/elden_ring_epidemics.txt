@@ -47,6 +47,7 @@
 		#can_contract_disease_trigger = { DISEASE = scarlet_rot }
 		#immune_to_epidemic = { EPIDEMIC = scope:epidemic }
 		cannot_catch_scarlet_rot = no
+		has_special_body = no
 		NOT = { has_character_flag = disease_immunity_scarlet_rot }
 	}
 

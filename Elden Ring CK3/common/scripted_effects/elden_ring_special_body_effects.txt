@@ -1,0 +1,20 @@
+﻿er_reset_special_body_weight_effect = {
+	while = {
+		count = 100
+		limit = { current_weight >= 20 }
+		change_current_weight = -10
+	}
+	while = {
+		count = 100
+		limit = { current_weight <= -20 }
+		change_current_weight = 10
+	}
+	if = {
+		limit = { has_character_modifier = obese_modifier }
+		remove_character_modifier = obese_modifier
+	}
+	if = {
+		limit = { has_character_modifier = malnourished_modifier }
+		remove_character_modifier = malnourished_modifier
+	}
+}

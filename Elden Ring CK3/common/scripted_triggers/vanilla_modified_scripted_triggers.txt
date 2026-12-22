@@ -46,3 +46,8 @@ is_christian_trigger = {
 	#faith = { religion_tag = order_religion }
 	always = no
 }
+
+can_contract_disease_trigger = {
+	NOT = { has_trait_with_flag = immune_to_disease }
+	can_contract_disease_trait_scope_trigger = { DISEASE = trait:$DISEASE$ }
+}

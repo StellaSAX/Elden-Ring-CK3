@@ -382,6 +382,7 @@ god_serpent_decision = {
 
 	effect = {
 		add_trait = god_serpent
+		hidden_effect = { er_reset_special_body_weight_effect = yes }
 	}
 
 	cost = {

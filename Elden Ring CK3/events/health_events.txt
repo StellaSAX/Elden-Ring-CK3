@@ -1060,6 +1060,11 @@ health.1001 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = ill }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -1334,6 +1339,11 @@ health.1002 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = pneumonic }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -1552,6 +1562,11 @@ health.1003 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = gout_ridden }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -1801,6 +1816,11 @@ health.1004 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = leper }
+		has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		is_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	immediate = {
@@ -1987,6 +2007,11 @@ health.1005 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = typhus }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -2191,6 +2216,11 @@ health.1006 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = consumption }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -2393,6 +2423,11 @@ health.1007 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = cancer }
+		has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		is_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -2604,6 +2639,11 @@ health.1008 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = lovers_pox }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -2704,6 +2744,11 @@ health.1009 = {
 			has_trait = early_great_pox
 			has_trait = great_pox
 		}
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -2792,6 +2837,11 @@ health.1012 = {
 			has_trait = great_pox
 			has_trait = lovers_pox
 		}
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	immediate = {
@@ -2915,6 +2965,12 @@ health.1013 = {
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = great_pox }
 		has_trait = early_great_pox
+		
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	immediate = {
@@ -3067,6 +3123,12 @@ health.1014 = {
 	trigger = {
 		has_trait = great_pox
 		NOT = { has_trait = lunatic }
+		
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	immediate = {
@@ -3143,6 +3205,11 @@ health.1010 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = smallpox }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -3345,6 +3412,11 @@ health.1011 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = bubonic_plague }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -3560,6 +3632,11 @@ health.1015 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = measles }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -3807,6 +3884,11 @@ health.1016 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = dysentery }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -4054,6 +4136,11 @@ health.1017 = {
 
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = ergotism }
+		#has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		#is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -10489,6 +10576,11 @@ health.6001 = {
 
 	trigger = {
 		is_incapable = no
+		has_eternal_gift = no
+		is_god_or_demigod = no
+		has_special_body = no
+		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	option = { #Fall
@@ -11987,6 +12079,8 @@ health.7000 = {
 			is_demigod = yes
 			has_special_body = yes
 			is_tarnished = yes
+			has_eternal_gift = yes
+			is_dead_temporarily = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12209,6 +12303,8 @@ health.7200 = {
 			is_demigod = yes
 			has_special_body = yes
 			is_tarnished = yes
+			has_eternal_gift = yes
+			is_dead_temporarily = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12436,6 +12532,8 @@ health.7300 = {
 			is_demigod = yes
 			has_special_body = yes
 			is_tarnished = yes
+			has_eternal_gift = yes
+			is_dead_temporarily = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12601,6 +12699,8 @@ health.7400 = {
 			is_demigod = yes
 			has_special_body = yes
 			is_tarnished = yes
+			has_eternal_gift = yes
+			is_dead_temporarily = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
@@ -12808,6 +12908,8 @@ health.7500 = {
 			is_demigod = yes
 			has_special_body = yes
 			is_tarnished = yes
+			has_eternal_gift = yes
+			is_dead_temporarily = yes
 			global_var:rune_of_death_bound = yes
 		}
 	}
