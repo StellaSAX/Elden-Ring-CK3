@@ -31,6 +31,7 @@ eldl_race_settlements_game_start = {
 				BECOME_INDEPENDENT = yes
 			}
 			clear_saved_scope = county
+			clear_saved_scope = ruler
 		}
 		if = {
 			limit = {

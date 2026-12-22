@@ -166,6 +166,16 @@ er_start_generate_rulers = {
 		#		}
 		#	}
 		#}
+		
+		if = {
+			limit = { game_start_date >= 8301 }
+			character:edgar ?= {
+				start_tributary_interaction_effect = {
+					SUZERAIN = character:godrick
+					TRIBUTARY = this
+				}
+			}
+		}
 	}
 }
 
