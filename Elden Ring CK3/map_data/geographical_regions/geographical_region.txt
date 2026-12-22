@@ -162,6 +162,35 @@ scarlet_rot_caelid = {
 	duchies = { d_caelem d_inner_aeonia d_aeonia_highway d_sellia }
 	counties = { c_R113G2B172 c_R25G91B249 c_R46G254B67 c_R195G230B23 c_R18G197B254 c_R23G40B171 c_R26G116B111 c_dragonlake }
 }
+area_wailing_dunes = {
+	duchies = { d_wailing_dunes }
+}
+area_caelid_mainland = {
+	kingdoms = { k_dragonbarrow }
+	duchies = { d_red_fringes d_caelem d_inner_aeonia d_aeonia_highway d_red_ravine d_sellia d_redmane_castle }
+}
+area_leyndell_altus = {
+	kingdoms = { k_leyndell k_altus_plateau }
+}
+area_gravesite_scadu = {
+	kingdoms = { k_gravesite_plain k_scadu_altus }
+	duchies = { d_taylew d_scorpion_river }
+}
+area_rauh_main = {
+	duchies = { d_rauh d_rauh_west }
+}
+area_ant_nests = {
+	duchies = { d_ainsel_river_main d_uhl_ruins }
+}
+area_eternal_city = {
+	duchies = { d_nokstella }
+}
+area_scarlet_rot_lake = {
+	duchies = { d_rot_lake }
+}
+area_cavern_ainsel = {
+	duchies = { d_grand_cloister }
+}
 
 # GRAPHICAL REGIONS
 graphical_western = {
