@@ -36,7 +36,8 @@ window = {
 	vbox = {
 		name = "er_wilderness_character_content"
 		using = Window_Margins_Sidebar
-		visible = "[GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End )]"
+		#visible = "[GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End )]"
+		visible = "[Character.GetGovernment.IsType( 'er_wilderness_government' )]"
 
 		widget = {
 			layoutpolicy_horizontal = expanding
@@ -109,7 +110,8 @@ window = {
 	vbox = {
 		name = "main_content"
 		using = Window_Margins_Sidebar
-		visible = "[Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) )]" # Elden Ring wilderness
+		#visible = "[Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) )]"
+		visible = "[Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) )]"
 
 		###############
 		# Character box

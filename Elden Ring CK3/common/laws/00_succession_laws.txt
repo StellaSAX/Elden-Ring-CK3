@@ -2518,15 +2518,12 @@ male_preference_law = {
 			}
 			OR = {
 				faith = {
-					NOR = {
-						religion_tag = islam_religion
-						AND = {
-							root = {
-								government_has_flag = government_has_merit
-							}
-							root.rite = {
-								rite_has_parameter = male_dominated_law
-							}
+					NAND = {
+						root = {
+							government_has_flag = government_has_merit
+						}
+						root.rite = {
+							rite_has_parameter = male_dominated_law
 						}
 					}
 					root.rite = {

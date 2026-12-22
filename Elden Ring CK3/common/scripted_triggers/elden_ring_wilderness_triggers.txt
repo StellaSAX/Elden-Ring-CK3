@@ -13,7 +13,6 @@ er_is_wilderness_county = {
 #What counties should be considered wilderness on game start
 er_is_starting_wilderness_county = {
 	tier = tier_county
-	limit = { game_start_date >= 8301 }
 	OR = {
 		de_jure_liege = title:d_consecrated_snowfield
 		de_jure_liege = title:d_abyssal_woods
@@ -341,8 +340,6 @@ er_is_starting_wilderness_county = {
 		this = title:c_R116G126B123
 		this = title:c_R229G188B238
 		this = title:c_pimentocheese
-		
-		#this = title:c_example_county
 	}
 }
 

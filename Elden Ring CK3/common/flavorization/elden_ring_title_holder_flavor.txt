@@ -39,7 +39,7 @@ crusader_m = {
 	gender = male
 	tier = kingdom
 	priority = 50
-	faiths = { faith_messmer }
+	rite = { messmer_rite }
 	titles = { k_messmer_army }
 }
 
@@ -48,7 +48,7 @@ crusader_f = {
 	gender = female
 	tier = kingdom
 	priority = 50
-	faiths = { faith_messmer }
+	rite = { messmer_rite }
 	titles = { k_messmer_army }
 }
 
@@ -66,7 +66,7 @@ stormlord = {
 		culture = culture:cul_stormhill
 		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
 	}
-	faiths = { faith_crucible faith_spiral }
+	rite = { crucible_rite }
 }
 
 stormlady = {
@@ -83,7 +83,7 @@ stormlady = {
 		culture = culture:cul_stormhill
 		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
 	}
-	faiths = { faith_crucible faith_spiral }
+	rite = { crucible_rite }
 }
 
 stormlord_e = {
@@ -100,7 +100,7 @@ stormlord_e = {
 		culture = culture:cul_stormhill
 		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
 	}
-	faiths = { faith_crucible faith_spiral }
+	rite = { crucible_rite }
 }
 
 stormlady_e = {
@@ -117,7 +117,7 @@ stormlady_e = {
 		culture = culture:cul_stormhill
 		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
 	}
-	faiths = { faith_crucible faith_spiral }
+	rite = { crucible_rite }
 }
 
 protector_m = {

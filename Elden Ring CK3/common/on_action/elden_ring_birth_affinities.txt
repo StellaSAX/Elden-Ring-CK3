@@ -323,7 +323,7 @@ teach_child_about_magic = {
 							1 = {
 								modifier = {
 									add = 50
-									culture ?= { has_cultural_parameter = incantation_blackflame }
+									culture ?= { has_cultural_parameter = incantation_blackflame_more_common }
 								}
 								modifier = {
 									add = -50
@@ -356,7 +356,7 @@ teach_child_about_magic = {
 							1 = {
 								modifier = {
 									add = 50
-									culture ?= { has_cultural_parameter = incantation_erdtree }
+									culture ?= { has_cultural_parameter = incantation_erdtree_more_common }
 								}
 								modifier = {
 									add = -50
@@ -378,7 +378,7 @@ teach_child_about_magic = {
 							1 = {
 								modifier = {
 									add = 50
-									culture ?= { has_cultural_parameter = incantation_spiral }
+									culture ?= { has_cultural_parameter = incantation_spiral_more_common }
 								}
 								modifier = {
 									add = -50

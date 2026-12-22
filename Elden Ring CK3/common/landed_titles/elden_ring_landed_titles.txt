@@ -17336,3 +17336,16 @@ k_royal_capital = {
 	}
 }
 
+k_motharingia = {
+	color = { 150 41 10 }
+	capital = c_R224G111B123
+
+	definite_form = yes
+	ruler_uses_title_name = no
+	no_automatic_claims = yes
+	destroy_if_invalid_heir = yes
+	destroy_on_succession = yes
+	ai_primary_priority = {
+		add = @always_primary_score
+	}
+}

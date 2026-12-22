@@ -459,11 +459,11 @@ portrait_wear_no_crown_trigger = { # Rulers should be coronated to wear a crown 
 portrait_wear_christian_holy_order_trigger = { # Christian Military Order members/vassals should wear different armor
 	OR = {
 		AND = { # Is a Christian Military Order member
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			government_has_flag = government_is_military_holy_order
 		}
 		AND = { # Is a Christian Military Order vassal
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			is_playable_character = no
 			portrait_wear_armor_trigger = yes
 			liege ?= {  government_has_flag = government_is_military_holy_order }
@@ -739,38 +739,11 @@ portrait_northern_clothing_spouse_trigger = {
 ### FP2 - Fate of Iberia ###
 
 portrait_fp2_iberian_muslim_clothing_trigger = {
-	has_fp2_dlc_trigger = yes
-	OR = {
-		portrait_shared_clothing_contents_trigger = {
-			CULTURE_SCOPE = scope:culture
-			CULTURE_FLAG = iberian_muslim
-		}
-		trigger_if = {
-			limit = { exists = this	}
-			AND = {
-				religion = religion:islam_religion
-				capital_province ?= {
-					geographical_region = world_europe_west_iberia
-				}
-			}
-		}
-	}
+	always = no
 }
 
 portrait_fp2_iberian_muslim_clothing_spouse_trigger = {
-	has_fp2_dlc_trigger = yes
-	OR = {
-		portrait_shared_clothing_contents_trigger = {
-			CULTURE_SCOPE = culture
-			CULTURE_FLAG = iberian_muslim
-		}
-		AND = {
-			religion = religion:islam_religion
-			capital_province ?= {
-				geographical_region = world_europe_west_iberia
-			}
-		}
-	}
+	always = no
 }
 
 portrait_fp2_iberian_christian_clothing_trigger = {
@@ -783,9 +756,9 @@ portrait_fp2_iberian_christian_clothing_trigger = {
 		trigger_if = {
 			limit = { exists = this }
 			AND = {
-				religion = religion:christianity_religion
+				religion = religion:order_religion
 				capital_province ?= {
-					geographical_region = world_europe_west_iberia
+					geographical_region = world_caelid
 				}
 			}
 		}
@@ -800,9 +773,9 @@ portrait_fp2_iberian_christian_clothing_spouse_trigger = {
 			CULTURE_FLAG = iberian_christian
 		}
 		AND = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			capital_province ?= {
-				geographical_region = world_europe_west_iberia
+				geographical_region = world_caelid
 			}
 		}
 	}
@@ -2813,11 +2786,11 @@ portrait_western_crusades_trigger = {
 	exists = this
 	OR = {
 		AND = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			government_has_flag = government_is_military_holy_order
 		}
 		AND = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			is_playable_character = no
 			portrait_wear_armor_trigger = yes
 			liege ?= {
@@ -2825,7 +2798,7 @@ portrait_western_crusades_trigger = {
 			}
 		}
 		AND = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			portrait_wear_armor_trigger = yes
 			OR = {
 				any_character_war = {
@@ -3373,9 +3346,9 @@ portrait_religious_head_popes_trigger = {
 	# Every held-title check is paired with a primary_title one, as dead characters hold no titles
 	OR = {
 		AND = {
-			faith = faith:catholic
+			faith = faith:faith_golden
 			is_adult = yes
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			OR = {
 				any_held_title ?= {
 					is_head_of_faith = yes
@@ -3388,8 +3361,8 @@ portrait_religious_head_popes_trigger = {
 		any_equipped_character_artifact = {
 			has_variable = pope_hat
 		}
-		has_title = title:k_papal_state
-		primary_title ?= title:k_papal_state
+		has_title = title:k_golden_order
+		primary_title ?= title:k_golden_order
 	}
 }
 
@@ -3426,7 +3399,7 @@ portrait_religious_faith_or_foundational_trigger = {
 }
 
 portrait_religious_christian_trigger = {
-	religion = religion:christianity_religion
+	religion = religion:order_religion
 }
 
 portrait_religious_catholic_trigger = {
@@ -3462,10 +3435,10 @@ portrait_religious_western_christian_trigger = {
 
 portrait_christian_faith_orthodox_trigger = {
 	AND = { # Fallback for the generic Chalcedonian christian_faith (no Western/Eastern doctrine).
-		faith = faith:christian_faith
+		faith = faith:faith_golden
 		OR = { # 867 start date
-			culture = culture:greek
-			culture = culture:bulgarian
+			culture = culture:cul_liurnia
+			culture = culture:cul_caria
 		}
 	}
 }
@@ -3513,8 +3486,8 @@ portrait_western_christian_clean_shaven_clergy_trigger = {
 # Used by the +200 weight entries in 01_beards_base.txt
 should_always_have_beard_trigger = {
 	OR = {
-		scope:faith.religion = religion:islam_religion
-		is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
+		scope:faith.religion = religion:badlands_religion
+		#is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
 		AND = {
 			portrait_religious_orthodox_trigger = yes
 			OR = {
@@ -3582,24 +3555,19 @@ portrait_religious_steppe_trigger = {
 }
 
 portrait_religious_buddhist_trigger = {
-	OR = {
-		religion = religion:buddhism_religion
-		faith = {
-			portrait_religious_faith_or_foundational_trigger = { FAITH = faith:bon_faith }
-		}
-	}
+	always = no
 }
 
 portrait_religious_taoist_trigger = {
-	religion = religion:taoism_religion
+	always = no
 }
 
 portrait_religious_hindu_trigger = {
-	religion = religion:hinduism_religion
+	always = no
 }
 
 portrait_religious_jain_trigger = {
-	religion = religion:jainism_religion
+	always = no
 }
 
 portrait_religious_zoroastrian_trigger = {

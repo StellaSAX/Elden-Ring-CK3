@@ -679,21 +679,21 @@ GetActualBishopTitle = {
 	text = {
 		trigger = {
 			liege.highest_held_title_tier >= tier_kingdom
-			faith.religion = religion:gwathuirim_religion 
+			faith.religion = religion:badlands_religion
 		}
 		localization_key = councillor_court_chaplain_germanic_religion_kingdom
 	}
 	text = {
 		trigger = {
 			liege.highest_held_title_tier >= tier_duchy
-			faith.religion = religion:gwathuirim_religion 
+			faith.religion = religion:badlands_religion
 		}
 		localization_key = councillor_court_chaplain_germanic_religion_duchy
 	}
 	text = {
 		trigger = {
 			liege.highest_held_title_tier < tier_duchy
-			faith.religion = religion:gwathuirim_religion 
+			faith.religion = religion:badlands_religion
 			is_female = no
 		}
 		localization_key = councillor_court_chaplain_germanic_religion_county
@@ -701,114 +701,11 @@ GetActualBishopTitle = {
 	text = {
 		trigger = {
 			liege.highest_held_title_tier < tier_duchy
-			faith.religion = religion:gwathuirim_religion 
+			faith.religion = religion:badlands_religion
 			is_female = yes
 		}
 		localization_key = councillor_court_chaplain_germanic_religion_county_female
 	}
-	
-	# Khand #
-	text = {
-		trigger = {
-			OR = {
-				faith = faith:faith_khandish_sauronic
-				faith = faith:faith_nurniag 
-			}
-			is_female = no
-		}
-		localization_key = khand_clery_male
-	}
-	text = {
-		trigger = {
-			OR = {
-				faith = faith:faith_khandish_sauronic
-				faith = faith:faith_nurniag 
-			}
-			is_female = yes
-		}
-		localization_key = khand_clergy_female
-	}
-	
-	# Druedain
-	text = {
-        trigger = {
-            liege.highest_held_title_tier >= tier_kingdom
-            faith.religion = religion:dru_diaspora_religion
-        }
-        localization_key = councillor_court_chaplain_bishop_druedain
-    }
-    text = {
-        trigger = {
-            liege.highest_held_title_tier < tier_kingdom
-            faith.religion = religion:dru_diaspora_religion 
-        }
-        localization_key = councillor_court_chaplain_druedain
-    }
-	
-	# Honnin
-	text = {
-        trigger = {
-            liege.highest_held_title_tier >= tier_kingdom
-            faith.religion = religion:dru_diaspora_religion 
-        }
-        localization_key = councillor_court_chaplain_bishop_honnin
-    }
-    text = {
-        trigger = {
-            liege.highest_held_title_tier < tier_kingdom
-            faith.religion = religion:dru_diaspora_religion  
-        }
-        localization_key = councillor_court_chaplain_honnin
-    }
-	
-	# Bellakarean
-	text = {
-        trigger = {
-            liege.highest_held_title_tier >= tier_kingdom
-            faith.religion = religion:bellakari_religion
-        }
-        localization_key = councillor_court_chaplain_bishop_bellakari
-    }
-    text = {
-        trigger = {
-            liege.highest_held_title_tier < tier_kingdom
-            faith.religion = religion:bellakari_religion
-        }
-        localization_key = councillor_court_chaplain_bellakari
-    }
-	
-	# Near Haradrim
-	text = {
-        trigger = {
-            liege.highest_held_title_tier >= tier_kingdom
-            faith.religion = religion:harad_religion
-        }
-        localization_key = councillor_court_chaplain_bishop_haradrim
-    }
-    text = {
-        trigger = {
-            liege.highest_held_title_tier < tier_kingdom
-            faith.religion = religion:harad_religion 
-        }
-        localization_key = councillor_court_chaplain_haradrim
-    }
-	
-	# Far Haradrim
-	text = {
-        trigger = {
-            liege.highest_held_title_tier >= tier_kingdom
-            faith.religion = religion:far_harad_religion
-        }
-        localization_key = councillor_court_chaplain_bishop_ray
-    }
-    text = {
-        trigger = {
-            liege.highest_held_title_tier < tier_kingdom
-            faith.religion = religion:far_harad_religion 
-        }
-        localization_key = councillor_court_chaplain_ray
-    }
-	
 
 	#Paganism
 	# text = {

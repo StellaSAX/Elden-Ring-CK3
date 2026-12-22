@@ -775,7 +775,8 @@ pam_investiture_conflict_cb = {
 		er_is_wilderness_ruler = no
 		scope:attacker = {
 			is_landed = yes
-			pam_can_use_investiture_conflict_cb_trigger = yes
+			#pam_can_use_investiture_conflict_cb_trigger = yes
+			always = no
 		}
 	}
 

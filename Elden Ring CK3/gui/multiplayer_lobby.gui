@@ -271,7 +271,7 @@
 		### Elden Ring wilderness: selecting the wilderness realm shows only a picture and a description
 		vbox = {
 			name = "er_tab_character_wilderness"
-			visible = "[And( And( And( PdxGuiTabs.IsTabSet( 'character' ), Character.IsValid ), LobbyView.HasSelectedPlayable ), GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) )]"
+			visible = "[And( And( And( PdxGuiTabs.IsTabSet( 'character' ), Character.IsValid ), LobbyView.HasSelectedPlayable ), Character.GetGovernment.IsType( 'er_wilderness_government' ) )]"
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
 
@@ -319,7 +319,7 @@
 		scrollbox = {
 			name = "tab_character"
 			datacontext = "[GetLobbyHelper]"
-			visible = "[And( And( And( PdxGuiTabs.IsTabSet( 'character' ), Character.IsValid ), LobbyView.HasSelectedPlayable ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+			visible = "[And( And( And( PdxGuiTabs.IsTabSet( 'character' ), Character.IsValid ), LobbyView.HasSelectedPlayable ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
@@ -1126,7 +1126,7 @@
 						text = "JOMINI_MULTIPLAYER_GUI_SELECT"
 						onclick = "[LobbyView.Control( Character.GetPlayable )]"
 						tooltip = "[LobbyView.GetControlToolTip( Character.GetPlayable )]"
-						enabled = "[And( LobbyView.CanControl( Character.GetPlayable ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+						enabled = "[And( LobbyView.CanControl( Character.GetPlayable ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 					}
 				}
 			}

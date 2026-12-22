@@ -90,7 +90,7 @@
 		add_legitimacy = medium_legitimacy_gain
 
 		hidden_effect = {
-			remove_from_global_variable_list = {
+			remove_list_global_variable = {
 				name = unavailable_unique_decisions
 				target = flag:gelmir_empire
 			}

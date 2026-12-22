@@ -11372,8 +11372,8 @@ character_view_bg = {
 									primary_title.tier >= tier_kingdom
 								}
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11388,8 +11388,8 @@ character_view_bg = {
 									primary_title.tier >= tier_kingdom
 								}
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11405,8 +11405,8 @@ character_view_bg = {
 						primary_title.tier >= tier_kingdom
 					}
 					OR = {
-						culture = culture:norse
-						religion = religion:germanic_religion
+						culture = culture:cul_badlands
+						religion = religion:badlands_religion
 						has_graphical_scandinavia_region_trigger = yes
 					}
 				}
@@ -11433,8 +11433,8 @@ character_view_bg = {
 									primary_title.tier >= tier_kingdom
 								}
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11449,8 +11449,8 @@ character_view_bg = {
 									primary_title.tier >= tier_kingdom
 								}
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11466,8 +11466,8 @@ character_view_bg = {
 						primary_title.tier >= tier_kingdom
 					}
 					OR = {
-						culture = culture:norse
-						religion = religion:germanic_religion
+						culture = culture:cul_badlands
+						religion = religion:badlands_religion
 						has_graphical_scandinavia_region_trigger = yes
 					}
 				}
@@ -11492,8 +11492,8 @@ character_view_bg = {
 							primary_title.tier >= tier_kingdom
 						}
 						OR = {
-							culture = culture:norse
-							religion = religion:germanic_religion
+							culture = culture:cul_badlands
+							religion = religion:badlands_religion
 							has_graphical_scandinavia_region_trigger = yes
 						}
 					}
@@ -11509,8 +11509,8 @@ character_view_bg = {
 							primary_title.tier >= tier_kingdom
 						}
 						OR = {
-							culture = culture:norse
-							religion = religion:germanic_religion
+							culture = culture:cul_badlands
+							religion = religion:badlands_religion
 							has_graphical_scandinavia_region_trigger = yes
 						}
 					}
@@ -11526,8 +11526,8 @@ character_view_bg = {
 							primary_title.tier >= tier_kingdom
 						}
 						OR = {
-							culture = culture:norse
-							religion = religion:germanic_religion
+							culture = culture:cul_badlands
+							religion = religion:badlands_religion
 							has_graphical_scandinavia_region_trigger = yes
 						}
 					}
@@ -11728,8 +11728,8 @@ character_view_bg = {
 							liege = {
 								government_has_flag = government_is_tribal
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11739,8 +11739,8 @@ character_view_bg = {
 							host = {
 								government_has_flag = government_is_tribal
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11751,8 +11751,8 @@ character_view_bg = {
 					is_ruler = yes
 					government_has_flag = government_is_tribal
 					OR = {
-						culture = culture:norse
-						religion = religion:germanic_religion
+						culture = culture:cul_badlands
+						religion = religion:badlands_religion
 					}
 				}
 			}
@@ -11773,8 +11773,8 @@ character_view_bg = {
 							liege = {
 								government_has_flag = government_is_tribal
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11784,8 +11784,8 @@ character_view_bg = {
 							host = {
 								government_has_flag = government_is_tribal
 								OR = {
-									culture = culture:norse
-									religion = religion:germanic_religion
+									culture = culture:cul_badlands
+									religion = religion:badlands_religion
 									has_graphical_scandinavia_region_trigger = yes
 								}
 							}
@@ -11796,8 +11796,8 @@ character_view_bg = {
 					is_ruler = yes
 					government_has_flag = government_is_tribal
 					OR = {
-						culture = culture:norse
-						religion = religion:germanic_religion
+						culture = culture:cul_badlands
+						religion = religion:badlands_religion
 					}
 				}
 			}
@@ -11816,8 +11816,8 @@ character_view_bg = {
 						government_has_flag = government_is_tribal
 						has_fp1_dlc_trigger = yes
 						OR = {
-							culture = culture:norse
-							religion = religion:germanic_religion
+							culture = culture:cul_badlands
+							religion = religion:badlands_religion
 						}
 					}
 				}
@@ -11827,8 +11827,8 @@ character_view_bg = {
 						government_has_flag = government_is_tribal
 						has_fp1_dlc_trigger = yes
 						OR = {
-							culture = culture:norse
-							religion = religion:germanic_religion
+							culture = culture:cul_badlands
+							religion = religion:badlands_religion
 						}
 					}
 				}
@@ -11838,8 +11838,8 @@ character_view_bg = {
 						government_has_flag = government_is_tribal
 						has_fp1_dlc_trigger = yes
 						OR = {
-							culture = culture:norse
-							religion = religion:germanic_religion
+							culture = culture:cul_badlands
+							religion = religion:badlands_religion
 						}
 					}
 				}
@@ -14207,8 +14207,8 @@ character_private = {
 		trigger = {
 			exists = primary_title
 			OR = {
-				culture = culture:norse
-				religion = religion:germanic_religion
+				culture = culture:cul_badlands
+				religion = religion:badlands_religion
 				has_graphical_scandinavia_region_trigger = yes
 			}
 		}
@@ -14220,8 +14220,8 @@ character_private = {
 
 		trigger = {
 			OR = {
-				culture = culture:norse
-				religion = religion:germanic_religion
+				culture = culture:cul_badlands
+				religion = religion:badlands_religion
 				has_graphical_scandinavia_region_trigger = yes
 			}
 		}

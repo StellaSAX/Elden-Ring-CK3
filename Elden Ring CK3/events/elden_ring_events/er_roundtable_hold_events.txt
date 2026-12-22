@@ -170,45 +170,35 @@ er_roundtable_hold.0002 = {
 			1 = { 
 				modifier = {
 					add = 50
-					limit = {
-						martial > 10
-					}
+					martial > 10
 				}
 				add_martial_skill = 1
 			}
 			1 = {
 				modifier = {
 					add = 50
-					limit = {
-						stewardship > 10
-					}
+					stewardship > 10
 				}
 				add_stewardship_skill = 1
 			}
 			1 = {
 				modifier = {
 					add = 50
-					limit = {
-						learning > 10
-					}
+					learning > 10
 				}
 				add_learning_skill = 1
 			}
 			1 = {
 				modifier = {
 					add = 50
-					limit = {
-						intrigue > 10
-					}
+					intrigue > 10
 				}
 				add_intrigue_skill = 1
 			}
 			1 = {
 				modifier = {
 					add = 50
-					limit = {
-						diplomacy > 10
-					}
+					diplomacy > 10
 				}
 				add_diplomacy_skill = 1
 			}
@@ -301,13 +291,13 @@ er_roundtable_hold.0002 = {
 			}
 			random_list = {
 				20 = {
-					set_character_faith = faith:faith_golden
+					set_character_rite = rite:golden_rite
 				}
 				20 = {
-					set_character_faith = faith:faith_fundamentalism
+					set_character_rite = rite:fundamentalist_rite
 				}
 				1 = {
-					set_character_faith = faith:faith_perfect
+					set_character_rite = rite:perfect_order_rite
 				}
 				
 			}
@@ -654,8 +644,8 @@ er_roundtable_hold.0005 = {
 			name = er_knight_armor_name
 			description = er_knight_armor_desc
 			visuals = knight_armor_visual
-			armor_material = armor_material_steel
-			armor_helmet = armor_helmet_spangenhelm
+			#armor_material = armor_material_steel
+			#armor_helmet = armor_helmet_spangenhelm
 			type = armor_plate
 			modifier = artifact_negate_health_penalty_add_3_modifier
 			modifier = artifact_prowess_5_modifier
@@ -689,7 +679,7 @@ er_roundtable_hold.0005 = {
 			visuals = chain_armor_visual
 			type = armor_mail
 			visuals = chain_armor_visual
-			armor_material = armor_material_iron
+			#armor_material = armor_material_iron
 			modifier = artifact_negate_health_penalty_add_2_modifier
 			modifier = artifact_prowess_3_modifier
 			modifier = artifact_monthly_minor_prestige_3_modifier
@@ -755,13 +745,10 @@ er_roundtable_hold.0006 = {
 						NOT = { has_variable = selected_artifact }
 					}
 					set_variable = { name = selected_artifact value = prev }
-					save_scope_as:weapon_to_upgrade
+					prev = { save_scope_as = weapon_to_upgrade }
 				}
 			}
 		}
-		
-		
-		
 	}
 
 	#upgrade martial
@@ -799,7 +786,7 @@ er_roundtable_hold.0006 = {
 
 			if = {
 				limit = { has_variable = diplomacy_upgrade }
-				change_variable ?= {
+				change_variable = {
 					name = diplomacy_upgrade
 					add = 1
 				}

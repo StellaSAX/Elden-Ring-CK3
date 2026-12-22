@@ -243,7 +243,7 @@
 				base = 0
 				modifier = {
 					add = 100
-					religion = religion:christianity_religion
+					religion = religion:order_religion
 					any_held_title = { is_head_of_faith = yes }
 					OR = {
 						ai_honor < medium_negative_ai_value
@@ -261,7 +261,7 @@
 				base = 0
 				modifier = {
 					add = 100
-					religion = religion:christianity_religion
+					religion = religion:order_religion
 					any_held_title = { is_head_of_faith = yes }
 					OR = {
 						ai_greed <= high_negative_ai_value
@@ -283,7 +283,7 @@
 				base = 0
 				modifier = {
 					add = 100
-					religion = religion:christianity_religion
+					religion = religion:order_religion
 					any_held_title = { is_head_of_faith = yes }
 				}
 			}

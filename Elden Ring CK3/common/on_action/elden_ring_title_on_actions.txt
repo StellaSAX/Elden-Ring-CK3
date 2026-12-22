@@ -10,7 +10,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = fort_haight_reclaimed
-			trigger_event = er_haight.0001 days = 1
+			trigger_event = { id = er_haight.0001 days = 1 }
 		}
 		
 		if = {
@@ -22,7 +22,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_expands_realm
-			trigger_event = er_haight.0002 days = 1
+			trigger_event = { id = er_haight.0002 days = 1 }
 		}
 		
 		if = {
@@ -35,7 +35,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_expands_realm
-			trigger_event = er_haight.0002 days = 1
+			trigger_event = { id = er_haight.0002 days = 1 }
 		}
 		
 		if = {
@@ -48,7 +48,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_gains_stormveil
-			trigger_event = er_haight.0003 days = 1
+			trigger_event = { id = er_haight.0003 days = 1 }
 		}
 		
 		if = {
@@ -60,7 +60,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_gains_limgrave
-			trigger_event = er_haight.0004 days = 1
+			trigger_event = { id = er_haight.0004 days = 1 }
 		}
 	}
 }

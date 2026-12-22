@@ -10,7 +10,8 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						this = title:c_R51G46B174
 						this = title:c_R89G115B164
@@ -51,7 +52,8 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						
 					}
@@ -73,7 +75,8 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						
 					}
@@ -95,7 +98,8 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						this = title:c_manor_area_two
 					}
@@ -117,7 +121,8 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						this = title:c_R89G92B215
 						this = title:c_R54G222B142

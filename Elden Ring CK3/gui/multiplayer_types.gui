@@ -1940,7 +1940,7 @@ types JominiMultiplayerLobby
 			
 			button_standard = {
 				datacontext = "[LobbyView.GetSelectedPlayable.GetCharacter]"
-				enabled = "[And( LobbyView.CanTryStartRulerDesigning( Character.Self ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+				enabled = "[And( LobbyView.CanTryStartRulerDesigning( Character.Self ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 
 				size = { 0 45 }
 				layoutpolicy_horizontal = expanding
@@ -1990,7 +1990,7 @@ types JominiMultiplayerLobby
 			hbox = {
 				button_round_lobby_ruler_designer = {
 					visible = "[CanMakeMerchantCharacter]"
-					enabled = "[And( And( LobbyView.HasSelectedPlayable, LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'merchant' ) ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+					enabled = "[And( And( LobbyView.HasSelectedPlayable, LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'merchant' ) ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 					onclick = "[TryStartRulerDesigning( Character.Self, 'merchant' )]"
 					tooltip = "RULER_DESIGNER_OPEN_MERCHANT"
 
@@ -2001,7 +2001,7 @@ types JominiMultiplayerLobby
 
 				button_round_lobby_ruler_designer = {
 					visible = "[CanMakeLandlessCharacter]"
-					enabled = "[And( And( LobbyView.HasSelectedPlayable, LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'landless_adventurer' ) ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+					enabled = "[And( And( LobbyView.HasSelectedPlayable, LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'landless_adventurer' ) ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 					onclick = "[TryStartRulerDesigning( Character.Self, 'landless_adventurer' )]"
 					tooltip = "RULER_DESIGNER_OPEN_LANDLESS_ADVENTURER"
 
@@ -2012,7 +2012,7 @@ types JominiMultiplayerLobby
 
 				button_round_lobby_ruler_designer = {
 					visible = "[And( CanMakeNobleFamilyCharacter, Not( Character.GetGovernment.HasMechanic( 'republic' ) ) )]"
-					enabled = "[And( And( And( LobbyView.HasSelectedPlayable, Character.CanDesignNobleFamily ), LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'noble_family' ) ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+					enabled = "[And( And( And( LobbyView.HasSelectedPlayable, Character.CanDesignNobleFamily ), LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'noble_family' ) ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 					onclick = "[TryStartRulerDesigning( Character.Self, 'noble_family' )]"
 					tooltip = "RULER_DESIGNER_OPEN_LANDLESS_NOBLE_FAMILY"
 
@@ -2025,7 +2025,7 @@ types JominiMultiplayerLobby
 
 				button_round_lobby_ruler_designer = {
 					visible = "[And( CanMakeMerchantCharacter, Character.GetGovernment.HasMechanic( 'republic' ) )]"
-					enabled = "[And( And( LobbyView.HasSelectedPlayable, LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'republic' ) ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+					enabled = "[And( And( LobbyView.HasSelectedPlayable, LobbyHelperWindow.CanTryStartLandlessDesigning( Character.Self, 'republic' ) ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 					onclick = "[TryStartRulerDesigning( Character.Self, 'republic' )]"
 					tooltip = "RULER_DESIGNER_OPEN_REPUBLIC"
 
@@ -2092,7 +2092,7 @@ types JominiMultiplayerLobby
 			onclick = "[CloseGameView( 'find_title' )]"
 			onclick = "[LobbyView.Control( Character.GetPlayable )]"
 			onclick = "[LobbyView.Ready]"
-			enabled = "[And( And( LobbyView.CanControl( Character.GetPlayable ), Character.IsRuler ), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]" # Elden Ring wilderness
+			enabled = "[And( And( LobbyView.CanControl( Character.GetPlayable ), Character.IsRuler ), Not( Character.GetGovernment.IsType( 'er_wilderness_government' ) ) )]" # Elden Ring wilderness
 			tooltip = "[LobbyView.GetControlToolTip( Character.GetPlayable )]"
 
 			text = "JOMINI_MULTIPLAYER_GUI_START"

@@ -104,8 +104,8 @@ er_knights.0001 = { #become a knight
 			OR = {
 				has_trait = crucible_affinity
 				has_trait = misbegotten_trait
-				has_trait = omen_horn_trait
-				has_trait = omen_no_horn_trait
+				has_trait = omen_horned
+				has_trait = omen_hornless
 				has_trait = diligent
 			}
 		}
@@ -122,11 +122,11 @@ er_knights.0001 = { #become a knight
 			}
 			modifier = {  
 				add = 30
-				has_trait = omen_horn_trait
+				has_trait = omen_horned
 			}
 			modifier = {  
 				add = 30
-				has_trait = omen_no_horn_trait
+				has_trait = omen_hornless
 			}
 			modifier = {  
 				add = 30

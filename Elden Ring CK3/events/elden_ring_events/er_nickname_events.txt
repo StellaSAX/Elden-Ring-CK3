@@ -17,7 +17,7 @@ er_nicknames.0001 = {
 		name = er_nicknames.0001.et
 		trigger = {
 			AND = {
-				has_trait = god_elden_ring
+				has_trait = god
 				culture = {
 					has_cultural_tradition = tradition_golden_order
 				}
@@ -51,7 +51,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}	
 		}
-		give_nickname = nick_the_order_king
+		give_nickname = nick_the_order_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -64,7 +64,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_order_queen
+		give_nickname = nick_the_order_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -77,7 +77,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}
 		}
-		give_nickname = nick_the_mad_king
+		give_nickname = nick_the_mad_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -90,7 +90,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}
 		}
-		give_nickname = nick_the_mad_queen
+		give_nickname = nick_the_mad_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -103,7 +103,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}
 		}
-		give_nickname = nick_the_fire_king
+		give_nickname = nick_the_fire_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -116,7 +116,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_fire_queen
+		give_nickname = nick_the_fire_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -129,7 +129,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}
 		}
-		give_nickname = nick_the_ice_crown_king
+		give_nickname = nick_the_ice_crown_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -146,7 +146,7 @@ er_nicknames.0001 = {
 				}
 			}
 		}
-		give_nickname = nick_the_ice_king
+		give_nickname = nick_the_ice_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -159,7 +159,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_ice_crown_queen
+		give_nickname = nick_the_ice_crown_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -175,7 +175,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}	
 		}
-		give_nickname = nick_the_dragon_king
+		give_nickname = nick_the_dragon_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -191,7 +191,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_dragon_queen
+		give_nickname = nick_the_dragon_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -213,7 +213,7 @@ er_nicknames.0001 = {
 		trigger = {
 			has_trait = gravity_affinity
 		}
-		give_nickname = nick_the_starscourge
+		give_nickname = nick_starscourge
 		ai_chance = {
 			base = 50 
 		}
@@ -226,7 +226,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}
 		}
-		give_nickname = nick_the_lord_of_death
+		give_nickname = nick_the_lordlady_of_death
 		ai_chance = {
 			base = 50 
 		}
@@ -239,7 +239,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_lady_of_death
+		give_nickname = nick_the_lordlady_of_death
 		ai_chance = {
 			base = 50 
 		}
@@ -252,7 +252,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}
 		}
-		give_nickname = nick_the_lord_of_blood
+		give_nickname = nick_the_lordlady_of_blood
 		ai_chance = {
 			base = 50 
 		}
@@ -265,7 +265,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_lady_of_blood
+		give_nickname = nick_the_lordlady_of_blood
 		ai_chance = {
 			base = 50 
 		}
@@ -278,7 +278,7 @@ er_nicknames.0001 = {
 				is_female = no
 			}
 		}
-		give_nickname = nick_the_sleeping_king
+		give_nickname = nick_the_sleeping_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -291,7 +291,7 @@ er_nicknames.0001 = {
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_sleeping_queen
+		give_nickname = nick_the_sleeping_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -300,11 +300,11 @@ er_nicknames.0001 = {
 		name = er_nicknames.0001.bfk
 		trigger = {
 			AND = {
-				has_trait = black_flame_affinity
+				has_trait = blackflame_affinity
 				is_female = no
 			}
 		}
-		give_nickname = nick_the_gloam_eyed_king
+		give_nickname = nick_the_gloam_eyed_kingqueen
 		ai_chance = {
 			base = 50 
 		}
@@ -313,11 +313,11 @@ er_nicknames.0001 = {
 		name = er_nicknames.0001.bfq
 		trigger = {
 			AND = {
-				has_trait = black_flame_affinity
+				has_trait = blackflame_affinity
 				is_female = yes
 			}	
 		}
-		give_nickname = nick_the_gloam_eyed_queen
+		give_nickname = nick_the_gloam_eyed_kingqueen
 		ai_chance = {
 			base = 50 
 		}

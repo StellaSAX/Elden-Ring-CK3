@@ -316,13 +316,13 @@ sorcery_glintstone = {
 	}
 	
 	triggered_opinion = {
-		parameter = glinststone_affinity_illegal
-		opinion_modifier = glinststone_affinity_crime
+		parameter = glintstone_affinity_illegal
+		opinion_modifier = glintstone_affinity_crime
 		ignore_opinion_value_if_same_trait = yes
 	}
 	triggered_opinion = {
-		parameter = glinststone_affinity_shunned
-		opinion_modifier = glinststone_affinity_intolerant
+		parameter = glintstone_affinity_shunned
+		opinion_modifier = glintstone_affinity_intolerant
 		ignore_opinion_value_if_same_trait = yes
 	}
 }

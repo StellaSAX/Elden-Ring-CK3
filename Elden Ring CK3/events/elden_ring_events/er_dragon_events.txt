@@ -107,7 +107,7 @@ er_dragon.0001 = { #recruit a dragon
 		ai_chance = {
 			base = 10 
 			modifier = {
-				add = 100 
+				add = 90 
 				has_trait = greedy
 			}
 		}
@@ -178,9 +178,9 @@ er_dragon.0002 = { #fight a lesser dragon
 		}
 		
 		ai_chance = {
-			value = 0
-			if = {
-				limit = { martial >= 10 }
+			base = 0
+			modifier = {
+				martial >= 10
 				add = 100
 			}
 		}
@@ -223,9 +223,9 @@ er_dragon.0002 = { #fight a lesser dragon
 		# }
 		
 		ai_chance = {
-			value = 0
-			if = {
-				limit = { prowess >= 20 }
+			base = 0
+			modifier = {
+				prowess >= 30
 				add = 100
 			}
 		}
@@ -270,7 +270,6 @@ er_dragon.0003 = { #won against a lesser dragon
 			template = dragon_heart_template
 			
 			modifier = artifact_monthly_prestige_10_modifier
-			modifier = artifact_monthly_prestige_add_9_modifier
 			save_scope_as = dragon_heart_artifact
 			decaying = no
 		}
@@ -370,22 +369,21 @@ er_dragon.0004 = { #yummy yummy in my tummy
 				value = 20
 			}
 		}
-		
-		after = {
-			#ops, you ate too much dragon
-			if = {
-				limit = {
-					has_trait_xp = {
-						trait = drake_knight
-						value >= 60
-					}
+	}
+	after = {
+		#ops, you ate too much dragon
+		if = {
+			limit = {
+				has_trait_xp = {
+					trait = drake_knight
+					value >= 60
 				}
-				random = {
-					chance = 50
-					death = {
-						death_reason = death_suicide
-						#death_reason = became_magma_wyrm
-					}
+			}
+			random = {
+				chance = 50
+				death = {
+					death_reason = death_suicide
+					#death_reason = became_magma_wyrm
 				}
 			}
 		}

@@ -162,7 +162,7 @@ widget = {
 
 					### Character Pin
 					widget = {
-						visible = "[And( And( ProvinceIcon.HasCharacter, Not( ProvinceIcon.HasDomicile )), Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( ProvinceIcon.GetFocusCharacter.MakeScope ).End ) ) )]" # Elden Ring wilderness: no ruler pin for the wilderness
+						visible = "[And( And( ProvinceIcon.HasCharacter, Not( ProvinceIcon.HasDomicile )), Not( ProvinceIcon.GetFocusCharacter.GetGovernment.IsType( 'er_wilderness_government' ) ) )]"
 						size = { 84 95 }
 						parentanchor = bottom
 						allow_outside = yes
@@ -588,7 +588,7 @@ widget = {
 			flowcontainer_realm_capital = {
 				datacontext = "[ProvinceIcon.GetOwner]"
 				datacontext = "[ProvinceIcon.GetCapitalIcon]"
-				visible = "[And( ProvinceIcon.HasCoa, Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( ProvinceIcon.GetOwner.MakeScope ).End ) ) )]" # Elden Ring wilderness: no realm coat of arms
+				visible = "[And( ProvinceIcon.HasCoa, Not( ProvinceIcon.GetOwner.GetGovernment.IsType( 'er_wilderness_government' ) ) )]"
 
 				blockoverride "coa_button"
 				{
@@ -2397,7 +2397,7 @@ flowcontainer_realm_capital = {
 	name = "realm_capital_small_widget"
 	widgetanchor = center
 	allow_outside = yes
-	visible = "[Not( GetScriptedGui( 'er_wilderness_character_gui' ).IsShown( GuiScope.SetRoot( CapitalMapIcon.GetOwner.MakeScope ).End ) )]" # Elden Ring wilderness: no realm coat of arms
+	visible = "[Not( CapitalMapIcon.GetOwner.GetGovernment.IsType( 'er_wilderness_government' ) )]"
 
 	blockoverride "capital_datacontext" {
 		datacontext = "[CapitalMapIcon.GetOwner]"
