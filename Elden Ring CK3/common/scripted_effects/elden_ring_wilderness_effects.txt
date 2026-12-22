@@ -771,3 +771,64 @@ er_wilderness_neighbor_identity_effect = {
 		clear_saved_scope = er_identity_province
 	}
 }
+
+# Character scope (the wilderness ruler). The wilderness is never a patron (suzerain). Merchant companies
+# end up as its tributaries when they are founded or based in a wilderness county.
+# Each tributary: a company based in the wilds is moved to settled land next to the wilds, the link to the
+# wilderness ruler is ended, and the holder of the county the company is now based in becomes its patron.
+er_wilderness_release_tributaries_effect = {
+	every_tributary = {
+		save_scope_as = er_trib
+		if = {
+			limit = {
+				domicile ?= { domicile_location.county ?= { er_is_wilderness_county = yes } }
+			}
+			domicile.domicile_location.county = {
+				random_neighboring_county = {
+					limit = {
+						er_is_wilderness_county = no
+						exists = holder
+						exists = title_province
+					}
+					title_province = { save_scope_as = er_new_domicile }
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:er_new_domicile } }
+				random_county = {
+					limit = {
+						er_is_wilderness_county = no
+						exists = holder
+						exists = title_province
+					}
+					title_province = { save_scope_as = er_new_domicile }
+				}
+			}
+			if = {
+				limit = { exists = scope:er_new_domicile }
+				domicile = { move_domicile = scope:er_new_domicile }
+			}
+		}
+		hidden_effect = { end_tributary = yes }
+		if = {
+			limit = {
+				government_has_flag = government_is_merchant
+				domicile ?= {
+					domicile_location.county ?= {
+						exists = holder
+						holder = { er_is_wilderness_ruler = no }
+					}
+				}
+				NOT = { domicile.domicile_location.county.holder = scope:er_trib }
+			}
+			domicile.domicile_location.county.holder = { save_scope_as = er_new_patron }
+			start_tributary_interaction_effect = {
+				TRIBUTARY = scope:er_trib
+				SUZERAIN = scope:er_new_patron
+			}
+		}
+		clear_saved_scope = er_new_domicile
+		clear_saved_scope = er_new_patron
+		clear_saved_scope = er_trib
+	}
+}

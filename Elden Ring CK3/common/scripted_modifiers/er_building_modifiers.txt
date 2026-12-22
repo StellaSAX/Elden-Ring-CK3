@@ -1,0 +1,284 @@
+﻿# Overrides for the vanilla modifiers of the same name in 00_building_modifiers.txt
+# They tell the AI which military buildings suit its culture. Everything not listed here still comes from vanilla
+#
+# has_cultural_pillar = every culture with that heritage
+# culture_is_or_has_ancestor_trigger = that culture and everything diverged or hybridized from it
+
+# Local copy of the vanilla file's constant, needed by ai_knights_context_modifier
+@ai_building_in_tier_adjustment_scale = 0.1
+
+ai_heavy_cavalry_modifier = {
+	modifier = {
+		add = stationed_maa_bonus
+		has_stationed_regiment_of_base_type = heavy_cavalry
+	}
+	modifier = { # If the holder has a preference for the MaA
+		add = likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+					has_cultural_pillar = heritage_draconian
+					culture_has_heavy_cavalry_maa = yes
+				}
+			}
+		}
+	}
+	modifier = { # If the holder really likes the MaA type and is suited for it
+		add = really_likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			max_number_maa_soldiers_of_base_type = {
+				type = heavy_cavalry
+				value >= 100
+			}
+		}
+	}
+	modifier = { # If the holder doesn't care for the MaA type
+		add = dislikes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			number_maa_regiments_of_base_type = {
+				type = heavy_cavalry
+				value <= 0
+			}
+		}
+	}
+}
+
+ai_light_cavalry_modifier = {
+	modifier = {
+		add = stationed_maa_bonus
+		has_stationed_regiment_of_base_type = light_cavalry
+	}
+	modifier = { # If the holder has a preference for the MaA
+		add = likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_nomad
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+					culture_has_light_cavalry_maa = yes
+				}
+			}
+		}
+	}
+	modifier = { # If the holder really likes the MaA type and is suited for it
+		add = really_likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			OR = {
+				max_number_maa_soldiers_of_base_type = {
+					type = light_cavalry
+					value >= 400
+				}
+				culture = { has_cultural_pillar = heritage_nomad }
+			}
+		}
+	}
+	modifier = { # If the holder doesn't care for the MaA type
+		add = dislikes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			number_maa_regiments_of_base_type = {
+				type = light_cavalry
+				value <= 0
+			}
+		}
+	}
+}
+
+ai_archer_cavalry_modifier = {
+	modifier = {
+		add = stationed_maa_bonus
+		has_stationed_regiment_of_base_type = archer_cavalry
+	}
+	modifier = { # If the holder has a preference for the MaA
+		add = likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			culture = { has_cultural_pillar = heritage_nomad }
+		}
+	}
+	modifier = { # If the holder really likes the MaA type and is suited for it
+		add = really_likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			OR = {
+				max_number_maa_soldiers_of_base_type = {
+					type = archer_cavalry
+					value >= 400
+				}
+				culture = { has_cultural_pillar = heritage_nomad }
+			}
+		}
+	}
+	modifier = { # If the holder doesn't care for the MaA type
+		add = dislikes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			number_maa_regiments_of_base_type = {
+				type = archer_cavalry
+				value <= 0
+			}
+		}
+	}
+}
+
+ai_heavy_infantry_modifier = {
+	modifier = {
+		add = stationed_maa_bonus
+		has_stationed_regiment_of_base_type = heavy_infantry
+	}
+	modifier = { # If the holder has a preference for the MaA
+		add = likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_giant
+					has_cultural_pillar = heritage_beastman
+					has_cultural_pillar = heritage_hornsent
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
+					culture_has_heavy_infantry_maa = yes
+				}
+			}
+		}
+	}
+	modifier = { # If the holder really likes the MaA type and is suited for it
+		add = really_likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			max_number_maa_soldiers_of_base_type = {
+				type = heavy_infantry
+				value >= 400
+			}
+		}
+	}
+	modifier = { # If the holder doesn't care for the MaA type
+		add = dislikes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			number_maa_regiments_of_base_type = {
+				type = heavy_infantry
+				value <= 0
+			}
+		}
+	}
+}
+
+ai_archer_modifier = {
+	modifier = {
+		add = stationed_maa_bonus
+		has_stationed_regiment_of_base_type = archers
+	}
+	modifier = { # If the holder has a preference for the MaA
+		add = likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_ancestral_follower
+					has_cultural_pillar = heritage_nightfolk
+					has_cultural_pillar = heritage_albinauric_secondgen
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree }
+					culture_has_archer_maa = yes
+				}
+			}
+		}
+	}
+	modifier = { # If the holder really likes the MaA type and is suited for it
+		add = really_likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			max_number_maa_soldiers_of_base_type = {
+				type = archers
+				value >= 600
+			}
+		}
+	}
+	modifier = { # If the holder doesn't care for the MaA type
+		add = dislikes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			number_maa_regiments_of_base_type = {
+				type = archers
+				value <= 0
+			}
+		}
+	}
+}
+
+ai_skirmisher_modifier = {
+	modifier = {
+		add = stationed_maa_bonus
+		has_stationed_regiment_of_base_type = skirmishers
+	}
+	modifier = { # If the holder has a preference for the MaA
+		add = likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_demihuman
+					has_cultural_pillar = heritage_misbegotten
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_reedlander
+					culture_has_skirmisher_maa = yes
+				}
+			}
+		}
+	}
+	modifier = { # If the holder really likes the MaA type and is suited for it
+		add = really_likes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			max_number_maa_soldiers_of_base_type = {
+				type = skirmishers
+				value >= 600
+			}
+		}
+	}
+	modifier = { # If the holder doesn't care for the MaA type
+		add = dislikes_maa_value
+		scope:holder = {
+			highest_held_title_tier >= tier_county
+			number_maa_regiments_of_base_type = {
+				type = skirmishers
+				value <= 0
+			}
+		}
+	}
+}
+
+ai_knights_context_modifier = {
+	modifier = {
+		add = @[20 * ai_building_in_tier_adjustment_scale]
+		scope:holder = { any_knight = { count >= 5 } }
+	}
+	modifier = {
+		add = @[15 * ai_building_in_tier_adjustment_scale]
+		scope:holder = { martial >= 12 }
+	}
+	modifier = {
+		add = @[12 * ai_building_in_tier_adjustment_scale]
+		scope:holder = {
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+					has_cultural_pillar = heritage_astrologer
+				}
+			}
+		}
+	}
+	modifier = {
+		factor = 0.3
+		scope:holder = { NOT = { any_knight = { count >= 3 } } }
+	}
+}

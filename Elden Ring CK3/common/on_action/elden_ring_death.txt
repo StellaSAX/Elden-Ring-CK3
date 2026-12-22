@@ -8,10 +8,9 @@
 			}
 			create_character = {
 				name = "Hyetta"
-				female = yes
+				gender = female
 				age = 24
 				#dna = irina_dna
-				sexuality = heterosexual
 				diplomacy = 15
 				martial = 3
 				stewardship = 8
@@ -19,16 +18,17 @@
 				learning = 11
 				prowess = 1
 				health = 10
-				rite = golden_rite
-				culture = cul_liurnia
+				rite = rite:golden_rite
+				culture = culture:cul_liurnia
 				trait = trusting
 				trait = forgiving
 				trait = humble
 				trait = education_learning_2
 				trait = blind
 				trait = no_marry
-				disallow_random_traits = yes
+				random_traits = no
 				save_scope_as = newly_created_character
+				location = root.location
 			}
 			set_global_variable = irina_ded
 		}

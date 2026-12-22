@@ -728,577 +728,343 @@ treasure_hunting_contract_decision = {
 		controller = decision_option_list_controller
 		decision_to_second_step_button = "TREASURE_HUNTING_CONTRACT_DECISION_NEXT_STEP_BUTTON"
 		show_from_start = yes
-		#cover world regions, have to be the same as in get_adventure_inspiration_start_location
+		#every option needs a matching flag in get_adventure_inspiration_start_location (common/scripted_effects/zz_er_treasure_hunt_effects.txt)
+		#The Lands Between and its underground: can be searched from anywhere there
 		item = {
-			value = search_europe_north
+			value = search_er_limgrave
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_europe
-							geographical_region = world_steppe_west
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_europe_north
-			icon = "gfx/interface/icons/terrain_types/taiga.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_europe_west
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_europe
-							geographical_region = world_africa_north
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_europe_west
+			localization = er_treasure_hunt_option_limgrave
 			icon = "gfx/interface/icons/terrain_types/plains.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_europe_east
+			value = search_er_liurnia
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_europe
-							geographical_region = world_steppe_west
-							geographical_region = world_asia_minor
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_europe_east
-			icon = "gfx/interface/icons/terrain_types/forest.dds"
+			localization = er_treasure_hunt_option_liurnia
+			icon = "gfx/interface/icons/terrain_types/wetlands.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_europe_south
+			value = search_er_caelid
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_europe
-							geographical_region = world_steppe_west
-							geographical_region = world_asia_minor
-							geographical_region = world_africa_north
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_europe_south
-			icon = "gfx/interface/icons/terrain_types/coastal_sea.dds"
+			localization = er_treasure_hunt_option_caelid
+			icon = "gfx/interface/icons/terrain_types/scarlet_swamp.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_africa_north
+			value = search_er_leyndell
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_europe_west
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east_jerusalem
-							geographical_region = world_africa
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_africa_north
-			icon = "gfx/interface/icons/terrain_types/drylands.dds"
+			localization = er_treasure_hunt_option_leyndell
+			icon = "gfx/interface/icons/terrain_types/farmlands.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_africa_west
+			value = search_er_mountaintops
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_africa
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_africa_west
-			icon = "gfx/interface/icons/terrain_types/jungle.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_africa_east
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east_jerusalem
-							geographical_region = world_middle_east_arabia
-							geographical_region = world_africa
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_africa_east
-			icon = "gfx/interface/icons/terrain_types/hills.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_middle_east_jerusalem
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_middle_east_jerusalem
-			icon = "gfx/interface/icons/terrain_types/drylands.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_asia_minor
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_asia_minor
-			icon = "gfx/interface/icons/terrain_types/hills.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_middle_east_arabia
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_middle_east_arabia
-			icon = "gfx/interface/icons/terrain_types/desert.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_middle_east_persia
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-							geographical_region = world_india_rajastan
-							geographical_region = world_steppe_west
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_middle_east_persia
-			icon = "gfx/interface/icons/terrain_types/desert_mountains.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_india_rajastan
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_middle_east
-							geographical_region = world_india
-							geographical_region = world_steppe_west
-							geographical_region = world_asia_southeast_mainland
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_india_rajastan
-			icon = "gfx/interface/icons/terrain_types/desert.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_india_deccan
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_middle_east
-							geographical_region = world_india
-							geographical_region = world_steppe_west
-							geographical_region = world_asia_southeast_mainland
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_india_deccan
-			icon = "gfx/interface/icons/terrain_types/drylands.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_india_bengal
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_middle_east
-							geographical_region = world_india
-							geographical_region = world_steppe_west
-							geographical_region = world_asia_southeast_mainland
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_india_bengal
-			icon = "gfx/interface/icons/terrain_types/jungle.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_siberia
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_steppe_west
-							geographical_region = world_steppe_central
-							geographical_region = world_steppe_east
-							geographical_region = world_siberia
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_siberia
+			localization = er_treasure_hunt_option_mountaintops
 			icon = "gfx/interface/icons/terrain_types/taiga.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_tibet
+			value = search_er_haligtree
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_asia_china
-							geographical_region = world_burma
-							geographical_region = world_middle_east_persia
-							geographical_region = world_steppe_tarim
-							geographical_region = world_india_bengal
-							geographical_region = world_india_rajastan
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_tibet
-			icon = "gfx/interface/icons/terrain_types/mountains.dds"
+			localization = er_treasure_hunt_option_haligtree
+			icon = "gfx/interface/icons/terrain_types/forest.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_steppe_tarim
+			value = search_er_deeproot
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_asia_china
-							geographical_region = world_india_rajastan
-							geographical_region = world_middle_east_persia
-							geographical_region = world_steppe_central
-							geographical_region = world_tibet
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_tarim
-			icon = "gfx/interface/icons/terrain_types/desert.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_steppe_west
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_steppe_central
-							geographical_region = world_europe_east
-							geographical_region = world_asia_minor
-							geographical_region = world_siberia
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_west
-			icon = "gfx/interface/icons/terrain_types/steppe.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_steppe_central
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east_persia
-							geographical_region = world_india
-							geographical_region = world_tibet
-							geographical_region = world_steppe
-							geographical_region = world_siberia
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_central
-			icon = "gfx/interface/icons/terrain_types/steppe.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_steppe_east
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_asia_china
-							geographical_region = world_asia_north_east
-							geographical_region = world_siberia
-							geographical_region = world_steppe_central
-							geographical_region = world_steppe_tarim
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_east
-			icon = "gfx/interface/icons/terrain_types/mountains.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_southeast_asia_islands
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province ?= {
-						OR = {
-							geographical_region = world_asia_southeast
-							geographical_region = world_asia_china
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_southeast_asia_islands
+			localization = er_treasure_hunt_option_deeproot
 			icon = "gfx/interface/icons/terrain_types/jungle.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_southeast_asia_mainland
+			value = search_er_siofra
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_tibet
-							geographical_region = world_india
-							geographical_region = world_asia_southeast
-							geographical_region = world_asia_china
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_southeast_asia_mainland
-			icon = "gfx/interface/icons/terrain_types/jungle.dds"
+			localization = er_treasure_hunt_option_siofra
+			icon = "gfx/interface/icons/terrain_types/floodplains.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_north_east_asia
+			value = search_er_ainsel
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_asia_north_east
-							geographical_region = world_steppe_east
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_sakhalin_hokkaido
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_north_east_asia
-			icon = "gfx/interface/icons/terrain_types/mountains.dds"
+			localization = er_treasure_hunt_option_ainsel
+			icon = "gfx/interface/icons/terrain_types/oasis.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_china
+			value = search_er_farum_azula
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_lands_between
 					capital_province ?= {
 						OR = {
-							geographical_region = world_asia_china
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_japan
-							geographical_region = world_asia_north_east
-							geographical_region = world_asia_philippines
-							geographical_region = world_asia_southeast_mainland
-							geographical_region = world_steppe_east
-							geographical_region = world_steppe_tarim
-							geographical_region = world_tibet
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_china
+			localization = er_treasure_hunt_option_farum_azula
+			icon = "gfx/interface/icons/terrain_types/desert_mountains.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		#Land of Shadows
+		item = {
+			value = search_er_gravesite
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_gravesite
+			icon = "gfx/interface/icons/terrain_types/drylands.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_scadu_altus
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_scadu_altus
 			icon = "gfx/interface/icons/terrain_types/hills.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_japan
+			value = search_er_rauh
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_shadowland
 					capital_province ?= {
-						OR = {
-							geographical_region = world_asia_china
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_philippines
-							geographical_region = world_asia_north_east
-							geographical_region = world_asia_sakhalin_hokkaido
-						}
+						geographical_region = world_shadowland
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_japan
+			localization = er_treasure_hunt_option_rauh
+			icon = "gfx/interface/icons/terrain_types/terraced_hills.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_hinterlands
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_hinterlands
+			icon = "gfx/interface/icons/terrain_types/steppe.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_jagged_peak
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_jagged_peak
+			icon = "gfx/interface/icons/terrain_types/mountains.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_cerulean_coast
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_cerulean_coast
 			icon = "gfx/interface/icons/terrain_types/coastal_sea.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_korea
+			value = search_er_charo_grave
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_shadowland
 					capital_province ?= {
-						OR = {
-							geographical_region = world_asia_east
-							geographical_region = world_asia_north_east
-							geographical_region = world_steppe_east
-							geographical_region = world_asia_southeast_islands
-						}
+						geographical_region = world_shadowland
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_korea
-			icon = "gfx/interface/icons/terrain_types/hills.dds"
+			localization = er_treasure_hunt_option_charo_grave
+			icon = "gfx/interface/icons/terrain_types/bog_poison.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_sakhalin_hokkaido
+			value = search_er_abyssal_woods
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
+					text = er_treasure_hunt_limit_shadowland
 					capital_province ?= {
-						OR = {
-							geographical_region = world_asia_north_east
-							geographical_region = world_asia_japan
-							geographical_region = world_asia_korea
-						}
+						geographical_region = world_shadowland
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_sakhalin_hokkaido
-			icon = "gfx/interface/icons/terrain_types/wetlands.dds"
+			localization = er_treasure_hunt_option_abyssal_woods
+			icon = "gfx/interface/icons/terrain_types/abyssal_woods.dds"
 			ai_chance = {
 				value = 50
 			}
@@ -1308,166 +1074,112 @@ treasure_hunting_contract_decision = {
 	effect = {
 		switch = {
 			trigger = yes
-			scope:search_africa_north = {
+			scope:search_er_limgrave = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:africa_north
+					value = flag:er_limgrave
 				}
 			}
-			scope:search_africa_west = {
+			scope:search_er_liurnia = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:africa_west
+					value = flag:er_liurnia
 				}
 			}
-			scope:search_africa_east = {
+			scope:search_er_caelid = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:africa_east
+					value = flag:er_caelid
 				}
 			}
-			scope:search_europe_north = {
+			scope:search_er_leyndell = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_north
+					value = flag:er_leyndell
 				}
 			}
-			scope:search_europe_west = {
+			scope:search_er_mountaintops = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_west
+					value = flag:er_mountaintops
 				}
 			}
-			scope:search_europe_east = {
+			scope:search_er_haligtree = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_east
+					value = flag:er_haligtree
 				}
 			}
-			scope:search_europe_south = {
+			scope:search_er_deeproot = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_south
+					value = flag:er_deeproot
 				}
 			}
-			scope:search_middle_east_jerusalem = {
+			scope:search_er_siofra = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:middle_east_jerusalem
+					value = flag:er_siofra
 				}
 			}
-			scope:search_middle_east_arabia = {
+			scope:search_er_ainsel = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:middle_east_arabia
+					value = flag:er_ainsel
 				}
 			}
-			scope:search_middle_east_persia = {
+			scope:search_er_farum_azula = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:middle_east_persia
+					value = flag:er_farum_azula
 				}
 			}
-			scope:search_india_deccan = {
+			scope:search_er_gravesite = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:india_deccan
+					value = flag:er_gravesite
 				}
 			}
-			scope:search_india_bengal = {
+			scope:search_er_scadu_altus = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:india_bengal
+					value = flag:er_scadu_altus
 				}
 			}
-			scope:search_india_rajastan = {
+			scope:search_er_rauh = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:india_rajastan
+					value = flag:er_rauh
 				}
 			}
-			scope:search_steppe_west = {
+			scope:search_er_hinterlands = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_west
+					value = flag:er_hinterlands
 				}
 			}
-			scope:search_steppe_central = {
+			scope:search_er_jagged_peak = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_central
+					value = flag:er_jagged_peak
 				}
 			}
-			scope:search_steppe_east = {
+			scope:search_er_cerulean_coast = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_east
+					value = flag:er_cerulean_coast
 				}
 			}
-			scope:search_steppe_tarim = {
+			scope:search_er_charo_grave = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_tarim
+					value = flag:er_charo_grave
 				}
 			}
-			scope:search_asia_minor = {
+			scope:search_er_abyssal_woods = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:asia_minor
-				}
-			}
-			scope:search_siberia = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:siberia
-				}
-			}
-			scope:search_tibet = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:tibet
-				}
-			}
-			scope:search_china = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:china
-				}
-			}
-			scope:search_japan = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:japan
-				}
-			}
-			scope:search_korea = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:korea
-				}
-			}
-			scope:search_sakhalin_hokkaido = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:sakhalin_hokkaido
-				}
-			}
-			scope:search_southeast_asia_islands = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:southeast_asia_islands
-				}
-			}
-			scope:search_southeast_asia_mainland = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:southeast_asia_mainland
-				}
-			}
-			scope:search_north_east_asia = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:north_east_asia
+					value = flag:er_abyssal_woods
 				}
 			}
 		}

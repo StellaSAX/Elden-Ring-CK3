@@ -1,0 +1,48 @@
+﻿coronation_proper_artifact_crown_trigger = {
+	religion = {
+		OR = {
+			this = religion:order_religion
+			this = religion:destined_death_religion
+			this = religion:crucible_religion
+			this = religion:cosmos_religion
+		}
+	}
+}
+
+coronation_proper_artifact_regalia_trigger = {
+	religion = {
+		OR = {
+			this = religion:order_religion
+			this = religion:destined_death_religion
+			this = religion:crucible_religion
+			this = religion:cosmos_religion
+		}
+	}
+}
+
+rite_is_syncretic_with = {
+	$RITE$ = {
+		trigger_if = {
+			limit = { rite_has_parameter = unreformed }
+			prev = { rite_has_parameter = unreformed_syncretic_actor }
+		}
+		trigger_else_if = {
+			limit = { faith = { religion_tag = order_religion } }
+			prev = { rite_has_parameter = golden_syncretic_actor }
+		}
+		trigger_else_if = {
+			limit = { faith = { religion_tag = dragon_religion } }
+			prev = { rite_has_parameter = dragon_syncretic_actor }
+		}
+		trigger_else = { always = no }
+	}
+}
+
+valid_for_byz_emperor_content_trigger = {
+	always = no
+}
+
+is_christian_trigger = {
+	#faith = { religion_tag = order_religion }
+	always = no
+}

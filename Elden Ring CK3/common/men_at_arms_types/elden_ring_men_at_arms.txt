@@ -584,7 +584,7 @@ glintstone_miner = {
 
 	can_recruit = {
 		culture = {
-			has_cultural_parameter = glintstone_affinity_more_common
+			has_cultural_parameter = sorcery_glintstone_more_common
 		}
 	}
 
@@ -616,7 +616,7 @@ glintstone_sorcerer = {
 	}
 
 	can_recruit = {
-		culture = { has_cultural_parameter = glintstone_affinity_more_common }
+		culture = { has_cultural_parameter = sorcery_glintstone_more_common }
 	}
 
 	buy_cost = { gold = 250 }
@@ -652,7 +652,7 @@ battlemage = {
 	
 	can_recruit = {
 		OR = {
-			culture = { has_cultural_parameter = glintstone_affinity_more_common }
+			culture = { has_cultural_parameter = sorcery_glintstone_more_common }
 			dynasty = dynasty:dynn_caria
 		}
 	}
@@ -750,7 +750,7 @@ troll_knight = {
 	
 	can_recruit = {
 		culture = {
-			has_cultural_parameter = glintstone_affinity_more_common
+			has_cultural_parameter = sorcery_glintstone_more_common
 		}
 	}
 
@@ -1084,7 +1084,7 @@ tree_sentinel = {
 	
 	can_recruit = {
 		culture = {
-			has_cultural_parameter = order_affinity_more_common
+			has_cultural_parameter = incantation_order_more_common
 		}
 		OR = {
 			is_morgott = yes

@@ -25,8 +25,10 @@
 	}
 	duchy_capital_county_modifier = {
 		levy_size = 0.25
-		monthly_civic_tax = 0.25
 		fort_level = 10
+	}
+	province_modifier = {
+		monthly_civic_tax = 0.25
 	}
 	
 	ai_value = {
@@ -80,8 +82,10 @@ dragon_temple_01 = {
 	}
 	duchy_capital_county_modifier = {
 		levy_size = 0.25
-		monthly_civic_tax = 0.25
 		fort_level = 10
+	}
+	province_modifier = {
+		monthly_civic_tax = 0.25
 	}
 	
 	ai_value = {
@@ -134,8 +138,10 @@ farum_azula_southern_wall_01 = {
 	}
 	duchy_capital_county_modifier = {
 		levy_size = 0.50
-		monthly_civic_tax = 0.15
 		fort_level = 12
+	}
+	province_modifier = {
+		monthly_civic_tax = 0.15
 	}
 	
 	ai_value = {
@@ -642,13 +648,13 @@ fort_haight_2 = {
 		fort_level = 4
 		defender_holding_advantage = 8
 		garrison_size = 0.5
+		monthly_civic_tax = 0.1
 	}
 	
 	county_modifier = {
 		control_baseline_add = 20
 		hostile_raid_time = 0.5
 		supply_limit_mult = 0.25
-		monthly_civic_tax = 0.1
 	}
 
 	ai_value = {

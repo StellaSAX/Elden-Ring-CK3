@@ -20,7 +20,7 @@
 		has_doctrine = doctrine_erdtree_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_golden_order_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	
@@ -79,7 +79,7 @@ tenet_great_spiral = {
 		has_doctrine = doctrine_spiral_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_golden_order_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	
@@ -144,11 +144,11 @@ tenet_ancient_dragon = {
 		}
 		custom_description = {
 			text = incompatible_tenet_bayle_desc
-			NOT = { doctrine:tenet_bayle_dragon = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_bayle_dragon = { is_in_list = selected_doctrines } }	
 		}
 		custom_description = {
 			text = incompatible_tenet_ancient_dragon_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 5
@@ -166,7 +166,7 @@ tenet_ancient_dragon = {
 	character_modifier = {
 		advantage = 5
 		army_toughness_mult = 0.1
-		prestige_gain_mult = 0.1
+		monthly_prestige_gain_mult = 0.1
 		short_reign_duration_mult = -0.15
 	}
 	
@@ -200,11 +200,11 @@ tenet_bayle_dragon = {
 	can_pick = {
 		custom_description = {
 			text = incompatible_tenet_ancient_dragon_desc
-			NOT = { doctrine:tenet_ancient_dragon = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_ancient_dragon = { is_in_list = selected_doctrines } }	
 		}
 		custom_description = {
 			text = incompatible_tenet_golden_order_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 5
@@ -302,7 +302,7 @@ tenet_dragon_cult = {
 	
 	character_modifier = {
 		advantage = 5
-		prestige_gain_mult = 0.1
+		monthly_prestige_gain_mult = 0.1
 		short_reign_duration_mult = -0.15
 	}
 	
@@ -336,7 +336,7 @@ tenet_golden_order = {
 		has_doctrine = doctrine_order_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_primordial_desc
-			NOT = { doctrine:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 5
@@ -393,7 +393,7 @@ tenet_unalloyed_order = {
 		has_doctrine = doctrine_order_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_primordial_desc
-			NOT = { doctrine:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 3
@@ -780,7 +780,7 @@ tenet_children_of_the_badlands = {
 	personal_tenet_modifier = {	
 		stress_loss_mult = 0.15
 		army_damage_mult = 0.10
-		pursuit_mult = 0.15
+		army_pursuit_mult = 0.15
 		county_conversion_speed = 0.1
 		monthly_prestige = 0.25
 	}
@@ -788,7 +788,7 @@ tenet_children_of_the_badlands = {
 	character_modifier = {
 		stress_loss_mult = 0.05
 		army_damage_mult = 0.05
-		pursuit_mult = 0.15
+		army_pursuit_mult = 0.15
 		county_conversion_speed = 0.1
 		prosperity_growth_factor = -0.05
 	}
@@ -894,9 +894,9 @@ tenet_frenzied_flame = {
 		stress_gain_mult = 0.25
 		monthly_piety_per_stress_level = 0.2
 		faith_hostility_advantage = 10
-		monthly_control_growth = -0.1
+		monthly_control_change = -0.1
 		army_damage_mult = 0.15
-		fatal_casualties_mult = 0.1
+		hard_casualty_modifier = 0.1
 	}
 	personal_tenet_modifier = {
 		dread_gain_mult = 0.25
@@ -948,7 +948,7 @@ tenet_rot = {
 	}
 	
 	character_modifier = {
-		natural_dread = 10
+		dread_baseline_add = 5
 		fertility = 0.15
 		different_faith_opinion = -10
 		attraction_opinion = -10
