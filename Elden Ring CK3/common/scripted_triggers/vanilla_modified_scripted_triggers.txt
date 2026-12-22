@@ -51,3 +51,14 @@ can_contract_disease_trigger = {
 	NOT = { has_trait_with_flag = immune_to_disease }
 	can_contract_disease_trait_scope_trigger = { DISEASE = trait:$DISEASE$ }
 }
+
+can_be_drunkard = {
+	is_adult = yes
+	NOR = { # Cannot be Temperate or already have a Substance Abuse trait.
+		has_trait = drunkard
+		has_trait = hashishiyah
+		has_trait = temperate
+	}
+	is_god_or_demigod = no
+	has_special_body = no
+}
