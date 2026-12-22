@@ -39,7 +39,7 @@ crusader_m = {
 	gender = male
 	tier = kingdom
 	priority = 50
-	rite = { messmer_rite }
+	rites = { messmer_rite }
 	titles = { k_messmer_army }
 }
 
@@ -48,7 +48,7 @@ crusader_f = {
 	gender = female
 	tier = kingdom
 	priority = 50
-	rite = { messmer_rite }
+	rites = { messmer_rite }
 	titles = { k_messmer_army }
 }
 
@@ -59,14 +59,11 @@ stormlord = {
 	tier = kingdom
 	priority = 282
 	titles = { k_stormveil }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	rite = { crucible_rite }
+	rites = { crucible_rite }
 }
 
 stormlady = {
@@ -76,14 +73,11 @@ stormlady = {
 	tier = kingdom
 	priority = 282
 	titles = { k_stormveil }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	rite = { crucible_rite }
+	rites = { crucible_rite }
 }
 
 stormlord_e = {
@@ -93,14 +87,11 @@ stormlord_e = {
 	tier = empire
 	priority = 282
 	titles = { e_limgrave }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	rite = { crucible_rite }
+	rites = { crucible_rite }
 }
 
 stormlady_e = {
@@ -110,14 +101,11 @@ stormlady_e = {
 	tier = empire
 	priority = 282
 	titles = { e_limgrave }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	rite = { crucible_rite }
+	rites = { crucible_rite }
 }
 
 protector_m = {
