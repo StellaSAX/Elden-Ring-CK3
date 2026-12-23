@@ -44,6 +44,7 @@
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 }
@@ -193,6 +194,7 @@ mogur_graygale = {
 		effect = {
 			add_character_flag = do_not_generate_starting_family
 			add_character_modifier = { modifier = gift_from_the_eternal }
+			add_character_flag = had_nickname_event
 		}
 	}
 	7626.3.20 = {
