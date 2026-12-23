@@ -20,7 +20,7 @@ convert_to_feudalism_liege_converted_decision = {
 		trigger = {
 			has_tgp_dlc_trigger = yes
 			liege = {
-				culture = { has_cultural_pillar = heritage_japonic }
+				culture = { has_cultural_pillar = heritage_reedlander }
 			}
 		}
 		reference = "gfx/interface/illustrations/decisions/tgp_dominance.dds"
@@ -342,7 +342,7 @@ convert_whole_realm_to_feudalism_decision = {
 		trigger = {
 			has_tgp_dlc_trigger = yes
 			liege = {
-				culture = { has_cultural_pillar = heritage_japonic }
+				culture = { has_cultural_pillar = heritage_reedlander }
 			}
 		}
 		reference = "gfx/interface/illustrations/decisions/tgp_dominance.dds"
@@ -1340,7 +1340,6 @@ found_empire_decision = {
 				}
 			}
 		}
-
 		trigger_if = {
 			limit = {
 				government_has_flag = government_is_nomadic
@@ -1350,54 +1349,28 @@ found_empire_decision = {
 				has_realm_law = nomadic_authority_4
 			}
 		}
-
 		trigger_if = {
 			limit = {
-				exists = struggle:iberian_struggle
-				# only display the condition for people from relevant faiths and cultures
-				struggle:iberian_struggle = {
-					OR = {
-						is_culture_involved_in_struggle = root.culture
-						is_faith_involved_in_struggle = root.faith
-					}
-				}
-				# and living nearby
-				any_realm_county = {
- 					title_province = {
- 						OR = {
- 							geographical_region = ghw_region_north_africa
- 							geographical_region = world_europe_west
- 							geographical_region = world_europe_south
-					 	}
- 					}
- 				}
+				always = no
 			}
-			custom_description = {
-				text = found_empire_decision_not_part_of_iberian_struggle
-				NOT = {
-					any_character_struggle = {
-						is_struggle_type = iberian_struggle
-					}
-				}
-			}
+			always = no
 		}
-
 		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
-        trigger_if = {
-    		limit = {
-    			any_held_title = {
-    				tier = tier_kingdom
-    				is_landless_type_title = yes
-    			}
-    		}
-    		custom_tooltip = {
-    			text = any_landed_duchy_title_tt
-    			any_held_title = {
-    				tier = tier_kingdom
-    				is_landless_type_title = no
-    			}
-    		}
-    	}
+		trigger_if = {
+		    		limit = {
+		    			any_held_title = {
+		    				tier = tier_kingdom
+		    				is_landless_type_title = yes
+		    			}
+		    		}
+		    		custom_tooltip = {
+		    			text = any_landed_duchy_title_tt
+		    			any_held_title = {
+		    				tier = tier_kingdom
+		    				is_landless_type_title = no
+		    			}
+		    		}
+		    	}
 	}
 
 	is_valid_showing_failures_only = {
@@ -1534,19 +1507,10 @@ adopt_special_succession_decision = {
 				}
 			}
 		}
-		current_date < 1100.1.1	#Curtail special succession types as the centuries wear on. Ever on.
-
-		trigger_if = { # Prevent Norway from essentially giving England back to the Anglo-Saxons
+		current_date < 1100.1.1
+		trigger_if = {
 			limit = {
-				is_ai = yes
-				special_succession_thing_trigger = yes
-				any_held_title = {
-					this = title:k_england
-				}
-				NAND = { # If they're on the isle itself, it's fine
-					primary_title = title:k_england
-					capital_county.kingdom = title:k_england
-				}
+				always = no
 			}
 			always = no
 		}
@@ -2502,23 +2466,7 @@ found_duchy_decision = {
 
 	cooldown = { years = 10 }
 
-	is_shown = {
-		highest_held_title_tier = tier_county
-		is_landed = yes
-		OR = {
-			AND = {
-				is_ai = no
-				has_game_rule = on_custom_duchies_player
-			}
-			has_game_rule = on_custom_duchies
-		}
-		NOR = {
-			government_has_mechanic = administrative
-			government_has_flag = government_is_nomadic
-			government_has_flag = government_is_republic
-			government_is_japanese_trigger = yes
-		}
-	}
+	is_shown = { always = no }
 
 	is_valid = {
 		is_independent_ruler = yes
@@ -2652,42 +2600,7 @@ expand_duchy_decision = {
 		}
 	}
 
-	is_shown = {
-		highest_held_title_tier >= tier_duchy
-		is_landed_or_landless_administrative = yes
-		NOT = { government_has_flag = government_is_republic }
-		trigger_if = {
-			limit = {
-				highest_held_title_tier = tier_duchy
-			}
-			any_held_title = {
-				tier = tier_duchy
-				NOR = {
-					is_landless_type_title = yes
-					is_noble_family_title = yes
-				}
-				save_temporary_scope_as = duchy_title
-			}
-		}
-		trigger_else = {
-			root.capital_county.duchy = {
-				save_temporary_scope_as = duchy_title
-			}
-		}
-		OR = {
-			has_game_rule = on_custom_duchies
-			AND = {
-				is_ai = no
-				has_game_rule = on_custom_duchies_player
-			}
-		}
-		save_temporary_scope_as = root_scope_temporary
-		scope:duchy_title ?= {
-			any_de_jure_county = {
-				count < expand_duchy_max_size_value
-			}
-		}
-	}
+	is_shown = { always = no }
 
 	is_valid = {
 		save_temporary_scope_as = root_scope_temporary

@@ -2,6 +2,36 @@
 character_view_bg = {
 
 	texture = {
+		reference = "character_view/eldl_erdtree_interior.dds"
+		trigger = {
+			#is_alive = yes
+			#is_imprisoned = no
+			is_travelling = no
+			exists = character:marika
+			this = character:marika
+			
+			character:marika ?= {
+				has_trait = crucified_erdtree
+			}
+		}
+	}
+	
+	texture = {
+		reference = "character_view/eldl_erdtree_interior.dds"
+		trigger = {
+			#is_alive = yes
+			#is_imprisoned = no
+			is_travelling = no
+			exists = character:radagon
+			this = character:radagon
+			
+			character:radagon ?= {
+				has_trait = crucified_erdtree
+			}
+		}
+	}
+
+	texture = {
 		reference = "character_view/eldl_malenia_haligroots.dds"
 		trigger = {
 			is_alive = yes
@@ -209,7 +239,7 @@ character_view_bg = {
 	texture = {
 		trigger = {
 			is_alive = no
-			religion = religion:shamanism_religion
+			religion = religion:spirits_religion
 		}
 		reference = "holding_types/mpo_temple_steppe.dds"
 	}
@@ -630,10 +660,6 @@ character_view_bg = {
 			involved_activity.activity_location = {
 				OR = {
 					geographical_region = graphical_mena
-					AND = {
-						geographical_region = world_europe_west_iberia
-						root = { faith = { religion = religion:islam_religion } }
-					}
 				}
 			}
 		}
@@ -648,10 +674,6 @@ character_view_bg = {
 			involved_activity.activity_location = {
 				OR = {
 					geographical_region = graphical_mena
-					AND = {
-						geographical_region = world_europe_west_iberia
-						root = { faith = { religion = religion:islam_religion } }
-					}
 				}
 			}
 			is_character_window_main_character = yes
@@ -671,10 +693,6 @@ character_view_bg = {
 						involved_activity.activity_location = {
 							OR = {
 								geographical_region = graphical_mena
-								AND = {
-									geographical_region = world_europe_west_iberia
-									root = { faith = { religion = religion:islam_religion } }
-								}
 							}
 						}
 					}
@@ -687,10 +705,6 @@ character_view_bg = {
 						involved_activity.activity_location = {
 							OR = {
 								geographical_region = graphical_mena
-								AND = {
-									geographical_region = world_europe_west_iberia
-									root = { faith = { religion = religion:islam_religion } }
-								}
 							}
 						}
 					}
@@ -703,10 +717,6 @@ character_view_bg = {
 						involved_activity.activity_location = {
 							OR = {
 								geographical_region = graphical_mena
-								AND = {
-									geographical_region = world_europe_west_iberia
-									root = { faith = { religion = religion:islam_religion } }
-								}
 							}
 						}
 					}
@@ -2177,55 +2187,19 @@ character_view_bg = {
 	texture = {
 		reference = "event_scenes/ep2_holysite_jerusalem.dds"
 
-		trigger = {
-			involved_activity ?= { has_activity_type = activity_pilgrimage }
-			involved_activity.activity_location.county = title:c_jerusalem
-			location ?= involved_activity.activity_location
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_jerusalem"
 
-		trigger = {
-			involved_activity ?= { has_activity_type = activity_pilgrimage }
-			involved_activity.activity_location.county = title:c_jerusalem
-			location ?= involved_activity.activity_location
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_jerusalem"
 
-		trigger = {
-			OR = {
-				AND = {
-					exists = primary_spouse
-					primary_spouse = {
-						involved_activity ?= { has_activity_type = activity_pilgrimage }
-						involved_activity.activity_location.county = title:c_jerusalem
-						location ?= involved_activity.activity_location
-					}
-				}
-				AND = {
-					exists = betrothed
-					betrothed = {
-						involved_activity ?= { has_activity_type = activity_pilgrimage }
-						involved_activity.activity_location.county = title:c_jerusalem
-						location ?= involved_activity.activity_location
-					}
-				}
-				AND = {
-					liege.diarch ?= this
-					liege ?= {
-						involved_activity ?= { has_activity_type = activity_pilgrimage }
-						involved_activity.activity_location.county = title:c_jerusalem
-						location ?= involved_activity.activity_location
-					}
-				}
-			}
-			is_character_window_main_character = no
-		}
+		trigger = { always = no }
 	}
 
 	####
@@ -2234,55 +2208,19 @@ character_view_bg = {
 	texture = {
 		reference = "event_scenes/ep2_holysite_mecca.dds"
 
-		trigger = {
-			involved_activity ?= { has_activity_type = activity_pilgrimage }
-			involved_activity.activity_location.county = title:c_mecca
-			location ?= involved_activity.activity_location
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_mecca"
 
-		trigger = {
-			involved_activity ?= { has_activity_type = activity_pilgrimage }
-			involved_activity.activity_location.county = title:c_mecca
-			location ?= involved_activity.activity_location
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_mecca"
 
-		trigger = {
-			OR = {
-				AND = {
-					exists = primary_spouse
-					primary_spouse = {
-						involved_activity ?= { has_activity_type = activity_pilgrimage }
-						involved_activity.activity_location.county = title:c_mecca
-						location ?= involved_activity.activity_location
-					}
-				}
-				AND = {
-					exists = betrothed
-					betrothed = {
-						involved_activity ?= { has_activity_type = activity_pilgrimage }
-						involved_activity.activity_location.county = title:c_mecca
-						location ?= involved_activity.activity_location
-					}
-				}
-				AND = {
-					liege.diarch ?= this
-					liege ?= {
-						involved_activity ?= { has_activity_type = activity_pilgrimage }
-						involved_activity.activity_location.county = title:c_mecca
-						location ?= involved_activity.activity_location
-					}
-				}
-			}
-			is_character_window_main_character = no
-		}
+		trigger = { always = no }
 	}
 
 	####
@@ -2552,9 +2490,7 @@ character_view_bg = {
 		trigger = {
 			involved_activity ?= { has_activity_type = activity_pilgrimage }
 			OR = {
-				involved_activity.activity_location.religion = religion:tengrism_religion
-				involved_activity.activity_location.religion = religion:magyar_religion
-				involved_activity.activity_location.religion = religion:siberian_religion
+				involved_activity.activity_location.religion = religion:spirits_religion
 			}
 			location ?= involved_activity.activity_location
 		}
@@ -2566,11 +2502,7 @@ character_view_bg = {
 	texture = {
 		reference = "event_scenes/ep3_holysite_orthodox.dds"
 
-		trigger = {
-			involved_activity ?= { has_activity_type = activity_pilgrimage }
-			involved_activity.activity_location.faith ?= faith:orthodox
-			location ?= involved_activity.activity_location
-		}
+		trigger = { always = no }
 	}
 
 	####
@@ -2875,24 +2807,12 @@ character_view_bg = {
 	####
 	texture = { # Hagia Sophia
 		reference = "event_scenes/ep3_hagia_sophia.dds"
-		trigger = {
-			location.county ?= title:c_byzantion
-			OR = {
-				has_council_position = councillor_court_chaplain
-				primary_title ?= title:k_orthodox
-			}
-		}
+		trigger = { always = no }
 	}
 
 	environment = { # Hagia Sophia
 		reference = "environment_ep3_hagia_sophia"
-		trigger = {
-			location.county ?= title:c_byzantion
-			OR = {
-				has_council_position = councillor_court_chaplain
-				primary_title ?= title:k_orthodox
-			}
-		}
+		trigger = { always = no }
 	}
 
 	####
@@ -2901,91 +2821,19 @@ character_view_bg = {
 	texture = {
 		reference = "event_scenes/ep3_constantinople.dds"
 
-		trigger = {
-			exists = location
-			trigger_if = {
-				limit = {
-					exists = involved_activity
-				}
-				NOT = { location = involved_activity.activity_location }
-			}
-			location.county ?= title:c_byzantion
-			is_roman_emperor_primary_title_trigger = no
-			is_imprisoned = no
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_ep3_constantinople"
 
-		trigger = {
-			exists = location
-			trigger_if = {
-				limit = {
-					exists = involved_activity
-				}
-				NOT = { location = involved_activity.activity_location }
-			}
-			location.county ?= title:c_byzantion
-			is_roman_emperor_primary_title_trigger = no
-			is_imprisoned = no
-			is_character_window_main_character = yes
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_ep3_constantinople_spouse"
 
-		trigger = {
-			OR = {
-				AND = {
-					exists = primary_spouse
-					primary_spouse = {
-						exists = location
-						trigger_if = {
-							limit = {
-								exists = involved_activity
-							}
-							NOT = { location = involved_activity.activity_location }
-						}
-						location.county ?= title:c_byzantion
-						is_roman_emperor_primary_title_trigger = no
-						is_imprisoned = no
-					}
-				}
-				AND = {
-					exists = betrothed
-					betrothed = {
-						exists = location
-						trigger_if = {
-							limit = {
-								exists = involved_activity
-							}
-							NOT = { location = involved_activity.activity_location }
-						}
-						location.county ?= title:c_byzantion
-						is_roman_emperor_primary_title_trigger = no
-						is_imprisoned = no
-					}
-				}
-				AND = {
-					liege.diarch ?= this
-					liege ?= {
-						exists = location
-						trigger_if = {
-							limit = {
-								exists = involved_activity
-							}
-							NOT = { location = involved_activity.activity_location }
-						}
-						location.county ?= title:c_byzantion
-						is_roman_emperor_primary_title_trigger = no
-						is_imprisoned = no
-					}
-				}
-			}
-			is_character_window_main_character = no
-		}
+		trigger = { always = no }
 	}
 
 	###
@@ -3342,10 +3190,6 @@ character_view_bg = {
 					culture ?= { has_building_gfx = iranian_building_gfx }
 					culture ?= { has_building_gfx = indian_building_gfx }
 					culture ?= { has_building_gfx = tibetan_building_gfx }
-					AND = {
-						geographical_region = world_europe_west_iberia
-						faith ?= { religion = religion:islam_religion }
-					}
 				}
 			}
 		}
@@ -3363,10 +3207,6 @@ character_view_bg = {
 					culture ?= { has_building_gfx = iranian_building_gfx }
 					culture ?= { has_building_gfx = indian_building_gfx }
 					culture ?= { has_building_gfx = tibetan_building_gfx }
-					AND = {
-						geographical_region = world_europe_west_iberia
-						faith ?= { religion = religion:islam_religion }
-					}
 				}
 			}
 		}
@@ -3449,7 +3289,7 @@ character_view_bg = {
 				NOT = { location = involved_activity.activity_location }
 			}
 			culture = {
-				has_clothing_gfx = fp1_norse_clothing_gfx
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
 			}
 			location ?= {
 				is_sea_province = yes
@@ -3473,7 +3313,7 @@ character_view_bg = {
 				NOT = { location = involved_activity.activity_location }
 			}
 			culture = {
-				has_clothing_gfx = fp1_norse_clothing_gfx
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
 			}
 			location ?= {
 				is_sea_province = yes
@@ -3507,7 +3347,7 @@ character_view_bg = {
 							NOT = { location = involved_activity.activity_location }
 						}
 						culture = {
-							has_clothing_gfx = fp1_norse_clothing_gfx
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
 						}
 						location = {
 							is_sea_province = yes
@@ -3534,7 +3374,7 @@ character_view_bg = {
 							NOT = { location = involved_activity.activity_location }
 						}
 						culture = {
-							has_clothing_gfx = fp1_norse_clothing_gfx
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
 						}
 						location ?= {
 							is_sea_province = yes
@@ -3561,7 +3401,7 @@ character_view_bg = {
 							NOT = { location = involved_activity.activity_location }
 						}
 						culture = {
-							has_clothing_gfx = fp1_norse_clothing_gfx
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
 						}
 						location ?= {
 							is_sea_province = yes
@@ -6851,19 +6691,6 @@ character_view_bg = {
 						}
 					}
 				}
-				betrothed ?= {
-					is_landless_merchant = yes
-					culture = {
-						OR = {
-							has_graphical_mena_culture_group_trigger = yes
-							has_graphical_african_culture_group_trigger = yes
-							has_graphical_steppe_culture_group_trigger = yes
-							has_graphical_india_culture_group_trigger = yes
-							has_graphical_iberian_culture_group_trigger = yes
-							has_graphical_iranian_culture_group_trigger = yes
-						}
-					}
-				}
 				AND = {
 					liege.diarch ?= this
 					liege ?= {
@@ -9621,45 +9448,19 @@ character_view_bg = {
 	texture = { # Zoroastrian
 		reference = "event_scenes/fp3_temple.dds"
 
-		trigger = {
-			should_use_temple_character_background_trigger = yes
-			religion = religion:zoroastrianism_religion
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_event_fp3_temple"
 
-		trigger = {
-			should_use_temple_character_background_trigger = yes
-			religion = religion:zoroastrianism_religion
-			is_character_window_main_character = yes
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_event_fp3_temple"
 
-		trigger = {
-			OR = {
-				primary_spouse ?= {
-					should_use_temple_character_background_trigger = yes
-					religion = religion:zoroastrianism_religion
-				}
-				betrothed ?= {
-					should_use_temple_character_background_trigger = yes
-					religion = religion:zoroastrianism_religion
-				}
-				AND = {
-					liege.diarch ?= this
-					liege ?= {
-						should_use_temple_character_background_trigger = yes
-						religion = religion:zoroastrianism_religion
-					}
-				}
-			}
-			is_character_window_main_character = no
-		}
+		trigger = { always = no }
 	}
 
 	##########################################
@@ -9670,8 +9471,20 @@ character_view_bg = {
 		trigger = {
 			should_use_temple_character_background_trigger = yes
 			OR = {
-				religion = religion:christianity_religion
-				religion = religion:islam_religion
+				religion = religion:cosmos_religion
+				religion = religion:crucible_religion
+				religion = religion:death_religion
+				religion = religion:defilement_religion
+				religion = religion:destined_death_religion
+				religion = religion:dragon_religion
+				religion = religion:formless_religion
+				religion = religion:frenzied_religion
+				religion = religion:giant_religion
+				religion = religion:moon_religion
+				religion = religion:order_religion
+				religion = religion:rot_religion
+				religion = religion:serpent_religion
+				religion = religion:shaman_religion
 			}
 			trigger_if = {
 				limit = { exists = liege }
@@ -9689,8 +9502,20 @@ character_view_bg = {
 		trigger = {
 			should_use_temple_character_background_trigger = yes
 			OR = {
-				religion = religion:christianity_religion
-				religion = religion:islam_religion
+				religion = religion:cosmos_religion
+				religion = religion:crucible_religion
+				religion = religion:death_religion
+				religion = religion:defilement_religion
+				religion = religion:destined_death_religion
+				religion = religion:dragon_religion
+				religion = religion:formless_religion
+				religion = religion:frenzied_religion
+				religion = religion:giant_religion
+				religion = religion:moon_religion
+				religion = religion:order_religion
+				religion = religion:rot_religion
+				religion = religion:serpent_religion
+				religion = religion:shaman_religion
 			}
 			trigger_if = {
 				limit = { exists = liege }
@@ -9710,8 +9535,20 @@ character_view_bg = {
 				primary_spouse ?= {
 					should_use_temple_character_background_trigger = yes
 					OR = {
-						religion = religion:christianity_religion
-						religion = religion:islam_religion
+						religion = religion:cosmos_religion
+						religion = religion:crucible_religion
+						religion = religion:death_religion
+						religion = religion:defilement_religion
+						religion = religion:destined_death_religion
+						religion = religion:dragon_religion
+						religion = religion:formless_religion
+						religion = religion:frenzied_religion
+						religion = religion:giant_religion
+						religion = religion:moon_religion
+						religion = religion:order_religion
+						religion = religion:rot_religion
+						religion = religion:serpent_religion
+						religion = religion:shaman_religion
 					}
 					trigger_if = {
 						limit = { exists = liege }
@@ -9724,8 +9561,20 @@ character_view_bg = {
 				betrothed ?= {
 					should_use_temple_character_background_trigger = yes
 					OR = {
-						religion = religion:christianity_religion
-						religion = religion:islam_religion
+						religion = religion:cosmos_religion
+						religion = religion:crucible_religion
+						religion = religion:death_religion
+						religion = religion:defilement_religion
+						religion = religion:destined_death_religion
+						religion = religion:dragon_religion
+						religion = religion:formless_religion
+						religion = religion:frenzied_religion
+						religion = religion:giant_religion
+						religion = religion:moon_religion
+						religion = religion:order_religion
+						religion = religion:rot_religion
+						religion = religion:serpent_religion
+						religion = religion:shaman_religion
 					}
 					trigger_if = {
 						limit = { exists = liege }
@@ -9733,24 +9582,6 @@ character_view_bg = {
 					}
 					trigger_else = {
 						culture = { has_building_gfx = iberian_building_gfx }
-					}
-				}
-				AND = {
-					liege.diarch ?= this
-					liege ?= {
-						should_use_temple_character_background_trigger = yes
-						OR = {
-							religion = religion:christianity_religion
-							religion = religion:islam_religion
-						}
-						trigger_if = {
-							limit = { exists = liege }
-							liege.culture = { has_building_gfx = iberian_building_gfx }
-						}
-						trigger_else = {
-							culture = { has_building_gfx = iberian_building_gfx }
-						}
-						religion = religion:zoroastrianism_religion
 					}
 				}
 			}
@@ -9858,7 +9689,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:christianity_religion
+			OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 			pam_church_event_background_is_developed_trigger = yes
 		}
 	}
@@ -9868,7 +9699,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:christianity_religion
+			OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 			pam_church_event_background_is_developed_trigger = yes
 			is_character_window_main_character = yes
 		}
@@ -9879,7 +9710,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:christianity_religion
+			OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 		}
 	}
 
@@ -9888,7 +9719,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:christianity_religion
+			OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 			is_character_window_main_character = yes
 		}
 	}
@@ -9900,19 +9731,19 @@ character_view_bg = {
 			OR = {
 				primary_spouse ?= {
 					should_use_temple_character_background_trigger = yes
-					religion = religion:christianity_religion
+					OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 					is_character_window_main_character = yes
 				}
 				betrothed ?= {
 					should_use_temple_character_background_trigger = yes
-					religion = religion:christianity_religion
+					OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 					is_character_window_main_character = yes
 				}
 				AND = {
 					liege.diarch ?= this
 					liege ?= {
 						should_use_temple_character_background_trigger = yes
-						religion = religion:christianity_religion
+						OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 					}
 				}
 			}
@@ -9925,45 +9756,19 @@ character_view_bg = {
 	texture = { # Islam
 		reference = "event_scenes/mosque.dds"
 
-		trigger = {
-			should_use_temple_character_background_trigger = yes
-			religion = religion:islam_religion
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_event_mosque"
 
-		trigger = {
-			should_use_temple_character_background_trigger = yes
-			religion = religion:islam_religion
-			is_character_window_main_character = yes
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
 		reference = "environment_event_mosque"
 
-		trigger = {
-			OR = {
-				primary_spouse ?= {
-					should_use_temple_character_background_trigger = yes
-					religion = religion:islam_religion
-				}
-				betrothed ?= {
-					should_use_temple_character_background_trigger = yes
-					religion = religion:islam_religion
-				}
-				AND = {
-					liege.diarch ?= this
-					liege ?= {
-						should_use_temple_character_background_trigger = yes
-						religion = religion:islam_religion
-					}
-				}
-			}
-			is_character_window_main_character = no
-		}
+		trigger = { always = no }
 	}
 
 	##########################################
@@ -10065,8 +9870,7 @@ character_view_bg = {
 		trigger = {
 			should_use_temple_character_background_trigger = yes
 			OR = {
-				religion = { is_in_family = rf_eastern }
-				broadly_dharmic_trigger = yes 
+				broadly_dharmic_trigger = yes
 			}
 			culture = {
 				has_graphical_india_culture_group_trigger = yes
@@ -10080,8 +9884,7 @@ character_view_bg = {
 		trigger = {
 			should_use_temple_character_background_trigger = yes
 			OR = {
-				religion = { is_in_family = rf_eastern }
-				broadly_dharmic_trigger = yes 
+				broadly_dharmic_trigger = yes
 			}
 			culture = {
 				has_graphical_india_culture_group_trigger = yes
@@ -10098,8 +9901,7 @@ character_view_bg = {
 				primary_spouse ?= {
 					should_use_temple_character_background_trigger = yes
 					OR = {
-						religion = { is_in_family = rf_eastern }
-						broadly_dharmic_trigger = yes 
+						broadly_dharmic_trigger = yes
 					}
 					culture = {
 						has_graphical_india_culture_group_trigger = yes
@@ -10108,8 +9910,7 @@ character_view_bg = {
 				betrothed ?= {
 					should_use_temple_character_background_trigger = yes
 					OR = {
-						religion = { is_in_family = rf_eastern }
-						broadly_dharmic_trigger = yes 
+						broadly_dharmic_trigger = yes
 					}
 					culture = {
 						has_graphical_india_culture_group_trigger = yes
@@ -10120,8 +9921,7 @@ character_view_bg = {
 					liege ?= {
 						should_use_temple_character_background_trigger = yes
 						OR = {
-							religion = { is_in_family = rf_eastern }
-							broadly_dharmic_trigger = yes 
+							broadly_dharmic_trigger = yes
 						}
 						culture = {
 							has_graphical_india_culture_group_trigger = yes
@@ -10142,8 +9942,7 @@ character_view_bg = {
 			should_use_temple_character_background_trigger = yes
 			religion = {
 				OR = {
-					is_in_family = rf_eastern
-					is_in_family = rf_sinitic
+					is_in_family = rf_reedlands
 				}
 			}
 			culture = {
@@ -10159,8 +9958,7 @@ character_view_bg = {
 			should_use_temple_character_background_trigger = yes
 			religion = {
 				OR = {
-					is_in_family = rf_eastern
-					is_in_family = rf_sinitic
+					is_in_family = rf_reedlands
 				}
 			}
 			culture = {
@@ -10179,8 +9977,7 @@ character_view_bg = {
 					should_use_temple_character_background_trigger = yes
 					religion = {
 						OR = {
-							is_in_family = rf_eastern
-							is_in_family = rf_sinitic
+							is_in_family = rf_reedlands
 						}
 					}
 					culture = {
@@ -10191,8 +9988,7 @@ character_view_bg = {
 					should_use_temple_character_background_trigger = yes
 					religion = {
 						OR = {
-							is_in_family = rf_eastern
-							is_in_family = rf_sinitic
+							is_in_family = rf_reedlands
 						}
 					}
 					culture = {
@@ -10205,8 +10001,7 @@ character_view_bg = {
 						should_use_temple_character_background_trigger = yes
 						religion = {
 							OR = {
-								is_in_family = rf_eastern
-								is_in_family = rf_sinitic
+								is_in_family = rf_reedlands
 							}
 						}
 						culture = {
@@ -10228,7 +10023,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			OR = {
 				government_has_flag = government_is_tribal
 				government_has_flag = government_is_nomadic
@@ -10242,7 +10037,7 @@ character_view_bg = {
 	environment = { # African Pagan
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			OR = {
 				government_has_flag = government_is_in_steppe
 				government_has_flag = government_is_tribal
@@ -10260,7 +10055,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			religion_is_non_norse_european_pagan_trigger = yes
 		}
 	}
@@ -10270,7 +10065,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			religion_is_non_norse_european_pagan_trigger = yes
 			is_character_window_main_character = yes
 		}
@@ -10283,19 +10078,19 @@ character_view_bg = {
 			OR = {
 				primary_spouse ?= {
 					should_use_temple_character_background_trigger = yes
-					faith.religion = { is_in_family = rf_pagan }
+					faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 					religion_is_non_norse_european_pagan_trigger = yes
 				}
 				betrothed ?= {
 					should_use_temple_character_background_trigger = yes
-					faith.religion = { is_in_family = rf_pagan }
+					faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 					religion_is_non_norse_european_pagan_trigger = yes
 				}
 				AND = {
 					liege.diarch ?= this
 					liege ?= {
 						should_use_temple_character_background_trigger = yes
-						faith.religion = { is_in_family = rf_pagan }
+						faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 						religion_is_non_norse_european_pagan_trigger = yes
 					}
 				}
@@ -10362,7 +10157,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:confucianism_religion
+			religion = religion:reedlands_religion
 		}
 	}
 
@@ -10371,7 +10166,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:confucianism_religion
+			religion = religion:reedlands_religion
 			is_character_window_main_character = yes
 		}
 	}
@@ -10383,17 +10178,17 @@ character_view_bg = {
 			OR = {
 				primary_spouse ?= {
 					should_use_temple_character_background_trigger = yes
-					religion = religion:confucianism_religion
+					religion = religion:reedlands_religion
 				}
 				betrothed ?= {
 					should_use_temple_character_background_trigger = yes
-					religion = religion:confucianism_religion
+					religion = religion:reedlands_religion
 				}
 				AND = {
 					liege.diarch ?= this
 					liege ?= {
 						should_use_temple_character_background_trigger = yes
-						religion = religion:confucianism_religion
+						religion = religion:reedlands_religion
 					}
 				}
 			}
@@ -10408,7 +10203,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:germanic_religion
+			religion = religion:badlands_religion
 		}
 	}
 
@@ -10417,7 +10212,7 @@ character_view_bg = {
 
 		trigger = {
 			should_use_temple_character_background_trigger = yes
-			religion = religion:germanic_religion
+			religion = religion:badlands_religion
 			is_character_window_main_character = yes
 		}
 	}
@@ -10429,17 +10224,17 @@ character_view_bg = {
 			OR = {
 				primary_spouse ?= {
 					should_use_temple_character_background_trigger = yes
-					religion = religion:germanic_religion
+					religion = religion:badlands_religion
 				}
 				betrothed ?= {
 					should_use_temple_character_background_trigger = yes
-					religion = religion:germanic_religion
+					religion = religion:badlands_religion
 				}
 				AND = {
 					liege.diarch ?= this
 					liege ?= {
 						should_use_temple_character_background_trigger = yes
-						religion = religion:germanic_religion
+						religion = religion:badlands_religion
 					}
 				}
 			}
@@ -11014,49 +10809,7 @@ character_view_bg = {
 	texture = { # Emperor
 		reference = "event_scenes/ep3_byzantine_throne_room.dds"
 
-		trigger = {
-			OR = {
-				AND = { # Emperor
-					is_roman_emperor_primary_title_trigger = yes
-					culture = {
-						OR = {
-							has_cultural_pillar = heritage_byzantine
-							has_cultural_pillar = heritage_caucasian
-						}
-					}
-					primary_title.tier >= tier_empire
-				}
-				AND = { # Primary Spouse
-					primary_spouse ?= {
-						is_landed = yes
-						exists = top_liege
-						is_roman_emperor_primary_title_trigger = yes
-						culture = {
-							OR = {
-								has_cultural_pillar = heritage_byzantine
-								has_cultural_pillar = heritage_caucasian
-							}
-						}
-						primary_title.tier >= tier_empire
-					}
-				}
-				AND = { # Close family in the same location
-					any_close_family_member = {
-						location = prev.location
-						is_landed = yes
-						exists = top_liege
-						is_roman_emperor_primary_title_trigger = yes
-						culture = {
-							OR = {
-								has_cultural_pillar = heritage_byzantine
-								has_cultural_pillar = heritage_caucasian
-							}
-						}
-						primary_title.tier >= tier_empire
-					}
-				}
-			}
-		}
+		trigger = { always = no }
 	}
 
 	environment = {
@@ -11064,12 +10817,12 @@ character_view_bg = {
 
 		trigger = {
 			OR = {
-				is_roman_emperor_primary_title_trigger = yes
 				AND = {
 					culture = {
 						OR = {
-							has_cultural_pillar = heritage_byzantine
-							has_cultural_pillar = heritage_caucasian
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 						}
 					}
 					primary_title.tier >= tier_empire
@@ -11088,12 +10841,12 @@ character_view_bg = {
 					exists = primary_spouse
 					primary_spouse = {
 						OR = {
-							is_roman_emperor_primary_title_trigger = yes
 							AND = {
 								culture = {
 									OR = {
-										has_cultural_pillar = heritage_byzantine
-										has_cultural_pillar = heritage_caucasian
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 									}
 								}
 								primary_title.tier >= tier_empire
@@ -11105,12 +10858,12 @@ character_view_bg = {
 					exists = betrothed
 					betrothed = {
 						OR = {
-							is_roman_emperor_primary_title_trigger = yes
 							AND = {
 								culture = {
 									OR = {
-										has_cultural_pillar = heritage_byzantine
-										has_cultural_pillar = heritage_caucasian
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 									}
 								}
 								primary_title.tier >= tier_empire
@@ -11122,12 +10875,12 @@ character_view_bg = {
 					liege.diarch ?= this
 					liege ?= {
 						OR = {
-							is_roman_emperor_primary_title_trigger = yes
 							AND = {
 								culture = {
 									OR = {
-										has_cultural_pillar = heritage_byzantine
-										has_cultural_pillar = heritage_caucasian
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 									}
 								}
 								primary_title.tier >= tier_empire
@@ -11188,18 +10941,18 @@ character_view_bg = {
 
 		trigger = {
 			OR = {
-				AND = { # Lower Noble
+				AND = {
 					is_landed = yes
 					government_has_mechanic = administrative
 					exists = top_liege
 					top_liege = {
 						OR = {
-							is_roman_emperor_primary_title_trigger = yes
 							AND = {
 								culture = {
 									OR = {
-										has_cultural_pillar = heritage_byzantine
-										has_cultural_pillar = heritage_caucasian
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 									}
 								}
 								primary_title.tier >= tier_empire
@@ -11207,19 +10960,19 @@ character_view_bg = {
 						}
 					}
 				}
-				AND = { # Primary Spouse
+				AND = {
 					primary_spouse ?= {
 						is_landed = yes
 						government_has_mechanic = administrative
 						exists = top_liege
 						top_liege = {
 							OR = {
-								is_roman_emperor_primary_title_trigger = yes
 								AND = {
 									culture = {
 										OR = {
-											has_cultural_pillar = heritage_byzantine
-											has_cultural_pillar = heritage_caucasian
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 										}
 									}
 									primary_title.tier >= tier_empire
@@ -11228,7 +10981,7 @@ character_view_bg = {
 						}
 					}
 				}
-				AND = { # Close family in the same location
+				AND = {
 					any_close_family_member = {
 						location = prev.location
 						is_landed = yes
@@ -11236,12 +10989,12 @@ character_view_bg = {
 						exists = top_liege
 						top_liege = {
 							OR = {
-								is_roman_emperor_primary_title_trigger = yes
 								AND = {
 									culture = {
 										OR = {
-											has_cultural_pillar = heritage_byzantine
-											has_cultural_pillar = heritage_caucasian
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 										}
 									}
 									primary_title.tier >= tier_empire
@@ -11263,12 +11016,12 @@ character_view_bg = {
 			exists = liege
 			top_liege = {
 				OR = {
-					is_roman_emperor_primary_title_trigger = yes
 					AND = {
 						culture = {
 							OR = {
-								has_cultural_pillar = heritage_byzantine
-								has_cultural_pillar = heritage_caucasian
+								culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+								culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+								culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 							}
 						}
 						primary_title.tier >= tier_empire
@@ -11292,12 +11045,12 @@ character_view_bg = {
 						exists = top_liege
 						top_liege = {
 							OR = {
-								is_roman_emperor_primary_title_trigger = yes
 								AND = {
 									culture = {
 										OR = {
-											has_cultural_pillar = heritage_byzantine
-											has_cultural_pillar = heritage_caucasian
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 										}
 									}
 									primary_title.tier >= tier_empire
@@ -11313,12 +11066,12 @@ character_view_bg = {
 						exists = top_liege
 						top_liege = {
 							OR = {
-								is_roman_emperor_primary_title_trigger = yes
 								AND = {
 									culture = {
 										OR = {
-											has_cultural_pillar = heritage_byzantine
-											has_cultural_pillar = heritage_caucasian
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+											culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 										}
 									}
 									primary_title.tier >= tier_empire
@@ -11332,12 +11085,12 @@ character_view_bg = {
 					liege.diarch ?= this
 					top_liege = {
 						OR = {
-							is_roman_emperor_primary_title_trigger = yes
 							AND = {
 								culture = {
 									OR = {
-										has_cultural_pillar = heritage_byzantine
-										has_cultural_pillar = heritage_caucasian
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+										culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 									}
 								}
 								primary_title.tier >= tier_empire
@@ -12967,10 +12720,7 @@ character_location_exterior = {
 	texture = {
 		reference = "event_scenes/ep3_constantinople.dds"
 
-		trigger = {
-			default_location.county ?= title:c_byzantion
-			primary_title ?= title:k_orthodox
-		}
+		trigger = { always = no }
 	}
 
 	texture = {
@@ -13051,31 +12801,12 @@ character_religion_interior = {
 	####
 	texture = { # Hagia Sophia
 		reference = "event_scenes/ep3_hagia_sophia.dds"
-		trigger = {
-			exists = liege
-			liege = {
-				completely_controls = title:c_byzantion
-			}
-			OR = {
-				has_council_position = councillor_court_chaplain
-				primary_title ?= title:k_orthodox
-			}
-		}
+		trigger = { always = no }
 	}
 
 	environment = { # Hagia Sophia
 		reference = "environment_ep3_hagia_sophia"
-		trigger = {
-			exists = liege
-			liege = {
-				completely_controls = title:c_byzantion
-			}
-			OR = {
-				has_council_position = councillor_court_chaplain
-				primary_title ?= title:k_orthodox
-			}
-			is_character_window_main_character = yes
-		}
+		trigger = { always = no }
 	}
 
 	texture = {
@@ -13088,11 +12819,7 @@ character_religion_interior = {
 	texture = {
 		trigger = {
 			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
+				religion = religion:spirits_religion
 			}
 		}
 		reference = "holding_types/mpo_temple_steppe.dds"
@@ -13101,11 +12828,7 @@ character_religion_interior = {
 	environment = {
 		trigger = {
 			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
+				religion = religion:spirits_religion
 			}
 		}
 		reference = "environment_mpo_temple_steppe"
@@ -13114,12 +12837,12 @@ character_religion_interior = {
 	# FP3
 
 	texture = {
-		trigger = { religion = religion:zoroastrianism_religion }
+		trigger = { always = no }
 		reference = "event_scenes/fp3_temple.dds"
 	}
 
 	environment = {
-		trigger = { religion = religion:zoroastrianism_religion }
+		trigger = { always = no }
 		reference = "environment_event_fp3_temple"
 	}
 
@@ -13163,7 +12886,7 @@ character_religion_interior = {
 
 	texture = { # Christian - Developed Church
 		trigger = {
-			religion = religion:christianity_religion
+			OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 			pam_church_event_background_is_developed_trigger = yes
 		}
 		reference = "event_scenes/pam_romanesque_church_interior.dds"
@@ -13171,43 +12894,43 @@ character_religion_interior = {
 
 	environment = { # Christian - Developed Church
 		trigger = {
-			religion = religion:christianity_religion
+			OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 			pam_church_event_background_is_developed_trigger = yes
 		}
 		reference = "environment_pam_romanesque_church_interior"
 	}
 
 	texture = {
-		trigger = { religion = religion:christianity_religion }
+		trigger = { OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion } }
 		reference = "event_scenes/pam_simple_church_western_interior.dds"
 	}
 
 	environment = {
-		trigger = { religion = religion:christianity_religion }
+		trigger = { OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion } }
 		reference = "environment_pam_simple_church_western_interior"
 	}
 
 	# Islam
 
 	texture = {
-		trigger = { religion = religion:islam_religion }
+		trigger = { always = no }
 		reference = "event_scenes/mosque.dds"
 	}
 
 	environment = {
-		trigger = {	religion = religion:islam_religion }
+		trigger = { always = no }
 		reference = "environment_event_mosque"
 	}
 
 	# FP1
 
 	texture = { # FP1
-		trigger = { religion = religion:germanic_religion }
+		trigger = { religion = religion:badlands_religion }
 		reference = "event_scenes/fp1_tribal_temple.dds"
 	}
 
 	environment = { # FP1
-		trigger = { religion = religion:germanic_religion }
+		trigger = { religion = religion:badlands_religion }
 		reference = "environment_event_fp1_tribal_temple"
 	}
 
@@ -13217,7 +12940,7 @@ character_religion_interior = {
 		reference = "event_scenes/ep2_holysite_tribal.dds"
 
 		trigger = {
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			OR = {
 				government_has_flag = government_is_tribal
 				government_has_flag = government_is_nomadic
@@ -13230,7 +12953,7 @@ character_religion_interior = {
 
 	environment = { # African Pagan
 		trigger = {
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			OR = {
 				government_has_flag = government_is_tribal
 				government_has_flag = government_is_nomadic
@@ -13248,14 +12971,14 @@ character_religion_interior = {
 		reference = "holding_types/temple_northern_pagan.dds"
 
 		trigger = {
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			religion_is_non_norse_european_pagan_trigger = yes
 		}
 	}
 
 	environment = { # Northern Pagan
 		trigger = {
-			faith.religion = { is_in_family = rf_pagan }
+			faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 			religion_is_non_norse_european_pagan_trigger = yes
 		}
 		reference = "environment_event_garden"
@@ -13264,22 +12987,20 @@ character_religion_interior = {
 	# Indian/SEA Buddhist
 
 	texture = { # indian temple
-		trigger = { 
+		trigger = {
 			culture = { has_graphical_india_culture_group_trigger = yes }
 			OR = {
-				religion = religion:buddhism_religion
-				broadly_dharmic_trigger = yes 
+				broadly_dharmic_trigger = yes
 			}
 		}
 		reference = "event_scenes/ep2_holysite_indian.dds"
 	}
 
 	environment = { # indian temple
-		trigger = { 
+		trigger = {
 			culture = { has_graphical_india_culture_group_trigger = yes }
 			OR = {
-				religion = religion:buddhism_religion
-				broadly_dharmic_trigger = yes 
+				broadly_dharmic_trigger = yes
 			}
 		}
 		reference = "environment_ep2_holysite_indian"
@@ -13290,11 +13011,7 @@ character_religion_interior = {
 	texture = {
 		trigger = {
 			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
+				religion = religion:spirits_religion
 			}
 		}
 		reference = "holding_types/mpo_temple_steppe.dds"
@@ -13303,11 +13020,7 @@ character_religion_interior = {
 	environment = {
 		trigger = {
 			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
+				religion = religion:spirits_religion
 			}
 		}
 		reference = "environment_mpo_temple_steppe"
@@ -13316,36 +13029,36 @@ character_religion_interior = {
 	# TGP - Buddhist
 
 	texture = { # TGP
-		trigger = { religion = religion:buddhism_religion }
+		trigger = { always = no }
 		reference = "event_scenes/tgp_temple_asia.dds"
 	}
 
 	environment = { # TGP
-		trigger = { religion = religion:buddhism_religion }
+		trigger = { always = no }
 		reference = "environment_tgp_temple_asia"
 	}
 
 	# TGP - Taoism
 
 	texture = { # TGP
-		trigger = { religion = religion:taoism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "event_scenes/tgp_holysite_asia.dds"
 	}
 
 	environment = { # TGP
-		trigger = { religion = religion:taoism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "environment_tgp_holysite_asia"
 	}
 
 	# TGP - Confucianism
 
 	texture = { # TGP
-		trigger = { religion = religion:confucianism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "event_scenes/tgp_holysite_asia.dds"
 	}
 
 	environment = { # TGP
-		trigger = { religion = religion:confucianism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "environment_tgp_holysite_asia"
 	}
 
@@ -13380,12 +13093,12 @@ character_religion_interior = {
 	# TGP - Hinduism
 
 	texture = { # TGP
-		trigger = { religion = religion:hinduism_religion }
+		trigger = { always = no }
 		reference = "event_scenes/ep2_holysite_indian.dds"
 	}
 
 	environment = { # TGP
-		trigger = { religion = religion:hinduism_religion }
+		trigger = { always = no }
 		reference = "environment_ep2_holysite_indian"
 	}
 
@@ -13429,12 +13142,12 @@ religion_interior = {
 	# FP3
 
 	texture = {
-		trigger = { religion = religion:zoroastrianism_religion }
+		trigger = { always = no }
 		reference = "event_scenes/fp3_temple.dds"
 	}
 
 	environment = {
-		trigger = { religion = religion:zoroastrianism_religion }
+		trigger = { always = no }
 		reference = "environment_event_fp3_temple"
 	}
 
@@ -13463,36 +13176,36 @@ religion_interior = {
 	# Christianity
 
 	texture = {
-		trigger = { religion = religion:christianity_religion }
+		trigger = { OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion } }
 		reference = "event_scenes/church.dds"
 	}
 
 	environment = {
-		trigger = { religion = religion:christianity_religion }
+		trigger = { OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion } }
 		reference = "environment_event_church"
 	}
 
 	# Islam
 
 	texture = {
-		trigger = { religion = religion:islam_religion }
+		trigger = { always = no }
 		reference = "event_scenes/mosque.dds"
 	}
 
 	environment = {
-		trigger = {	religion = religion:islam_religion }
+		trigger = { always = no }
 		reference = "environment_event_mosque"
 	}
 
 	# FP1
 
 	texture = { # FP1
-		trigger = { religion = religion:germanic_religion }
+		trigger = { religion = religion:badlands_religion }
 		reference = "event_scenes/fp1_tribal_temple.dds"
 	}
 
 	environment = { # FP1
-		trigger = { religion = religion:germanic_religion }
+		trigger = { religion = religion:badlands_religion }
 		reference = "environment_event_fp1_tribal_temple"
 	}
 
@@ -13501,11 +13214,7 @@ religion_interior = {
 	texture = {
 		trigger = {
 			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
+				religion = religion:spirits_religion
 			}
 		}
 		reference = "holding_types/mpo_temple_steppe.dds"
@@ -13514,11 +13223,7 @@ religion_interior = {
 	environment = {
 		trigger = {
 			OR = {
-				religion = religion:tengrism_religion
-				religion = religion:magyar_religion
-				religion = religion:siberian_religion
-				religion = religion:shamanism_religion
-				religion = religion:kamuyism_religion
+				religion = religion:spirits_religion
 			}
 		}
 		reference = "environment_mpo_temple_steppe"
@@ -13527,36 +13232,36 @@ religion_interior = {
 	# TGP - Buddhist
 
 	texture = { # TGP
-		trigger = { religion = religion:buddhism_religion }
+		trigger = { always = no }
 		reference = "event_scenes/tgp_temple_asia.dds"
 	}
 
 	environment = { # TGP
-		trigger = { religion = religion:buddhism_religion }
+		trigger = { always = no }
 		reference = "environment_tgp_temple_asia"
 	}
 
 	# TGP - Taoism
 
 	texture = { # TGP
-		trigger = { religion = religion:taoism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "event_scenes/tgp_holysite_asia.dds"
 	}
 
 	environment = { # TGP
-		trigger = { religion = religion:taoism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "environment_tgp_holysite_asia"
 	}
 
 	# TGP - Confucianism
 
 	texture = { # TGP
-		trigger = { religion = religion:confucianism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "event_scenes/tgp_holysite_asia.dds"
 	}
 
 	environment = { # TGP
-		trigger = { religion = religion:confucianism_religion }
+		trigger = { religion = religion:reedlands_religion }
 		reference = "environment_tgp_holysite_asia"
 	}
 
@@ -13616,18 +13321,13 @@ religion_interior = {
 religion_holding = {
 	texture = {
 		trigger = {
-			religion = religion:christianity_religion
-			NOT = {
-				this = faith:nestorian
-			}
+			OR = { religion = religion:cosmos_religion religion = religion:crucible_religion religion = religion:death_religion religion = religion:defilement_religion religion = religion:destined_death_religion religion = religion:dragon_religion religion = religion:formless_religion religion = religion:frenzied_religion religion = religion:giant_religion religion = religion:moon_religion religion = religion:order_religion religion = religion:rot_religion religion = religion:serpent_religion religion = religion:shaman_religion }
 		}
 		reference = "holding_types/temple_christian.dds"
 	}
 
 	texture = {
-		trigger = {
-			religion = religion:islam_religion
-		}
+		trigger = { always = no }
 		reference = "holding_types/temple_islamic.dds"
 	}
 
@@ -13773,9 +13473,6 @@ title_holding = {
 					geographical_region = world_steppe
 					geographical_region = world_middle_east_persia
 					geographical_region = world_middle_east_jerusalem
-					geographical_region = world_steppe
-					geographical_region = world_middle_east_persia
-					geographical_region = world_middle_east_jerusalem
 					geographical_region = world_africa
 					geographical_region = world_middle_east_arabia
 				}
@@ -13887,7 +13584,7 @@ title_holding = {
 					has_holding_type = church_holding
 					has_holding_type = temple_citadel_holding
 				}
-				faith.religion = religion:christianity_religion
+				OR = { faith.religion = religion:cosmos_religion faith.religion = religion:crucible_religion faith.religion = religion:death_religion faith.religion = religion:defilement_religion faith.religion = religion:destined_death_religion faith.religion = religion:dragon_religion faith.religion = religion:formless_religion faith.religion = religion:frenzied_religion faith.religion = religion:giant_religion faith.religion = religion:moon_religion faith.religion = religion:order_religion faith.religion = religion:rot_religion faith.religion = religion:serpent_religion faith.religion = religion:shaman_religion }
 			}
 		}
 		reference = "holding_types/temple_christian.dds"
@@ -13900,7 +13597,7 @@ title_holding = {
 					has_holding_type = church_holding
 					has_holding_type = temple_citadel_holding
 				}
-				faith.religion = { is_in_family = rf_pagan }
+				faith.religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands } }
 				religion_is_non_norse_european_pagan_trigger = yes
 			}
 		}
@@ -13914,7 +13611,7 @@ title_holding = {
 					has_holding_type = church_holding
 					has_holding_type = temple_citadel_holding
 				}
-				religion = religion:shintoism_religion
+				religion = religion:reedlands_religion
 			}
 		}
 		reference = "holding_types/tgp_shinto_temple.dds"
@@ -13929,8 +13626,7 @@ title_holding = {
 				}
 				faith.religion = {
 					OR = {
-						is_in_family = rf_eastern
-						is_in_family = rf_sinitic
+						is_in_family = rf_reedlands
 					}
 				}
 				culture = {
@@ -13950,8 +13646,7 @@ title_holding = {
 				}
 				faith.religion = {
 					OR = {
-						is_in_family = rf_eastern
-						is_in_family = rf_sinitic
+						is_in_family = rf_reedlands
 					}
 				}
 			}
@@ -13959,16 +13654,7 @@ title_holding = {
 		reference = "holding_types/temple_india.dds"
 	}
 	texture = {
-		trigger = {
-			title_illustration_save_province_temporary = yes
-			scope:province = {
-				OR = {
-					has_holding_type = church_holding
-					has_holding_type = temple_citadel_holding
-				}
-				faith.religion = religion:islam_religion
-			}
-		}
+		trigger = { always = no }
 		reference = "holding_types/temple_islamic.dds"
 	}
 	texture = {
@@ -13985,9 +13671,6 @@ title_holding = {
 					terrain = oasis
 					terrain = steppe
 					terrain = drylands
-					geographical_region = world_steppe
-					geographical_region = world_middle_east_persia
-					geographical_region = world_middle_east_jerusalem
 					geographical_region = world_steppe
 					geographical_region = world_middle_east_persia
 					geographical_region = world_middle_east_jerusalem

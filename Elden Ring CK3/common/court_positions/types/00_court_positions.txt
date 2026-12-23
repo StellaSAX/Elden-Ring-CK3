@@ -5652,7 +5652,7 @@ chief_qadi_court_position = {
 
 	valid_position = {
 		is_landed_or_landless_administrative_or_theocratic = yes
-		has_religion = religion:islam_religion
+		always = no
 		highest_held_title_tier >= tier_kingdom
 	}
 
@@ -6219,17 +6219,6 @@ court_scholar_court_position = { # FP3
 			add = {
 				value = 10
 				desc = court_position_shrewd_trait
-			}
-		}
-		if = {
-			limit = {
-				scope:liege.culture ?= {
-					has_innovation = fp3_innovation_mural_sextant
-				}
-			}
-			add = {
-				value = 10
-				desc = court_position_innovation_mural_sextant
 			}
 		}
 
@@ -7867,7 +7856,7 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			culture = { has_cultural_pillar = heritage_japonic }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animation = survey
 		background = "gfx/interface/illustrations/event_scenes/tgp_japanese_city.dds"
@@ -8487,7 +8476,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			culture ?= { has_cultural_pillar = heritage_north_germanic }
+			culture ?= { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/tavern.dds"
@@ -8566,30 +8555,6 @@ court_poet_court_position = { # EP1
 			add = {
 				value = 20
 				desc = court_position_tradition_poetry
-			}
-		}
-		if = { #Advancement movement
-			limit = {
-				top_participant_group:dynastic_cycle ?= {
-					participant_group_type = advancement_movement
-				}
-			}
-			add = {
-				value = 10
-				desc = court_position_poet_is_advancement
-			}
-		}
-		if = { #Advancement movement
-			limit = {
-				liege ?= {
-					top_participant_group:dynastic_cycle ?= {
-						participant_group_type = advancement_movement
-					}
-				}
-			}
-			add = {
-				value = 10
-				desc = court_position_liege_is_advancement
 			}
 		}
 		#Events
@@ -9948,7 +9913,7 @@ keeper_of_swans_court_position = {
 		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_kingdom
 		culture = {
-			has_cultural_pillar = heritage_west_germanic
+			OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer }
 		}
 	}
 
@@ -10689,7 +10654,7 @@ bodyguard_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			culture = { has_cultural_pillar = heritage_mongolic }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animation = menacing
 		background = "gfx/interface/illustrations/event_scenes/corridor.dds"
@@ -10837,20 +10802,6 @@ bodyguard_court_position = { # EP1
 			add = {
 				value = -15
 				desc = court_position_craven_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = varangian
-				employer ?= {
-					has_title = title:e_byzantium
-					employs_court_position = akolouthos_court_position
-				}
-			}
-			add = {
-				value = 5
-				multiply = employer.court_position:akolouthos_court_position.aptitude:akolouthos_court_position
-				desc = court_position_akolouthos_bonus
 			}
 		}
 		if = {
@@ -11346,7 +11297,7 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			culture = { has_cultural_pillar = heritage_japonic }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_japan.dds"

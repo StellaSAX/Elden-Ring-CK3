@@ -464,6 +464,119 @@ GreetingToForeignRulerPositive = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_foreign_ruler_positive_badlands
+	}
+	text = {
+		localization_key = greeting_foreign_ruler_positive_highgod_guide
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } has_cultural_pillar = heritage_badlands has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = greeting_foreign_ruler_positive_hail
+	}
+
 	text = {
 		localization_key = greeting_foreign_ruler_positive
 	}
@@ -523,6 +636,119 @@ GreetingToGeneric = {
 GreetingToGenericPositive = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_generic_positive_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_generic_positive_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_generic_positive_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_generic_positive_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_generic_positive_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_generic_positive_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_generic_positive_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_generic_positive_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_generic_positive_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_generic_positive_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_generic_positive_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_generic_positive_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_generic_positive_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_generic_positive_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_generic_positive_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_generic_positive_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_generic_positive_badlands
+	}
+	text = {
+		localization_key = greeting_generic_positive_highgod_guide
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } has_cultural_pillar = heritage_badlands has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = greeting_generic_positive_hail
+	}
 
 	text = {
 		localization_key = greeting_generic_positive
@@ -706,6 +932,116 @@ NegativeSupplimentaryGreeting = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_negative_order_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_negative_order_2
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_negative_cosmos_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_negative_moon_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_negative_crucible_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_negative_death_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_negative_dragon_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_negative_destined_death_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_negative_defilement_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_negative_giant_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_negative_formless_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_negative_frenzied_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_negative_reedlands_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_negative_rot_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_negative_serpent_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_negative_shaman_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_negative_spirits_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_negative_badlands_1
+	}
+
 	text = { # Your misdeeds are told from Ireland to Cathay
 		trigger = {
 			# Must be in Western or Northern Europe
@@ -812,6 +1148,110 @@ PositiveSupplimentaryGreeting = {
 	type = character
 
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_positive_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_positive_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_positive_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_positive_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_positive_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_positive_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_positive_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_positive_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_positive_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_positive_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_positive_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_positive_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_positive_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_positive_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_positive_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_positive_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_positive_badlands
+	}
 
 	text = { # Blessings upon you and your House.
 		localization_key =  greeting_supplimentary.positive.flattery.1
@@ -972,6 +1412,46 @@ PositiveSupplimentaryGreeting = {
 FormOfAddressForLiege = {
 	type = character
 	random_valid = yes
+	# Elden Ring
+	text = {
+		trigger = {
+			highest_held_title_tier >= tier_duchy
+			NOR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_nomadic
+				government_has_flag = government_is_theocracy
+				government_has_flag = government_is_republic
+			}
+			is_governor = no
+			tgp_is_ceremonial_regent_trigger = no
+			culture = { OR = { has_cultural_pillar = heritage_lands_between has_cultural_pillar = heritage_astrologer has_cultural_pillar = heritage_numen has_cultural_pillar = heritage_nightfolk has_cultural_pillar = heritage_draconian has_cultural_pillar = heritage_eochaid } }
+		}
+		localization_key = form_of_address_your_grace
+	}
+	text = {
+		trigger = {
+			is_male = yes
+			highest_held_title_tier >= tier_duchy
+			NOR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_nomadic
+				government_has_flag = government_is_theocracy
+				government_has_flag = government_is_republic
+			}
+			is_governor = no
+			tgp_is_ceremonial_regent_trigger = no
+			culture = { OR = { has_cultural_pillar = heritage_lands_between has_cultural_pillar = heritage_astrologer has_cultural_pillar = heritage_numen has_cultural_pillar = heritage_nightfolk has_cultural_pillar = heritage_draconian has_cultural_pillar = heritage_eochaid } }
+		}
+		localization_key = form_of_address_sire
+	}
+	text = {
+		trigger = {
+			any_held_title = { is_head_of_faith = yes }
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = form_of_address_your_holiness
+	}
+
 	text = {
 		trigger = {
 			OR = {
@@ -1238,6 +1718,119 @@ GreetingGenericNeutralFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_generic_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_generic_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_generic_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_generic_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_generic_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_generic_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_generic_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_generic_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_generic_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_generic_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_generic_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_generic_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_generic_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_generic_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_generic_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_generic_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_generic_badlands
+	}
+	text = {
+		localization_key = greeting_generic_highgod_guide
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } has_cultural_pillar = heritage_badlands has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = greeting_generic_hail
+	}
+
 	text = { # CK2 — String_May_the_Gods_protect_you
 		trigger = {
 			rite = { rite_has_doctrine = doctrine_polytheist }
@@ -1262,6 +1855,119 @@ GreetingForeignNeutralFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_foreign_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_foreign_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_foreign_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_foreign_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_foreign_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_foreign_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_foreign_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_foreign_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_foreign_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_foreign_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_foreign_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_foreign_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_foreign_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_foreign_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_foreign_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_foreign_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_foreign_badlands
+	}
+	text = {
+		localization_key = greeting_foreign_highgod_guide
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } has_cultural_pillar = heritage_badlands has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = greeting_foreign_hail
+	}
+
 	text = { # CK2 — String_May_the_Gods_protect_you
 		trigger = {
 			rite = { rite_has_doctrine = doctrine_polytheist }
@@ -1285,6 +1991,119 @@ GreetingForeignNeutralFlavor = {
 GreetingLiegeNeutralFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_liege_neutral_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_liege_neutral_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_liege_neutral_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_liege_neutral_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_liege_neutral_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_liege_neutral_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_liege_neutral_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_liege_neutral_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_liege_neutral_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_liege_neutral_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_liege_neutral_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_liege_neutral_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_liege_neutral_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_liege_neutral_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_liege_neutral_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_liege_neutral_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_liege_neutral_badlands
+	}
+	text = {
+		localization_key = greeting_liege_neutral_highgod_guide
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } has_cultural_pillar = heritage_badlands has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = greeting_liege_neutral_hail
+	}
 
 	text = { # CK2 — String_May_the_Gods_protect_you
 		trigger = {
@@ -1311,6 +2130,110 @@ GreetingLoverFallbackFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_lover_fallback_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_lover_fallback_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_lover_fallback_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_lover_fallback_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_lover_fallback_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_lover_fallback_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_lover_fallback_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_lover_fallback_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_lover_fallback_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_lover_fallback_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_lover_fallback_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_lover_fallback_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_lover_fallback_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_lover_fallback_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_lover_fallback_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_lover_fallback_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_lover_fallback_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_lover_fallback_plain
@@ -1320,6 +2243,110 @@ GreetingLoverFallbackFlavor = {
 GreetingLiegeLikedFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_liege_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_liege_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_liege_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_liege_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_liege_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_liege_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_liege_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_liege_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_liege_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_liege_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_liege_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_liege_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_liege_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_liege_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_liege_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_liege_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_liege_liked_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1331,6 +2358,110 @@ GreetingLiegeLikedRegentFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_liege_liked_regent_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_liege_liked_regent_plain
@@ -1340,6 +2471,110 @@ GreetingLiegeLikedRegentFlavor = {
 GreetingLiegeNeutralRegentFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_liege_neutral_regent_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1351,6 +2586,110 @@ GreetingParentLikedFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_parent_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_parent_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_parent_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_parent_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_parent_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_parent_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_parent_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_parent_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_parent_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_parent_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_parent_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_parent_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_parent_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_parent_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_parent_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_parent_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_parent_liked_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_parent_liked_plain
@@ -1360,6 +2699,110 @@ GreetingParentLikedFlavor = {
 GreetingParentNeutralFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_parent_neutral_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_parent_neutral_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_parent_neutral_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_parent_neutral_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_parent_neutral_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_parent_neutral_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_parent_neutral_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_parent_neutral_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_parent_neutral_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_parent_neutral_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_parent_neutral_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_parent_neutral_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_parent_neutral_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_parent_neutral_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_parent_neutral_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_parent_neutral_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_parent_neutral_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1371,6 +2814,110 @@ GreetingChildLikedFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_child_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_child_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_child_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_child_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_child_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_child_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_child_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_child_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_child_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_child_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_child_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_child_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_child_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_child_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_child_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_child_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_child_liked_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_child_liked_plain
@@ -1380,6 +2927,110 @@ GreetingChildLikedFlavor = {
 GreetingChildNeutralFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_child_neutral_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_child_neutral_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_child_neutral_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_child_neutral_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_child_neutral_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_child_neutral_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_child_neutral_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_child_neutral_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_child_neutral_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_child_neutral_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_child_neutral_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_child_neutral_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_child_neutral_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_child_neutral_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_child_neutral_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_child_neutral_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_child_neutral_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1391,6 +3042,110 @@ GreetingSiblingLikedFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_sibling_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_sibling_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_sibling_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_sibling_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_sibling_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_sibling_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_sibling_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_sibling_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_sibling_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_sibling_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_sibling_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_sibling_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_sibling_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_sibling_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_sibling_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_sibling_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_sibling_liked_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_sibling_liked_plain
@@ -1400,6 +3155,110 @@ GreetingSiblingLikedFlavor = {
 GreetingSiblingNeutralFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_sibling_neutral_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1411,6 +3270,110 @@ GreetingSpouseLikedFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_spouse_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_spouse_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_spouse_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_spouse_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_spouse_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_spouse_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_spouse_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_spouse_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_spouse_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_spouse_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_spouse_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_spouse_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_spouse_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_spouse_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_spouse_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_spouse_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_spouse_liked_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_spouse_liked_plain
@@ -1420,6 +3383,110 @@ GreetingSpouseLikedFlavor = {
 GreetingSpouseNeutralFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_spouse_neutral_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1431,6 +3498,110 @@ GreetingCeremonialRegentLikedFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_ceremonial_regent_liked_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_ceremonial_regent_liked_plain
@@ -1440,6 +3611,110 @@ GreetingCeremonialRegentLikedFlavor = {
 GreetingCeremonialLiegeFallbackFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_ceremonial_liege_fallback_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1451,6 +3726,110 @@ GreetingVassalLikedFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_vassal_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_vassal_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_vassal_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_vassal_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_vassal_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_vassal_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_vassal_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_vassal_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_vassal_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_vassal_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_vassal_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_vassal_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_vassal_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_vassal_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_vassal_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_vassal_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_vassal_liked_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_vassal_liked_plain
@@ -1460,6 +3839,110 @@ GreetingVassalLikedFlavor = {
 GreetingVassalLikedRegentFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_vassal_liked_regent_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1471,6 +3954,110 @@ GreetingVassalLikedCeremonialLiegeFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_vassal_liked_ceremonial_liege_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_vassal_liked_ceremonial_liege_plain
@@ -1480,6 +4067,110 @@ GreetingVassalLikedCeremonialLiegeFlavor = {
 GreetingVassalNeutralFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1491,6 +4182,110 @@ GreetingVassalNeutralRegentFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_regent_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_vassal_neutral_regent_plain
@@ -1500,6 +4295,110 @@ GreetingVassalNeutralRegentFlavor = {
 GreetingVassalNeutralCeremonialLiegeFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_vassal_neutral_ceremonial_liege_badlands
+	}
 
 	text = {
 		fallback = yes
@@ -1511,6 +4410,110 @@ GreetingFamilyLikedFlavor = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_family_liked_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_family_liked_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_family_liked_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_family_liked_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_family_liked_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_family_liked_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_family_liked_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_family_liked_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_family_liked_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_family_liked_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_family_liked_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_family_liked_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_family_liked_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_family_liked_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_family_liked_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_family_liked_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_family_liked_badlands
+	}
+
 	text = {
 		fallback = yes
 		localization_key = greeting_family_liked_plain
@@ -1520,6 +4523,110 @@ GreetingFamilyLikedFlavor = {
 GreetingFamilyFallbackFlavor = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_greeting_family_fallback_order
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_greeting_family_fallback_cosmos
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_greeting_family_fallback_moon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_greeting_family_fallback_crucible
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_greeting_family_fallback_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_greeting_family_fallback_dragon
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_greeting_family_fallback_destined_death
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_greeting_family_fallback_defilement
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_greeting_family_fallback_giant
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_greeting_family_fallback_formless
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_greeting_family_fallback_frenzied
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_greeting_family_fallback_reedlands
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_greeting_family_fallback_rot
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_greeting_family_fallback_serpent
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_greeting_family_fallback_shaman
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_greeting_family_fallback_spirits
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_greeting_family_fallback_badlands
+	}
 
 	text = {
 		fallback = yes

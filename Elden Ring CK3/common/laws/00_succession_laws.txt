@@ -593,7 +593,7 @@ single_heir_dynasty_house = { # LAST CALL
 				primary_title.tier > tier_county
 				OR = {
 					#West Slavic
-					culture = { has_cultural_pillar = heritage_west_slavic }
+					culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 				}
 			}
 			value = 2
@@ -629,7 +629,7 @@ acclamation_succession_law = {
 	}
 	should_start_with = {
 		has_ep3_dlc_trigger = yes
-		has_title = title:e_byzantium
+		always = no
 		government_has_mechanic = administrative
 	}
 	succession = {
@@ -1741,7 +1741,7 @@ japanese_appointment_succession_law = {
 	should_start_with = {
 		government_has_flag = government_is_japan_administrative
 		is_independent_ruler = no
-		NOT = { has_title = title:k_chrysanthemum_throne }
+		NOT = { always = yes }
 		NOT = { vassal_contract_has_flag = japan_administrative_military_appointment }
 	}
 	succession = {
@@ -2374,14 +2374,7 @@ male_only_law = {
 			}
 		}
 		trigger_else = {
-			AND = {
-				faith = {
-					religion_tag = islam_religion
-				}
-				rite = {
-					rite_has_parameter = male_dominated_law
-				}
-			}
+			AND = { always = no }
 		}
 	}
 	succession = {
@@ -3121,7 +3114,7 @@ same_faith_theocratic_succession_law = {
 			religious_head = root
 			has_doctrine = doctrine_spiritual_head
 		}
-		religion != religion:christianity_religion
+		religion != religion:order_religion
 	}
 	succession = {
 		faith = same_faith

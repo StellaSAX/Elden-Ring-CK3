@@ -20,7 +20,7 @@ fp2_border_raid = {
 		# Attacker must be Involved in Struggle during correct phase
 		any_character_struggle = {
 			involvement = involved
-			has_struggle_phase_parameter = unlocks_border_raid_casus_belli
+			always = no
 		}
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
@@ -37,7 +37,7 @@ fp2_border_raid = {
 		# Defender must be Involved in Struggle during correct phase
 		any_character_struggle = {
 			involvement = involved
-			has_struggle_phase_parameter = unlocks_border_raid_casus_belli
+			always = no
 		}
 		# Defender must be bordering your realm.
 		OR = {
@@ -279,8 +279,8 @@ fp2_expel_interloper = {
 		# Attacker must be Involved in Struggle during correct phase
 		any_character_struggle = {
 			involvement = involved
-			is_struggle_type = iberian_struggle
-			has_struggle_phase_parameter = unlocks_iberian_reclamation_casus_belli
+			always = no
+			always = no
 		}
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
@@ -291,12 +291,7 @@ fp2_expel_interloper = {
 		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
 		scope:defender = { er_is_wilderness_ruler = no }
 		# Defender must not be Involved in Struggle
-		NOT = {
-			any_character_struggle = {
-				involvement = involved
-				is_struggle_type = iberian_struggle
-			}
-		}
+		NOT = { always = yes }
 		# Outsider who owns Iberian lands
 		fp2_iberian_reclamation_involved_county_trigger = yes
 	}
@@ -317,7 +312,7 @@ fp2_expel_interloper = {
 	valid_to_start = {
 		scope:target = {
 			any_de_jure_county = {
-				any_county_struggle = { this = struggle:iberian_struggle }
+				any_county_struggle = { always = no }
 			}
 		}
 	}
@@ -362,9 +357,7 @@ fp2_expel_interloper = {
 				value = 0
 				scope:defender = {
 					every_realm_county = {
-						limit = {
-							any_county_struggle = { this = struggle:iberian_struggle }
-						}
+						limit = { always = no }
 						add = fp2_expel_interloper_county_cost_value
 					}
 				}
@@ -627,9 +620,9 @@ fp2_mediterranean_conquest_cb = {
 			house ?= { has_house_modifier = fp2_controls_the_mediterranean_house_modifier }
 		}
 
-		completely_controls = title:d_mallorca # Losing control means losing legitimacy
-		completely_controls = title:d_sardinia
-		completely_controls = title:d_sicily
+		always = no # Losing control means losing legitimacy
+		always = no
+		always = no
 		NOT = {
 			government_has_flag = government_is_landless_adventurer
 		}

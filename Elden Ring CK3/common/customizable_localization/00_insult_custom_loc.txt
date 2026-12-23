@@ -8,6 +8,73 @@ InsultNoun = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			is_adult = yes
+		}
+		localization_key = er_insult_lowly_tarnished
+	}
+	text = {
+		trigger = {
+			is_adult = yes
+			is_married = no
+		}
+		localization_key = er_insult_maidenless_fool
+	}
+	text = {
+		trigger = {
+			scope:second = { faith = { religion_tag = order_religion } }
+			has_personality_malicious_trigger = yes
+		}
+		localization_key = er_insult_omen_spawn
+	}
+	text = {
+		trigger = {
+			scope:second = { faith = { religion_tag = order_religion } }
+		}
+		localization_key = er_insult_graceless_cur
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { has_cultural_pillar = heritage_hornsent } }
+		}
+		localization_key = er_insult_jar_filling
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } } }
+		}
+		localization_key = er_insult_rotspawn
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_stormhill } } } }
+			ai_honor <= 0
+		}
+		localization_key = er_insult_grafted_wretch
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { OR = { has_cultural_pillar = heritage_astrologer culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } } } }
+			learning < medium_skill_rating
+		}
+		localization_key = er_insult_second_rate_conjurer
+	}
+	text = {
+		trigger = {
+			scope:second = { faith = { religion_tag = moon_religion } }
+		}
+		localization_key = er_insult_moonless_dullard
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { has_cultural_pillar = heritage_reedlander } }
+			ai_honor <= 0
+		}
+		localization_key = er_insult_honourless_blade
+	}
+
 	text = {
 		localization_key = witch
 		trigger = {
@@ -131,6 +198,26 @@ InsultNoun = {
 		localization_key = whelp
 		trigger = {
 			age <= 8
+		}
+	}
+	text = {
+		localization_key = changeling
+		trigger = {
+			is_adult = no
+			scope:second = {
+				OR = {
+					culture = { has_cultural_pillar = heritage_lands_between }
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = troll_spawn
+		trigger = {
+			is_adult = no
+			scope:second = {
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
+			}
 		}
 	}
 	text = {
@@ -460,6 +547,45 @@ InsultNoun = {
 		}
 	}
 	text = {
+		localization_key = mother_selling_thief
+		trigger = {
+			is_adult = yes
+			is_male = yes
+			ai_honor <= medium_negative_ai_value
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = laborer
+		trigger = {
+			is_adult = yes
+			is_male = yes
+			short_term_gold < minor_gold_value
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = beggar
+		trigger = {
+			is_adult = yes
+			is_male = yes
+			short_term_gold < minor_gold_value
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
 		localization_key = eunuch
 		trigger = {
 			is_adult = yes
@@ -523,6 +649,7 @@ InsultNoun = {
 			scope:second = {
 				OR = {
 					has_trait = zealous
+					faith.religion = { is_in_family = rf_order }
 				}
 			}
 		}
@@ -618,6 +745,34 @@ InsultNoun = {
 			has_trait = kinslayer
 			NOT = {
 				scope:second = { has_trait = kinslayer }
+			}
+		}
+	}
+	text = { # CK2 classic
+		localization_key = warlock
+		trigger = {
+			is_adult = yes
+			is_male = yes
+			OR = {
+				has_trait = possessed
+				has_trait = lunatic
+			}
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
+	text = { # CK2 classic
+		localization_key = devil_woman
+		trigger = {
+			is_adult = yes
+			is_female = yes
+			OR = {
+				has_trait = possessed
+				has_trait = lunatic
+			}
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
 			}
 		}
 	}
@@ -821,7 +976,22 @@ InsultNoun = {
 			scope:second = {
 				OR = {
 					has_trait = zealous
+					faith.religion = { is_in_family = rf_order }
 				}
+			}
+		}
+	}
+	text = { # CK2 classic
+		localization_key = abomination
+		trigger = {
+			is_adult = yes
+			OR = {
+				has_personality_malicious_trigger = yes
+				num_sinful_traits >= 3
+				has_trait = cannibal
+			}
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
 			}
 		}
 	}
@@ -888,6 +1058,42 @@ InsultNounPlural = {
 InsultAdjective = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			scope:second = { faith = { religion_tag = order_religion } }
+		}
+		localization_key = er_insult_adj_graceless
+	}
+	text = {
+		trigger = {
+			is_adult = yes
+			is_married = no
+		}
+		localization_key = er_insult_adj_maidenless
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { has_cultural_pillar = heritage_hornsent } }
+		}
+		localization_key = er_insult_adj_hornless
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } } }
+		}
+		localization_key = er_insult_adj_rot_brained
+	}
+	text = {
+		localization_key = er_insult_adj_dung_smeared
+	}
+	text = {
+		trigger = {
+			culture = { OR = { has_cultural_pillar = heritage_astrologer culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } } }
+		}
+		localization_key = er_insult_adj_witless
+	}
 
 	text = {
 		localization_key = insult_nickname_two_faced
@@ -1355,6 +1561,119 @@ InsultAdjective = {
 		}
 	}
 	text = {
+		localization_key = wolf_hearted
+		trigger = {
+			OR = {
+				has_trait = callous
+				has_trait = sadistic
+			}
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = dog_livered
+		trigger = {
+			has_trait = craven
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = unfilial
+		trigger = {
+			ai_honor <= medium_negative_ai_value
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = disloyal
+		trigger = {
+			ai_honor <= medium_negative_ai_value
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = shameless
+		trigger = {
+			ai_honor <= medium_negative_ai_value
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = classless
+		trigger = {
+			diplomacy <= low_skill_rating
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = ignorant
+		trigger = {
+			learning <= low_skill_rating
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = uneducated
+		trigger = {
+			learning <= low_skill_rating
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = unlearned
+		trigger = {
+			learning <= low_skill_rating
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
+		localization_key = unscrupulous
+		trigger = {
+			ai_honor <= medium_negative_ai_value
+			scope:second = {
+				culture = {
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+	}
+	text = {
 		localization_key = faithless
 		trigger = {
 			OR = {
@@ -1424,6 +1743,32 @@ InsultAdjective = {
 			has_trait = craven
 			is_female = yes
 			scope:second = { culture_has_asian_heritage_pillar_trigger = no }
+		}
+	}
+	text = {
+		localization_key = accursed
+		trigger = {
+			OR = {
+				has_personality_malicious_trigger = yes
+				num_sinful_traits >= 2
+			}
+			is_male = yes
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
+	text = {
+		localization_key = accursed_female
+		trigger = {
+			OR = {
+				has_personality_malicious_trigger = yes
+				num_sinful_traits >= 2
+			}
+			is_female = yes
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
 		}
 	}
 	text = { # CK2 classic — the adjective half of "filthy lecher"
@@ -1820,6 +2165,34 @@ InsultAdjective = {
 			is_female = yes
 		}
 	}
+	text = { # CK2 classic — abrahamic speaker
+		localization_key = godless
+		trigger = {
+			OR = {
+				has_trait = cynical
+				has_trait = excommunicated
+				num_sinful_traits >= 2
+			}
+			is_male = yes
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
+	text = {
+		localization_key = godless_female
+		trigger = {
+			OR = {
+				has_trait = cynical
+				has_trait = excommunicated
+				num_sinful_traits >= 2
+			}
+			is_female = yes
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
 	text = { # CK2 classic
 		localization_key = foul
 		trigger = {
@@ -1996,9 +2369,46 @@ InsultAdjective = {
 	}
 }
 
+
 InsultAdjectiveArticle = {
 	type = character
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			scope:second = { faith = { religion_tag = order_religion } }
+		}
+		localization_key = er_insult_adj_graceless_article
+	}
+	text = {
+		trigger = {
+			is_adult = yes
+			is_married = no
+		}
+		localization_key = er_insult_adj_maidenless_article
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { has_cultural_pillar = heritage_hornsent } }
+		}
+		localization_key = er_insult_adj_hornless_article
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } } }
+		}
+		localization_key = er_insult_adj_rot_brained_article
+	}
+	text = {
+		localization_key = er_insult_adj_dung_smeared_article
+	}
+	text = {
+		trigger = {
+			culture = { OR = { has_cultural_pillar = heritage_astrologer culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } } }
+		}
+		localization_key = er_insult_adj_witless_article
+	}
 
 	text = {
 		localization_key = insult_nickname_two_faced_article
@@ -2463,6 +2873,32 @@ InsultAdjectiveArticle = {
 		}
 	}
 	text = {
+		localization_key = accursed_article
+		trigger = {
+			is_male = yes
+			OR = {
+				has_personality_malicious_trigger = yes
+				num_sinful_traits >= 2
+			}
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
+	text = {
+		localization_key = accursed_article_female
+		trigger = {
+			is_female = yes
+			OR = {
+				has_personality_malicious_trigger = yes
+				num_sinful_traits >= 2
+			}
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
+	text = {
 		localization_key = filthy_article
 		trigger = {
 			is_adult = yes
@@ -2783,6 +3219,34 @@ InsultAdjectiveArticle = {
 		}
 	}
 	text = {
+		localization_key = godless_article
+		trigger = {
+			is_male = yes
+			OR = {
+				has_trait = cynical
+				has_trait = excommunicated
+				num_sinful_traits >= 2
+			}
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
+	text = {
+		localization_key = godless_article_female
+		trigger = {
+			is_female = yes
+			OR = {
+				has_trait = cynical
+				has_trait = excommunicated
+				num_sinful_traits >= 2
+			}
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+	}
+	text = {
 		localization_key = foul_article
 		trigger = {
 			is_male = yes
@@ -2989,6 +3453,7 @@ InsultAdjectiveArticle = {
 	}
 }
 
+
 InsultBehavior = {
 	type = character
 	random_valid = yes
@@ -3165,10 +3630,70 @@ InsultBehavior = {
 
 }
 
+
 InsultSentence = {
 	type = character
 
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			is_married = no
+		}
+		localization_key = er_insult_sentence_maidenless
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { OR = { has_cultural_pillar = heritage_lands_between has_cultural_pillar = heritage_astrologer } } }
+		}
+		localization_key = er_insult_sentence_demihuman
+	}
+	text = {
+		trigger = {
+			scope:second = { faith = { religion_tag = order_religion } }
+		}
+		localization_key = er_insult_sentence_grace
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { OR = { has_cultural_pillar = heritage_astrologer culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } } } }
+		}
+		localization_key = er_insult_sentence_academy
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { has_cultural_pillar = heritage_hornsent } }
+		}
+		localization_key = er_insult_sentence_jar
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } } }
+		}
+		localization_key = er_insult_sentence_rot
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_stormhill } } } }
+		}
+		localization_key = er_insult_sentence_graft
+	}
+	text = {
+		localization_key = er_insult_sentence_dung
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { OR = { has_cultural_pillar = heritage_draconian has_cultural_pillar = heritage_ancient_dragon } } }
+		}
+		localization_key = er_insult_sentence_dragon
+	}
+	text = {
+		trigger = {
+			scope:second = { culture = { OR = { has_cultural_pillar = heritage_reedlander has_cultural_pillar = heritage_badlands } } }
+		}
+		localization_key = er_insult_sentence_blade
+	}
 
 	text = {
 		localization_key = insult_sentence_arrogant
@@ -3220,28 +3745,17 @@ InsultSentence = {
 		localization_key = insult_sentence_evening
 	}
 
+
+
+
 	text = {
 		weight_multiplier = { base = 1.5 }
 		localization_key = insult_sentence_humors_rot
 	}
 
-	text = {
-		trigger = {
-			scope:second = {
-				location = {
-					OR = {
-						geographical_region = world_europe_east
-						geographical_region = world_europe_south
-						geographical_region = world_asia_minor
-						geographical_region = world_middle_east_jerusalem
-						geographical_region = world_africa_north
-					}
-				}
-			}
-		}
-		weight_multiplier = { base = 2 }
-		localization_key = insult_sentence_greek_plays
-	}
+
+
+
 
 	text = {
 		trigger = {
@@ -3343,6 +3857,16 @@ InsultSentence = {
 			}
 		}
 		weight_multiplier = { base = 2 }
+	}
+
+	text = {
+		localization_key = insult_sentence_pox_house
+		trigger = {
+			scope:second = {
+				faith.religion = { is_in_family = rf_order }
+			}
+		}
+		weight_multiplier = { base = 1.5 }
 	}
 
 	text = {
@@ -3581,6 +4105,7 @@ PointOfRidicule = {
 			scope:second = {
 				OR = {
 					has_trait = zealous
+					faith.religion = { is_in_family = rf_order }
 				}
 			}
 		}
@@ -3597,11 +4122,13 @@ PointOfRidicule = {
 		localization_key = envy
 	}
 
+
 	text = {
 		fallback = yes
 		localization_key = insistent_whining
 	}
 }
+
 
 InsultNounSexual = {
 	type = character

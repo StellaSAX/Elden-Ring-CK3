@@ -1897,20 +1897,6 @@ minor_court_position_salary = {
 		# TGP parameters
 		if = {
 			limit = {
-				has_title = title:h_china
-				top_participant_group:dynastic_cycle ?= { has_participant_group_parameter = dynastic_cycle_hegemony_higher_court_position_salaries }
-			}
-			multiply = {
-				value = {
-					value = 1
-					add = dynastic_cycle_hegemony_higher_court_position_salaries_value
-				}
-				desc = dynastic_cycle_hegemony_higher_court_position_salaries_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			} 
-		}
-		if = {
-			limit = {
 				OR = {
 					has_game_rule = hard_difficulty
 					has_game_rule = very_hard_difficulty
@@ -2083,20 +2069,6 @@ medium_court_position_salary = {
 			}
 		}
 		# TGP parameters
-		if = {
-			limit = {
-				has_title = title:h_china
-				top_participant_group:dynastic_cycle ?= { has_participant_group_parameter = dynastic_cycle_hegemony_higher_court_position_salaries }
-			}
-			multiply = {
-				value = {
-					value = 1
-					add = dynastic_cycle_hegemony_higher_court_position_salaries_value
-				}
-				desc = dynastic_cycle_hegemony_higher_court_position_salaries_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			} 
-		}
 		if = {
 			limit = {
 				OR = {
@@ -2273,20 +2245,6 @@ major_court_position_salary = {
 		# TGP parameters
 		if = {
 			limit = {
-				has_title = title:h_china
-				top_participant_group:dynastic_cycle ?= { has_participant_group_parameter = dynastic_cycle_hegemony_higher_court_position_salaries }
-			}
-			multiply = {
-				value = {
-					value = 1
-					add = dynastic_cycle_hegemony_higher_court_position_salaries_value
-				}
-				desc = dynastic_cycle_hegemony_higher_court_position_salaries_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			} 
-		}
-		if = {
-			limit = {
 				OR = {
 					has_game_rule = hard_difficulty
 					has_game_rule = very_hard_difficulty
@@ -2403,20 +2361,6 @@ court_position_physician_salary = {
 				desc = esteemed_hospitality_salary_mod
 				format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
 			}
-		}
-		if = {
-			limit = {
-				has_title = title:h_china
-				top_participant_group:dynastic_cycle ?= { has_participant_group_parameter = dynastic_cycle_hegemony_higher_court_position_salaries }
-			}
-			multiply = {
-				value = {
-					value = 1
-					add = dynastic_cycle_hegemony_higher_court_position_salaries_value
-				}
-				desc = dynastic_cycle_hegemony_higher_court_position_salaries_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			} 
 		}
 	}
 	if = {
@@ -2584,20 +2528,6 @@ court_position_antiquarian_salary = {
 			}
 		}
 		# TGP parameters
-		if = {
-			limit = {
-				has_title = title:h_china
-				top_participant_group:dynastic_cycle ?= { has_participant_group_parameter = dynastic_cycle_hegemony_higher_court_position_salaries }
-			}
-			multiply = {
-				value = {
-					value = 1
-					add = dynastic_cycle_hegemony_higher_court_position_salaries_value
-				}
-				desc = dynastic_cycle_hegemony_higher_court_position_salaries_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
 		if = {
 			limit = {
 				OR = {
@@ -4213,12 +4143,6 @@ counter_synergy_ai_weight_gunpowder = {
 		}
 		add = 60
 	}
-	if = {
-		limit = {
-			culture = { has_cultural_pillar = heritage_chinese }
-		}
-		add = 10	# more gun
-	}
 }
 
 ### From 04_ep2_tournament_values.txt
@@ -4253,27 +4177,6 @@ tournament_active_phase_count_value = {
 	}
 	# Some cultures like practicing war and words; unlock another slot in High medieval age as opposed to Late
 	culture = {
-		if = {
-			limit = {
-				NOT = {
-					has_cultural_era_or_later = culture_era_ninth_millenium_late
-				}
-				AND = {
-					has_cultural_era_or_later = culture_era_ninth_millenium_early
-					OR = {
-						has_cultural_pillar = heritage_north_germanic
-						has_cultural_pillar = heritage_frankish
-						has_cultural_pillar = heritage_iberian
-						has_cultural_pillar = heritage_latin
-						has_cultural_pillar = heritage_mongolic
-						has_cultural_pillar = heritage_north_germanic
-						has_cultural_pillar = heritage_west_germanic
-						has_cultural_pillar = heritage_central_germanic
-					}
-				}
-			}
-			add = 1
-		}
 	}
 }
 
@@ -4939,12 +4842,7 @@ outbreak_chance_black_plague_mult_value = {
 
 	#Era pacing
 	if = {
-		limit = {
-			NOR = {
-				has_game_rule = bd_occurrence_random
-				has_game_rule = bd_frequency_unlimited
-			}
-		}
+		limit = { always = yes }
 		if = {
 			limit = {
 				culture = {
@@ -5771,83 +5669,7 @@ small_gold_tribute_value = {
 			limit = {
 				OR = {
 					has_variable = wants_to_become_tributary_of_china
-					any_neighboring_top_liege_realm_owner = {
-						primary_title = title:h_china
-					}
 				}
-			}
-			title:h_china.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_roman_empire
-				}
-			}
-			title:h_roman_empire.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_eastern_roman_empire
-				}
-			}
-			title:h_eastern_roman_empire.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_dar_al_islam
-				}
-			}
-			title:h_dar_al_islam.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_india
-				}
-			}
-			title:h_india.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_roman_republic
-				}
-			}
-			title:h_roman_republic.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_carolingian
-				}
-			}
-			title:h_carolingian.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_kingdom_of_heaven
-				}
-			}
-			title:h_kingdom_of_heaven.holder = {
-				save_temporary_scope_as = tribute_target
 			}
 		}
 		#For Exact Tribute rolling error
@@ -5942,83 +5764,7 @@ adequate_gold_tribute_value = {
 			limit = {
 				OR = {
 					has_variable = wants_to_become_tributary_of_china
-					any_neighboring_top_liege_realm_owner = {
-						primary_title = title:h_china
-					}
 				}
-			}
-			title:h_china.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_roman_empire
-				}
-			}
-			title:h_roman_empire.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_eastern_roman_empire
-				}
-			}
-			title:h_eastern_roman_empire.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_dar_al_islam
-				}
-			}
-			title:h_dar_al_islam.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_india
-				}
-			}
-			title:h_india.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_roman_republic
-				}
-			}
-			title:h_roman_republic.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_carolingian
-				}
-			}
-			title:h_carolingian.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_kingdom_of_heaven
-				}
-			}
-			title:h_kingdom_of_heaven.holder = {
-				save_temporary_scope_as = tribute_target
 			}
 		}
 		else = {
@@ -6111,83 +5857,7 @@ excessive_gold_tribute_value = {
 			limit = {
 				OR = {
 					has_variable = wants_to_become_tributary_of_china
-					any_neighboring_top_liege_realm_owner = {
-						primary_title = title:h_china
-					}
 				}
-			}
-			title:h_china.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_roman_empire
-				}
-			}
-			title:h_roman_empire.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_eastern_roman_empire
-				}
-			}
-			title:h_eastern_roman_empire.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_dar_al_islam
-				}
-			}
-			title:h_dar_al_islam.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_india
-				}
-			}
-			title:h_india.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_roman_republic
-				}
-			}
-			title:h_roman_republic.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_carolingian
-				}
-			}
-			title:h_carolingian.holder = {
-				save_temporary_scope_as = tribute_target
-			}
-		}
-		else_if = {
-			limit = {
-				any_neighboring_top_liege_realm_owner = {
-					primary_title = title:h_kingdom_of_heaven
-				}
-			}
-			title:h_kingdom_of_heaven.holder = {
-				save_temporary_scope_as = tribute_target
 			}
 		}
 		else = {

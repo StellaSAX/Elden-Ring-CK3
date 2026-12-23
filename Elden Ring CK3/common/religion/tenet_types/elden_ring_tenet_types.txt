@@ -2,7 +2,7 @@
 	icon = tenet_primordial_curse
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -61,7 +61,7 @@ tenet_great_spiral = {
 	icon = tenet_great_spiral
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -123,7 +123,7 @@ tenet_ancient_dragon = {
 	icon = tenet_primordial_curse
 	piety_cost = {
 		if = {
-			limit = { religion_tag = dragon_religion }
+			limit = { rite_religion_tag = dragon_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -185,7 +185,7 @@ tenet_bayle_dragon = {
 	icon = tenet_bayle_dragon
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -244,7 +244,7 @@ tenet_dragon_cult = {
 	icon = tenet_dragon_cult
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -319,7 +319,7 @@ tenet_golden_order = {
 	icon = tenet_golden_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -377,7 +377,7 @@ tenet_unalloyed_order = {
 	icon = tenet_unalloyed_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -426,7 +426,7 @@ tenet_glintstone = { #all things glintstone related, we love magic here
 	icon = tenet_glintstone
 	piety_cost = {
 		if = {
-			limit = { religion_tag = cosmos_religion }
+			limit = { rite_religion_tag = cosmos_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -469,7 +469,7 @@ tenet_destroy_golden_order = { #enemy of all the order faiths( for the dungeater
 	icon = tenet_golden_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = cosmos_religion }
+			limit = { rite_religion_tag = cosmos_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -528,7 +528,7 @@ tenet_live_in_death = {
 	icon = tenet_live_in_death
 	piety_cost = {
 		if = {
-			limit = { religion_tag = cosmos_religion }
+			limit = { rite_religion_tag = cosmos_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -626,7 +626,7 @@ tenet_st_trinas_blessing = {
 	icon = tenet_st_trinas_blessing
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -686,7 +686,7 @@ tenet_golden_order_syncretism = {
 	icon = tenet_golden_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -745,7 +745,7 @@ tenet_children_of_the_badlands = {
 	icon = tenet_children_of_the_badlands
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -800,7 +800,7 @@ tenet_giants_flame = {
 	icon = tenet_giants_flame
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -854,7 +854,7 @@ tenet_frenzied_flame = {
 	icon = tenet_frenzied_flame
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -911,7 +911,7 @@ tenet_rot = {
 	icon = tenet_rot
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -963,7 +963,7 @@ tenet_serpents = {
 	icon = tenet_serpents
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {

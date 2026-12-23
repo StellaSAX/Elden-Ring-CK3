@@ -3,448 +3,466 @@ GetCurrencyDenomination = {
 	type = character
 	random_valid = yes
 
-	text = { # Dinar - Arabia/Persia/Islam
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_realm_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_iranian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
 			}
 		}
-		localization_key = dinar
+		localization_key = er_golden_rune
 	}
 
-	text = { # Denier - French
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = denier
-	}
-
-	text = { # Gros tournois - later French
-		trigger = {
-			current_year > 1266
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = gros_tournois
-	}
-
-	text = { # Ecu - later French
-		trigger = {
-			current_year > 1266
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = ecu
-	}
-
-	text = { # Dinero - Iberia
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_iberian }
-		}
-		localization_key = dinero
-	}
-
-	text = { # Maravedi - later Iberia
-		trigger = {
-			current_year > 1170
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_iberian }
-		}
-		localization_key = maravedi
-	}
-
-	text = { # Denaro - Earlier Italian
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_latin }
-		}
-		localization_key = denaro
-	}
-
-	text = { # Grosso - later Italian
-		trigger = {
-			current_year > 1195
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_latin }
-		}
-		localization_key = grosso
-	}
-
-	text = { # Dirham - Arabia/North Africa/Caucasus
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_realm_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_berber }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_caucasian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
 			}
 		}
-		localization_key = dirham
+		localization_key = er_broken_rune
 	}
 
-	text = { # Akce - Ottoman
+	text = {
 		trigger = {
-			current_year > 1326
-			location = {
-				OR = {
-					geographical_region = world_asia_minor
-					geographical_region = world_europe_south_east
-				}
-			}
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
 		}
-		localization_key = akce
+		localization_key = er_rune_arc
 	}
 
-	text = { # Mithqal - West Africa/Sahara
+	text = {
 		trigger = {
-			location = {
-				OR = {
-					geographical_region = world_africa_west
-					geographical_region = world_africa_sahara
-				}
-			}
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
 		}
-		localization_key = mithqal
+		localization_key = er_golden_seed
 	}
 
-	text = { # Cowrie - West Africa/Sahara/Bengal/Southeast Asia/Yunnan
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn
+	}
+
+	text = {
 		trigger = {
 			OR = {
-				location = {
-					OR = {
-						geographical_region = world_africa_west
-						geographical_region = world_africa_sahara
-						geographical_region = world_india_bengal
-						geographical_region = world_asia_thailand
-						geographical_region = world_burma
-					}
-				}
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
 			}
 		}
-		localization_key = cowrie
+		localization_key = er_shadow_rune
 	}
 
-	text = { # Pfennig - Germanic
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_central_germanic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_north_germanic }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
 			}
 		}
-		localization_key = pfennig
+		localization_key = er_dragon_heart
 	}
 
-	text = { # Penny - Anglo
+	text = {
 		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic }
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
 		}
-		localization_key = penny
+		localization_key = er_old_fang
 	}
 
-	text = { # Noble - later English
-		trigger = {
-			current_year > 1344
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic }
-		}
-		localization_key = noble_coin
-	}
-
-	text = { # Groschen - Germanic/East Slavic
-		trigger = {
-			current_year > 1200
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_central_germanic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_north_germanic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-				location = { geographical_region = world_europe }
-			}
-		}
-		localization_key = groschen
-	}
-
-	text = { # Grivna - Rus'
-		trigger = {
-			current_year <= 1400
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = grivna
-	}
-
-	text = { # Kuna - earlier Rus'
-		trigger = {
-			current_year <= 1200
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = kuna
-	}
-
-	text = { # Denga - later Rus'
-		trigger = {
-			current_year > 1370
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = denga
-	}
-
-	text = { # Denarius - Roman
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = language_latin }
-		}
-		localization_key = denarius
-	}
-
-	text = { # Ducat - Later Italian/European
-		trigger = {
-			current_year > 1200
-			location = {
-				OR = {
-					geographical_region = world_europe
-					geographical_region = world_africa_north
-					geographical_region = world_middle_east
-					geographical_region = world_asia_minor
-				}
-			}
-		}
-		localization_key = ducat
-	}
-
-	text = { # Florin - Later Italian/European
-		trigger = {
-			current_year > 1200
-			location = {
-				OR = {
-					geographical_region = world_europe
-					geographical_region = world_africa_north
-					geographical_region = world_middle_east
-					geographical_region = world_asia_minor
-				}
-			}
-		}
-		localization_key = florin
-	}
-
-	text = { # Bezant - regional name for Byzantine coinage
-		trigger = {
-			current_year <= 1200
-			location = {
-				geographical_region = world_europe
-			}
-			NOT = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_byzantine }
-			}
-		}
-		localization_key = bezant
-	}
-
-	text = { # Hyperpyron - later Byzantine
-		trigger = {
-			current_year > 1000
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_byzantine }
-				AND = {
-					current_year <= 1200 # Prioritize ducat, florin, etc.
-					location = {
-						OR = {
-							geographical_region = world_europe
-							geographical_region = world_asia_minor
-						}
-					}
-					NOT = { gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic } }
-				}
-			}
-		}
-		localization_key = hyperpyron
-	}
-
-	text = { # Solidus - earlier Byzantine
-		trigger = {
-			current_year <= 1000
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_byzantine }
-				location = {
-					OR = {
-						geographical_region = world_europe
-						geographical_region = world_asia_minor
-					}
-				}
-			}
-		}
-		localization_key = solidus
-	}
-
-	text = { # Jital - Afghan/Indian
-		trigger = {
-			location = {
-				OR = {
-					geographical_region = world_india
-					geographical_region = dlc_fp3_eastern_persian_frontier_regions
-					geographical_region = world_tibet
-				}
-			}
-		}
-		localization_key = jital
-	}
-
-	text = { # Tanka - Indian
-		trigger = {
-			location = {
-				OR = {
-					geographical_region = world_india
-					geographical_region = dlc_fp3_eastern_persian_frontier_regions
-					geographical_region = world_tibet
-				}
-			}
-		}
-		localization_key = tanka
-	}
-
-	text = { # Dramma - earlier North/West Indian
-		trigger = {
-			current_year <= 1250
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_indo_aryan }
-		}
-		localization_key = dramma
-	}
-
-	text = { # Gadyana - Deccan
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_dravidian }
-		}
-		localization_key = gadyana
-	}
-
-	text = { # Pon - South Indian
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_dravidian }
-		}
-		localization_key = pon
-	}
-
-	text = { # Kasu - South Indian
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_dravidian }
-		}
-		localization_key = kasu
-	}
-
-	text = { # Tanga - Timurid
-		trigger = {
-			current_year > 1370
-			location = {
-				OR = {
-					geographical_region = world_transoxiana
-					geographical_region = world_khorasan
-				}
-			}
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-			}
-		}
-		localization_key = tanga
-	}
-
-	text = { # Dang - Golden Horde
-		trigger = {
-			current_year > 1310
-			location = { geographical_region = world_steppe_west }
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-			}
-		}
-		localization_key = dang
-	}
-
-	text = { # Balish - Mongol
-		trigger = {
-			current_year > 1206
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-		}
-		localization_key = balish
-	}
-
-	text = { # Tongbao - later China
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_chinese }
-				location = {
-					OR = {
-						geographical_region = world_asia
-						geographical_region = world_tibet
-					}
-				}
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
 			}
 		}
-		localization_key = tongbao
+		localization_key = er_silver_firefly
 	}
 
-	text = { # Qian - China
+	text = {
 		trigger = {
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_chinese }
-				location = {
-					OR = {
-						geographical_region = world_asia
-						geographical_region = world_tibet
-					}
-				}
-			}
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
 		}
-		localization_key = qian
+		localization_key = er_bloodrose
 	}
 
-	text = { # Mon - Japan
+	text = {
 		trigger = {
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_japonic }
-				location = { geographical_region = world_asia_japan }
-			}
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
 		}
-		localization_key = mon_coin
+		localization_key = er_smithing_stone
 	}
 
-	text = { # Mas - Maritime Southeast Asia
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_austronesian }
-		}
-		localization_key = mas
-	}
-
-	text = { # Tahil - Maritime Southeast Asia
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_austronesian }
-		}
-		localization_key = tahil
-	}
-
-	text = { # Denar
-		trigger = {
-			location = { geographical_region = world_europe }
-			NOT = { gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic } }
-		}
-		localization_key = denar
-	}
-
-	text = { # Coin
+	text = { # Everyone else
 		trigger = { always = no }
+		localization_key = er_golden_rune
 		fallback = yes
-		localization_key = coin
 	}
 }
 GetCurrencyDenominationPlural = {
 	type = character
-	parent = GetCurrencyDenomination
-	suffix = _plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
+			}
+		}
+		localization_key = er_golden_rune_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
+			}
+		}
+		localization_key = er_broken_rune_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
+		}
+		localization_key = er_rune_arc_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
+		}
+		localization_key = er_golden_seed_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
+			}
+		}
+		localization_key = er_shadow_rune_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
+		}
+		localization_key = er_old_fang_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
+			}
+		}
+		localization_key = er_silver_firefly_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
+		}
+		localization_key = er_bloodrose_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
+		}
+		localization_key = er_smithing_stone_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_golden_rune_plural
+		fallback = yes
+	}
 }
 
 GetCurrencyDenominationGloss = {
 	type = character
-	parent = GetCurrencyDenomination
-	suffix = _gloss
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
+			}
+		}
+		localization_key = er_golden_rune_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
+			}
+		}
+		localization_key = er_broken_rune_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
+		}
+		localization_key = er_rune_arc_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
+		}
+		localization_key = er_golden_seed_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
+			}
+		}
+		localization_key = er_shadow_rune_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
+		}
+		localization_key = er_old_fang_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
+			}
+		}
+		localization_key = er_silver_firefly_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
+		}
+		localization_key = er_bloodrose_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
+		}
+		localization_key = er_smithing_stone_gloss
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_golden_rune_gloss
+		fallback = yes
+	}
 }
 GetCurrencyDenominationGlossPlural = {
 	type = character
-	parent = GetCurrencyDenomination
-	suffix = _gloss_plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
+			}
+		}
+		localization_key = er_golden_rune_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
+			}
+		}
+		localization_key = er_broken_rune_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
+		}
+		localization_key = er_rune_arc_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
+		}
+		localization_key = er_golden_seed_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
+			}
+		}
+		localization_key = er_shadow_rune_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
+		}
+		localization_key = er_old_fang_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
+			}
+		}
+		localization_key = er_silver_firefly_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
+		}
+		localization_key = er_bloodrose_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
+		}
+		localization_key = er_smithing_stone_gloss_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_golden_rune_gloss_plural
+		fallback = yes
+	}
 }
 
 #GetCurrencyDenominationD - above but only beginning with D in English (for alliteration, flavour, etc.)
@@ -452,121 +470,82 @@ GetCurrencyDenominationD = {
 	type = character
 	random_valid = yes
 
-	text = { # Dinar - Arabia/Persia/Islam
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_realm_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_iranian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
 			}
 		}
-		localization_key = dinar
+		localization_key = er_dragon_heart
 	}
 
-	text = { # Denier - French
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = denier
-	}
-
-	text = { # Dinero - Iberia
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_iberian }
-		}
-		localization_key = dinero
-	}
-
-	text = { # Denaro - Earlier Italian
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_latin }
-		}
-		localization_key = denaro
-	}
-
-	text = { # Dirham - Arabia/North Africa/Caucasus
-		trigger = {
-			OR = {
-				gdp_currency_realm_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_berber }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_caucasian }
-			}
-		}
-		localization_key = dirham
-	}
-
-	text = { # Denarius - Roman
-		trigger = {
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = language_latin }
-		}
-		localization_key = denarius
-	}
-
-	text = { # Denga - later Rus'
-		trigger = {
-			current_year > 1370
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = denga
-	}
-
-	text = { # Dramma - earlier North/West Indian
-		trigger = {
-			current_year <= 1250
-			gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_indo_aryan }
-		}
-		localization_key = dramma
-	}
-
-	text = { # Dang - Golden Horde
-		trigger = {
-			current_year > 1310
-			location = { geographical_region = world_steppe_west }
-			OR = {
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
-				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-			}
-		}
-		localization_key = dang
-	}
-
-	text = { # Ducat - Later Italian
-		trigger = {
-			current_year > 1200
-			location = {
-				OR = {
-					geographical_region = world_europe
-					geographical_region = world_africa_north
-					geographical_region = world_middle_east
-					geographical_region = world_asia_minor
-				}
-			}
-		}
-		localization_key = ducat
-	}
-
-	text = { # Denar
+	text = { # Everyone else
 		trigger = { always = no }
+		localization_key = er_deathroot
 		fallback = yes
-		localization_key = denar
 	}
 }
 GetCurrencyDenominationDPlural = {
 	type = character
-	parent = GetCurrencyDenominationD
-	suffix = _plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_deathroot_plural
+		fallback = yes
+	}
 }
 
 GetCurrencyDenominationDGloss = {
 	type = character
-	parent = GetCurrencyDenominationD
-	suffix = _gloss
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_deathroot_gloss
+		fallback = yes
+	}
 }
 GetCurrencyDenominationDGlossPlural = {
 	type = character
-	parent = GetCurrencyDenominationD
-	suffix = _gloss_plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_realm_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_deathroot_gloss_plural
+		fallback = yes
+	}
 }
 
 #GetLocalCurrencyDenomination - like GetCurrencyDenomination, but uses the culture and faith of the character's location, falling back to the character where there is no local culture (e.g. at sea)
@@ -574,447 +553,465 @@ GetLocalCurrencyDenomination = {
 	type = character
 	random_valid = yes
 
-	text = { # Dinar - Arabia/Persia/Islam
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_local_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_iranian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
 			}
 		}
-		localization_key = dinar
+		localization_key = er_golden_rune
 	}
 
-	text = { # Denier - French
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = denier
-	}
-
-	text = { # Gros tournois - later French
-		trigger = {
-			current_year > 1266
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = gros_tournois
-	}
-
-	text = { # Ecu - later French
-		trigger = {
-			current_year > 1266
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = ecu
-	}
-
-	text = { # Dinero - Iberia
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_iberian }
-		}
-		localization_key = dinero
-	}
-
-	text = { # Maravedi - later Iberia
-		trigger = {
-			current_year > 1170
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_iberian }
-		}
-		localization_key = maravedi
-	}
-
-	text = { # Denaro - Earlier Italian
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_latin }
-		}
-		localization_key = denaro
-	}
-
-	text = { # Grosso - later Italian
-		trigger = {
-			current_year > 1195
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_latin }
-		}
-		localization_key = grosso
-	}
-
-	text = { # Dirham - Arabia/North Africa/Caucasus
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_local_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_berber }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_caucasian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
 			}
 		}
-		localization_key = dirham
+		localization_key = er_broken_rune
 	}
 
-	text = { # Akce - Ottoman
+	text = {
 		trigger = {
-			current_year > 1326
-			location = {
-				OR = {
-					geographical_region = world_asia_minor
-					geographical_region = world_europe_south_east
-				}
-			}
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
 		}
-		localization_key = akce
+		localization_key = er_rune_arc
 	}
 
-	text = { # Mithqal - West Africa/Sahara
+	text = {
 		trigger = {
-			location = {
-				OR = {
-					geographical_region = world_africa_west
-					geographical_region = world_africa_sahara
-				}
-			}
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
 		}
-		localization_key = mithqal
+		localization_key = er_golden_seed
 	}
 
-	text = { # Cowrie - West Africa/Sahara/Bengal/Southeast Asia/Yunnan
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn
+	}
+
+	text = {
 		trigger = {
 			OR = {
-				location = {
-					OR = {
-						geographical_region = world_africa_west
-						geographical_region = world_africa_sahara
-						geographical_region = world_india_bengal
-						geographical_region = world_asia_thailand
-						geographical_region = world_burma
-					}
-				}
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
 			}
 		}
-		localization_key = cowrie
+		localization_key = er_shadow_rune
 	}
 
-	text = { # Pfennig - Germanic
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_central_germanic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_north_germanic }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
 			}
 		}
-		localization_key = pfennig
+		localization_key = er_dragon_heart
 	}
 
-	text = { # Penny - Anglo
+	text = {
 		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic }
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
 		}
-		localization_key = penny
+		localization_key = er_old_fang
 	}
 
-	text = { # Noble - later English
-		trigger = {
-			current_year > 1344
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic }
-		}
-		localization_key = noble_coin
-	}
-
-	text = { # Groschen - Germanic/East Slavic
-		trigger = {
-			current_year > 1200
-			OR = {
-				location = { geographical_region = world_europe }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_central_germanic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_north_germanic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-			}
-		}
-		localization_key = groschen
-	}
-
-	text = { # Grivna - Rus'
-		trigger = {
-			current_year <= 1400
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = grivna
-	}
-
-	text = { # Kuna - earlier Rus'
-		trigger = {
-			current_year <= 1200
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = kuna
-	}
-
-	text = { # Denga - later Rus'
-		trigger = {
-			current_year > 1370
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = denga
-	}
-
-	text = { # Denarius - Roman
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = language_latin }
-		}
-		localization_key = denarius
-	}
-
-	text = { # Ducat - Later Italian/European
-		trigger = {
-			current_year > 1200
-			location = {
-				OR = {
-					geographical_region = world_europe
-					geographical_region = world_africa_north
-					geographical_region = world_middle_east
-					geographical_region = world_asia_minor
-				}
-			}
-		}
-		localization_key = ducat
-	}
-
-	text = { # Florin - Later Italian/European
-		trigger = {
-			current_year > 1200
-			location = {
-				OR = {
-					geographical_region = world_europe
-					geographical_region = world_africa_north
-					geographical_region = world_middle_east
-					geographical_region = world_asia_minor
-				}
-			}
-		}
-		localization_key = florin
-	}
-
-	text = { # Bezant - regional name for Byzantine coinage
-		trigger = {
-			current_year <= 1200
-			location = {
-				geographical_region = world_europe
-			}
-			NOT = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_byzantine }
-			}
-		}
-		localization_key = bezant
-	}
-
-	text = { # Hyperpyron - later Byzantine
-		trigger = {
-			current_year > 1000
-			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_byzantine }
-				AND = {
-					current_year <= 1200 # Prioritize ducat, florin, etc.
-					location = {
-						OR = {
-							geographical_region = world_europe
-							geographical_region = world_asia_minor
-						}
-					}
-					NOT = { gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic } }
-				}
-			}
-		}
-		localization_key = hyperpyron
-	}
-
-	text = { # Solidus - earlier Byzantine
-		trigger = {
-			current_year <= 1000
-			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_byzantine }
-				location = {
-					OR = {
-						geographical_region = world_europe
-						geographical_region = world_asia_minor
-					}
-				}
-			}
-		}
-		localization_key = solidus
-	}
-
-	text = { # Jital - Afghan/Indian
-		trigger = {
-			location = {
-				OR = {
-					geographical_region = world_india
-					geographical_region = dlc_fp3_eastern_persian_frontier_regions
-					geographical_region = world_tibet
-				}
-			}
-		}
-		localization_key = jital
-	}
-
-	text = { # Tanka - Indian
-		trigger = {
-			location = {
-				OR = {
-					geographical_region = world_india
-					geographical_region = dlc_fp3_eastern_persian_frontier_regions
-					geographical_region = world_tibet
-				}
-			}
-		}
-		localization_key = tanka
-	}
-
-	text = { # Dramma - earlier North/West Indian
-		trigger = {
-			current_year <= 1250
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_indo_aryan }
-		}
-		localization_key = dramma
-	}
-
-	text = { # Gadyana - Deccan
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_dravidian }
-		}
-		localization_key = gadyana
-	}
-
-	text = { # Pon - South Indian
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_dravidian }
-		}
-		localization_key = pon
-	}
-
-	text = { # Kasu - South Indian
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_dravidian }
-		}
-		localization_key = kasu
-	}
-
-	text = { # Tanga - Timurid
-		trigger = {
-			current_year > 1370
-			location = {
-				OR = {
-					geographical_region = world_transoxiana
-					geographical_region = world_khorasan
-				}
-			}
-			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-			}
-		}
-		localization_key = tanga
-	}
-
-	text = { # Dang - Golden Horde
-		trigger = {
-			current_year > 1310
-			location = { geographical_region = world_steppe_west }
-			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-			}
-		}
-		localization_key = dang
-	}
-
-	text = { # Balish - Mongol
-		trigger = {
-			current_year > 1206
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-		}
-		localization_key = balish
-	}
-
-	text = { # Tongbao - later China
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_chinese }
-				location = {
-					OR = {
-						geographical_region = world_asia
-						geographical_region = world_tibet
-					}
-				}
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
 			}
 		}
-		localization_key = tongbao
+		localization_key = er_silver_firefly
 	}
 
-	text = { # Qian - China
+	text = {
 		trigger = {
-			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_chinese }
-				location = {
-					OR = {
-						geographical_region = world_asia
-						geographical_region = world_tibet
-					}
-				}
-			}
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
 		}
-		localization_key = qian
+		localization_key = er_bloodrose
 	}
 
-	text = { # Mon - Japan
+	text = {
 		trigger = {
-			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_japonic }
-				location = { geographical_region = world_asia_japan }
-			}
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
 		}
-		localization_key = mon_coin
+		localization_key = er_smithing_stone
 	}
 
-	text = { # Mas - Maritime Southeast Asia
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_austronesian }
-		}
-		localization_key = mas
-	}
-
-	text = { # Tahil - Maritime Southeast Asia
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_austronesian }
-		}
-		localization_key = tahil
-	}
-
-	text = { # Denar
-		trigger = {
-			location = { geographical_region = world_europe }
-			NOT = { gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_west_germanic } }
-		}
-		localization_key = denar
-	}
-
-	text = { # Coin
+	text = { # Everyone else
 		trigger = { always = no }
+		localization_key = er_golden_rune
 		fallback = yes
-		localization_key = coin
 	}
 }
 GetLocalCurrencyDenominationPlural = {
 	type = character
-	parent = GetLocalCurrencyDenomination
-	suffix = _plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
+			}
+		}
+		localization_key = er_golden_rune_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
+			}
+		}
+		localization_key = er_broken_rune_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
+		}
+		localization_key = er_rune_arc_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
+		}
+		localization_key = er_golden_seed_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
+			}
+		}
+		localization_key = er_shadow_rune_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
+		}
+		localization_key = er_old_fang_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
+			}
+		}
+		localization_key = er_silver_firefly_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
+		}
+		localization_key = er_bloodrose_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
+		}
+		localization_key = er_smithing_stone_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_golden_rune_plural
+		fallback = yes
+	}
 }
 GetLocalCurrencyDenominationGloss = {
 	type = character
-	parent = GetLocalCurrencyDenomination
-	suffix = _gloss
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
+			}
+		}
+		localization_key = er_golden_rune_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
+			}
+		}
+		localization_key = er_broken_rune_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
+		}
+		localization_key = er_rune_arc_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
+		}
+		localization_key = er_golden_seed_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
+			}
+		}
+		localization_key = er_shadow_rune_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
+		}
+		localization_key = er_old_fang_gloss
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
+			}
+		}
+		localization_key = er_silver_firefly_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
+		}
+		localization_key = er_bloodrose_gloss
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
+		}
+		localization_key = er_smithing_stone_gloss
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_golden_rune_gloss
+		fallback = yes
+	}
 }
 GetLocalCurrencyDenominationGlossPlural = {
 	type = character
-	parent = GetLocalCurrencyDenomination
-	suffix = _gloss_plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_lands_between }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nomad }
+			}
+		}
+		localization_key = er_golden_rune_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_demihuman }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_misbegotten }
+			}
+		}
+		localization_key = er_broken_rune_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_badlands }
+		}
+		localization_key = er_rune_arc_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_numen }
+		}
+		localization_key = er_golden_seed_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_astrologer }
+		}
+		localization_key = er_starlight_shard_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_nightfolk }
+		}
+		localization_key = er_larval_tear_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancestral_follower }
+		}
+		localization_key = er_budding_horn_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_hornsent }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_rauh }
+			}
+		}
+		localization_key = er_shadow_rune_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_beastman }
+		}
+		localization_key = er_old_fang_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_albinauric_secondgen }
+			}
+		}
+		localization_key = er_silver_firefly_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_bloodfiend }
+		}
+		localization_key = er_bloodrose_gloss_plural
+	}
+
+	text = {
+		trigger = {
+			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_giant }
+		}
+		localization_key = er_smithing_stone_gloss_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_golden_rune_gloss_plural
+		fallback = yes
+	}
 }
 
 #GetLocalCurrencyDenominationD - like GetCurrencyDenominationD, but uses the culture and faith of the character's location, falling back to the character where there is no local culture (e.g. at sea)
@@ -1022,126 +1019,91 @@ GetLocalCurrencyDenominationD = {
 	type = character
 	random_valid = yes
 
-	text = { # Dinar - Arabia/Persia/Islam
+	text = {
 		trigger = {
 			OR = {
-				gdp_currency_local_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_iranian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
 			}
 		}
-		localization_key = dinar
+		localization_key = er_dragon_heart
 	}
 
-	text = { # Denier - French
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = language_french }
-		}
-		localization_key = denier
-	}
-
-	text = { # Dinero - Iberia
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_iberian }
-		}
-		localization_key = dinero
-	}
-
-	text = { # Denaro - Earlier Italian
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_latin }
-		}
-		localization_key = denaro
-	}
-
-	text = { # Dirham - Arabia/North Africa/Caucasus
-		trigger = {
-			OR = {
-				gdp_currency_local_has_religion_trigger = { RELIGION = islam_religion }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_arabic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_berber }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_caucasian }
-			}
-		}
-		localization_key = dirham
-	}
-
-	text = { # Denarius - Roman
-		trigger = {
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = language_latin }
-		}
-		localization_key = denarius
-	}
-
-	text = { # Denga - later Rus'
-		trigger = {
-			current_year > 1370
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_east_slavic }
-		}
-		localization_key = denga
-	}
-
-	text = { # Dramma - earlier North/West Indian
-		trigger = {
-			current_year <= 1250
-			gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_indo_aryan }
-		}
-		localization_key = dramma
-	}
-
-	text = { # Dang - Golden Horde
-		trigger = {
-			current_year > 1310
-			location = { geographical_region = world_steppe_west }
-			OR = {
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_turkic }
-				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_mongolic }
-			}
-		}
-		localization_key = dang
-	}
-
-	text = { # Ducat - Later Italian
-		trigger = {
-			current_year > 1200
-			location = {
-				OR = {
-					geographical_region = world_europe
-					geographical_region = world_africa_north
-					geographical_region = world_middle_east
-					geographical_region = world_asia_minor
-				}
-			}
-		}
-		localization_key = ducat
-	}
-
-	text = { # Denar
+	text = { # Everyone else
 		trigger = { always = no }
+		localization_key = er_deathroot
 		fallback = yes
-		localization_key = denar
 	}
 }
 GetLocalCurrencyDenominationDPlural = {
 	type = character
-	parent = GetLocalCurrencyDenominationD
-	suffix = _plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_deathroot_plural
+		fallback = yes
+	}
 }
 GetLocalCurrencyDenominationDGloss = {
 	type = character
-	parent = GetLocalCurrencyDenominationD
-	suffix = _gloss
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_deathroot_gloss
+		fallback = yes
+	}
 }
 GetLocalCurrencyDenominationDGlossPlural = {
 	type = character
-	parent = GetLocalCurrencyDenominationD
-	suffix = _gloss_plural
+	random_valid = yes
+
+	text = {
+		trigger = {
+			OR = {
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_draconian }
+				gdp_currency_local_has_cultural_pillar_trigger = { PILLAR = heritage_ancient_dragon }
+			}
+		}
+		localization_key = er_dragon_heart_gloss_plural
+	}
+
+	text = { # Everyone else
+		trigger = { always = no }
+		localization_key = er_deathroot_gloss_plural
+		fallback = yes
+	}
 }
 
 #GetRegionalMarketTerm
 GetRegionalMarketTerm = {
 	type = province
 	random_valid = yes
+
+
+
+
 
 	text = {
 		trigger = { always = no } # only if none other valid
@@ -1177,6 +1139,11 @@ GetRegionalUrbanEliteTerm = {
 			OR = {
 				culture_has_north_european_heritage_pillar_trigger = yes
 				culture_has_west_european_heritage_pillar_trigger = yes
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_lands_between
+					}
+				}
 			}
 		}
 		localization_key = burgher
@@ -2722,31 +2689,109 @@ GetTgfLocalDish = {
 	text = {
 		trigger = {
 			culture = {
-				OR = {
-					this = culture:egyptian
-				}
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
 			}
 		}
-		localization_key = ful
-	}
-
-	text = {
-		trigger = {
-			geographical_region = world_asia_southeast
-		}
-		localization_key = bubur
+		localization_key = er_dish_boiled_prawn
 	}
 
 	text = {
 		trigger = {
 			culture = {
 				OR = {
-					this = culture:ethiopian
-					this = culture:welayta
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_cerulean }
+					has_cultural_pillar = heritage_bloodfiend
 				}
 			}
 		}
-		localization_key = injera
+		localization_key = er_dish_boiled_crab
+	}
+
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
+				}
+			}
+		}
+		localization_key = er_dish_fowl_foot
+	}
+
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_weeping_peninsula }
+					has_cultural_pillar = heritage_nomad
+				}
+			}
+		}
+		localization_key = er_dish_turtle_neck
+	}
+
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_giant
+				}
+			}
+		}
+		localization_key = er_dish_exalted_flesh
+	}
+
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
+				}
+			}
+		}
+		localization_key = er_dish_frozen_raisin
+	}
+
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_hornsent
+					has_cultural_pillar = heritage_rauh
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_shadowlander }
+				}
+			}
+		}
+		localization_key = er_dish_rada_fruit
+	}
+
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_demihuman
+					has_cultural_pillar = heritage_misbegotten
+					has_cultural_pillar = heritage_beastman
+				}
+			}
+		}
+		localization_key = er_dish_dried_liver
+	}
+
+	text = {
+		trigger = {
+			culture = {
+				has_cultural_pillar = heritage_reedlander
+			}
+		}
+		localization_key = zosui
 	}
 
 	text = {
@@ -2987,6 +3032,55 @@ GetTgfFastName = {
 # The main religious festival of a faith
 GetTgfFestivalName = {
 	type = faith
+
+	text = {
+		trigger = {
+			religion = religion:order_religion
+		}
+		localization_key = er_festival_erdtree
+	}
+
+	text = {
+		trigger = {
+			religion = religion:cosmos_religion
+		}
+		localization_key = er_festival_stars
+	}
+
+	text = {
+		trigger = {
+			religion = religion:moon_religion
+		}
+		localization_key = er_festival_moon
+	}
+
+	text = {
+		trigger = {
+			religion = religion:destined_death_religion
+		}
+		localization_key = er_festival_windmill
+	}
+
+	text = {
+		trigger = {
+			religion = religion:badlands_religion
+		}
+		localization_key = er_festival_combat
+	}
+
+	text = {
+		trigger = {
+			religion = religion:dragon_religion
+		}
+		localization_key = er_festival_communion
+	}
+
+	text = {
+		trigger = {
+			religion = religion:spirits_religion
+		}
+		localization_key = er_festival_ancestors
+	}
 
 	text = {
 		localization_key = gdp_tgf_festival_generic
@@ -4157,6 +4251,7 @@ GdpTradeCompetitorDomicile = {
 	}
 }
 
+
 GetGoodsTrader = {
 	type = character
 	text = {
@@ -4383,3 +4478,4 @@ BreakMonopolyHolderName = {
 		localization_key = break_monopoly_holder_name_character
 	}
 }
+

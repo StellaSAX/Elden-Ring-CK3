@@ -1,0 +1,516 @@
+﻿# Vanilla religion triggers with Elden Ring religions, faiths and heritages. Overrides the ones in 00_religious_triggers.txt
+
+not_non_catholic_standard_christian_faith_trigger = {
+	NOR = {
+		this = faith:faith_kind
+	}
+}
+
+not_non_orthodox_standard_christian_faith_trigger = {
+	NOR = {
+		this = faith:faith_golden
+	}
+}
+
+not_non_coptic_standard_christian_faith_trigger = {
+	NOR = {
+		this = faith:faith_golden
+		this = faith:faith_kind
+	}
+}
+
+not_non_armenian_standard_christian_faith_trigger = {
+	NOR = {
+		this = faith:faith_golden
+		this = faith:faith_kind
+	}
+}
+
+faith_is_aniconic_trigger = {
+	OR = {
+		faith.religion = religion:moon_religion
+		rite ?= { rite_has_tenet = tenet_aniconism }
+	}
+}
+
+faiths_are_in_western_christianity_group = {
+	OR = {
+		$FAITH_1$ = faith:faith_golden
+		$FAITH_1$ = faith:faith_kind
+	}
+	OR = {
+		$FAITH_2$ = faith:faith_golden
+		$FAITH_2$ = faith:faith_kind
+	}
+}
+
+faiths_are_in_orthodox_christianity_group = {
+	OR = {
+		$FAITH_1$ = faith:faith_academy
+		$FAITH_1$ = faith:faith_primeval
+		$FAITH_1$ = faith:faith_night
+	}
+	OR = {
+		$FAITH_2$ = faith:faith_academy
+		$FAITH_2$ = faith:faith_primeval
+		$FAITH_2$ = faith:faith_night
+	}
+}
+
+faiths_are_in_eastern_christianity_group = {
+	OR = {
+		$FAITH_1$ = faith:faith_ancient_dragon
+		$FAITH_1$ = faith:faith_bayle_dragon
+	}
+	OR = {
+		$FAITH_2$ = faith:faith_ancient_dragon
+		$FAITH_2$ = faith:faith_bayle_dragon
+	}
+}
+
+is_non_chalcedonianism_christian_faith = {
+	OR = {
+		this = faith:faith_kind
+	}
+}
+
+faiths_are_shia_zandaqa_sub_group = {
+	always = no # Real-world sects only. The lines below just keep the parameters in use
+	$FAITH$ = $FAITH$
+}
+
+faiths_are_in_sunni_islam_group = {
+	always = no # Real-world sects only. The lines below just keep the parameters in use
+	$FAITH_2$ = $FAITH_2$
+	$RITE_1$ = $RITE_1$
+	$RITE_2$ = $RITE_2$
+}
+
+faiths_are_in_shia_islam_group = {
+	always = no # Real-world sects only. The lines below just keep the parameters in use
+	$FAITH_1$ = $FAITH_1$
+	$FAITH_2$ = $FAITH_2$
+	$RITE_1$ = $RITE_1$
+	$RITE_2$ = $RITE_2$
+}
+
+faiths_are_in_muhakkima_islam_group = {
+	always = no # Real-world sects only. The lines below just keep the parameters in use
+	$FAITH_2$ = $FAITH_2$
+	$RITE_1$ = $RITE_1$
+	$RITE_2$ = $RITE_2$
+}
+
+faiths_are_eastern_zoroastrian = {
+	always = no # Real-world sects only. The lines below just keep the parameters in use
+	$FAITH_1$ = $FAITH_1$
+	$FAITH_2$ = $FAITH_2$
+}
+
+faiths_are_western_zoroastrian = {
+	always = no # Real-world sects only. The lines below just keep the parameters in use
+	$FAITH_1$ = $FAITH_1$
+	$FAITH_2$ = $FAITH_2$
+}
+
+refusing_conversion_is_crime_trigger = {
+	OR = {
+		rite = {
+			trigger_if = { # Only apply imprisonment reason if actor's rite is not the state rite
+				limit = {
+					$CHARACTER$ = {
+						top_liege = { government_allows = state_faith }
+						rite = $CHARACTER$.top_liege.primary_title.state_rite
+					}
+				}
+				always = no
+			}
+			OR = {
+				rite_religion_tag = order_religion
+				rite_religion_tag = moon_religion
+				rite_religion_tag = cosmos_religion
+				rite_religion_tag = giant_religion
+			}
+			NOT = {
+				rite_hostility_level = {
+					target = $CHARACTER$.rite
+					value <= faith_astray_level
+				}
+			}
+		}
+	}
+}
+
+religion_has_angels_trigger = {
+	always = no
+}
+
+religion_has_circumcision_trigger = {
+	always = no
+}
+
+highgod_is_passive_trigger = {
+	OR = {
+		religion_tag = cosmos_religion
+		religion_tag = formless_religion
+		religion_tag = spirits_religion
+	}
+}
+
+can_create_temporal_head_of_faith_title_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	num_realm_holy_sites_faithful_holders = {
+		COUNT = holy_sites_to_create_temporal_head_of_faith
+		CHARACTER = root
+	}
+	root.piety_level >= high_piety_level
+	trigger_if = {
+		limit = { root = { top_liege != this } }
+		custom_description = {
+			text = cannot_create_hof_title_at_or_above_liege_tier
+			root.liege.primary_title.tier > tier_duchy
+		}
+	}
+	root = {
+		trigger_if = {
+			limit = { faith.religious_head ?= this }
+			NOT = {
+				custom_tooltip = {
+					text = empire_faith_gate_hof_temporal_is_hof
+					faith.religious_head ?= this
+				}
+			}
+		}
+	}
+}
+
+can_create_spiritual_head_of_faith_title_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	num_realm_holy_sites_faithful_holders = {
+		COUNT = holy_sites_to_create_spiritual_head_of_faith
+		CHARACTER = root
+	}
+	trigger_if = {
+		limit = {
+			root = { NOT = { rite = faith.main_rite } }
+		}
+		root.piety_level >= high_piety_level
+	}
+	trigger_else = {
+		root.piety_level >= medium_piety_level
+	}
+	trigger_if = {
+		limit = { has_doctrine_parameter = block_from_create_hof_parameter }
+		NOT = { has_doctrine_parameter = block_from_create_hof_parameter }
+	}
+	root = {
+		trigger_if = {
+			limit = { faith.religious_head ?= this }
+			NOT = {
+				custom_tooltip = {
+					text = can_create_spiritual_hof_title_trigger_is_hof_tt
+					faith.religious_head ?= this
+				}
+			}
+		}
+	}
+}
+
+can_perform_the_hajj_trigger = {
+	always = no
+}
+
+holds_religious_office_trigger = {
+	OR = {
+		government_has_flag = government_is_ecclesiastical
+		exists = clerical_elector_title
+		AND = {
+			religion = religion:order_religion
+			religious_head_or_challenger ?= this
+		}
+	}
+}
+
+is_mainstream_jewish_faith = {
+	always = no
+}
+
+islam_or_syncretic_with_islam_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = religion:moon_religion
+			rite = { rite_has_parameter = islamic_syncretic_actor }
+		}
+	}
+}
+
+judaism_or_syncretic_with_judaism_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = religion:cosmos_religion
+			rite = { rite_has_parameter = jewish_syncretic_actor }
+		}
+	}
+}
+
+christianity_or_syncretic_with_christianity_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = religion:order_religion
+			rite = { rite_has_parameter = christian_syncretic_actor }
+		}
+	}
+}
+
+zoroastrian_or_syncretic_with_eastern_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = religion:giant_religion
+			rite = { rite_has_parameter = eastern_syncretic_actor }
+		}
+	}
+}
+
+eastern_or_syncretic_with_eastern_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = { OR = { is_in_family = rf_crucible is_in_family = rf_dragon } }
+			rite = { rite_has_parameter = eastern_syncretic_actor }
+		}
+	}
+}
+
+sinitic_or_syncretic_with_sinitic_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = { is_in_family = rf_reedlands }
+			rite = { rite_has_parameter = sinitic_syncretic_actor }
+		}
+	}	
+}
+
+hindu_or_syncretic_with_eastern_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = religion:crucible_religion
+			rite = { rite_has_parameter = eastern_syncretic_actor }
+		}
+	}	
+}
+
+jain_or_syncretic_with_eastern_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			faith.religion = religion:crucible_religion
+			rite = { rite_has_parameter = eastern_syncretic_actor }
+		}
+	}
+}
+
+has_particular_personal_deity_group = {
+	OR = {
+		trigger_if = {
+			limit = { has_fp1_dlc_trigger = yes }
+			religion = religion:badlands_religion
+		}
+		religion = religion:crucible_religion
+		religion = religion:dragon_religion
+	}
+}
+
+is_dharmic_faith_trigger = {
+	OR = {
+		religion = religion:crucible_religion
+		religion = religion:dragon_religion
+	}
+}
+
+religion_is_east_asian_trigger = {
+	OR = {
+		faith.religion = religion:dragon_religion
+		faith.religion = religion:reedlands_religion
+	}
+}
+
+religion_is_non_norse_european_pagan_trigger = {
+	OR = {
+		faith.religion = religion:shaman_religion
+		faith.religion = religion:spirits_religion
+		faith.religion = religion:badlands_religion
+	}
+}
+
+non_dharmic_east_asia_trigger = {
+	OR = {
+		faith.religion = religion:reedlands_religion	
+		faith.religion = religion:frenzied_religion
+		faith.religion = religion:rot_religion
+	}
+}
+
+religion_uses_east_asian_temple_trigger = {
+	OR = {
+		religion = religion:reedlands_religion
+		religion = religion:rot_religion
+		faith = faith:faith_frenzy
+	}
+}
+
+religion_is_pagan_steppe = {
+	OR = {
+		faith.religion = religion:spirits_religion
+	}
+}
+
+broadly_dharmic_faith_trigger = {
+	OR = {
+		religion = religion:dragon_religion
+		religion = religion:crucible_religion
+		religion = religion:reedlands_religion
+		religion = religion:rot_religion
+	}
+}
+
+south_east_asian_pagan_trigger = {
+	OR = {
+		faith.religion = religion:rot_religion
+	}
+}
+
+broadly_jungle_dwelling_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_ancestral_follower
+			has_cultural_pillar = heritage_rauh
+			has_cultural_pillar = heritage_hornsent
+		}
+	}
+}
+
+broadly_chinese_religion_trigger = {
+	OR = {
+		faith.religion = religion:reedlands_religion
+	}
+}
+
+broadly_mainland_east_asian_heritage_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_ancient_dragon
+		}
+	}
+}
+
+broadly_japanese_island_heritage_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_reedlander
+		}
+	}
+}
+
+faith_is_in_same_rf = {
+	trigger_if = {
+		limit = { is_in_family = rf_badlands }
+		$FAITH$ = { is_in_family = rf_badlands }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_cosmos }
+		$FAITH$ = { is_in_family = rf_cosmos }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_crucible }
+		$FAITH$ = { is_in_family = rf_crucible }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_death }
+		$FAITH$ = { is_in_family = rf_death }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_defilement }
+		$FAITH$ = { is_in_family = rf_defilement }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_destined_death }
+		$FAITH$ = { is_in_family = rf_destined_death }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_dragon }
+		$FAITH$ = { is_in_family = rf_dragon }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_fell }
+		$FAITH$ = { is_in_family = rf_fell }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_formless }
+		$FAITH$ = { is_in_family = rf_formless }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_frenzied }
+		$FAITH$ = { is_in_family = rf_frenzied }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_moon }
+		$FAITH$ = { is_in_family = rf_moon }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_order }
+		$FAITH$ = { is_in_family = rf_order }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_reedlands }
+		$FAITH$ = { is_in_family = rf_reedlands }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_rot }
+		$FAITH$ = { is_in_family = rf_rot }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_serpent }
+		$FAITH$ = { is_in_family = rf_serpent }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_shaman }
+		$FAITH$ = { is_in_family = rf_shaman }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_spirits }
+		$FAITH$ = { is_in_family = rf_spirits }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_er_wilderness }
+		$FAITH$ = { is_in_family = rf_er_wilderness }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+faith_is_syncretic_with = {
+	$FAITH$ = {
+		trigger_if = {
+			limit = { has_doctrine_parameter = unreformed }
+			prev = { has_doctrine_parameter = unreformed_syncretic_actor }
+		}
+		trigger_else_if = {
+			limit = { religion_tag = order_religion }
+			prev = { has_doctrine_parameter = golden_syncretic_actor }
+		}
+		trigger_else_if = {
+			limit = { religion_tag = dragon_religion }
+			prev = { has_doctrine_parameter = dragon_syncretic_actor }
+		}
+		trigger_else = { always = no }
+	}
+}

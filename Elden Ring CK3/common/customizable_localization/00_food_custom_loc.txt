@@ -22,6 +22,89 @@ RegionalDrink = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_weeping_peninsula } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
+		}
+		localization_key = er_drink_rowa_cider
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_stormhill } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } } }
+		}
+		localization_key = er_drink_storm_ale
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = er_drink_fire_brandy
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } } }
+		}
+		localization_key = er_drink_frost_wine
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree } has_cultural_pillar = heritage_albinauric has_cultural_pillar = heritage_albinauric_secondgen } }
+		}
+		localization_key = er_drink_lily_wine
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { has_cultural_pillar = heritage_nightfolk }
+		}
+		localization_key = er_drink_night_wine
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { OR = { has_cultural_pillar = heritage_hornsent has_cultural_pillar = heritage_rauh } }
+		}
+		localization_key = er_drink_rada_wine
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { has_cultural_pillar = heritage_bloodfiend }
+		}
+		localization_key = er_drink_bloodrose_wine
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+			culture = { has_cultural_pillar = heritage_reedlander }
+		}
+		localization_key = sake
+	}
+	text = {
+		trigger = {
+			culture = { OR = { has_cultural_pillar = heritage_astrologer culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } } }
+		}
+		localization_key = er_drink_glintstone_cordial
+	}
+	text = {
+		trigger = {
+			culture = { has_cultural_pillar = heritage_ancestral_follower }
+		}
+		localization_key = er_drink_horn_tea
+	}
+	text = {
+		trigger = {
+			culture = { OR = { has_cultural_pillar = heritage_nomad has_cultural_pillar = heritage_numen has_cultural_pillar = heritage_eochaid has_cultural_pillar = heritage_ranah } }
+		}
+		localization_key = er_drink_dew_tea
+	}
+
 	text = {
 		localization_key = wine
 		trigger = {
@@ -117,15 +200,6 @@ RegionalDrink = {
 		}
 	}
 
-	text = {
-		localization_key = soma
-		trigger = {
-			exists = liege
-			location = {
-				geographical_region = world_india
-			}
-		}
-	}
 
 	text = {
 		localization_key = lychee_wine
@@ -201,13 +275,6 @@ RegionalDrink = {
 		}
 	}
 
-	text = {
-		localization_key = sake
-		trigger = {
-			drinks_alcohol_trigger = yes
-			location = { geographical_region = world_asia_east }
-		}
-	}
 
 	text = {
 		localization_key = toddy
@@ -386,6 +453,62 @@ RegionalAlcoholicDrink = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_weeping_peninsula } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
+		}
+		localization_key = er_drink_rowa_cider
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_stormhill } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } } }
+		}
+		localization_key = er_drink_storm_ale
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = er_drink_fire_brandy
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } } }
+		}
+		localization_key = er_drink_frost_wine
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree } has_cultural_pillar = heritage_albinauric has_cultural_pillar = heritage_albinauric_secondgen } }
+		}
+		localization_key = er_drink_lily_wine
+	}
+	text = {
+		trigger = {
+			culture = { has_cultural_pillar = heritage_nightfolk }
+		}
+		localization_key = er_drink_night_wine
+	}
+	text = {
+		trigger = {
+			culture = { OR = { has_cultural_pillar = heritage_hornsent has_cultural_pillar = heritage_rauh } }
+		}
+		localization_key = er_drink_rada_wine
+	}
+	text = {
+		trigger = {
+			culture = { has_cultural_pillar = heritage_bloodfiend }
+		}
+		localization_key = er_drink_bloodrose_wine
+	}
+	text = {
+		trigger = {
+			culture = { has_cultural_pillar = heritage_reedlander }
+		}
+		localization_key = sake
+	}
+
 	text = {
 		localization_key = wine
 	}
@@ -506,14 +629,6 @@ RegionalAlcoholicDrink = {
 		}
 	}
 
-	text = {
-		localization_key = sake
-		trigger = {
-			OR = {
-				location = { geographical_region = world_asia_japan }
-			}
-		}
-	}
 
 	text = {
 		localization_key = toddy
@@ -1139,6 +1254,20 @@ RegionalEdibleAnimal = {
 	random_valid = yes
 
 	#Hart
+	# Elden Ring
+	text = {
+		localization_key = er_edible_animal_prawn
+	}
+	text = {
+		localization_key = er_edible_animal_crab
+	}
+	text = {
+		localization_key = er_edible_animal_land_octopus
+	}
+	text = {
+		localization_key = er_edible_animal_turtle
+	}
+
 	text = {
 		localization_key = regional_edible_animal_hart
 	}
@@ -1245,6 +1374,20 @@ RegionalEdibleAnimalPlural = {
 	random_valid = yes
 
 	#Hart
+	# Elden Ring
+	text = {
+		localization_key = er_edible_animal_prawn_plural
+	}
+	text = {
+		localization_key = er_edible_animal_crab_plural
+	}
+	text = {
+		localization_key = er_edible_animal_land_octopus_plural
+	}
+	text = {
+		localization_key = er_edible_animal_turtle_plural
+	}
+
 	text = {
 		localization_key = regional_edible_animal_hart_plural
 	}
@@ -1348,6 +1491,20 @@ RegionalEdibleMeat = {
 	random_valid = yes
 
 	#Venison
+	# Elden Ring
+	text = {
+		localization_key = er_edible_meat_prawn
+	}
+	text = {
+		localization_key = er_edible_meat_crab
+	}
+	text = {
+		localization_key = er_edible_meat_land_octopus
+	}
+	text = {
+		localization_key = er_edible_meat_turtle
+	}
+
 	text = {
 		localization_key = regional_edible_meat_venison
 	}
@@ -1933,6 +2090,62 @@ FavoriteTreatUppercase = {
 GetLocalStreetFood = {
 	type = character
 
+	# Elden Ring
+	text = {
+		trigger = {
+			root.location.culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } }
+		}
+		localization_key = er_street_food_boiled_prawn
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_cerulean } has_cultural_pillar = heritage_bloodfiend } }
+		}
+		localization_key = er_street_food_boiled_crab
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir } } }
+		}
+		localization_key = er_street_food_fowl_foot
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_weeping_peninsula } has_cultural_pillar = heritage_nomad } }
+		}
+		localization_key = er_street_food_turtle_neck
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } has_cultural_pillar = heritage_badlands has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = er_street_food_flesh_skewer
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } } }
+		}
+		localization_key = er_street_food_frozen_raisin
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { has_cultural_pillar = heritage_hornsent has_cultural_pillar = heritage_rauh culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_shadowlander } } }
+		}
+		localization_key = er_street_food_rada_fruit
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { has_cultural_pillar = heritage_demihuman has_cultural_pillar = heritage_misbegotten has_cultural_pillar = heritage_beastman } }
+		}
+		localization_key = er_street_food_liver_strip
+	}
+	text = {
+		trigger = {
+			root.location.culture = { has_cultural_pillar = heritage_reedlander }
+		}
+		localization_key = zosui
+	}
+
 	text = {
 		trigger = {
 			root.location.culture = {
@@ -1971,6 +2184,62 @@ GetLocalStreetFood = {
 # Keep in sync with GetTgfLocalDish in gdp_custom_loc.txt
 GetLocalStreetFoodPlural = {
 	type = character
+
+	# Elden Ring
+	text = {
+		trigger = {
+			root.location.culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } }
+		}
+		localization_key = er_street_food_boiled_prawn_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_cerulean } has_cultural_pillar = heritage_bloodfiend } }
+		}
+		localization_key = er_street_food_boiled_crab_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir } } }
+		}
+		localization_key = er_street_food_fowl_foot_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_weeping_peninsula } has_cultural_pillar = heritage_nomad } }
+		}
+		localization_key = er_street_food_turtle_neck_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden } has_cultural_pillar = heritage_badlands has_cultural_pillar = heritage_giant } }
+		}
+		localization_key = er_street_food_flesh_skewer_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } } }
+		}
+		localization_key = er_street_food_frozen_raisin_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { has_cultural_pillar = heritage_hornsent has_cultural_pillar = heritage_rauh culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_shadowlander } } }
+		}
+		localization_key = er_street_food_rada_fruit_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { OR = { has_cultural_pillar = heritage_demihuman has_cultural_pillar = heritage_misbegotten has_cultural_pillar = heritage_beastman } }
+		}
+		localization_key = er_street_food_liver_strip_plural
+	}
+	text = {
+		trigger = {
+			root.location.culture = { has_cultural_pillar = heritage_reedlander }
+		}
+		localization_key = zosui_plural
+	}
 
 	text = {
 		trigger = {
@@ -2083,6 +2352,20 @@ GetExpensiveMeal = {
 	type = character
 
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		localization_key = er_meal_fowl_feet
+	}
+	text = {
+		localization_key = er_meal_crab_claws
+	}
+	text = {
+		localization_key = er_meal_octopus
+	}
+	text = {
+		localization_key = er_meal_rune_bear
+	}
 
 	text = {
 		localization_key = expensive_food_roast_swan
@@ -2398,6 +2681,14 @@ GetExpensiveMealAlt = {
 	type = character
 
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		localization_key = er_meal_rowa
+	}
+	text = {
+		localization_key = er_meal_prawns
+	}
 
 	text = {
 		localization_key = expensive_food_fine_cheeses
@@ -2791,6 +3082,32 @@ GetExpensiveDrink = {
 
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_leyndell_plural
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_lily_plural
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_frost_plural
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_fire_plural
+	}
+
 	text = {
 		trigger = {
 			drinks_alcohol_trigger = yes
@@ -3095,6 +3412,32 @@ GetExpensiveDrink_Singular = {
 	type = character
 
 	random_valid = yes
+
+	# Elden Ring
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_leyndell
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_lily
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_frost
+	}
+	text = {
+		trigger = {
+			drinks_alcohol_trigger = yes
+		}
+		localization_key = er_fine_drink_fire
+	}
 
 	text = {
 		trigger = {

@@ -2512,16 +2512,9 @@ crusading_claim_cb = {
 							geographical_region = world_asia_minor
 							geographical_region = world_middle_east
 							geographical_region = world_africa_north
-							county = {
-								OR = {
-									empire = title:e_caspian-pontic_steppe
-									empire = title:e_byzantium
-								}
-							}
 						}
 					}
 					liege = scope:defender
-					faith.religion = religion:christianity_religion
 				}
 			}
 			add_character_flag = frankokratia_crusaders_lose_outcome
@@ -2612,16 +2605,9 @@ crusading_claim_cb = {
 							geographical_region = world_asia_minor
 							geographical_region = world_middle_east
 							geographical_region = world_africa_north
-							county = {
-								OR = {
-									empire = title:e_caspian-pontic_steppe
-									empire = title:e_byzantium
-								}
-							}
 						}
 					}
 					liege = scope:defender
-					faith.religion = religion:christianity_religion
 				}
 			}
 			add_character_flag = frankokratia_crusaders_lose_outcome
@@ -3526,8 +3512,6 @@ ep3_roman_empire_border_war = {
 		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
 		er_is_wilderness_ruler = no
 		OR = {
-			title:h_roman_empire ?= { is_title_created = yes }
-			title:h_eastern_roman_empire ?= { is_title_created = yes }
 			any_player = {
 				any_owned_story = {
 					type = ep3_story_cycle_restoring_rome
@@ -3944,39 +3928,14 @@ greek_anarchy_cb = {
 		#This counter determines whether the collapse is still relatively fresh
 		exists = global_var:byz_collapse_counter
 		#Either the character is under the Latin Emperor or the Byzantine Emperor doesn't exist
-		OR = {
-			NOT = {
-				exists = title:e_byzantium.holder
-			}
-			top_liege = {
-				this = title:e_latin_empire.holder
-			}
-			#Byzantines can use this against any latin empire lands
-			AND = {
-				top_liege = title:e_byzantium.holder
-				title:e_latin_empire = {
-					any_in_de_jure_hierarchy = {
-						tier <= tier_kingdom
-					}
-				}
-			}
-		}
+		OR = { always = yes }
 		#Must have interests within the danger zone
 		any_held_title = {
 			tier <= tier_empire
-			OR = {
-				this = title:e_byzantium
-				this = title:e_latin_empire
-				empire = title:e_byzantium
-				empire = title:e_latin_empire
-			}
+			OR = { always = no }
 		}
 		#Byzantium must still have de jure land
-		title:e_byzantium = {
-			any_in_de_jure_hierarchy = {
-				tier <= tier_kingdom
-			}
-		}
+		always = no
 	}
 
 	allowed_against_character = {
@@ -3991,20 +3950,14 @@ greek_anarchy_cb = {
 		#Must be within Byzantine empire
 		scope:defender = {
 			any_realm_county = {
-				OR = {
-					empire = title:e_byzantium
-					empire = title:e_latin_empire
-				}
+				OR = { always = no }
 			}
 		}
 		#Byzantine emperor only uses this against Latin empire land
 		trigger_if = {
-			limit = {
-				top_liege = title:e_byzantium.holder
-			}
+			limit = { always = no }
 			scope:defender = {
 				any_realm_county = {
-					empire = title:e_latin_empire
 				}
 			}
 		}
@@ -4023,20 +3976,11 @@ greek_anarchy_cb = {
 			limit = {
 				scope:attacker = {
 					OR = {
-						top_liege.primary_title = {
-							this = title:e_byzantium
-						}
 						culture = culture:greek
 						culture = {
 							any_parent_culture_or_above = {
 								this = culture:greek
 							}
-						}
-						faith = faith:orthodox
-						#Venetians...
-						AND = {
-							government_has_flag = government_is_republic
-							faith = faith:catholic
 						}
 						has_trait = despoiler_of_byzantium
 					}
@@ -4052,45 +3996,28 @@ greek_anarchy_cb = {
 	valid_to_start = {
 		#Needs to be a de jure duchy of byzlatinium
 		scope:target = {
-			OR = {
-				empire = title:e_byzantium
-				empire = title:e_latin_empire
-			}
+			OR = { always = no }
 		}
 		#Only players and the extra-motivated should be attacking over water
 		scope:target = {
 			any_in_de_jure_hierarchy = {
 				tier = tier_county
 				OR = {
-					#You a player
 					scope:attacker = {
 						is_ai = no
 					}
-					#is a neighbor
 					any_neighboring_county = {
 						holder = {
 							target_is_same_character_or_above = scope:attacker
 						}
 					}
-					#YOU SERVE THE 'RIGHTFUL' EMPEROR
-					scope:attacker.top_liege = {
-						primary_title = {
-							OR = {
-								this = title:e_byzantium
-								this = title:e_latin_empire
-							}
-						}
-					}
-					#You are a sneaky republic
 					scope:attacker = {
 						government_has_flag = government_is_republic
 					}
-					#You have a naval theme
 					scope:attacker = {
 						government_has_flag = government_is_administrative
 						vassal_contract_has_flag = admin_theme_naval
 					}
-					#You are a gutsy bastard
 					scope:attacker = {
 						ai_greed >= high_positive_ai_value
 						ai_boldness >= high_positive_ai_value
@@ -4120,12 +4047,6 @@ greek_anarchy_cb = {
 				limit = {
 					scope:attacker = {
 						NOR = {
-							top_liege.primary_title = {
-								OR = {
-									this = title:e_latin_empire
-									this = title:e_byzantium
-								}
-							}
 							culture = culture:greek
 							culture = {
 								any_parent_culture_or_above = {
@@ -4149,15 +4070,7 @@ greek_anarchy_cb = {
 				limit = {
 					scope:attacker = {
 						NOR = {
-							top_liege.primary_title = {
-								OR = {
-									this = title:e_latin_empire
-									this = title:e_byzantium
-								}
-							}
 							ep3_orthodox_faith_trigger = yes
-							faith = faith:hellenic_pagan
-							faith = faith:catholic
 							has_trait = despoiler_of_byzantium
 						}
 					}
@@ -4268,33 +4181,6 @@ greek_anarchy_cb = {
 					}
 				}
 				change_influence = medium_influence_gain
-			}
-			else_if = {
-				limit = {
-					top_liege = {
-						primary_title = title:e_latin_empire
-					}
-					NOR = {
-						ep3_orthodox_faith_trigger = yes
-						faith = faith:hellenic_pagan
-						culture = culture:greek
-						culture = {
-							any_parent_culture_or_above = {
-								this = culture:greek
-							}
-						}
-						top_liege = {
-							any_held_title = {
-								this = title:e_byzantium
-							}
-						}
-					}
-					scope:defender = {
-						highest_held_title_tier >= tier_duchy
-					}
-				}
-				add_dread = minor_dread_gain
-				add_gold = minor_gold_value
 			}
 			else = {
 				add_prestige = minor_prestige_gain

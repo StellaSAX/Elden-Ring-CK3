@@ -4,11 +4,7 @@ yearly_global_pulse = {
 	effect = {
 		# Historical character spawner
 		if = {
-			limit = {
-				NOT = {
-					has_game_rule = no_historical_characters
-				}
-			}
+			limit = { always = yes }
 			spawn_historical_characters_effect = yes
 		}
 
@@ -159,26 +155,26 @@ yearly_global_pulse = {
 		# complete grand campaign if whole target kingdom conquered in other way
 		if = {
 			limit = {
-				exists = title:h_china.holder
+				always = no
 				any_great_project = {
-					great_project_type = grand_campaign_project
-					great_project_owner = title:h_china.holder
+					always = no
+					always = no
 					var:grand_campaign_target_kingdom ?= {
 						any_de_jure_county = {
 							count = all
-							holder.top_overlord = title:h_china.holder
+							always = no
 						}
 					}
 				}
 			}
 			every_great_project = {
 				limit = {
-					great_project_type = grand_campaign_project
-					great_project_owner = title:h_china.holder
+					always = no
+					always = no
 					var:grand_campaign_target_kingdom ?= {
 						any_de_jure_county = {
 							count = all
-							holder.top_overlord = title:h_china.holder
+							always = no
 						}
 					}
 				}
@@ -2025,28 +2021,6 @@ three_year_playable_pulse = {
 				domicile = { move_domicile = scope:scoped_ruler.capital_province }
 			}
 		}
-		if = { # Inspirations for courtiers of Advancement Movement rulers
-			limit = {
-				has_dlc_feature = all_under_heaven
-				top_participant_group:dynastic_cycle ?= {
-					participant_group_type = advancement_movement
-				}
-				any_courtier_or_guest = {
-					is_physically_able_adult = yes
-					ep1_is_valid_character_for_inspiration_trigger = yes
-					save_temporary_scope_as = inspired_courtier
-				}
-			}
-			grant_inspiration_to_character_no_court_artifacts_effect = {
-				CHARACTER = scope:inspired_courtier
-			}
-			send_interface_toast = {
-				type = msg_court_inspiration
-				left_icon = scope:inspired_courtier
-				title = courtier_inspired_message
-				desc = courtier_inspired_effect
-			}
-		}
 		#Accolade knights training
 		if = {
 			limit = {
@@ -2705,24 +2679,6 @@ five_year_everyone_pulse = {
 		purge_excess_baron_gold_effect = yes # keep barons from hoarding gold they won't spend in their lifetime
 
 		# FP2 - Checks to start El Cid's Travels
-		if = {
-			limit = { # Am I El Cid?
-				has_fp2_dlc_trigger = yes
-				has_playable_adventurer_dlc_trigger = no
-				this = character:107590
-				NOT = { has_character_flag = has_already_begun_travelling } # Separate first check, for performance
-
-				NOT = { # Start date employer is either dead or gone
-					OR = {
-						top_liege = character:107500
-						liege = character:107500
-						employer = character:107500
-					}
-				}
-				is_available_healthy_ai_adult = yes # Am I ready to go on an adventure?
-			}
-			trigger_event = fp2_struggle.2045
-		}
 		#young nobodies getting castrated
 		if = {
 			limit = {

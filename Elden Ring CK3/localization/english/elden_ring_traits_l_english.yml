@@ -26,8 +26,8 @@
  trait_mute:0 "Mute"
  trait_mute_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] is unable to speak [ROOT.GetCharacter.GetHerHis] mind — or at all."
  
- trait_puppet:0 "Puppet"
- trait_puppet_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] has been turned into a puppet."
+ trait_mindless_puppet:0 "Puppet"
+ trait_mindless_puppet_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] has been turned into a puppet."
  
  trait_death_nonpermanent:0 "Dead"
  trait_death_nonpermanent_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] has died in one way or another."
@@ -222,6 +222,7 @@
  trait_track_grafting_desc:0 "Are you going to keep grafting innocents..."
 
  trait_nugget:0 "Lost Limbs"
+ trait_nugget_desc:0 "Whether lost in battle or ill fortune, this character is without both leg and arm."
  trait_nugget_character_desc:0 "Whether lost in battle or ill fortune, [ROOT.GetCharacter.GetFirstNameNoTooltip] is without both leg and arm."
 
  trait_tarnished:0 "Tarnished"

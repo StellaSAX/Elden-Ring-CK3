@@ -1,0 +1,325 @@
+﻿# Rite names
+
+#################
+# SPECIAL CASES #
+#################
+
+# Generic mainline rite for faiths with no scripted rites - they will be created without a founder for faiths without any scripted rite
+d_mono_rite_faith_name = {
+	trigger = {
+		NOT = { exists = scope:founder }
+	}
+}
+
+################
+# CHRISTIANITY #
+################
+
+# Culture Head Founder / Puppeteer is Culture Head / 50% General Chance
+culture_head_founder_christian_rite = {
+	
+	# 'Culture' 'Religionname', i.e. Polish Christianity, Swedish Christianity
+	name = d_culture_head_founder_christian_rite
+	
+	trigger = { always = no }
+}
+
+# Landless Founder, -ian family
+landless_founder_christian_rite_ian = {
+
+	# 'Firstname'ianism, examples: Nestorianism, Waldensianism
+	name = d_landless_founder_christian_rite_ian
+
+	trigger = { always = no }
+}
+
+# Landless Founder, -ist family
+landless_founder_christian_rite_ist = {
+
+	# 'Firstname'ism / 'Firstname'ist, examples: Adoptionism, Bogomilist
+	name = d_landless_founder_christian_rite_ist
+
+	trigger = { always = no }
+}
+
+# Landless Founder, -ite family
+landless_founder_christian_rite_ite = {
+
+	# 'Firstname'itism / 'Firstname'ite, examples: Adamitism, Jacobite
+	name = d_landless_founder_christian_rite_ite
+
+	trigger = { always = no }
+}
+
+# Landless Founder, -ism family
+landless_founder_christian_rite = {
+
+	# 'Firstname'ism, examples: Jacobism, Mikaelism, Annaism
+	name = d_landless_founder_rite
+	
+	trigger = { always = no }
+}
+
+# Kingdom+ Founder
+kingdom_founder_christian_rite = {
+	
+	# 'Realmname' 'Faithname', i.e. Navarran Catholic, Bohemian Orthodox
+	name = d_kingdom_founder_christian_rite
+	
+	trigger = { always = no }
+}
+
+# Fallback Christian Rite
+regional_christian_rite = {
+	name = d_regional_christian_rite
+	trigger = { always = no }
+}
+
+#########
+# ISLAM #
+#########
+
+# Islamic School
+islamic_school_rite = {
+	name = d_islamic_school_rite
+	trigger = { always = no }
+}
+
+# Landless Founder/Islamic fallback
+landless_founder_islamic_rite = {
+	
+	# 'Firstname'i, examples: Jacobi, Mikaeli, Annai
+	name = d_islamic_lowborn_founder_rite
+	
+	trigger = { always = no }
+}
+
+#########
+# HINDU #
+#########
+
+# War Godname Rite
+hindu_wargodname_rite = {
+	name = d_wargodname_rite
+	trigger = { always = no }
+}
+
+# Wealth Godname Rite
+hindu_wealthgodname_rite = {
+	name = d_wealthgodname_rite
+	trigger = { always = no }
+}
+
+# Knowledge Godname Rite
+hindu_knowledgegodname_rite = {
+	name = d_knowledgegodname_rite
+	trigger = { always = no }
+}
+
+# Night Godname Rite
+hindu_nightgodname_rite = {
+	name = d_nightgodname_rite
+	trigger = { always = no }
+}
+
+# Household Godname Rite
+hindu_householdgodname_rite = {
+	name = d_householdgodname_rite
+	trigger = { always = no }
+}
+
+# Fertility Godname Rite
+hindu_fertilitygodname_rite = {
+	name = d_fertilitygodname_rite
+	trigger = { always = no }
+}
+
+# Trickster Godname Rite
+hindu_trickstergodname_rite = {
+	name = d_trickstergodname_rite
+	trigger = { always = no }
+}
+
+# Hindu Rite
+hindu_rite = {
+	name = d_placename_and_faith_rite
+	trigger = { always = no }
+}
+
+############
+# BUDDHISM #
+############
+
+# Japanese Buddhist Rite
+japanese_buddhist_rite = {
+	name = d_japanese_buddhist_rite
+	trigger = { always = no }
+}
+
+# Generic Buddhist Rite
+generic_buddhist_rite = {
+	name = d_placename_and_faith_rite
+	trigger = { always = no }
+}
+
+###########
+# JAINISM #
+###########
+
+# Generic Jain Rite
+generic_jain_rite = {
+	name = d_landless_founder_rite
+	trigger = { always = no }
+}
+
+################
+# CONFUCIANISM #
+################
+
+# Confucian Placename Rite
+confucian_placename_rite = {
+	name = d_confucian_placename_rite
+	trigger = { always = no }
+}
+
+##################
+# ZOROASTRIANISM #
+##################
+
+# Landless Founder
+landless_founder_zoroastrian_rite = {
+	
+	# 'Firstname'ism
+	name = d_regional_christian_rite
+	
+	trigger = { always = no }
+}
+
+# Placename Rite
+zoroastrian_placename_rite = {
+	name = d_placename_and_faith_rite
+	trigger = { always = no }
+}
+
+###########
+# JUDAISM #
+###########
+
+# Generic Judaism Rite
+generic_judaism_rite = {
+	name = d_landless_founder_rite
+	trigger = { always = no }
+}
+
+###########
+# DUALISM #
+###########
+
+# Generic Dualism Rite
+generic_dualism_rite = {
+	name = d_landless_founder_rite
+	trigger = { always = no }
+}
+
+##########
+# TAOISM #
+##########
+
+# Placename Rite
+taoist_placename_rite = {
+	name = d_placename_and_faith_rite
+	trigger = { always = no }
+}
+
+#############
+# SHINTOISM #
+#############
+
+# Japanese Style
+japanese_shinto_rite = {
+	name = d_japanese_shinto_rite
+	trigger = { always = no }
+}
+
+############
+# YAZIDISM #
+############
+
+# Placename Rite
+yazidi_placename_rite = {
+	name = d_placename_and_faith_rite
+	trigger = { always = no }
+}
+
+##########
+# PAGANS #
+##########
+
+# War Godname Rite
+pagan_wargodname_rite = {
+	name = d_wargodname_rite
+	trigger = { always = no }
+}
+
+# Wealth Godname Rite
+pagan_wealthgodname_rite = {
+	name = d_wealthgodname_rite
+	trigger = { always = no }
+}
+
+# Knowledge Godname Rite
+pagan_knowledgegodname_rite = {
+	name = d_knowledgegodname_rite
+	trigger = { always = no }
+}
+
+# Night Godname Rite
+pagan_nightgodname_rite = {
+	name = d_nightgodname_rite
+	trigger = { always = no }
+}
+
+# Household Godname Rite
+pagan_householdgodname_rite = {
+	name = d_householdgodname_rite
+	trigger = { always = no }
+}
+
+# Fertility Godname Rite
+pagan_fertilitygodname_rite = {
+	name = d_fertilitygodname_rite
+	trigger = { always = no }
+}
+
+# Trickster Godname Rite
+pagan_trickstergodname_rite = {
+	name = d_trickstergodname_rite
+	trigger = { always = no }
+}
+
+###########
+# GENERIC #
+###########
+
+# Generic Rite, Ruler
+generic_rite = {
+	name = d_fallback_rite
+	trigger = {
+		scope:founder ?= {
+			is_ruler = yes
+		}
+	}
+}
+
+# Generic Rite, Unlanded w. Location
+generic_rite_2 = {
+	name = d_fallback_rite_2
+	trigger = {
+		exists = scope:founder.location.county
+	}
+}
+
+# Generic Rite, Unlanded without Location
+generic_rite_3 = {
+	name = d_generic_rite
+}

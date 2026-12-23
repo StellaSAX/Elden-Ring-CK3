@@ -126,7 +126,6 @@ action_hegemonic_tributary_has_low_subject_standing_tributary = {
 	effect = {
 		if = {
 			limit = { suzerain.primary_title = title:h_lands_between }
-			decision:tribute_mission_decision_roman_empire = { open_view_data = decision_detail }
 		}
 	}
 }
@@ -307,22 +306,9 @@ action_can_go_on_tribute_mission = {
 	icon = tributary
 
 	check_create_action = {
-		if = {
-			limit = {
-				is_tributary = yes
-				overlord = { government_has_flag = government_is_mandala }
-				can_execute_decision = tribute_mission_decision_mandala
-			}
-			try_create_important_action = {
-				important_action_type = action_can_go_on_tribute_mission
-				actor = root
-				recipient = overlord
-			}
-		}
 	}
 
 	effect = {
-		decision:tribute_mission_decision_mandala = { open_view_data = decision_detail }
 	}
 }
 
@@ -577,64 +563,6 @@ action_targeted_by_grand_campaign = {
 	icon = action_being_raided
 	soundeffect = "event:/SFX/UI/War/sfx_ui_war_declare_war"
 	check_create_action = {
-		if = {
-			limit = {
-				any_great_project = {
-					save_temporary_scope_as = great_project
-					great_project_type = grand_campaign_project
-        			great_project_owner != root
-        			any_in_list = {
-            			variable = grand_campaign_titles
-            			any_in_de_jure_hierarchy = {
-            				holder ?= {
-								OR = {
-									any_liege_or_above = {
-										this = root
-            						}
-            						this = root
-            					}
-            				}
-            			}
-					}
-				}
-				NOR = {
-					any_character_war = {
-						using_cb = grand_campaign_kingdom_invasion_cb
-					}
-					is_vassal_or_below_of = scope:great_project.great_project_owner
-				}
-			}
-			scope:great_project = {
-				if = {
-					limit = {
-						exists = var:grand_campaign_war
-					}
-	    			var:grand_campaign_war = {
-	    				primary_defender = {
-							save_scope_as = defender
-	    				}
-	    			}
-					try_create_important_action = {
-						important_action_type = action_targeted_by_grand_campaign
-						actor = root
-						great_project = scope:great_project
-						recipient = scope:defender
-						defender = scope:defender
-					}
-				}
-				else = {
-					root = {
-						save_scope_as = defender # needed for localization to check if the war exists and show proper message
-					}
-					try_create_important_action = {
-						important_action_type = action_targeted_by_grand_campaign
-						actor = root
-						great_project = scope:great_project
-						defender = scope:defender
-					}
-				}
-			}
-		}
 	}
 
 	effect = {
@@ -777,19 +705,9 @@ action_missing_elder = {
 				num_of_relation_elder = 0
 				trigger_if = {
 					limit = {
-						exists = top_participant_group:dynastic_cycle
+						always = no
 					}
-					top_participant_group:dynastic_cycle ?= {
-						any_situation_group_participant = {
-							root = {
-								is_character_interaction_potentially_accepted = {
-								 	recipient = prev
-								 	interaction = find_elder_interaction
-								 	secondary_recipient = prev
-								}
-							}
-						}
-					}
+					always = no
 				}
 				trigger_else = {
 					any_liege_or_above = {
@@ -804,24 +722,7 @@ action_missing_elder = {
 				}
 			}
 			if = {
-				limit = {
-					exists = top_participant_group:dynastic_cycle
-				}
-				top_participant_group:dynastic_cycle = {
-					ordered_situation_group_participant = {
-						order_by = merit
-						limit = {
-							root = {
-								is_character_interaction_potentially_accepted = {
-								 	recipient = prev
-								 	interaction = find_elder_interaction
-								 	secondary_recipient = prev
-								}
-							}
-						}
-						save_scope_as = potential_elder
-					}
-				}
+				limit = { always = no }
 			}
 			else = {
 				ordered_liege_or_above = {
@@ -865,20 +766,12 @@ action_can_make_elder_request = {
 						type = elder
 						type = disciple
 					}
-					top_participant_group:dynastic_cycle ?= {
-						exists = var:movement_leader
-					}
 				}
 			}
 			every_relation = {
 				type = elder
 				type = disciple
 				add_to_list = characters
-			}
-			top_participant_group:dynastic_cycle ?= {
-				var:movement_leader ?= {
-					add_to_list = characters
-				}
 			}
 			every_in_list = {
 				list = characters
@@ -1031,40 +924,6 @@ action_would_accept_mandala_embrace = {
 action_can_request_treasury = {
 	combine_into_one = yes
 	check_create_action = {
-		title:e_minister_of_revenue.holder ?= {
-			if = {
-				limit = {
-					root = {
-						is_character_interaction_potentially_accepted = {
-							recipient = prev
-							interaction = celestial_request_treasury_interaction
-						}
-					}
-				}
-				try_create_important_action = {
-					important_action_type = action_can_request_treasury
-					actor = root
-					recipient = this
-				}
-			}
-		}
-		title:e_minister_of_war.holder ?= {
-			if = {
-				limit = {
-					root = {
-						is_character_interaction_potentially_accepted = {
-							recipient = prev
-							interaction = celestial_request_treasury_interaction
-						}
-					}
-				}
-				try_create_important_action = {
-					important_action_type = action_can_request_treasury
-					actor = root
-					recipient = this
-				}
-			}
-		}
 	}
 
 	effect = {
@@ -1080,23 +939,6 @@ action_can_request_treasury = {
 action_can_request_examination_support = {
 	combine_into_one = yes
 	check_create_action = {
-		title:e_minister_of_rites.holder ?= {
-			if = {
-				limit = {
-					root = {
-						is_character_interaction_potentially_accepted = {
-							recipient = prev
-							interaction = celestial_request_examination_support_interaction
-						}
-					}
-				}
-				try_create_important_action = {
-					important_action_type = action_can_request_examination_support
-					actor = root
-					recipient = this
-				}
-			}
-		}
 	}
 
 	effect = {
@@ -1183,21 +1025,9 @@ action_opportunity_to_study_classics = {
 	type = action
 
 	check_create_action = {
-		if = {
-			limit = {
-				can_execute_decision = tgp_china_study_confucian_classics_decision
-				is_governor = no
-				stress_level < 1
-			}
-			try_create_important_action = {
-				important_action_type = action_opportunity_to_study_classics
-				actor = root
-			}
-		}
 	}
 
 	effect = {
-		decision:tgp_china_study_confucian_classics_decision = { open_view_data = decision_detail }
 	}
 }
 
@@ -1206,22 +1036,9 @@ action_unaligned_join_movement = {
 	type = action
 
 	check_create_action = {
-		if = {
-			limit = {
-				can_execute_decision = situation_dynastic_cycle_choose_movement_decision
-				top_participant_group:dynastic_cycle ?= {
-					participant_group_type = undecided_movement
-				}
-			}
-			try_create_important_action = {
-				important_action_type = action_unaligned_join_movement
-				actor = root
-			}
-		}
 	}
 
 	effect = {
-		decision:situation_dynastic_cycle_choose_movement_decision = { open_view_data = decision_detail }
 	}
 }
 
@@ -1266,32 +1083,6 @@ action_minister_can_imprison = {
 	priority = 350
 	combine_into_one = yes
 	check_create_action = {
-		if = {
-			limit = {
-				has_title = title:e_minister_of_justice
-				top_liege = {
-					any_vassal_or_below = {
-						liege = {
-							has_imprisonment_reason = prev
-						}
-					}
-				}
-			}
-			top_liege = {
-				every_vassal_or_below = {
-					limit = {
-						liege = {
-							has_imprisonment_reason = prev
-						}
-					}
-					try_create_important_action = {
-						important_action_type = action_minister_can_imprison
-						actor = root
-						recipient = this
-					}
-				}
-			}
-		}
 	}
 
 	effect = {
@@ -1307,32 +1098,6 @@ action_minister_can_pardon = {
 	priority = 350
 	combine_into_one = yes
 	check_create_action = {
-		if = {
-			limit = {
-				has_title = title:e_minister_of_justice
-				top_liege = {
-					any_vassal_or_below = {
-						liege = {
-							has_imprisonment_reason = prev
-						}
-					}
-				}
-			}
-			top_liege = {
-				every_vassal_or_below = {
-					limit = {
-						liege = {
-							has_imprisonment_reason = prev
-						}
-					}
-					try_create_important_action = {
-						important_action_type = action_minister_can_pardon
-						actor = root
-						recipient = this
-					}
-				}
-			}
-		}
 	}
 
 	effect = {
@@ -1346,23 +1111,6 @@ action_minister_can_pardon = {
 
 action_can_be_pardoned_by_minister = {
 	check_create_action = {
-		title:e_minister_of_justice.holder ?= {
-			if = {
-				limit = {
-					root = {
-						is_character_interaction_valid = {
-							recipient = prev
-							interaction = ask_for_pardon_interaction
-						}
-					}
-				}
-				try_create_important_action = {
-					important_action_type = action_can_be_pardoned_by_minister
-					actor = root
-					recipient = this
-				}
-			}
-		}
 	}
 	unimportant = {
 		NOT = {
@@ -1386,57 +1134,6 @@ action_pay_governors_treasury_debt = {
 	priority = 350
 	combine_into_one = yes
 	check_create_action = {
-		if = {
-			limit = {
-				has_treasury = yes
-				OR = {
-					has_title = title:e_minister_of_revenue
-					has_title = title:e_minister_of_war
-				}
-				top_liege = {
-					any_vassal_or_below = {
-						has_treasury = yes
-						treasury < 0
-						trigger_if = {
-							limit = {
-								title:e_minister_of_revenue.holder ?= root
-							}
-							NOT = { vassal_contract_has_flag = celestial_military_appointment }
-						}
-						trigger_else = {
-							vassal_contract_has_flag = celestial_military_appointment
-						}
-						save_temporary_scope_as = governor
-					}
-				}
-				treasury >= {
-					value = scope:governor.treasury
-					multiply = -1
-				}
-			}
-			top_liege = {
-				every_vassal_or_below = {
-					limit = {
-						has_treasury = yes
-						treasury < 0
-						trigger_if = {
-							limit = {
-								title:e_minister_of_revenue.holder ?= root
-							}
-							NOT = { vassal_contract_has_flag = celestial_military_appointment }
-						}
-						trigger_else = {
-							vassal_contract_has_flag = celestial_military_appointment
-						}
-					}
-					try_create_important_action = {
-						important_action_type = action_pay_governors_treasury_debt
-						actor = root
-						recipient = this
-					}
-				}
-			}
-		}
 	}
 
 	effect = {
@@ -1452,46 +1149,7 @@ action_minister_can_pay_treasury_debt = {
 	priority = 350
 	check_create_action = {
 		if = {
-			limit = {
-				has_treasury = yes
-				treasury < 0
-				NOT = { vassal_contract_has_flag = celestial_military_appointment }
-				title:e_minister_of_revenue.holder ?= {
-					top_liege = root.top_liege
-					has_treasury = yes
-					treasury >= {
-						value = root.treasury
-						multiply = -1
-					}
-					save_temporary_scope_as = minister
-				}
-			}
-			try_create_important_action = {
-				important_action_type = action_minister_can_pay_treasury_debt
-				actor = root
-				recipient = scope:minister
-			}
-		}
-		else_if = {
-			limit = {
-				has_treasury = yes
-				treasury < 0
-				vassal_contract_has_flag = celestial_military_appointment
-				title:e_minister_of_war.holder ?= {
-					top_liege = root.top_liege
-					has_treasury = yes
-					treasury >= {
-						value = root.treasury
-						multiply = -1
-					}
-					save_temporary_scope_as = minister
-				}
-			}
-			try_create_important_action = {
-				important_action_type = action_minister_can_pay_treasury_debt
-				actor = root
-				recipient = scope:minister
-			}
+			limit = { always = no }
 		}
 	}
 
@@ -1508,58 +1166,6 @@ action_can_find_secrets = {
 	priority = 350
 	combine_into_one = yes
 	check_create_action = {
-		if = {
-			limit = {
-				OR = {
-					AND = {
-						has_title = title:e_minister_censor
-						has_council_position = councillor_spymaster
-					}
-					AND = {
-						has_title = title:e_minister_of_justice
-						has_council_position = minister_justice
-					}
-				}
-				top_liege = {
-					tgp_has_access_to_ministry_trigger = yes
-				}
-			}
-			liege ?= {
-				every_vassal = {
-					add_to_list = characters
-				}
-			}
-			ordered_in_list = {
-				list = characters
-				max = 10
-				order_by = highest_held_title_tier
-				if = {
-					limit = {
-						root = {
-							is_character_interaction_potentially_accepted = {
-								recipient = prev
-								interaction = censor_find_secrets_interaction
-							}
-							can_start_scheme = {
-								type = celestial_minister_find_secrets_scheme
-								target_character = prev
-							}
-							NOT = {
-								is_scheming_against = {
-									type = celestial_minister_find_secrets_scheme
-									target = prev
-								}
-							}
-						}
-					}
-					try_create_important_action = {
-						important_action_type = action_can_find_secrets
-						actor = root
-						recipient = this
-					}
-				}
-			}
-		}
 	}
 	effect = {
 		open_interaction_window = {

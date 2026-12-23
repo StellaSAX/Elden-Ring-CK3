@@ -6,12 +6,7 @@
 	category = interaction_category_hostile
 	highlighted_reason = {
 		triggered_desc = {
-			trigger = {
-				scope:puppet_or_actor = {
-					has_title = title:e_minister_of_justice
-					NOT = { has_imprisonment_reason = scope:recipient }
-				}
-			}
+			trigger = { always = no }
 			desc = {
 				first_valid = {
 					triggered_desc = {
@@ -67,9 +62,6 @@
 								modifier = eviction_ignored_opinion
 							}
 						}
-						scope:puppet_or_actor = {
-							has_title = title:e_minister_of_justice
-						}
 						scope:recipient = {
 							is_landed = no
 							OR = {
@@ -93,17 +85,6 @@
 		scope:puppet_or_actor ?= {
 			this != scope:recipient
 			OR = {
-				AND = {
-					has_title = title:e_minister_of_justice
-					scope:recipient = {
-						tgp_is_any_minister = no
-						liege ?= {
-							basic_allowed_to_imprison_character_trigger = {
-								CHARACTER = scope:recipient
-							}
-						}
-					}
-				}
 				basic_allowed_to_imprison_character_trigger = {
 					CHARACTER = scope:recipient
 				}
@@ -123,7 +104,6 @@
 		scope:recipient = {
 			cannot_be_imprisoned = no
 		}
-		# Scope:recipient can't be visiting elsewhere.
 		trigger_if = {
 			limit = {
 				scope:recipient = { is_courtier_of = scope:puppet_or_actor }
@@ -139,15 +119,7 @@
 	is_valid_showing_failures_only = {
 		scope:puppet_or_actor = {
 			trigger_if = {
-				limit = {
-					has_title = title:e_minister_of_justice
-					scope:recipient = {
-						tgp_is_any_minister = no
-					}
-					NOT = {
-						allowed_to_imprison_character_trigger = { CHARACTER = scope:recipient }
-					}
-				}
+				limit = { always = no }
 				top_liege = {
 					allowed_to_imprison_character_trigger = { CHARACTER = scope:recipient }
 				}
@@ -162,9 +134,7 @@
 				NOT = { has_realm_law = nomadic_authority_1 }
 			}
 			trigger_if = {
-				limit = {
-					has_title = title:e_minister_of_justice
-				}
+				limit = { always = no }
 				scope:recipient = {
 					NOT = {
 						is_close_or_extended_family_of = scope:puppet_or_actor.top_liege
@@ -207,17 +177,6 @@
 			scope:puppet_or_actor = {
 				treasury >= {
 					value = 0
-					if = {
-						limit = {
-							scope:puppet_or_actor = {
-								has_title = title:e_minister_of_justice
-							}
-							scope:recipient = {
-								NOT = { is_courtier_of = scope:puppet_or_actor }
-							}
-						}
-						add = scope:puppet_or_actor.major_treasury_value
-					}
 				}
 			}
 		}
@@ -264,7 +223,6 @@
 		scope:puppet_or_actor = {
 			OR = {
 				has_imprisonment_reason = scope:recipient
-				has_title = title:e_minister_of_justice
 			}
 		}
 	}
@@ -298,24 +256,6 @@
 		}
 		treasury = {
 			if = {
-				limit = {
-					scope:puppet_or_actor = {
-						has_title = title:e_minister_of_justice
-					}
-					scope:recipient = {
-						NOT = { is_courtier_of = scope:puppet_or_actor }
-					}
-				}
-				value = {
-					value = 0
-					desc = BASE
-				}
-				add = {
-					value = scope:puppet_or_actor.major_treasury_value
-					desc = IMPRISON_MINISTER_OF_JUSTICE_TREASURY_COST
-				}
-			}
-			if = {
 				limit = { scope:is_puppet_action ?= yes }
 				multiply = 0
 			}
@@ -344,64 +284,9 @@
 					limit = { liege_diarchy_surcharge_interaction_imprison_interaction_value > 0 }
 					add_prestige = { value = { add = liege_diarchy_surcharge_interaction_imprison_interaction_value max = prestige multiply = -1 } }
 				}
-				if = {
-					limit = {
-						has_title = title:e_minister_of_justice
-						scope:recipient = {
-							NOT = { is_courtier_of = scope:puppet_or_actor }
-						}
-					}
-					remove_treasury = scope:puppet_or_actor.major_treasury_value
-				}
 			}
 		}
 		scope:puppet_or_actor = {
-			if = {
-				limit = { has_title = title:e_minister_of_justice }
-				if = {
-					limit = {
-						NOR = {
-							has_imprisonment_reason = scope:recipient
-							scope:recipient.liege = { has_imprisonment_reason = scope:recipient }
-							scope:hook = yes
-						}
-						any_character_situation = {
-							situation_type = dynastic_cycle
-							situation_top_has_catalyst = catalyst_minister_imprison
-						}
-					}
-					save_scope_value_as = {
-						name = use_strife_not_tyranny
-						value = yes
-					}
-					situation:dynastic_cycle = {
-						trigger_situation_catalyst = {
-							catalyst = catalyst_minister_imprison
-							character = scope:recipient
-						}
-					}
-				}
-				if = {
-					limit = { government_allows = merit }
-					change_merit = {
-						value = minor_merit_gain
-						multiply = scope:recipient.highest_held_title_tier
-					}
-				}
-				if = {
-					limit = { government_has_flag = government_has_influence }
-					change_influence = {
-						value = minor_influence_gain
-						multiply = scope:recipient.highest_held_title_tier
-					}
-				}
-				scope:recipient.liege = {
-					if = {
-						limit = { has_imprisonment_reason = scope:recipient }
-						consume_imprisonment_reasons = scope:recipient
-					}
-				}
-			}
 		}
 		if = {
 			limit = { # The reply arrives days after sending, by when the hook can be spent
@@ -563,11 +448,7 @@
 			}
 		}
 		if = {
-			limit = {
-				scope:puppet_or_actor = {
-					NOT = { has_title = title:e_minister_of_justice }
-				}
-			}
+			limit = { always = yes }
 			if = {
 				limit = {
 					scope:recipient = {
@@ -852,15 +733,11 @@
 	auto_accept = {
 		# OR does not display properly here
 		trigger_if = {
-			limit = {
-				scope:puppet_or_actor = {
-					has_title = title:e_minister_of_justice
-				}
-			}
+			limit = { always = no }
 			custom_description = {
 				text = you_are_the_minister_of_justice
 				scope:puppet_or_actor = {
-					has_title = title:e_minister_of_justice
+					always = no
 				}
 			}
 		}
@@ -1301,17 +1178,6 @@
 			}
 		}
 
-		modifier = { # Even more imprisonment reason if you are a danger to the Kampaku
-			add = 400
-			scope:puppet_or_actor = {
-				primary_title = title:e_japan
-				has_imprisonment_reason = scope:recipient
-			}
-			scope:recipient = {
-				exists = house.house_confederation
-				house.house_confederation.combined_military_strength > scope:puppet_or_actor.current_military_strength
-			}
-		}
 
 		modifier = { # Avoid Tyranny wars at inopportune times
 			add = -190
@@ -1564,19 +1430,13 @@
 
 		# Agenda impact
 		modifier = {
-			scope:recipient = {
-				is_important_or_vip_struggle_character = yes
-				any_character_struggle = {
-					involvement = involved
-				}
-			}
 			add = {
 				value = 0
 				if = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_imprison_important
+								always = no
 							}
 							has_character_flag = agenda_towards_escalation
 						}
@@ -1587,28 +1447,28 @@
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_imprison_important
+								always = no
 							}
 						}
 					}
 					add = -100
 				}
 			}
-		}
-		modifier = {
 			scope:recipient = {
-				has_trait = fp3_struggle_supporter
+				is_important_or_vip_struggle_character = yes
 				any_character_struggle = {
 					involvement = involved
 				}
 			}
+		}
+		modifier = {
 			add = {
 				value = 0
 				if = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_imprison_supporter
+								always = no
 							}
 							has_trait = fp3_struggle_detractor
 						}
@@ -1619,28 +1479,28 @@
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_imprison_supporter
+								always = no
 							}
 						}
 					}
 					add = -100
 				}
 			}
-		}
-		modifier = {
 			scope:recipient = {
-				has_trait = fp3_struggle_detractor
+				has_trait = fp3_struggle_supporter
 				any_character_struggle = {
 					involvement = involved
 				}
 			}
+		}
+		modifier = {
 			add = {
 				value = 0
 				if = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_imprison_detractor
+								always = no
 							}
 							has_trait = fp3_struggle_supporter
 						}
@@ -1651,11 +1511,17 @@
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_imprison_detractor
+								always = no
 							}
 						}
 					}
 					add = -100
+				}
+			}
+			scope:recipient = {
+				has_trait = fp3_struggle_detractor
+				any_character_struggle = {
+					involvement = involved
 				}
 			}
 		}
@@ -1831,19 +1697,13 @@ execute_prisoner_interaction = {
 
 		# Agenda impact
 		modifier = {
-			scope:recipient = {
-				any_character_struggle = {
-					involvement = involved
-				}
-				is_important_or_vip_struggle_character = yes
-			}
 			add = {
 				value = 0
 				if = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_execute_important
+								always = no
 							}
 							has_character_flag = agenda_towards_escalation
 						}
@@ -1854,29 +1714,29 @@ execute_prisoner_interaction = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_execute_important
+								always = no
 							}
 						}
 					}
 					add = -100
 				}
 			}
-		}
-
-		modifier = {
 			scope:recipient = {
 				any_character_struggle = {
 					involvement = involved
 				}
-				has_trait = fp3_struggle_supporter
+				is_important_or_vip_struggle_character = yes
 			}
+		}
+
+		modifier = {
 			add = {
 				value = 0
 				if = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_execute_supporter
+								always = no
 							}
 							has_trait = fp3_struggle_detractor
 						}
@@ -1887,12 +1747,18 @@ execute_prisoner_interaction = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_execute_supporter
+								always = no
 							}
 						}
 					}
 					add = -100
 				}
+			}
+			scope:recipient = {
+				any_character_struggle = {
+					involvement = involved
+				}
+				has_trait = fp3_struggle_supporter
 			}
 		}
 
@@ -1958,19 +1824,13 @@ execute_prisoner_interaction = {
 		}
 
 		modifier = {
-			scope:recipient = {
-				any_character_struggle = {
-					involvement = involved
-				}
-				has_trait = fp3_struggle_detractor
-			}
 			add = {
 				value = 0
 				if = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_execute_detractor
+								always = no
 							}
 							has_trait = fp3_struggle_supporter
 						}
@@ -1981,12 +1841,18 @@ execute_prisoner_interaction = {
 					limit = {
 						scope:puppet_or_actor = {
 							any_character_struggle = {
-								phase_has_catalyst = catalyst_execute_detractor
+								always = no
 							}
 						}
 					}
 					add = -100
 				}
+			}
+			scope:recipient = {
+				any_character_struggle = {
+					involvement = involved
+				}
+				has_trait = fp3_struggle_detractor
 			}
 		}
 		modifier = {
@@ -2067,17 +1933,7 @@ execute_prisoner_interaction = {
 		# Blocked by current struggle phase
 		custom_tooltip = {
 			text = struggle_parameter_struggle_cannot_execute_involved_prisoners
-			NOT = {
-				scope:puppet_or_actor = {
-					any_character_struggle = {
-						involvement = involved
-						has_struggle_phase_parameter = struggle_cannot_execute_involved_prisoners
-						is_secondary_character_involvement_involved_trigger = {
-							CHAR = scope:recipient
-						}
-					}
-				}
-			}
+			NOT = { always = yes }
 		}
 
 		custom_tooltip = {
@@ -2396,29 +2252,7 @@ execute_prisoner_interaction = {
 						}
 					}
 					if = {
-						limit = {
-							scope:recipient = { has_trait = fp3_struggle_detractor }
-							struggle:persian_struggle = {
-								activate_struggle_catalyst_secondary_character_involvement_either_trigger = {
-									CATALYST = catalyst_execute_detractor
-									CHAR = scope:recipient
-								}
-							}
-						}
-						every_character_struggle = {
-							involvement = involved
-							limit = {
-								activate_struggle_catalyst_secondary_character_involvement_either_trigger = {
-									CATALYST = catalyst_execute_detractor
-									CHAR = scope:recipient
-								}
-							}
-							activate_struggle_catalyst = {
-								catalyst = catalyst_execute_detractor
-								character = scope:puppet_or_actor
-							}
-							log_debug_variable_for_persian_struggle_effect = { VAR = stabil_catalyst_execute_detractor }
-						}
+						limit = { always = no }
 					}
 					else_if = {
 						limit = {
@@ -3599,7 +3433,7 @@ systematically_maim_character_interaction = {
 				trigger_if = {
 					limit = {
 						scope:puppet_or_actor = {
-							culture = { has_cultural_pillar = heritage_byzantine }
+							culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 						}
 					}
 					scope:recipient = {
@@ -3658,7 +3492,7 @@ systematically_maim_character_interaction = {
 			trigger_else_if = {
 				limit = {
 					scope:puppet_or_actor = {
-						culture = { has_cultural_pillar = heritage_byzantine }
+						culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 					}
 				}
 				scope:recipient = {
@@ -4052,7 +3886,7 @@ systematically_maim_character_interaction = {
 					limit = {
 						scope:puppet_or_actor = {
 							is_ai = yes
-							culture = { has_cultural_pillar = heritage_byzantine }
+							culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 						}
 					}
 					debug_log = debug_ai_byzan_forced_vows_on_prison_release

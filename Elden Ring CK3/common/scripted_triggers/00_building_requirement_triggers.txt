@@ -422,7 +422,7 @@ eastern_special_building_trigger = {
 }
 
 # Religious special building triggers
-religious_special_building_exclusion_trigger = { # checks if any special buildings present do not fit your religion
+religious_special_building_exclusion_trigger = {
 	OR = {
 		AND = { # Generic
 			NOT = {
@@ -447,36 +447,27 @@ religious_special_building_exclusion_trigger = { # checks if any special buildin
 				has_building = izumo_taisha_01
 			}
 		}
-		AND = { # Islamic
-			NOT = { barony.holder.religion = religion:islam_religion }
+		AND = {
 			islamic_special_building_trigger = yes
 		}
 		AND = { # Christian
-			NOT = { barony.holder.religion = religion:christianity_religion }
+			NOT = { barony.holder.religion = religion:order_religion }
 			christian_special_building_trigger = yes
 		}
 		AND = { # Islamic/Zoroastrian
-			NOT = { barony.holder.religion = religion:zoroastrianism_religion }
+			NOT = { barony.holder.religion = religion:giant_religion }
 			has_building = the_friday_mosque_01 # shared muslim
 		}
 		AND = { # Eastern family
 			NOR = {
-				barony.holder.religion = religion:hinduism_religion
-				barony.holder.religion = religion:buddhism_religion
-				barony.holder.religion = religion:jainism_religion
-				barony.holder.religion = religion:taoism_religion
-				barony.holder.religion = religion:confucianism_religion
-				barony.holder.religion = religion:zoroastrianism_religion
+				barony.holder.religion = religion:crucible_religion
+				barony.holder.religion = religion:dragon_religion
+				barony.holder.religion = religion:reedlands_religion
+				barony.holder.religion = religion:giant_religion
 			}
 			eastern_special_building_trigger = yes
 		}
-		# Judaism
 		AND = {
-			barony.holder.religion = religion:judaism_religion
-			has_building = dome_of_the_rock_01
-		}
-		AND = {
-			NOT = { barony.holder.religion = religion:judaism_religion }
 			has_building = temple_in_jerusalem_01
 		}
 	}
@@ -523,7 +514,6 @@ building_gunpowder_trigger = {
 	culture = {
 		OR = {
 			has_innovation = innovation_gunpowder
-			has_innovation = innovation_fire_medicine
 		}
 	}
 }

@@ -438,87 +438,12 @@ on_death = {
 			}
 		}
 
-		if = {
-			limit = {
-				exists = global_var:mongol_empire_was_broken_up
-				exists = global_var:handed_out_mongolia_in_mongol_succession # If Mongolia wasn't properly granted, something has gone wrong, and the primary_heir should receive the Mongol Empire as expected
-				has_title = title:e_mongol_empire
-			}
-			destroy_title = title:e_mongol_empire
-		}
 
 		# Ludwig the Younger inherits East Francia and Karlmann Bavaria, as historically.
 		if = {
-			limit = {
-				# Make sure we're looking at the right guy & that the circumstances haven't changed too much.
-				this = character:90107
-				highest_held_title_tier = tier_kingdom
-				has_realm_law = confederate_partition_succession_law
-				# Bavaria should be in a fit state for interfering with the handout order.
-				title:k_bavaria = {
-					OR = {
-						is_title_created = no
-						holder = root
-					}
-					any_in_de_jure_hierarchy = {
-						tier = tier_county
-						# More than 50%.
-						count >= 22
-						holder = {
-							any_liege_or_above = { this = root }
-						}
-					}
-				}
-				NOT = { has_primary_title = title:k_bavaria }
-				NOT = { exists = designated_heir }
-				is_valid_designated_heir = character:42019
-			}
-			set_designated_heir = character:42019
-		}
-		else_if = {
-			limit = {
-				this = character:90107
-				has_variable = ludwig_younger_designated_by_history
-				designated_heir ?= character:42019
-				NAND = {
-					highest_held_title_tier = tier_kingdom
-					has_realm_law = confederate_partition_succession_law
-					title:k_bavaria = {
-						OR = {
-							is_title_created = no
-							holder = root
-						}
-						any_in_de_jure_hierarchy = {
-							tier = tier_county
-							count >= 22
-							holder = {
-								any_liege_or_above = { this = root }
-							}
-						}
-					}
-					NOT = { has_primary_title = title:k_bavaria }
-				}
-			}
-			clear_designated_heir = yes
+			limit = { always = no }
 		}
 		# Salzburg sits outside any de jure kingdom, so it would follow Ludwig the Younger into East Francia instead of going to Bavaria with Karlmann
-		if = {
-			limit = {
-				this = character:90107
-				designated_heir ?= character:42019
-				title:d_et_salzburg.holder ?= { is_vassal_of = root }
-				character:42018 ?= {
-					is_alive = yes
-					is_vassal_of = root
-				}
-			}
-			character:42018 = {
-				trigger_event = {
-					on_action = ludwig_german_salzburg_to_karlmann
-					days = 1
-				}
-			}
-		}
 
 		# Diarchies
 		## Handle regency loyalties.
@@ -944,150 +869,8 @@ on_death = {
 		## Generic unnatural deaths.
 		if = {
 			limit = { exists = scope:killer }
-			if = { # FP2/Generic
-				limit = {
-					is_important_or_vip_struggle_character = yes
-					any_character_struggle = {
-						involvement = involved
-						phase_has_catalyst = catalyst_unnatural_death_important_character
-					}
-				}
-				every_character_struggle = {
-					involvement = involved
-					activate_struggle_catalyst = {
-						catalyst = catalyst_unnatural_death_important_character
-						character = root
-					}
-				}
-			}
-			if = {
-				limit = {
-					has_trait = fp3_struggle_supporter
-					any_character_struggle = {
-						involvement = involved
-						phase_has_catalyst = catalyst_unnatural_death_supporter
-					}
-				}
-				every_character_struggle = {
-					involvement = involved
-					activate_struggle_catalyst = {
-						catalyst = catalyst_unnatural_death_supporter
-						character = root
-					}
-					log_debug_variable_for_persian_struggle_effect = { VAR = unrest_catalyst_unnatural_death_supporter }
-				}
-			}
-			if = {
-				limit = {
-					has_trait = fp3_struggle_detractor
-					any_character_struggle = {
-						involvement = involved
-						phase_has_catalyst = catalyst_unnatural_death_detractor
-					}
-				}
-				every_character_struggle = {
-					involvement = involved
-					activate_struggle_catalyst = {
-						catalyst = catalyst_unnatural_death_detractor
-						character = root
-					}
-					log_debug_variable_for_persian_struggle_effect = { VAR = stabil_catalyst_unnatural_death_detractor }
-				}
-			}
 		}
 		## Caliphal deaths.
-		if = {
-			limit = { has_title = title:d_sunni }
-			## Did they die violently?
-			### Checked against the struggle directly: the caliph may, after all, be entirely unrelated & this catalyst is FP3-specific.
-			if = {
-				limit = {
-					exists = scope:killer
-					struggle:persian_struggle ?= {
-						phase_has_catalyst = catalyst_caliph_died_violently
-						NOT = { has_variable = significant_character_death_cooldown }
-					}
-				}
-				struggle:persian_struggle = {
-					activate_struggle_catalyst = {
-						catalyst = catalyst_caliph_died_violently
-						character = root
-					}
-					log_debug_variable_for_persian_struggle_effect = { VAR = concession_catalyst_caliph_died_violently }
-					set_variable = {
-						name = significant_character_death_cooldown
-						value = yes
-						years = catalyst_cooldown_between_significant_character_deaths_years_value
-					}
-				}
-			}
-			## If not, give the natural version.
-			### Checked against the struggle directly: the caliph may, after all, be entirely unrelated & this catalyst is FP3-specific.
-			else_if = {
-				limit = {
-					struggle:persian_struggle ?= {
-						phase_has_catalyst = catalyst_caliph_died_naturally
-						NOT = { has_variable = significant_character_death_cooldown }
-					}
-				}
-				struggle:persian_struggle = {
-					activate_struggle_catalyst = {
-						catalyst = catalyst_caliph_died_naturally
-						character = root
-					}
-					log_debug_variable_for_persian_struggle_effect = { VAR = concession_catalyst_caliph_died_naturally }
-					set_variable = {
-						name = significant_character_death_cooldown
-						value = yes
-						years = catalyst_cooldown_between_significant_character_deaths_years_value
-					}
-				}
-			}
-
-			# Other Struggle Stuff
-			## Caliphal deaths part 2: because people tend to remember stuff like that.
-			if = {
-				limit = {
-					# Check that scope:killer is in some way involved in the on-going disputes.
-					scope:killer ?= {
-						any_character_struggle = { this = struggle:persian_struggle }
-						# Inter-familial murders within the caliphate don't count, that's just politics.
-						exists = root.dynasty
-						NOT = { dynasty ?= root.dynasty }
-					}
-				}
-				# Cool, we've established you're involved enough to assign traits to and don't have extenuating circumstances.
-				scope:killer = {
-					# Are you a supporter? If so, invert.
-					if = {
-						limit = { has_trait = fp3_struggle_supporter }
-						send_interface_toast = {
-							type = event_toast_effect_neutral
-							title = persian_struggle.tt.supporter_killed_caliph
-							left_icon = root
-							hidden_effect = { remove_trait = fp3_struggle_supporter }
-							add_trait_force_tooltip = fp3_struggle_detractor
-						}
-					}
-					# Are you neutral? If so, become a detractor.
-					else_if = {
-						limit = {
-							NOR = {
-								has_trait = fp3_struggle_supporter
-								has_trait = fp3_struggle_detractor
-							}
-						}
-						send_interface_toast = {
-							type = event_toast_effect_neutral
-							title = persian_struggle.tt.neutral_killed_caliph
-							left_icon = root
-							add_trait = fp3_struggle_detractor
-						}
-					}
-					# Else you're a detractor? You're good, carry on as you are.
-				}
-			}
-		}
 
 		every_close_family_member = {
 			create_character_memory = {
@@ -1562,58 +1345,6 @@ on_death = {
 		ep3_laamp_supporter_invalidated_effect = yes
 
 		# EP3 - Varangian Palace Pillaging
-		if = {
-			limit = {
-				primary_title = title:e_byzantium
-				OR = {
-					"number_maa_regiments_of_type(varangian_guards)" >= 1
-					number_title_maa_regiments_of_type = {
-						target = varangian_guards
-						value >= 1
-					}
-					any_court_position_holder = {
-						type = akolouthos_court_position
-						ep3_varangian_trigger = yes
-					}
-				}
-			}
-			save_scope_as = dead_emperor
-			# One regiment per hundred Varangian soldiers, rounded up and capped at 10.
-			# Must be computed here rather than in the heir's scope, as the soldier count belongs to the dead emperor.
-			if = {
-				limit = {
-					number_maa_soldiers_of_type = {
-						target = varangian_guards
-						value >= 1
-					}
-				}
-				save_temporary_scope_value_as = {
-					name = varangian_regiment_count
-					value = {
-						value = "number_maa_soldiers_of_type(varangian_guards)"
-						divide = 100
-						ceiling = yes
-						max = 10
-					}
-				}
-			}
-			else = { # Varangians only by court position, which counts as a full complement
-				save_temporary_scope_value_as = {
-					name = varangian_regiment_count
-					value = 10
-				}
-			}
-			primary_heir = {
-				set_variable = {
-					name = varangian_regiments
-					value = scope:varangian_regiment_count
-				}
-				trigger_event = {
-					id = ep3_emperor_yearly.3000
-					days = { 10 20 }
-				}
-			}
-		}
 
 		# EP3 - Grand Ambitions Story Cycle
 		# Get the scope of the story owner
@@ -1633,48 +1364,6 @@ on_death = {
 		}
 
 		# EP3, Hasan story cycle stuff
-		if = {
-			limit = {
-				root = character:3096
-			}
-			save_scope_as = ismaili_caliph
-			character:41702 ?= {
-				trigger_event = {
-					id = hasan_sabbah.1030
-					days = 1
-				}
-			}
-		}
-		if = {
-			limit = {
-				character:41702 ?= {
-					any_owned_story = {
-						type = story_hasan
-						var:ultimate_foe ?= root
-					}
-				}
-			}
-			character:41702 = {
-				random_owned_story = {
-					type = story_hasan
-					if = {
-						limit = {
-							scope:killer ?= character:41702
-						}
-						hasan_sabbah_end_war = {
-							HASAN = character:41702
-							SELJUK = root
-						}
-					}
-					else = {
-						set_variable = {
-							name = ultimate_foe
-							value = root.player_heir
-						}
-					}
-				}
-			}
-		}
 
 		if = {
 			limit = {
@@ -1685,27 +1374,6 @@ on_death = {
 		}
 
 		# EP3, Wallada transfers possessions to her heir
-		if = {
-			limit = {
-				root = character:andalusian_0003
-				exists = player_heir
-			}
-			# save Wallada's scope
-			save_scope_as = wallada
-			random_character_artifact = {
-				limit = {
-					has_artifact_modifier = double_moon_modifier
-				}
-				set_owner = scope:wallada.primary_heir
-				save_scope_as = double_moon_book
-			}
-			primary_heir = {
-				trigger_event = {
-					id = ep3_story_cycle_violet_poet.0004
-					days = 1
-				}
-			}
-		}
 
 		# Populate new contracts for laamp heirs.
 		player_heir ?= {
@@ -1771,22 +1439,6 @@ on_death = {
 		mpo_remove_blood_brother_modifiers_effect = yes
 
 		#Tracking whether Genghis is dead or not
-		if = {
-			limit =	{
-				this = character:125501
-			}
-			set_global_variable = genghis_died
-			if = {
-				limit = {
-					NOT = { has_title = title:e_mongol_empire }
-				}
-				set_global_variable = {
-					name = temujin_failed
-					value = yes
-					years = 50
-				}
-			}
-		}
 		#Greatest of khans stuff should pass to heir during initial war phase
 		if = {
 			limit = {
@@ -1827,7 +1479,6 @@ on_death = {
 				}
 				remove_variable = guaranteed_disastrous_succession
 			}
-			break_up_mongol_empire_effect = yes
 			scope:mongol_heir = {
 				if = {
 					limit = {
@@ -1887,35 +1538,6 @@ on_death = {
 		### TGP ###
 		## China ##
 		# Imperial murder catalyst
-		if = {
-			limit = {
-				exists = scope:killer
-				exists = title:h_china.holder
-				house ?= title:h_china.holder.house
-			}
-			save_scope_as = imperial_death
-			situation:dynastic_cycle = {
-				if = {
-					limit = {
-						scope:imperial_death = title:h_china.holder
-						situation_top_has_catalyst = catalyst_hegemon_murdered
-					}
-					trigger_situation_catalyst = {
-						catalyst = catalyst_hegemon_murdered
-						character = scope:imperial_death
-					}
-				}
-				else_if = {
-					limit = {
-						situation_top_has_catalyst = catalyst_imperial_family_member_murdered
-					}
-					trigger_situation_catalyst = {
-						catalyst = catalyst_imperial_family_member_murdered
-						character = scope:imperial_death
-					}
-				}
-			}
-		}
 
 		# Merit based governments
 		if = {
@@ -2402,16 +2024,6 @@ on_death = {
 		### GDP ###
 		gdp_merchant_charter_patron_death_effect = yes
 		#Sort out the next Guelph & Ghibelline leader
-		if = {
-			limit = {
-				exists = situation:guelph_ghibelline
-				OR = {
-					exists = var:guelph_leader
-					exists = var:ghibelline_leader
-				}
-			}
-			try_set_up_new_gg_leader_effect = yes
-		}
 
 		# Allow the player to pick great schism stance when dying and becoming an heir that already has one
 		if = {
@@ -2427,17 +2039,6 @@ on_death = {
 		}
 
 		# PAM - Catalysts
-		if = {
-			limit = {
-				pam_head_of_rite_had_short_reign_trigger = yes
-				situation:the_christian_church ?= {
-					situation_top_has_catalyst = catalyst_clergy_hor_short_reign
-				}
-			}
-			situation:the_christian_church = {
-				trigger_situation_catalyst = catalyst_clergy_hor_short_reign
-			}
-		}
 
 		#Piety loss when someone kills them, but not in battle, and not if execution already applied it
 		if = {
@@ -2464,75 +2065,25 @@ on_death = {
 			limit = {
 				pam_the_christian_church_head_of_faith_murdered_catalyst_trigger = yes
 			}
-			if = {
-				limit = {
-					situation:the_christian_church ?= {
-						situation_top_has_catalyst = catalyst_the_christian_church_head_of_faith_murdered
-					}
-				}
-				situation:the_christian_church = {
-					trigger_situation_catalyst = catalyst_the_christian_church_head_of_faith_murdered
-				}
-			}
 		}
 		else_if = {
 			limit = {
 				pam_clergy_cardinal_murdered_catalyst_trigger = yes
-			}
-			if = {
-				limit = {
-					situation:the_christian_church ?= {
-						situation_top_has_catalyst = catalyst_clergy_cardinal_murdered
-					}
-				}
-				situation:the_christian_church = {
-					trigger_situation_catalyst = catalyst_clergy_cardinal_murdered
-				}
 			}
 		}
 		else_if = {
 			limit = {
 				pam_clergy_head_of_rite_murdered_catalyst_trigger = yes
 			}
-			if = {
-				limit = {
-					situation:the_christian_church ?= {
-						situation_top_has_catalyst = catalyst_clergy_head_of_rite_murdered
-					}
-				}
-				situation:the_christian_church = {
-					trigger_situation_catalyst = catalyst_clergy_head_of_rite_murdered
-				}
-			}
 		}
 		else_if = {
 			limit = {
 				pam_clergy_archbishop_murdered_catalyst_trigger = yes
 			}
-			if = {
-				limit = {
-					situation:the_christian_church ?= {
-						situation_top_has_catalyst = catalyst_clergy_archbishop_murdered
-					}
-				}
-				situation:the_christian_church = {
-					trigger_situation_catalyst = catalyst_clergy_archbishop_murdered
-				}
-			}
 		}
 		else_if = {
 			limit = {
 				pam_clergy_court_chaplain_murdered_catalyst_trigger = yes
-			}
-			if = {
-				limit = {
-					situation:the_christian_church ?= {
-						situation_top_has_catalyst = catalyst_clergy_court_chaplain_murdered
-					}
-				}
-				situation:the_christian_church = {
-					trigger_situation_catalyst = catalyst_clergy_court_chaplain_murdered
-				}
 			}
 		}
 		if = { # Murder of a schism-rite head by the opposing rite feeds Great Schism progress
@@ -2553,9 +2104,6 @@ on_death = {
 		if = {
 			limit = {
 				pam_the_christian_church_ruler_died_in_battle_against_non_christian_catalyst_trigger = yes
-			}
-			situation:the_christian_church = {
-				trigger_situation_catalyst = catalyst_the_christian_church_ruler_died_in_battle_against_non_christian
 			}
 		}
 		pam_cardinal_vacancy_on_death_effect = yes
@@ -2683,21 +2231,12 @@ ce3_theocrat_dynasty_chain_succession = {
 # Root = Karlmann, one day after Ludwig the German died with Ludwig the Younger as designated heir
 # change_liege does nothing until Karlmann outranks the archbishop, so we wait until he is King of Bavaria
 ludwig_german_salzburg_to_karlmann = {
-	trigger = {
-		has_title = title:k_bavaria
-		title:d_et_salzburg.holder ?= { is_vassal_of = character:42019 }
-	}
+	trigger = { always = no }
 	effect = {
 		create_title_and_vassal_change = {
 			type = granted
 			save_scope_as = salzburg_change
 			add_claim_on_loss = no
-		}
-		title:d_et_salzburg.holder = {
-			change_liege = {
-				liege = root
-				change = scope:salzburg_change
-			}
 		}
 		resolve_title_and_vassal_change = scope:salzburg_change
 	}

@@ -1,0 +1,841 @@
+﻿# Vanilla values without the real-world religions and places. Overrides the ones in 02_religion_values.txt
+
+great_holy_war_target_kingdom_weight = {
+	# WEIGHTING PROCESS
+	# 1. Check how many individual counties within a de jure kingdom have a top-liege with an eligible faith for GHWing. Boost the count a little for kingdoms with existing same-faith monarchs.
+	# 2. Modify the count by region location & relative importance to the Faith (is this kingdom in the heartlands of the faith, or one of an increasing gradiant of frontier regions?).
+	# 3. Modify the count by region distance from the HoF's capital, or a fallback holy site.
+	# 4. Weight up kingdoms containing holy sites directly.
+	# 5. Weight up special priority targets (e.g., Jerusalem, Mecca) directly.
+
+	### 1 ###
+	# Is the target kingdom a viable GHW target?
+	every_in_de_jure_hierarchy = {
+		# Check individual counties within the potential target de jure kingdom.
+		continue = { tier > tier_county }
+		# For every county with a GHWable liege...
+		limit = {
+			tier = tier_county
+			scope:the_faith.main_rite = {
+				is_hostile_enough_for_holy_war_trigger = { RITE = prev.holder.top_liege.rite }
+			}
+		}
+		# ... Add 1 to the weighting.
+		add = 1
+	}
+	# Weight up the kingdom if it either has an existing same-faith holder, or at least a same-faith claimant.
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					exists = holder
+					holder.faith = scope:the_faith
+				}
+				any_claimant = {
+					exists = this
+					faith = scope:the_faith
+					is_available_adult = yes
+				}
+			}
+		}
+		add = ghw_target_existing_same_faith_ruler
+	}
+
+	# Distance from the capital of the head of faith
+	if = {
+		limit = {
+			exists = scope:the_faith.religious_head.capital_county
+		}
+		if = {
+			limit = {
+				title_capital_county = {
+					squared_distance = {
+						target = scope:the_faith.religious_head.capital_county
+						value >= ghw_target_distance_01_threshold
+					}
+				}
+			}
+			multiply = ghw_target_distance_01_reduction
+		}
+	}
+	if = {
+		limit = {
+			scope:the_faith.religious_head ?= { is_playable_character = yes }
+		}
+		if = {
+			limit = {
+				title_capital_county = {
+					squared_distance = {
+						target = scope:the_faith.religious_head.capital_county
+						value >= ghw_target_distance_02_threshold
+					}
+				}
+			}
+			multiply = ghw_target_distance_02_reduction
+		}
+	}
+	if = {
+		limit = {
+			scope:the_faith.religious_head ?= { is_playable_character = yes }
+		}
+		if = {
+			limit = {
+				title_capital_county = {
+					squared_distance = {
+						target = scope:the_faith.religious_head.capital_county
+						value >= ghw_target_distance_03_threshold
+					}
+				}
+			}
+			multiply = ghw_target_distance_03_reduction
+		}
+	}
+
+	# Kingdoms with holy sites
+	if = {
+		limit = {
+			any_in_de_jure_hierarchy = {
+				tier = tier_barony
+				continue = { tier > tier_barony }
+				is_holy_site_of = scope:the_faith
+			}
+		}
+		multiply = ghw_target_has_holy_site
+	}
+
+	# A defender in the region humiliated your head of faith
+	if = {
+		limit = {
+			any_in_de_jure_hierarchy = {
+				continue = { tier > tier_county }
+				tier = tier_county
+				holder = {
+					AND = {
+						has_variable_list = humsacd_hofs
+						is_target_in_variable_list = {
+							name = humsacd_hofs
+							target = scope:the_faith
+						}
+					}
+					scope:the_faith.main_rite = {
+						is_hostile_enough_for_holy_war_trigger = { RITE = prev.top_liege.rite }
+					}
+				}
+			}
+		}
+		multiply = ghw_target_religious_vengeance
+	}
+}
+
+great_holy_war_target_kingdom_weight_simplified = {
+	# Is the target kingdom a viable GHW target?
+	every_in_de_jure_hierarchy = {
+		# Check individual counties within the potential target de jure kingdom.
+		continue = { tier > tier_county }
+		# For every county with a GHWable liege...
+		limit = {
+			tier = tier_county
+			scope:the_faith.main_rite ?= {
+				is_hostile_enough_for_holy_war_trigger = { RITE = prev.holder.top_liege.rite }
+			}
+		}
+		add = 0.5
+	}
+	# Weight up the kingdom if it either has an existing same-faith holder, or at least a same-faith claimant.
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					exists = holder
+					scope:the_faith ?= holder.faith
+				}
+				any_claimant = {
+					exists = this
+					scope:the_faith ?= faith
+					is_available_adult = yes
+				}
+			}
+		}
+		add = ghw_target_existing_same_faith_ruler
+	}
+
+	if = {
+		limit = {
+			exists = scope:the_faith
+			any_in_de_jure_hierarchy = {
+				tier = tier_barony
+				continue = { tier > tier_barony }
+				is_holy_site_of = scope:the_faith
+			}
+		}
+		multiply = ghw_target_has_holy_site
+	}
+	if = {
+		limit = {
+			exists = scope:the_faith
+			any_in_de_jure_hierarchy = {
+				continue = { tier > tier_county }
+				tier = tier_county
+				holder = {
+					AND = {
+						has_variable_list = humsacd_hofs
+						is_target_in_variable_list = {
+							name = humsacd_hofs
+							target = scope:the_faith
+						}
+					}
+					scope:the_faith.main_rite = {
+						is_hostile_enough_for_holy_war_trigger = { RITE = prev.top_liege.rite }
+					}
+				}
+			}
+		}
+		multiply = ghw_target_religious_vengeance
+	}
+}
+
+faith_conversion_cost_mult = {
+
+	#Adding 1 to apply properly the following multipliers
+	add = {
+		value = 1
+	}
+
+	# Try to always be cheaper than creating a new faith
+	if = {
+		limit = {
+			scope:character.learning > 0
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = "learning_modifier"
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = scope:character.learning
+				divide = 100
+			}
+		}
+	}
+	if = {
+		limit = {
+			always = yes
+		}
+		multiply = {
+			value = 1
+			add = {
+				value = scope:new_rite.faith.faith_conversion_fervor_mult
+				subtract = scope:character.faith.faith_conversion_fervor_mult
+				desc = "faith_conversion_cost_fervor_difference"
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+			}
+		}
+	}
+	# Try to always be cheaper than creating a new faith
+	if = {
+		limit = {
+			scope:new_rite.faith.religion = scope:character.faith.religion
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = "faith_conversion_cost_existing_faith"
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.5
+			}
+		}
+	}
+	# Try to always be cheaper than creating a new faith
+	else = {
+		multiply = {
+			value = 1
+			subtract = {
+				desc = "faith_conversion_cost_existing_faith"
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.35
+			}
+		}
+	}
+	# Pluralistic faiths have it easier converting to each other
+	if = {
+		limit = {
+			scope:new_rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+			scope:character.rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = "faith_conversion_cost_pluralists"
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.25
+			}
+		}
+	}
+	# Pluralistic faiths have it easier converting
+	else_if = {
+		limit = {
+			scope:character.rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = "faith_conversion_cost_pluralist"
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.15
+			}
+		}
+	}
+
+	###############################################################
+	# Converting TO an unreformed faith often has steep penalties #
+	###############################################################
+	if = {
+		limit = {
+			scope:new_rite.faith = {
+				has_doctrine_parameter = unreformed
+			}
+		}
+
+		# Massive penalty if your current faith is reformed.
+		if = {
+			limit = {
+				scope:character = {
+					faith = {
+						NOT = { has_doctrine_parameter = unreformed }
+					}
+				}
+			}
+			multiply = {
+				value = 1
+				add = {
+					desc = "faith_conversion_cost_reformed_converting_to_unreformed"
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 5
+				}
+			}
+
+		}
+
+		# Minor stacking penalties depending on (non-tribal) government form.
+		if = {
+			limit = {
+				scope:character = {
+					government_has_flag = government_is_clan
+				}
+			}
+			multiply = {
+				value = 1
+				add = {
+					desc = "faith_conversion_cost_clan_converting_to_unreformed"
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.25
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:character = {
+					government_has_flag = government_is_feudal
+				}
+			}
+			multiply = {
+				value = 1
+				add = {
+					desc = "faith_conversion_cost_feudal_converting_to_unreformed"
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.5
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:character = {
+					government_has_flag = government_is_republic
+				}
+			}
+			multiply = {
+				value = 1
+				add = {
+					desc = "faith_conversion_cost_republic_converting_to_unreformed"
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.75
+				}
+			}
+		}
+	}
+
+	##################################
+	# Dead Religion/Faith penalty(s) #
+	##################################
+	#More expensive to convert to a dead religion
+	if = {
+		limit = {
+			scope:new_rite.faith = {
+				religion = {
+					any_faith = {
+						count = all
+						has_followers_trigger = no
+					}
+				}
+			}
+		}
+		multiply = {
+			value = 1
+			add = {
+				desc = faith_conversion_cost_dead_religion
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 5
+			}
+		}
+	}
+
+	#######################################
+	# Switching religion/family penalties #
+	#######################################
+	# More expensive if you convert to a faith outside of your religion's family
+	if = {
+		limit = {
+			scope:new_rite.faith = { has_doctrine = special_doctrine_immaterial_harmony }
+			scope:character.faith = { has_doctrine = special_doctrine_immaterial_harmony }
+		}
+		multiply = {
+			value = 1
+			add = {
+				desc = faith_conversion_cost_immaterial_harmony
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = -0.5
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { scope:new_rite.faith = { faith_is_in_same_rf = { FAITH = scope:character.faith } } }
+		}
+		multiply = {
+			value = 1
+			add = {
+				desc = faith_conversion_cost_other_religion_family
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 2
+			}
+		}
+	}
+
+	# Unreformed Faiths have an easier way converting to Organized faiths
+	if = {
+		limit = {
+			scope:new_rite.faith = {
+				NOT = { has_doctrine_parameter = unreformed }
+			}
+			scope:character.faith = { has_doctrine_parameter = unreformed }
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = faith_conversion_cost_unreformed_to_organized
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.9
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			scope:character = {
+				any_courtier = {
+					has_character_flag = suzerains_missionary
+					rite = scope:new_rite
+				}
+			}
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = faith_conversion_cost_suzerains_missionary
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.1
+			}
+		}
+	}
+
+	# More expensive to convert to something inside your religion family that's not the same religion
+	if = {
+		limit = {
+			scope:new_rite.faith = {
+				religion != scope:character.religion
+				faith_is_in_same_rf = { FAITH = scope:character.faith }
+			}
+		}
+		multiply = {
+			value = 1
+			add = {
+				desc = faith_conversion_cost_inside_religion_family
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 1
+			}
+		}
+	}
+
+	#######################################
+	# Misc penalties #
+	#######################################
+	# More expensive to convert to a faith who's HoF you HumSac'D/to a faith on good terms with one who's HoF you HumSac'd, unless they're chill with HumSac.
+	if = {
+		limit = {
+			scope:character = {
+				has_variable_list = humsacd_hofs
+				any_in_list = {
+					variable = humsacd_hofs
+					faith_hostility_level = {
+						target = scope:new_rite.faith
+						value <= faith_astray_level
+					}
+				}
+			}
+			# Exemptions for people who already practice HumSac: they're likely not happy, but it's not the ultimate taboo for them.
+			scope:new_rite = {
+				NOT = { rite_has_parameter = human_sacrifice_active }
+			}
+		}
+		multiply = {
+			value = 1
+			add = {
+				desc = faith_conversion_cost_sacrificed_hof
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 5
+			}
+		}
+	}
+
+	########################
+	# Conversion Discounts #
+	########################
+	# Cheaper if you are targeted by the new Faith in a defensive Holy War
+	if = {
+		limit = {
+			scope:character = {
+				any_character_war = {
+					using_holy_war_cb_trigger = yes
+					is_defender = scope:character
+				}
+			}
+		}
+		if = { # Even cheaper if unreformed
+			limit = {
+				scope:new_rite.faith = {
+					NOT = { has_doctrine_parameter = unreformed }
+				}
+				scope:character = {
+					faith = {
+						has_doctrine_parameter = unreformed
+					}
+				}
+			}
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_unreformed_holy_war
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.9
+				}
+			}
+		}
+		else = { # But still a sizable discount otherwise.
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_holy_war
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.5
+				}
+			}
+		}
+	}
+	# Cheaper if your spouse is of the faith
+	if = {
+		limit = {
+			scope:character = {
+				any_spouse = {
+					rite = scope:new_rite
+				}
+			}
+		}
+		if = { # Even cheaper if unreformed
+			limit = {
+				scope:new_rite.faith = {
+					NOT = { has_doctrine_parameter = unreformed }
+				}
+				scope:character = {
+					faith = {
+						has_doctrine_parameter = unreformed
+					}
+				}
+			}
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_unreformed_spouse
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.9
+				}
+			}
+		}
+		else = { # But still a sizable discount otherwise.
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_spouse
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.5
+				}
+			}
+		}
+	}
+	# Does a concubine have the right religion?
+	else_if = {
+		limit = {
+			scope:character = {
+				any_concubine = {
+					rite = scope:new_rite
+				}
+			}
+		}
+		if = { # Even cheaper if unreformed
+			limit = {
+				scope:new_rite.faith = {
+					NOT = { has_doctrine_parameter = unreformed }
+				}
+				scope:character = {
+					faith = {
+						has_doctrine_parameter = unreformed
+					}
+				}
+			}
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_unreformed_concubine
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.9
+				}
+			}
+		}
+		else = { # But still a sizable discount otherwise.
+
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_concubine
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.25
+				}
+			}
+		}
+	}
+	# Cheaper if the religion is present near/in your borders
+	if = {
+		limit = {
+			scope:character = {
+				OR = {
+					any_neighboring_top_liege_realm_owner = {
+						rite = scope:new_rite
+					}
+					any_vassal = {
+						rite = scope:new_rite
+					}
+					any_realm_province = {
+						rite = scope:new_rite
+					}
+					liege ?= {
+						rite = scope:new_rite
+					}
+
+					liege ?= {
+						any_vassal = {
+							rite = scope:new_rite
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:new_rite.faith = {
+					NOT = { faith_is_in_same_rf = { FAITH = scope:character.faith } }
+				}
+			}
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_present
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.9
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:new_rite.faith.religion != scope:character.religion
+			}
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_present
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.8
+				}
+			}
+		}
+		else = {
+			multiply = {
+				value = 1
+				subtract = {
+					desc = faith_conversion_cost_present
+					format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+					value = 0.5
+				}
+			}
+		}
+	}
+	# Cheaper if you're an interloper in a struggle converting to an involved faith.
+	if = {
+		limit = {
+			scope:character = {
+				any_character_struggle = {
+					involvement = interloper
+					has_struggle_phase_parameter = cheaper_to_convert_to_struggle_faith
+					is_faith_involved_in_struggle = scope:new_rite.faith
+				}
+			}
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = struggle_parameter_cheaper_to_convert_to_struggle_faith
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.5
+			}
+		}
+	}
+
+	################################################
+	# Conversion Discount from Confucian Education
+	################################################
+
+
+	########################################
+	# Conversion Discounts from Traditions #
+	########################################
+	# scope:new_rite.faith.religion = scope:character.faith.religion
+
+	# Pacifism Tenet
+	if = {
+		limit = {
+			AND = {
+				scope:character= {
+					culture = {
+						has_cultural_parameter = reduced_cost_for_conversion_to_pacifist_faith
+					}
+				}
+				scope:new_rite = {
+					rite_has_tenet = tenet_pacifism
+				}
+			}
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = faith_conversion_cost_tradition
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.25
+			}
+		}
+	}
+
+	####################################
+	# Conversion Discounts from Events #
+	####################################
+	if = {
+		limit = {
+			scope:character = {
+				exists = var:discounted_faith_to_convert_to_var
+			}
+			scope:character.var:discounted_faith_to_convert_to_var = scope:new_rite.faith
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = faith_conversion_cost_event
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.5
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:character = {
+				has_variable = japan_1010_discount
+			}
+			scope:new_rite.faith = var:japan_1010_discount
+		}
+		multiply = {
+			value = 1
+			subtract = {
+				desc = faith_conversion_cost_tgp_japan_1010_event
+				format = "BREAKDOWN_FORMAT_PIETY_PERCENTAGE_POSITIVE_IS_BAD"
+				value = 0.5
+			}
+		}
+	}
+
+	# Removing 1 to offset the value and present it as expected by the code
+	subtract = {
+		value = 1
+	}
+}
+
+create_hof_piety_cost = {
+	value = 0
+	if = {
+		limit = {
+			faith = { has_doctrine_parameter = temporal_head_of_faith }
+		}
+		if = {
+			limit = { always = no }
+		}
+		else = {
+			add = major_piety_value
+		}
+	}
+	else_if = {
+		limit = {
+			faith = { has_doctrine_parameter = spiritual_head_of_faith }
+		}
+		add = 200
+		# The mainline rite gets an edge, but wealthy non-mainline rites are not locked out
+		if = {
+			limit = {
+				NOT = { rite = faith.main_rite }
+			}
+			multiply = create_hof_non_mainline_rite_cost_mult
+		}
+		if = {
+			limit = {
+				faith = {
+					NOT = {
+						any_eminent_holy_site = {
+							holy_site_county = {
+								is_holy_site_controlled_by = root
+								holder.faith = root.faith
+							}
+						}
+					}
+				}
+			}
+			multiply = create_hof_no_eminent_holy_site_cost_mult
+		}
+	}
+	if = {
+		limit = { is_ai = yes }
+		multiply = create_hof_ai_cost_mult
+	}
+}

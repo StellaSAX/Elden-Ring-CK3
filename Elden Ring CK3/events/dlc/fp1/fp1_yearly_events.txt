@@ -82,23 +82,7 @@ fp1_yearly.0001 = {
 	}
 	override_background = { reference = throne_room }
 
-	trigger = {
-		#DLC check.
-		has_fp1_dlc_trigger = yes
-		#Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0001 }
-		is_landed = yes
-		#Must be able to raid, or else your thrall economy is being phased out.
-		can_raid_trigger = yes
-		#Should be North Germanic, or the flavour won't make sense.
-		culture = { has_cultural_pillar = heritage_north_germanic }
-		#Needs a knight for scapegoating.
-		any_knight = {
-			count >= 1
-			suitably_terrible_knight_trigger = yes
-		}
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -538,8 +522,8 @@ fp1_yearly.0011 = {
 		#Must have at least one suitable courtier.
 		any_courtier = { offensive_courtier_candidate_trigger = yes }
 		#Both yourself and your capital must be Germanic Pagans.
-		religion = religion:germanic_religion
-		capital_county.religion = religion:germanic_religion
+		religion = religion:badlands_religion
+		capital_county.religion = religion:badlands_religion
 	}
 
 	weight_multiplier = {
@@ -935,25 +919,7 @@ fp1_yearly.0021 = {
 	}
 	override_background = { reference = wilderness }
 
-	trigger = {
-		#DLC check.
-		has_fp1_dlc_trigger = yes
-		#Standard checks.
-		is_available_at_peace_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0021 }
-		is_landed = yes
-		#Must be North Germanic.
-		culture = { has_cultural_pillar = heritage_north_germanic }
-		#Holmgangs must still be in fashion.
-		NOT = {
-			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
-		}
-		#Must have at least two knights available who can get into a dispute.
-		any_knight = {
-			count >= 2
-			suitable_knight_for_dispute_trigger = yes
-		}
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -1138,23 +1104,7 @@ fp1_yearly.0021 = {
 			}
 			#Dispute over a stolen pig.
 			125 = {
-				trigger = {
-					#Exempt faiths that don't eat pork: technically the pig could be as a pet or for non-edible purposes, but it scans best if we just don't bring this up.
-					NOR = {
-						scope:first_knight = {
-							OR = {
-								religion = religion:judaism_religion
-								religion = religion:islam_religion
-							}
-						}
-						scope:second_knight = {
-							OR = {
-								religion = religion:judaism_religion
-								religion = religion:islam_religion
-							}
-						}
-					}
-				}
+				trigger = { always = yes }
 				save_scope_value_as = {
 					name = dispute_nature
 					value = flag:stolen_pig
@@ -1567,20 +1517,7 @@ fp1_yearly.0031 = {
 	}
 	override_background = { reference = feast }
 
-	trigger = {
-		#DLC check.
-		has_fp1_dlc_trigger = yes
-		#Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0031 }
-		is_landed = yes
-		#Must be some form of North Germanic culture.
-		culture = { has_cultural_pillar = heritage_north_germanic }
-		#And that culture must not be too advanced.
-		culture = {
-			NOT = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
-		}
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -1637,12 +1574,7 @@ fp1_yearly.0031 = {
 			}
 			#Averted giant holmgang that would have sunk Iceland.
 			166 = {
-				trigger = {
-					#Must not have any counties in Iceland, as the news'd travel otherwise.
-					NOT = {
-						any_realm_de_jure_duchy = { this = title:d_iceland }
-					}
-				}
+				trigger = { always = yes }
 				save_scope_value_as = {
 					name = lie_nature
 					value = flag:kept_iceland_afloat
@@ -1909,37 +1841,7 @@ fp1_yearly.0031 = {
 ##################################################
 
 scripted_trigger suitable_islamic_realm_trigger = {
-	#First off, we need people who will consider root a savage.
-	NOR = {
-		government_has_flag = government_is_tribal
-		government_has_flag = government_is_nomadic
-	}
-	#Next, filter down to the correct religion.
-	religion = religion:islam_religion
-	#Making sure to only grab rulers from the Middle East.
-	capital_province = {
-		OR = {
-			geographical_region = world_asia_minor
-			geographical_region = world_middle_east_jerusalem
-			geographical_region = world_middle_east_arabia
-			geographical_region = world_middle_east_persia
-			geographical_region = world_india_rajastan
-		}
-	}
-	#And then misc checks to make sure that the tone is correct.
-	top_liege = {
-		NOR = {
-			#Such as the liege not having much contact with Germanic Paganism.
-			religion = religion:germanic_religion
-			any_vassal_or_below = { religion = religion:germanic_religion }
-			#The realm not being positioned next door to root.
-			character_is_realm_neighbor = root.top_liege
-			#And the realm generally not being inside the same (admittedly large) area.
-			any_realm_county = {
-				title_province = { geographical_region = dlc_fp1_region_russian_steppe }
-			}
-		}
-	}
+	always = no
 }
 
 #	An Islamic explorer stops by for a visit.
@@ -1959,27 +1861,14 @@ fp1_yearly.0041 = {
 	override_background = { reference = throne_room }
 
 	trigger = {
-		#DLC check.
 		has_fp1_dlc_trigger = yes
-		#Standard checks.
 		is_available_even_at_war_adult = yes
 		NOT = { has_character_flag = had_event_fp1_yearly_0041 }
 		is_landed = yes
-		#Must be a Norse pagan tribal.
 		government_has_flag = government_is_tribal
-		religion = religion:germanic_religion
-		#With a capital in the steppe/Russia.
+		religion = religion:badlands_religion
 		capital_province = { geographical_region = dlc_fp1_region_russian_steppe }
-		#Just for good measure, you should probably be a small-ish realm.
 		realm_size <= medium_realm_size
-		#No same-realm Muslims.
-		top_liege = {
-			NOR = {
-				religion = religion:islam_religion
-				any_vassal_or_below = { religion = religion:islam_religion }
-			}
-		}
-		#A suitable Islamic realm for the explorer to have come from must exists.
 		any_kingdom = {
 			holder ?= { suitable_islamic_realm_trigger = yes }
 		}
@@ -2249,24 +2138,7 @@ fp1_yearly.0051 = {
 	}
 	override_background = { reference = throne_room }
 
-	trigger = {
-		#DLC check.
-		has_fp1_dlc_trigger = yes
-		#Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0051 }
-		is_landed = yes
-		#Must have a draugr candidate ready; this is set on the on_death on_action.
-		has_variable = potential_draugr
-		#Must be a tribal...
-		government_has_flag = government_is_tribal
-		#With a rural, North Germanic capital.
-		capital_county = {
-			#Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
-			culture = { has_cultural_pillar = heritage_north_germanic }
-			prosperity_level <= terrible_prosperity_level
-		}
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -3374,25 +3246,7 @@ fp1_yearly.0071 = {
 	lower_left_portrait = scope:loveli_lakes
 	override_background = { reference = throne_room }
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0071 }
-		is_landed = yes
-		# Must be a tribal in Scandinavia.
-		government_has_flag = government_is_tribal
-		fp1_is_in_scandinavia = yes
-		# With a rural, North Germanic capital.
-		capital_county = {
-			# Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
-			culture = { has_cultural_pillar = heritage_north_germanic }
-			prosperity_level <= terrible_prosperity_level
-			# And ensure it doesn't already have a troll problem.
-			NOT = { has_county_modifier = fp1_yearly_0071_troll_attacks_modifier }
-		}
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -3795,21 +3649,7 @@ fp1_yearly.0081 = {
 		animation = shock
 	}
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		is_landed = yes
-		# Must be a tribal...
-		government_has_flag = government_is_tribal
-		# With a rural, North Germanic capital.
-		capital_county = {
-			# Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
-			culture = { has_cultural_pillar = heritage_north_germanic }
-			prosperity_level <= terrible_prosperity_level
-		}
-	}
+	trigger = { always = no }
 
 	on_trigger_fail = { fp1_0081_invalidation_toast_effect = yes }
 
@@ -3953,21 +3793,7 @@ fp1_yearly.0082 = {
 		animation = shock
 	}
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		is_landed = yes
-		# Must be a tribal...
-		government_has_flag = government_is_tribal
-		# With a rural, North Germanic capital.
-		capital_county = {
-			# Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
-			culture = { has_cultural_pillar = heritage_north_germanic }
-			prosperity_level <= terrible_prosperity_level
-		}
-	}
+	trigger = { always = no }
 
 	on_trigger_fail = { fp1_0081_invalidation_toast_effect = yes }
 
@@ -4111,21 +3937,7 @@ fp1_yearly.0083 = {
 		animation = shock
 	}
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		is_landed = yes
-		# Must be a tribal...
-		government_has_flag = government_is_tribal
-		# With a rural, North Germanic capital.
-		capital_county = {
-			# Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
-			culture = { has_cultural_pillar = heritage_north_germanic }
-			prosperity_level <= terrible_prosperity_level
-		}
-	}
+	trigger = { always = no }
 
 	on_trigger_fail = { fp1_0081_invalidation_toast_effect = yes }
 
@@ -4269,21 +4081,7 @@ fp1_yearly.0084 = {
 		animation = shock
 	}
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		is_landed = yes
-		# Must be a tribal...
-		government_has_flag = government_is_tribal
-		# With a rural, North Germanic capital.
-		capital_county = {
-			# Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
-			culture = { has_cultural_pillar = heritage_north_germanic }
-			prosperity_level <= terrible_prosperity_level
-		}
-	}
+	trigger = { always = no }
 
 	on_trigger_fail = { fp1_0081_invalidation_toast_effect = yes }
 
@@ -4440,21 +4238,7 @@ fp1_yearly.0085 = {
 		animation = anger
 	}
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		is_landed = yes
-		# Must be a tribal...
-		government_has_flag = government_is_tribal
-		# With a rural, North Germanic capital.
-		capital_county = {
-			# Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
-			culture = { has_cultural_pillar = heritage_north_germanic }
-			prosperity_level <= terrible_prosperity_level
-		}
-	}
+	trigger = { always = no }
 
 	on_trigger_fail = { fp1_0081_invalidation_toast_effect = yes }
 
@@ -4841,20 +4625,7 @@ fp1_yearly.0101 = {
 		animation = schadenfreude
 	}
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0101 }
-		is_landed = yes
-		# Valid for North Germanics only.
-		culture = { has_cultural_pillar = heritage_north_germanic }
-		# Has a valid courtier/guest who can quiz you.
-		any_courtier_or_guest = { fp1_valid_riddler_at_court_trigger = yes }
-		# Doesn't have an established extreme hatred of riddles.
-		NOT = { has_character_flag = fp1_yearly_0101_really_hates_riddles }
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -5251,7 +5022,7 @@ scripted_trigger fp1_0111_superstitious_courtier_trigger = {
 	is_available_ai_adult = yes
 	OR = {
 		fp1_is_norse = yes
-		religion = religion:germanic_religion
+		religion = religion:badlands_religion
 	}
 	# Rule out a few key traits.
 	NOR = {
@@ -5285,7 +5056,7 @@ scripted_trigger fp1_0111_suspicious_courtier_trigger = {
 	this != scope:accursed
 	OR = {
 		fp1_is_norse = yes
-		religion = religion:germanic_religion
+		religion = religion:badlands_religion
 	}
 	# Would-be sorcerers need to either know what they're doing, or else have absolutely no clue.
 	OR = {
@@ -5340,7 +5111,7 @@ scripted_trigger fp1_0111_discountable_courtier_trigger = {
 	this != scope:accursed
 	OR = {
 		fp1_is_norse = yes
-		religion = religion:germanic_religion
+		religion = religion:badlands_religion
 	}
 	# Discountables must not meet minimum requirements to be suspicious.
 	fp1_0111_suspicious_courtier_trigger = no
@@ -9728,14 +9499,11 @@ fp1_yearly.0581 = {
 ##################################################
 
 scripted_trigger fp1_0591_secondary_county_trigger = {
-	holder = root
-	culture = { has_innovation = innovation_all_things }
+	always = no
 }
 
 scripted_trigger fp1_0591_fighting_counties_at_thing_trigger = {
-	tier = tier_county
-	culture = { has_innovation = innovation_all_things }
-	any_neighboring_county = { fp1_0591_secondary_county_trigger = yes }
+	always = no
 }
 
 #	One of your counties is engaged in an argument with another.
@@ -9764,18 +9532,7 @@ fp1_yearly.0591 = {
 	}
 	override_background = { reference = fp1_runestone_circle }
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0591 }
-		is_landed_or_landless_administrative_or_theocratic = yes
-		# Filter to flavour-appropriate characters.
-		culture = { has_innovation = innovation_all_things }
-		# Ensure you have at least two counties that can fight with each other.
-		any_held_title = { fp1_0591_fighting_counties_at_thing_trigger = yes }
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -9966,8 +9723,7 @@ fp1_yearly.0591 = {
 ##################################################
 
 scripted_trigger fp1_0601_valid_county_for_things_trigger = {
-	tier = tier_county
-	culture = { has_innovation = innovation_all_things }
+	always = no
 }
 
 #	An incredibly boring local assembly tries your patience.
@@ -9982,17 +9738,7 @@ fp1_yearly.0601 = {
 	}
 	override_background = { reference = fp1_runestone_circle }
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_0601 }
-		is_landed = yes
-		# Filter to flavour-appropriate characters.
-		culture = { has_innovation = innovation_all_things }
-		any_held_title = { fp1_0601_valid_county_for_things_trigger = yes }
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -12978,13 +12724,13 @@ fp1_yearly.0692 = {
 
 scripted_trigger valid_germanic_faith_trigger = {
 	#Small enough that it probably doesn't need a trigger, but might need to be more complex in future.
-	religion = religion:germanic_religion
+	religion = religion:badlands_religion
 }
 
 scripted_trigger valid_non_germanic_reformed_faith_trigger = {
 	NOR = {
 		faith = { has_doctrine_parameter = unreformed }
-		religion = religion:germanic_religion
+		religion = religion:badlands_religion
 	}
 }
 
@@ -13085,17 +12831,7 @@ fp1_yearly.1001 = {
 	}
 	override_background = { reference = feast }
 
-	trigger = {
-		#DLC check.
-		has_fp1_dlc_trigger = yes
-		#Standard checks.
-		is_available_even_at_war_adult = yes
-		is_landed = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_1001 }
-		#Scandinavian culture group, and within Scandinavia (plus a few other places).
-		culture = { has_cultural_pillar = heritage_north_germanic }
-		capital_province ?= { geographical_region = dlc_fp1_region_mysterious_stranger_locations }
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -14623,7 +14359,7 @@ fp1_yearly.1014 = {
 				#Slight chance to add an additional trait or two.
 				random_list = {
 					25 = {
-						trigger = { exists = title:e_byzantium.holder }
+						trigger = { always = no }
 						add_trait = varangian
 					}
 					25 = { add_trait = berserker }
@@ -14669,7 +14405,7 @@ fp1_yearly.1014 = {
 				random_list = {
 					50 = {}
 					12 = {
-						trigger = { exists = title:e_byzantium.holder }
+						trigger = { always = no }
 						add_trait = varangian
 					}
 					12 = { add_trait = berserker }
@@ -14991,7 +14727,7 @@ fp1_yearly.1061 = {
 		# DLC check.
 		has_fp1_dlc_trigger = yes
 		# Germanic faith.
-		religion = religion:germanic_religion
+		religion = religion:badlands_religion
 		# Shouldn't ever happen, but just in case, exempt sky burials so that the character is never buried twice.
 		NOR = {
 			rite = { rite_has_parameter = sky_burials_active }
@@ -16523,7 +16259,7 @@ fp1_yearly.1081 = {
 			triggered_desc = {
 				trigger = {
 					scope:phantom_island = flag:fortunate_isles
-					religion = religion:hellenism_religion
+					religion = religion:destined_death_religion
 				}
 				desc = fp1_yearly.1081.desc.fortunate_isles.hellenist
 			}
@@ -16538,7 +16274,7 @@ fp1_yearly.1081 = {
 			triggered_desc = {
 				trigger = {
 					scope:phantom_island = flag:isle_of_the_blessed
-					religion = religion:christianity_religion
+					religion = religion:order_religion
 				}
 				desc = fp1_yearly.1081.desc.isle_of_the_blessed.christian
 			}
@@ -16569,7 +16305,7 @@ fp1_yearly.1081 = {
 			triggered_desc = {
 				trigger = {
 					scope:phantom_island = flag:great_ireland
-					religion = { is_in_family = rf_abrahamic }
+					religion = { OR = { is_in_family = rf_order is_in_family = rf_cosmos is_in_family = rf_moon } }
 				}
 				desc = fp1_yearly.1081.desc.great_ireland.abrahamic
 			}
@@ -16602,29 +16338,7 @@ fp1_yearly.1081 = {
 	}
 	override_background = { reference = study }
 
-	trigger = {
-		#DLC check.
-		has_fp1_dlc_trigger = yes
-		#No need for these character modifiers to appear in the wild and feel less unique.
-		is_ai = no
-		#Standard checks.
-		is_available_even_at_war_adult = yes
-		NOT = { has_character_flag = had_event_fp1_yearly_1081 }
-		#Must be North Germanic.
-		culture = { has_cultural_pillar = heritage_north_germanic }
-		#Has to keep their capital in general Scandinavian core sphere of influence.
-		capital_province = {
-			OR = {
-				geographical_region = world_europe_west
-				geographical_region = world_europe_north
-				geographical_region = world_europe_east
-			}
-		}
-		#The Norse must still be in their hyper-exploratory phase.
-		NOT = {
-			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
-		}
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1

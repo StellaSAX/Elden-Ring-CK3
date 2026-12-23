@@ -2996,7 +2996,7 @@ coronation_events.6020 = {
 		character = root
 		triggered_animation = {
 			trigger = {
-				faith.religion = religion:christianity_religion
+				faith.religion = religion:order_religion
 			}
 			animation = acknowledging
 		}
@@ -4702,17 +4702,10 @@ coronation_events.6100 = {
 							trigger = {
 								scope:activity.var:activity_special_type_progression >= 25
 								scope:host.faith.religion = {
-									this = religion:christianity_religion
+									this = religion:order_religion
 								}
 								scope:host = {
 									OR = {
-										AND = {
-											culture = {
-												has_cultural_pillar = language_greek
-												has_cultural_pillar = heritage_byzantine
-											}
-											highest_held_title_tier >= tier_empire
-										}
 										is_eastern_roman_emperor_primary_title_trigger = yes
 									}
 									is_male = yes
@@ -4724,17 +4717,10 @@ coronation_events.6100 = {
 							trigger = {
 								scope:activity.var:activity_special_type_progression >= 25
 								scope:host.faith.religion = {
-									this = religion:christianity_religion
+									this = religion:order_religion
 								}
 								scope:host = {
 									OR = {
-										AND = {
-											culture = {
-												has_cultural_pillar = language_greek
-												has_cultural_pillar = heritage_byzantine
-											}
-											highest_held_title_tier >= tier_empire
-										}
 										is_eastern_roman_emperor_primary_title_trigger = yes
 									}
 								}
@@ -4756,7 +4742,7 @@ coronation_events.6100 = {
 						triggered_desc = {
 							trigger = {
 								scope:host.faith.religion = {
-									this = religion:christianity_religion
+									this = religion:order_religion
 								}
 							}
 							desc = coronation_events.6100.desc_christian
@@ -4769,17 +4755,10 @@ coronation_events.6100 = {
 							trigger = {
 								scope:activity.var:activity_special_type_progression >= 25
 								scope:host.faith.religion = {
-									this = religion:christianity_religion
+									this = religion:order_religion
 								}
 								scope:host = {
 									OR = {
-										AND = {
-											culture = {
-												has_cultural_pillar = language_greek
-												has_cultural_pillar = heritage_byzantine
-											}
-											highest_held_title_tier >= tier_empire
-										}
 										is_eastern_roman_emperor_primary_title_trigger = yes
 									}
 									ai_zeal <= low_negative_ai_value
@@ -4791,17 +4770,10 @@ coronation_events.6100 = {
 							trigger = {
 								scope:activity.var:activity_special_type_progression >= 25
 								scope:host.faith.religion = {
-									this = religion:christianity_religion
+									this = religion:order_religion
 								}
 								scope:host = {
 									OR = {
-										AND = {
-											culture = {
-												has_cultural_pillar = language_greek
-												has_cultural_pillar = heritage_byzantine
-											}
-											highest_held_title_tier >= tier_empire
-										}
 										is_eastern_roman_emperor_primary_title_trigger = yes
 									}
 								}
@@ -4812,7 +4784,7 @@ coronation_events.6100 = {
 							trigger = {
 								scope:host = {
 									faith.religion = {
-										NOT = { is_in_family = rf_abrahamic }
+										NOT = { OR = { is_in_family = rf_order is_in_family = rf_cosmos is_in_family = rf_moon } }
 									}
 									is_independent_ruler = no
 								}
@@ -4829,7 +4801,7 @@ coronation_events.6100 = {
 							trigger = {
 								scope:host = {
 									faith.religion = {
-										NOT = { is_in_family = rf_abrahamic }
+										NOT = { OR = { is_in_family = rf_order is_in_family = rf_cosmos is_in_family = rf_moon } }
 									}
 								}
 							}
@@ -4847,17 +4819,10 @@ coronation_events.6100 = {
 							trigger = {
 								scope:activity.var:activity_special_type_progression >= 25
 								scope:host.faith.religion = {
-									this = religion:christianity_religion
+									this = religion:order_religion
 								}
 								scope:host = {
 									OR = {
-										AND = {
-											culture = {
-												has_cultural_pillar = language_greek
-												has_cultural_pillar = heritage_byzantine
-											}
-											highest_held_title_tier >= tier_empire
-										}
 										is_eastern_roman_emperor_primary_title_trigger = yes
 									}
 									is_male = yes
@@ -4869,17 +4834,10 @@ coronation_events.6100 = {
 							trigger = {
 								scope:activity.var:activity_special_type_progression >= 25
 								scope:host.faith.religion = {
-									this = religion:christianity_religion
+									this = religion:order_religion
 								}
 								scope:host = {
 									OR = {
-										AND = {
-											culture = {
-												has_cultural_pillar = language_greek
-												has_cultural_pillar = heritage_byzantine
-											}
-											highest_held_title_tier >= tier_empire
-										}
 										is_eastern_roman_emperor_primary_title_trigger = yes
 									}
 								}
@@ -4901,7 +4859,7 @@ coronation_events.6100 = {
 					triggered_desc = {
 						trigger = {
 							scope:host.faith.religion = {
-								this = religion:christianity_religion
+								this = religion:order_religion
 							}
 						}
 						desc = coronation_events.6100.desc_christian_guest
@@ -4914,17 +4872,10 @@ coronation_events.6100 = {
 						trigger = {
 							scope:activity.var:activity_special_type_progression >= 25
 							scope:host.faith.religion = {
-								this = religion:christianity_religion
+								this = religion:order_religion
 							}
 							scope:host = {
 								OR = {
-									AND = {
-										culture = {
-											has_cultural_pillar = language_greek
-											has_cultural_pillar = heritage_byzantine
-										}
-										highest_held_title_tier >= tier_empire
-									}
 									is_eastern_roman_emperor_primary_title_trigger = yes
 								}
 							}
@@ -4935,7 +4886,7 @@ coronation_events.6100 = {
 						trigger = {
 							scope:host = {
 								faith.religion = {
-									NOT = { is_in_family = rf_abrahamic }
+									NOT = { OR = { is_in_family = rf_order is_in_family = rf_cosmos is_in_family = rf_moon } }
 								}
 								is_independent_ruler = no
 							}
@@ -4952,7 +4903,7 @@ coronation_events.6100 = {
 						trigger = {
 							scope:host = {
 								faith.religion = {
-									NOT = { is_in_family = rf_abrahamic }
+									NOT = { OR = { is_in_family = rf_order is_in_family = rf_cosmos is_in_family = rf_moon } }
 								}
 							}
 						}
@@ -5023,7 +4974,7 @@ coronation_events.6100 = {
 						value >= 0
 					}
 					ai_zeal >= low_positive_ai_value
-					faith.religion = religion:christianity_religion
+					faith.religion = religion:order_religion
 					OR = {
 						this = scope:host.primary_heir
 						this = scope:host.primary_spouse
@@ -5057,17 +5008,11 @@ coronation_events.6100 = {
 		camera = camera_event_right_crowner_crowning
 	}
 	override_background = {
-		trigger = {
-			scope:host.capital_county = title:c_byzantion
-		}
+		trigger = { always = no }
 		reference = ep3_hagia_sophia
 	}
 	override_background = {
-		trigger = {
-			NOT = {
-				scope:host.capital_county = title:c_byzantion
-			}
-		}
+		trigger = { always = yes }
 		reference = temple
 	}
 	artifact = {
@@ -5126,9 +5071,8 @@ coronation_events.6100 = {
 			if = {
 				limit = {
 					OR = {
-						faith = faith:orthodox
-						culture = { has_cultural_pillar = heritage_byzantine }
-						culture = { has_cultural_pillar = language_greek }
+						faith = faith:faith_kind
+						culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 					}
 					scope:activity.var:activity_special_type_progression >= 25
 				}
@@ -5493,17 +5437,7 @@ coronation_events.6101 = {
 					#Priests' dissent is leveled by magnificence
 					first_valid = {
 						triggered_desc = {
-							trigger = {
-								scope:host = {
-									coronation_proper_artifact_crown_trigger = yes
-									faith.religion = religion:christianity_religion
-									culture = {
-										has_cultural_pillar = heritage_iberian
-										has_cultural_pillar = language_iberian
-									}
-								}
-								scope:activity.var:activity_special_type_progression >= 25
-							}
+							trigger = { always = no }
 							desc = coronation_events.6101.desc_crowning_priests_iberian
 						}
 						triggered_desc = {
@@ -5525,7 +5459,7 @@ coronation_events.6101 = {
 						triggered_desc = {
 							trigger = {
 								scope:host = {
-									faith.religion = religion:christianity_religion
+									faith.religion = religion:order_religion
 								}
 							}
 							desc = coronation_events.6101.desc_words_christian
@@ -5576,22 +5510,7 @@ coronation_events.6101 = {
 				#Priests' dissent is leveled by magnificence
 				first_valid = {
 					triggered_desc = {
-						trigger = {
-							scope:host = {
-								coronation_proper_artifact_crown_trigger = yes
-								faith.religion = religion:christianity_religion
-								culture = {
-									has_cultural_pillar = heritage_iberian
-									has_cultural_pillar = language_iberian
-								}
-							}
-							faith.religion = religion:christianity_religion
-							culture = {
-								has_cultural_pillar = heritage_iberian
-								has_cultural_pillar = language_iberian
-							}
-							scope:activity.var:activity_special_type_progression >= 25
-						}
+						trigger = { always = no }
 						desc = coronation_events.6101.desc_crowning_priests_iberian
 					}
 					triggered_desc = {
@@ -5613,7 +5532,7 @@ coronation_events.6101 = {
 					triggered_desc = {
 						trigger = {
 							scope:host = {
-								faith.religion = religion:christianity_religion
+								faith.religion = religion:order_religion
 							}
 						}
 						desc = coronation_events.6101.desc_words_christian_guest
@@ -5703,7 +5622,7 @@ coronation_events.6101 = {
 		triggered_animation = {
 			trigger = {
 				NOT = {
-					scope:host.faith.religion = religion:christianity_religion
+					scope:host.faith.religion = religion:order_religion
 				}
 				OR = {
 					has_trait = arrogant
@@ -5717,7 +5636,7 @@ coronation_events.6101 = {
 		triggered_animation = {
 			trigger = {
 				NOT = {
-					scope:host.faith.religion = religion:christianity_religion
+					scope:host.faith.religion = religion:order_religion
 				}
 			}
 			animation = personality_honorable
@@ -5804,9 +5723,8 @@ coronation_events.6101 = {
 			if = {
 				limit = {
 					OR = {
-						faith = faith:orthodox
-						culture = { has_cultural_pillar = heritage_byzantine }
-						culture = { has_cultural_pillar = language_greek }
+						faith = faith:faith_kind
+						culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 					}
 					scope:activity.var:activity_special_type_progression >= 25
 				}
@@ -6144,15 +6062,7 @@ coronation_events.6102 = {
 								desc = coronation_events.6102.desc_high_east_asian
 								first_valid = {
 									triggered_desc = {
-										trigger = {
-											scope:host = {
-												AND = {
-													government_is_japanese_trigger = yes
-													has_title = title:e_japan
-													tgp_has_ceremonial_liege_title_trigger = yes
-												}
-											}
-										}
+										trigger = { always = no }
 										desc = coronation_events.6102.desc_high_east_asian_ending_japan
 									}
 									desc = coronation_events.6102.desc_high_east_asian_ending
@@ -6170,15 +6080,7 @@ coronation_events.6102 = {
 								desc = coronation_events.6102.desc_low_east_asian
 								first_valid = {
 									triggered_desc = {
-										trigger = {
-											scope:host = {
-												AND = {
-													government_is_japanese_trigger = yes
-													has_title = title:e_japan
-													tgp_has_ceremonial_liege_title_trigger = yes
-												}
-											}
-										}
+										trigger = { always = no }
 										desc = coronation_events.6102.desc_low_east_asian_ending_japan
 									}
 									desc = coronation_events.6102.desc_low_east_asian_ending
@@ -6195,15 +6097,7 @@ coronation_events.6102 = {
 								desc = coronation_events.6102.desc_mid_east_asian
 								first_valid = {
 									triggered_desc = {
-										trigger = {
-											scope:host = {
-												AND = {
-													government_is_japanese_trigger = yes
-													has_title = title:e_japan
-													tgp_has_ceremonial_liege_title_trigger = yes
-												}
-											}
-										}
+										trigger = { always = no }
 										desc = coronation_events.6102.desc_mid_east_asian_ending_japan
 									}
 									desc = coronation_events.6102.desc_mid_east_asian_ending
@@ -6283,15 +6177,7 @@ coronation_events.6102 = {
 							desc = coronation_events.6102.desc_high_east_asian_guest
 							first_valid = {
 								triggered_desc = {
-									trigger = {
-										scope:host = {
-											AND = {
-												government_is_japanese_trigger = yes
-												has_title = title:e_japan
-												tgp_has_ceremonial_liege_title_trigger = yes
-											}
-										}
-									}
+									trigger = { always = no }
 									desc = coronation_events.6102.desc_high_east_asian_ending_japan_guest
 								}
 								desc = coronation_events.6102.desc_high_east_asian_ending_guest
@@ -6309,15 +6195,7 @@ coronation_events.6102 = {
 							desc = coronation_events.6102.desc_low_east_asian_guest
 							first_valid = {
 								triggered_desc = {
-									trigger = {
-										scope:host = {
-											AND = {
-												government_is_japanese_trigger = yes
-												has_title = title:e_japan
-												tgp_has_ceremonial_liege_title_trigger = yes
-											}
-										}
-									}
+									trigger = { always = no }
 									desc = coronation_events.6102.desc_low_east_asian_ending_japan_guest
 								}
 								desc = coronation_events.6102.desc_low_east_asian_ending_guest
@@ -6334,15 +6212,7 @@ coronation_events.6102 = {
 							desc = coronation_events.6102.desc_mid_east_asian_guest
 							first_valid = {
 								triggered_desc = {
-									trigger = {
-										scope:host = {
-											AND = {
-												government_is_japanese_trigger = yes
-												has_title = title:e_japan
-												tgp_has_ceremonial_liege_title_trigger = yes
-											}
-										}
-									}
+									trigger = { always = no }
 									desc = coronation_events.6102.desc_mid_east_asian_ending_japan_guest
 								}
 								desc = coronation_events.6102.desc_mid_east_asian_ending_guest
@@ -6405,7 +6275,7 @@ coronation_events.6102 = {
 					coronation_host_east_asian_steppe_admin_trigger = yes
 				}
 				NOT = {
-					scope:host.faith.religion = religion:christianity_religion
+					scope:host.faith.religion = religion:order_religion
 				}
 			}
 			animation = emperor
@@ -6413,7 +6283,7 @@ coronation_events.6102 = {
 		triggered_animation = {
 			trigger = {
 				NOT = {
-					scope:host.faith.religion = religion:christianity_religion
+					scope:host.faith.religion = religion:order_religion
 				}
 			}
 			animation = personality_honorable
@@ -6467,9 +6337,8 @@ coronation_events.6102 = {
 			if = {
 				limit = {
 					OR = {
-						faith = faith:orthodox
-						culture = { has_cultural_pillar = heritage_byzantine }
-						culture = { has_cultural_pillar = language_greek }
+						faith = faith:faith_kind
+						culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 					}
 					scope:activity.var:activity_special_type_progression >= 25
 				}
@@ -6879,7 +6748,7 @@ coronation_events.6110 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					religion = religion:christianity_religion
+					religion = religion:order_religion
 				}
 				desc = coronation_events.6110.desc_st_peter
 			}
@@ -6967,17 +6836,11 @@ coronation_events.6110 = {
 	    position = lower_right_portrait
 	}
 	override_background = {
-		trigger = {
-			scope:host.capital_county = title:c_byzantion
-		}
+		trigger = { always = no }
 		reference = ep3_hagia_sophia
 	}
 	override_background = {
-		trigger = {
-			NOT = {
-				scope:host.capital_county = title:c_byzantion
-			}
-		}
+		trigger = { always = yes }
 		reference = temple
 	}
 
@@ -7781,19 +7644,8 @@ coronation_events.6120 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					faith.religion = religion:christianity_religion
+					faith.religion = religion:order_religion
 					OR = {
-						location.barony = title:b_constantinople
-						AND = {
-							location.barony = title:b_vaticano
-							faith = faith:catholic
-							scope:host.faith = faith:catholic
-						}
-						AND = {
-							current_year >= 950
-							location.barony = title:b_london
-						}
-						location.barony = title:b_reims
 						location = {
 							has_holding_type = church_holding
 						}
@@ -8250,7 +8102,7 @@ coronation_events.6120 = {
 		}
 		name = {
 			trigger = {
-				faith.religion = religion:christianity_religion
+				faith.religion = religion:order_religion
 				NOT = {
 					NOR = {
 						ai_honor >= high_positive_ai_value
@@ -8268,7 +8120,7 @@ coronation_events.6120 = {
 		}
 		name = {
 			trigger = {
-				NOT = { faith.religion = religion:christianity_religion }
+				NOT = { faith.religion = religion:order_religion }
 				NOT = {
 					NOR = {
 						ai_honor >= high_positive_ai_value
@@ -8361,15 +8213,12 @@ coronation_events.6121 = {
 				trigger = {
 					culture = {
 						OR = {
-							has_cultural_pillar = heritage_mongolic
-							has_cultural_pillar = heritage_turkic
-							has_cultural_pillar = heritage_magyar
+							has_cultural_pillar = heritage_badlands
 						}
 					}
 					OR = {
 						government_has_flag = government_is_nomadic
 						has_trait = nomadic_philosophy
-						primary_title = title:e_mongol_empire
 					}
 				}
 				desc = coronation_events.6121.t_kurultai
@@ -8384,15 +8233,12 @@ coronation_events.6121 = {
 				trigger = {
 					culture = {
 						OR = {
-							has_cultural_pillar = heritage_mongolic
-							has_cultural_pillar = heritage_turkic
-							has_cultural_pillar = heritage_magyar
+							has_cultural_pillar = heritage_badlands
 						}
 					}
 					OR = {
 						government_has_flag = government_is_nomadic
 						has_trait = nomadic_philosophy
-						primary_title = title:e_mongol_empire
 					}
 				}
 				desc = coronation_events.6121.desc_kurultai
@@ -9446,17 +9292,7 @@ coronation_events.6122 = {
 				desc = coronation_events.6122.desc_low_approval
 			}
 			triggered_desc = {
-				trigger = {
-					coronation_popular_approval_value >= 1
-					religion = religion:christianity_religion
-					OR = {
-						location.barony = title:b_vaticano
-						location.barony = title:b_roma
-						location.culture = {
-							has_cultural_pillar = language_greek
-						}
-					}
-				}
+				trigger = { always = no }
 				desc = coronation_events.6122.desc_high_approval_christian
 			}
 			triggered_desc = {
@@ -9478,7 +9314,7 @@ coronation_events.6122 = {
 		}
 		triggered_animation = {
 			trigger = {
-				root = { religion = religion:christianity_religion }
+				root = { religion = religion:order_religion }
 			}
 			animation = acknowledging
 		}
@@ -9704,7 +9540,6 @@ coronation_events.6122 = {
 					has_trait = humble
 					has_trait = forgiving
 					has_trait = trusting
-					has_trait = generous
 				}
 			}
 		}
@@ -11528,8 +11363,8 @@ coronation_events.6123 = {
 scripted_trigger coronation_events_6130_dharmic_trigger = {
 	faith.religion = {
 		AND = {
-			is_in_family = rf_eastern
-			this != religion:zoroastrianism_religion
+			OR = { is_in_family = rf_crucible is_in_family = rf_dragon }
+			this != religion:giant_religion
 		}
 	}
 	root.involved_activity.activity_location = {
@@ -11581,7 +11416,7 @@ coronation_events.6130 = {
 					}
 					this = scope:host
 					scope:host.faith.religion = {
-						this = religion:christianity_religion
+						this = religion:order_religion
 					}
 				}
 				desc = coronation_events.6130.papal_intro_host
@@ -11595,7 +11430,7 @@ coronation_events.6130 = {
 						}
 					}
 					scope:host.faith.religion = {
-						this = religion:christianity_religion
+						this = religion:order_religion
 					}
 				}
 				desc = coronation_events.6130.papal_intro_guest
@@ -11605,8 +11440,8 @@ coronation_events.6130 = {
 					this = scope:host
 					scope:host.faith.religion = {
 						OR = {
-							this = religion:christianity_religion
-							this = religion:judaism_religion
+							this = religion:order_religion
+							this = religion:cosmos_religion
 						}
 					}
 				}
@@ -11617,8 +11452,8 @@ coronation_events.6130 = {
 					this = scope:host
 					scope:host.faith.religion = {
 						OR = {
-							this = religion:christianity_religion
-							this = religion:judaism_religion
+							this = religion:order_religion
+							this = religion:cosmos_religion
 						}
 					}
 				}
@@ -11696,7 +11531,7 @@ coronation_events.6130 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:host.faith.religion = religion:christianity_religion
+					scope:host.faith.religion = religion:order_religion
 					scope:anointer = {
 						this != scope:host.cp:councillor_court_chaplain
 						is_landed = yes
@@ -11706,7 +11541,7 @@ coronation_events.6130 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:host.faith.religion = religion:christianity_religion
+					scope:host.faith.religion = religion:order_religion
 				}
 				desc = coronation_events.6130.christian_non_hof
 			}
@@ -11830,17 +11665,11 @@ coronation_events.6130 = {
 	}
 
 	override_background = {
-		trigger = {
-			scope:host.capital_county = title:c_byzantion
-		}
+		trigger = { always = no }
 		reference = ep3_hagia_sophia
 	}
 	override_background = {
-		trigger = {
-			NOT = {
-				scope:host.capital_county = title:c_byzantion
-			}
-		}
+		trigger = { always = yes }
 		reference = temple
 	}
 	override_effect_2d = {
@@ -11874,8 +11703,8 @@ coronation_events.6130 = {
 				NOT = { scope:activity.var:anointment_authority ?= this }
 			}
 			OR = {
-				activity_host.faith.religion = religion:christianity_religion
-				activity_host.faith.religion = religion:judaism_religion
+				activity_host.faith.religion = religion:order_religion
+				activity_host.faith.religion = religion:cosmos_religion
 				activity_host = {
 					coronation_events_6130_dharmic_trigger = yes
 				}
@@ -13088,8 +12917,8 @@ coronation_events.6140 = {
 		}
 		triggered_animation = {
 			trigger = {
-				scope:host.religion = religion:christianity_religion
-				scope:spouse.religion = religion:christianity_religion
+				scope:host.religion = religion:order_religion
+				scope:spouse.religion = religion:order_religion
 			}
 			animation = scepter
 		}
@@ -13146,8 +12975,8 @@ coronation_events.6140 = {
 		}
 		triggered_animation = {
 			trigger = {
-				scope:host.religion = religion:christianity_religion
-				scope:spouse.religion = religion:christianity_religion
+				scope:host.religion = religion:order_religion
+				scope:spouse.religion = religion:order_religion
 				ai_zeal < medium_positive_ai_value
 			}
 			animation = acknowledging
@@ -13171,29 +13000,17 @@ coronation_events.6140 = {
 
 	override_background = {
 		trigger = {
-			NOT = {
-				scope:host.capital_county = title:c_byzantion
-			}
 			coronation_being_crowned_trigger = no
 			coronation_self_crowning_trigger = no
 		}
 		reference = throne_room
 	}
 	override_background = {
-		trigger = {
-			scope:host.capital_county = title:c_byzantion
-			OR = {
-				coronation_being_crowned_trigger = yes
-				coronation_self_crowning_trigger = yes
-			}
-		}
+		trigger = { always = no }
 		reference = ep3_hagia_sophia
 	}
 	override_background = {
 		trigger = {
-			NOT = {
-				scope:host.capital_county = title:c_byzantion
-			}
 			OR = {
 				coronation_being_crowned_trigger = yes
 				coronation_self_crowning_trigger = yes

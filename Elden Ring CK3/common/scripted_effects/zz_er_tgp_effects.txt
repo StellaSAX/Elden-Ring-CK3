@@ -1,0 +1,813 @@
+﻿# Vanilla effects without the Chinese ministries and titles
+
+great_project_contribution_catalyst_effect = {
+}
+
+great_project_reward_contribution_completion_actual_reward_effect = {
+	# A great project outlives some of its contributors, and the dead take no reward
+	if = {
+		limit = {
+			is_alive = yes
+			is_valid_for_legitimacy_change = yes
+		}
+		add_legitimacy = {
+			value = $LEGITIMACY_GAIN$
+		}
+	}
+	else_if = {
+		limit = { is_alive = yes }
+		if = {
+			limit = { government_has_flag = government_has_influence }
+			change_influence = $INFLUENCE_GAIN$
+		}
+
+		if = {
+			limit = { is_governor = yes }
+			increase_governance_effect = { VALUE = $GOVERNANCE_GAIN$ }
+			add_prestige = $PRESTIGE_GAIN_WITH_GOVERNANCE$
+		}
+		else_if = {
+			limit = { is_clergy = yes }
+			add_piety = $PIETY_GAIN$
+		}
+		else = {
+			add_prestige = $PRESTIGE_GAIN_FALLBACK$
+		}
+		if = {
+			limit = {
+				government_allows = merit
+			}
+			change_merit = $MERIT_GAIN$
+		}
+	}
+	$EXTRA_EFFECT$ = yes
+}
+
+bring_disciples_to_movement_effect = {
+	#all of your disciples should always follow you
+	save_temporary_scope_as = recipient #for loc
+	every_relation = {
+		type = disciple
+		custom = every_disciple_joins_movement
+		scope:situation_participant_group = {
+			switch = {
+				trigger = participant_group_type
+				expansion_movement = {
+					custom_tooltip = celestial_switch_movement_to_expansion_tt
+					prev = {
+						if = {
+							limit = {
+								is_ai = no
+							}
+							run_interaction = {
+								interaction = celestial_ask_to_switch_movements_interaction
+								actor = scope:recipient
+								recipient = this
+								send_threshold = decline
+							}
+						}
+						else = {
+							set_variable = {
+								name = movement_member
+								value = flag:expansion
+							}
+						}
+					}
+				}
+				advancement_movement = {
+					custom_tooltip = celestial_switch_movement_to_advancement_tt
+					prev = {
+						if = {
+							limit = {
+								is_ai = no
+							}
+							run_interaction = {
+								interaction = celestial_ask_to_switch_movements_interaction
+								actor = scope:recipient
+								recipient = this
+								send_threshold = decline
+							}
+						}
+						else = {
+							set_variable = {
+								name = movement_member
+								value = flag:advancement
+							}
+						}
+					}
+				}
+				pro_hegemon_movement = {
+					custom_tooltip = celestial_switch_movement_to_pro_hegemon_tt
+					prev = {
+						if = {
+							limit = {
+								is_ai = no
+							}
+							run_interaction = {
+								interaction = celestial_ask_to_switch_movements_interaction
+								actor = scope:recipient
+								recipient = this
+								send_threshold = decline
+							}
+						}
+						else = {
+							set_variable = {
+								name = movement_member
+								value = flag:pro_hegemon
+							}
+						}
+					}
+				}
+				conservative_movement = {
+					custom_tooltip = celestial_switch_movement_to_conservative_tt
+					prev = {
+						if = {
+							limit = {
+								is_ai = no
+							}
+							run_interaction = {
+								interaction = celestial_ask_to_switch_movements_interaction
+								actor = scope:recipient
+								recipient = this
+								send_threshold = decline
+							}
+						}
+						else = {
+							set_variable = {
+								name = movement_member
+								value = flag:conservative
+							}
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = every_disciple_adds_movement_power_tt
+		hidden_effect = {  }
+	}
+}
+
+make_movement_leader_effect = {
+	save_temporary_scope_as = new_movement_leader
+}
+
+grant_movement_petition_tooltip_effect = {
+	show_as_tooltip = {
+		switch = {
+			trigger = scope:movement_petition_effect
+			flag:change_bureaucracy_laws_increase = {
+				change_bureaucracy_laws_increase_effect = yes
+			}
+			flag:change_bureaucracy_laws_decrease = {
+				change_bureaucracy_laws_decrease_effect = yes
+			}
+			flag:change_army_laws_increase = {
+				change_army_laws_increase_effect = yes
+			}
+			flag:change_army_laws_decrease = {
+				change_army_laws_decrease_effect = yes
+			}
+			flag:change_province_metropolitan = {
+				change_province_metropolitan_effect = yes
+			}
+			flag:change_province_industrial = {
+				change_province_industrial_effect = yes
+			}
+			flag:change_province_military = {
+				change_province_military_effect = yes
+			}
+			flag:change_province_protectorate = {
+				change_province_protectorate_effect = yes
+			}
+			flag:hold_examinations = {
+				hold_examinations_effect = yes
+			}
+			flag:change_retirement_law_increase = {
+				change_retirement_law_increase_effect = yes
+			}
+			flag:change_retirement_law_decrease = {
+				change_retirement_law_decrease_effect = yes
+			}
+			flag:change_candidate_score_law = {
+				change_candidate_score_law_effect = yes
+			}
+			flag:increase_budget_salary = {
+				increase_budget_salary_effect = yes
+			}
+			flag:increase_budget_ministry = {
+				increase_budget_ministry_effect = yes
+			}
+			flag:increase_budget_military = {
+				increase_budget_military_effect = yes
+			}
+		}
+		scope:hegemon = {
+			add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_gain }
+		}
+		#set a cooldown variable in case the leader changes
+		scope:actors_movement = {
+			petition_change_movement_power_effect = {
+				VALUE = 100
+			}
+			set_variable = {
+				name = recent_movement_petition
+				value = scope:petitioner
+				years = 3
+			}
+		}
+	}
+}
+
+grant_movement_petition_effect = {
+	switch = {
+		trigger = scope:petitioner.var:movement_petition
+		flag:change_bureaucracy_laws_increase = {
+			change_bureaucracy_laws_increase_effect = yes
+		}
+		flag:change_bureaucracy_laws_decrease = {
+			change_bureaucracy_laws_decrease_effect = yes
+		}
+		flag:change_army_laws_increase = {
+			change_army_laws_increase_effect = yes
+		}
+		flag:change_army_laws_decrease = {
+			change_army_laws_decrease_effect = yes
+		}
+		flag:change_province_metropolitan = {
+			change_province_metropolitan_effect = yes
+		}
+		flag:change_province_industrial = {
+			change_province_industrial_effect = yes
+		}
+		flag:change_province_military = {
+			change_province_military_effect = yes
+		}
+		flag:change_province_protectorate = {
+			change_province_protectorate_effect = yes
+		}
+		flag:hold_examinations = {
+			hold_examinations_effect = yes
+		}
+		flag:change_retirement_law_increase = {
+			change_retirement_law_increase_effect = yes
+		}
+		flag:change_retirement_law_decrease = {
+			change_retirement_law_decrease_effect = yes
+		}
+		flag:change_candidate_score_law = {
+			change_candidate_score_law_effect = yes
+		}
+		flag:increase_budget_salary = {
+			increase_budget_salary_effect = yes
+		}
+		flag:increase_budget_ministry = {
+			increase_budget_ministry_effect = yes
+		}
+		flag:increase_budget_military = {
+			increase_budget_military_effect = yes
+		}
+	}
+	scope:hegemon = {
+		add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_gain }
+	}
+	#set a cooldown variable in case the leader changes
+	scope:actors_movement = {
+		petition_change_movement_power_effect = {
+			VALUE = 100
+		}
+		set_variable = {
+			name = recent_movement_petition
+			value = scope:petitioner
+			years = 3
+		}
+	}
+}
+
+refuse_movement_petition_effect = {
+	send_interface_message = {
+		type = event_diplomacy_bad
+		title = tgp_decision_events.0103.b_title
+		left_icon = scope:petition_recipient
+		add_opinion = {
+			modifier = hegemon_refused_faction_demands_modifier
+			target = scope:petition_recipient
+			years = 5
+		}
+		scope:hegemon = {
+			add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
+			if = {
+				limit = {
+					scope:petitioner.var:movement_petition ?= flag:hold_examinations
+				}
+			}
+		}
+		scope:actors_movement = {
+			petition_change_movement_power_effect = {
+				VALUE = -100
+			}
+		}
+	}
+}
+
+make_movement_favored_effect = {
+	save_scope_as = movement_to_be_favored
+	custom_description = {
+		text = new_movement_becomes_favored_desc
+		object = scope:movement_to_be_favored
+	}
+	custom_tooltip = new_movement_becomes_favored_power_increase
+
+	if = {
+		limit = {
+			exists = scope:movement_to_be_unfavored
+		}
+		custom_tooltip = new_movement_becomes_favored_power_decrease
+	}
+}
+
+scheme_change_movement_power_effect = {
+	save_scope_value_as = {
+		name = movement_power_scheme_effect_value
+		value = {
+			value = $VALUE$
+			multiply = 100
+		}
+	}
+	if = {
+		limit = {
+			scope:movement_power_scheme_effect_value >= 0
+		}
+		if = {
+			limit = {
+				exists = var:movement_power_increased_scheme
+			}
+			set_variable = {
+				name = movement_power_increased_scheme
+				value = {
+					value = var:movement_power_increased_scheme
+					add = $VALUE$
+				}
+			}
+		}
+		else = {
+			set_variable = {
+				name = movement_power_increased_scheme
+				value = $VALUE$
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				exists = var:movement_power_decreased_scheme
+			}
+			set_variable = {
+				name = movement_power_decreased_scheme
+				value = {
+					value = var:movement_power_decreased_scheme
+					add = $VALUE$
+				}
+			}
+		}
+		else = {
+			set_variable = {
+				name = movement_power_decreased_scheme
+				value = $VALUE$
+			}
+		}
+	}
+	#force the update of variables to immediately show changes
+	if = { #for characters
+		limit = {
+			exists = var:movement_power_individual
+		}
+		if = {
+			limit = {
+				scope:movement_power_scheme_effect_value >= 0
+			}
+			custom_tooltip = movement_power_scheme.tt.increased_character
+		}
+		else = {
+			custom_tooltip = movement_power_scheme.tt.decreased_character
+		}
+		update_character_movement_power_effect = yes
+	}
+	else = { #for movements
+		if = {
+			limit = {
+				scope:movement_power_scheme_effect_value >= 0
+			}
+			custom_tooltip = movement_power_scheme.tt.increased_movement
+		}
+		else = {
+			custom_tooltip = movement_power_scheme.tt.decreased_movement
+		}
+		update_movement_power_effect = yes
+	}
+}
+
+event_change_movement_power_effect = {
+	if = {
+		limit = {
+			$VALUE$ >= 0
+		}
+		if = {
+			limit = {
+				exists = var:movement_power_increased_event
+			}
+			set_variable = {
+				name = movement_power_increased_event
+				value = {
+					value = var:movement_power_increased_event
+					add = $VALUE$
+				}
+			}
+		}
+		else = {
+			set_variable = {
+				name = movement_power_increased_event
+				value = $VALUE$
+			}
+		}
+
+	}
+	else = {
+		if = {
+			limit = {
+				exists = var:movement_power_decreased_event
+			}
+			set_variable = {
+				name = movement_power_decreased_event
+				value = {
+					value = var:movement_power_decreased_event
+					add = $VALUE$
+				}
+			}
+		}
+		else = {
+			set_variable = {
+				name = movement_power_decreased_event
+				value = $VALUE$
+			}
+		}
+	}
+	#force the update of variables to immediately show changes
+	if = { #for characters
+		limit = {
+			exists = var:movement_power_individual
+		}
+		update_character_movement_power_effect = yes
+	}
+	else = { #for movements
+		update_movement_power_effect = yes
+	}
+}
+
+petition_change_movement_power_effect = {
+	save_scope_value_as = {
+		name =  petition_modifies_movement_power_value
+		value = $VALUE$
+	}
+	if = {
+		limit = {
+			NOT = {
+				participant_group_type = undecided_movement
+			}
+		}
+		if = {
+			limit = {
+				$VALUE$ >= 0
+			}
+			custom_tooltip = {
+				text = petition_increase_movement_power_effect_tooltip
+				if = {
+					limit = {
+						exists = var:movement_power_increased_petition
+					}
+					set_variable = {
+						name = movement_power_increased_petition
+						value = {
+							value = var:movement_power_increased_petition
+							add = $VALUE$
+						}
+					}
+				}
+				else = {
+					set_variable = {
+						name = movement_power_increased_petition
+						value = $VALUE$
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = petition_decrease_movement_power_effect_tooltip
+				if = {
+					limit = {
+						exists = var:movement_power_decreased_petition
+					}
+					set_variable = {
+						name = movement_power_decreased_petition
+						value = {
+							value = var:movement_power_decreased_petition
+							add = $VALUE$
+						}
+					}
+				}
+				else = {
+					set_variable = {
+						name = movement_power_decreased_petition
+						value = $VALUE$
+					}
+				}
+			}
+		}
+		#force the update of variables to immediately show changes
+		if = { #for characters
+			limit = {
+				exists = var:movement_power_individual
+			}
+			update_character_movement_power_effect = yes
+		}
+		else = { #for movements
+			update_movement_power_effect = yes
+		}
+	}
+}
+
+got_minister_position_effect = { # Chinese ministries do not exist in this mod
+	save_temporary_scope_value_as = { name = er_unused value = flag:$MINISTER_POSITION$ }
+	save_temporary_scope_value_as = { name = er_unused value = flag:$MINISTER_TITLE$ }
+}
+
+destroy_and_fire_minister_effect = { # Chinese ministries do not exist in this mod
+	save_temporary_scope_value_as = { name = er_unused value = flag:$MINISTER$ }
+}
+
+fired_minister_position_effect = { # Chinese ministries do not exist in this mod
+}
+
+destroy_held_ministry_titles_effect = {
+	save_scope_as = minister_should_lose_ministry_title
+	if = {
+		limit = {
+			tgp_has_minister_title = yes
+		}
+		every_held_title = {
+			limit = {
+				tgp_is_minister_title = yes
+			}
+			scope:minister_should_lose_ministry_title = { destroy_title = prev }
+		}
+
+	}
+}
+
+fill_the_ministry_effect = { # Chinese ministries do not exist in this mod
+}
+
+grand_campaign_contribution_effect = {
+	save_scope_as = contributor
+	scope:great_project.var:$TITLE$ ?= {
+		save_scope_as = target_title
+	}
+	# the grand marshal should always be the war leader
+
+	scope:great_project ?= {
+		add_to_variable_list = {
+			name = grand_campaign_titles
+			target = scope:target_title
+		}
+	}
+	scope:great_project ?= {
+        every_in_list = {
+            variable = grand_campaign_titles
+            every_in_de_jure_hierarchy = {
+				continue = {
+					tier <= tier_duchy
+					tier >= tier_county
+				}
+                limit = {
+               		tier = tier_county
+                    holder ?= {
+                        top_overlord != scope:war_leader.top_liege
+                        NAND = {
+                            is_independent_ruler = yes
+                            government_allows = redirects_wars_to_overlord
+                        }
+                    }
+                }
+                holder.top_overlord = {
+                    add_to_list = potential_primary_defender
+                }
+            }
+        }
+        ordered_in_list = {
+            list = potential_primary_defender
+            order_by = highest_held_title_tier
+            save_scope_as = defender
+    	}
+        if = {
+            limit = {
+                NOT = { exists = scope:defender }
+            }
+            create_title_and_vassal_change = {
+                type = conquest
+                save_scope_as = change_herders
+                add_claim_on_loss = no
+            }
+            every_in_list = {
+                variable = grand_campaign_titles
+                every_in_de_jure_hierarchy = {
+					continue = {
+						tier <= tier_duchy
+						tier >= tier_county
+					}
+                    limit = {
+                   		tier = tier_county
+                        holder ?= {
+                            top_overlord != scope:war_leader.top_liege
+                            is_independent_ruler = yes
+                            government_allows = redirects_wars_to_overlord
+                        }
+                    }
+                    change_title_holder = {
+                        holder = scope:owner
+                        change = scope:change_herders
+                        take_baronies = no
+                    }
+                }
+            }
+            resolve_title_and_vassal_change = scope:change_herders
+        }
+        # if war does not exist yet, declare it
+        else_if = {
+            limit = {
+            	NOT = { exists = scope:great_project.var:grand_campaign_war }
+            }
+            scope:war_leader = {
+            	trigger_event = tgp_china_ministry.0001
+            }
+            custom_tooltip = grand_campaign_start_tt
+        }
+        # if war exists, pull everyone in
+        else = {
+			grand_campaign_update_war_participants_effect = yes
+            scope:contributor = {
+                trigger_event = tgp_china_ministry.0004
+        	}
+        }
+        custom_tooltip = great_project_type_grand_campaign_project_contribution_tt
+	}
+}
+
+add_random_external_east_asian_estate_building = {
+	if = {
+		limit = {
+			free_external_domicile_building_slots >= 1
+		}
+		random_list = {
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_ancestral_shrine_01 }
+				}
+				add_domicile_building = east_asian_estate_ancestral_shrine_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_ancestral_shrine_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_barracks_01 }
+				}
+				add_domicile_building = east_asian_estate_barracks_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_barracks_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_watchtower_01 }
+				}
+				add_domicile_building = east_asian_estate_watchtower_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_watchtower_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_garden_01 }
+				}
+				add_domicile_building = east_asian_estate_garden_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_garden_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_storage_01 }
+				}
+				add_domicile_building = east_asian_estate_storage_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_storage_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = {
+						has_domicile_building_or_higher = east_asian_estate_rice_field_01
+					}
+				}
+				add_domicile_building = east_asian_estate_rice_field_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_rice_field_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_stable_01 }
+				}
+				add_domicile_building = east_asian_estate_stable_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_stable_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_workshop_01 }
+				}
+				add_domicile_building = east_asian_estate_workshop_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_workshop_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_market_01 }
+				}
+				add_domicile_building = east_asian_estate_market_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_market_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_grazing_land_01 }
+				}
+				add_domicile_building = east_asian_estate_grazing_land_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_grazing_land_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_tea_01 }
+				}
+				add_domicile_building = east_asian_estate_tea_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_tea_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_health_01 }
+				}
+				add_domicile_building = east_asian_estate_health_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_health_02
+				}
+			}
+			10 = {
+				trigger = {
+					NOT = { has_domicile_building_or_higher = east_asian_estate_silk_01 }
+					owner = {
+						OR = {
+							custom_tooltip = {
+								house = { has_house_modifier = ep3_unlocked_silk }
+								text = has_unlocked_estate_silk
+							}
+						}
+					}
+				}
+				add_domicile_building = east_asian_estate_silk_01
+				if = {
+					limit = { has_domicile_building = east_asian_estate_main_03 }
+					add_domicile_building = east_asian_estate_silk_02
+				}
+			}
+		}
+	}
+}

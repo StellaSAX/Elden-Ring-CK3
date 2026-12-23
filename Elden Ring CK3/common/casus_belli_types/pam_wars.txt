@@ -162,19 +162,6 @@ pam_humiliation_cb = {
 					desc = CB_SPIRITUAL_FULFILLMENT_TIER_6
 				}
 			}
-			if = {
-				limit = {
-					scope:attacker = {
-						top_participant_group:the_christian_church ?= {
-							has_participant_group_parameter = the_christian_church_free_humiliation_cb
-						}
-					}
-				}
-				multiply = {
-					value = 0
-					desc = CB_CHRISTIAN_CHURCH_DISCOUNT
-				}
-			}
 		}
 	}
 
@@ -637,7 +624,7 @@ pam_antiking_cb = {
 		er_is_wilderness_ruler = no
 		is_landed = yes
 		highest_held_title_tier >= tier_kingdom
-		religion = religion:christianity_religion
+		always = no
 		pam_is_antipope_sponsor_trigger = no
 	}
 
@@ -789,11 +776,7 @@ pam_investiture_conflict_cb = {
 
 	should_invalidate = {
 		# The dispute is moot once the Investiture Controversy phase ends.
-		NOT = {
-			situation:the_christian_church ?= {
-				has_situation_top_phase_parameter = the_christian_church_investiture_controversy
-			}
-		}
+		always = yes
 	}
 
 	on_invalidated_desc = msg_pam_investiture_conflict_cb_invalidated_message

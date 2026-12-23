@@ -410,11 +410,11 @@ er_ai_may_consider_colonizing_trigger = {
 	exists = global_var:er_wilderness_ruler
 	global_var:er_wilderness_ruler = { is_alive = yes }
 	
-	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_fire_giant } }
-	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_giant } }
-	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_albinauric } }
-	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_ancestral_follower } }
-	NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
+	culture = { NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_fire_giant } } }
+	culture = { NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_giant } } }
+	culture = { NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_albinauric } } }
+	culture = { NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_ancestral_follower } } }
+	culture = { NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } } }
 	culture = { NOT = { has_cultural_pillar = heritage_ancient_dragon } }
 	culture = { NOT = { has_cultural_pillar = heritage_giant } }
 }

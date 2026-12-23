@@ -79,10 +79,8 @@ portrait_wear_no_headgear_trigger = {
 		}
 		has_character_flag = no_hat
 		portrait_prisoner_trigger = yes
-		has_character_modifier = hajj_halq_modifier # To show shaved hair
-
+		has_character_modifier = hajj_halq_modifier
 		has_character_flag = roaming_character
-
 		AND = {
 			OR = {
 				should_be_naked_trigger = yes # Deliberately not the "fully naked" one since dropping your crown's intended even if nudity is disabled
@@ -97,23 +95,18 @@ portrait_wear_no_headgear_trigger = {
 
 				activity_tournament_shirtless_trigger = yes
 			}
-
-			NOR = { # Exceptions for dukes, kings, popes
-				highest_held_title_tier >= tier_duchy # Should wear ducal or royal crown instead.
+			NOR = {
+				highest_held_title_tier >= tier_duchy
 				portrait_religious_head_popes_trigger = yes
-				culture = { has_cultural_pillar = heritage_japonic } # Showing the top of your head is shameful
-				culture = { has_cultural_pillar = heritage_chinese } # Showing the top of your head is shameful
+				culture = { has_cultural_pillar = heritage_reedlander }
 			}
 		}
-
 		AND = { # No headgear for vanity characters with the no_headgear flag, unless they are dukes or higher
 			exists = this
 			has_character_flag = no_headgear
 			highest_held_title_tier < tier_duchy
 		}
-
-		portrait_ep2_ihram_clothes_trigger = yes # Remove headgear if you are undertaking the Hajj and meet the requirements for the Ihram clothes (Halq modifier and male)
-
+		portrait_ep2_ihram_clothes_trigger = yes
 		AND = { # No headgear for charioteers
 			exists = this
 			has_any_charioteer_trait = yes
@@ -542,10 +535,7 @@ should_use_fat_dwarf_pregnant_animation = {
 
 asian_variants = {
 	culture = {
-		OR = {
-			has_clothing_gfx = chinese_clothing_gfx
-			has_clothing_gfx = japanese_clothing_gfx
-		}
+		OR = { always = no }
 	}
 }
 
@@ -640,59 +630,35 @@ portrait_nox_clothing_spouse_trigger = {
 }
 
 portrait_byzantine_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = byzantine
-	}
+	always = no
 }
 
 portrait_byzantine_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = byzantine
-	}
+	always = no
 }
 
 portrait_indian_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = indian
-	}
+	always = no
 }
 
 portrait_indian_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = indian
-	}
+	always = no
 }
 
 portrait_mena_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = mena
-	}
+	always = no
 }
 
 portrait_mena_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = mena
-	}
+	always = no
 }
 
 portrait_african_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = african
-	}
+	always = no
 }
 
 portrait_african_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = african
-	}
+	always = no
 }
 
 portrait_northern_clothing_trigger = {
@@ -700,38 +666,12 @@ portrait_northern_clothing_trigger = {
 		CULTURE_SCOPE = scope:culture
 		CULTURE_FLAG = northern
 	}
-	NAND = {
-		has_cp4_dlc_trigger = yes
-		OR = {
-			portrait_shared_clothing_contents_trigger = {
-				CULTURE_SCOPE = scope:culture
-				CULTURE_FLAG = sami
-			}
-			portrait_shared_clothing_contents_trigger = {
-				CULTURE_SCOPE = scope:culture
-				CULTURE_FLAG = ugro_permian
-			}
-		}
-	}
 }
 
 portrait_northern_clothing_spouse_trigger = {
 	portrait_shared_clothing_contents_trigger = {
 		CULTURE_SCOPE = culture
 		CULTURE_FLAG = northern
-	}
-	NAND = {
-		has_cp4_dlc_trigger = yes
-		OR = {
-			portrait_shared_clothing_contents_trigger = {
-				CULTURE_SCOPE = culture
-				CULTURE_FLAG = sami
-			}
-			portrait_shared_clothing_contents_trigger = {
-				CULTURE_SCOPE = culture
-				CULTURE_FLAG = ugro_permian
-			}
-		}
 	}
 }
 
@@ -784,137 +724,66 @@ portrait_fp2_iberian_christian_clothing_spouse_trigger = {
 ### FP3 - Legacy of Persia  ###
 #iranian
 portrait_fp3_iranian_clothing_trigger = {
-	has_fp3_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = iranian
-	}
+	always = no
 }
 
 portrait_fp3_iranian_clothing_spouse_trigger = {
-	has_fp3_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = iranian
-	}
+	always = no
 }
 
 #turkic
 portrait_fp3_turkic_clothing_trigger = {
-	OR = {
-		has_fp3_dlc_trigger = yes
-		has_mpo_dlc_trigger = yes
-	}
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = turkic
-	}
+	always = no
 }
 
 portrait_fp3_turkic_clothing_spouse_trigger = {
-	OR = {
-		has_fp3_dlc_trigger = yes
-		has_mpo_dlc_trigger = yes
-	}
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = turkic
-	}
+	always = no
 }
 
 portrait_turkic_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = turkic
-	}
+	always = no
 }
 
 portrait_turkic_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = turkic
-	}
+	always = no
 }
 
 ### AFR ###
 
 portrait_afr_berber_clothing_trigger = {
-	has_afr_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = afr_berber
-	}
-	trigger_if = {
-		limit = { exists = this	}
-		NAND = {
-			is_landed = yes
-			capital_province ?= { geographical_region = world_europe_west_iberia	}
-		}
-	}
+	always = no
 }
 
 portrait_afr_berber_clothing_spouse_trigger = {
-	has_afr_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = afr_berber
-	}
-	NAND = {
-		is_landed = yes
-		capital_province ?= { geographical_region = world_europe_west_iberia }
-	}
+	always = no
 }
 
 ### POL ###
 
 portrait_west_slavic_clothing_trigger = {
-	has_pol_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = west_slavic
-	}
+	always = no
 }
 
 portrait_west_slavic_clothing_spouse_trigger = {
-	has_pol_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = west_slavic
-	}
+	always = no
 }
 
 ### CCP4 KHANTY / SAMI ###
 
 portrait_sami_clothing_trigger = {
-	has_cp4_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = sami
-	}
+	always = no
 }
 
 portrait_sami_clothing_spouse_trigger = {
-	has_cp4_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = sami
-	}
+	always = no
 }
 
-portrait_ugro_permian_clothing_trigger = { #AKA Khanty
-	has_cp4_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = ugro_permian #khanty
-	}
+portrait_ugro_permian_clothing_trigger = {
+	always = no
 }
 
-portrait_ugro_permian_clothing_spouse_trigger = { #AKA Khanty
-	has_cp4_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = ugro_permian #khanty
-	}
+portrait_ugro_permian_clothing_spouse_trigger = {
+	always = no
 }
 
 
@@ -1054,177 +923,91 @@ portrait_ccp5_is_any_war_noble_trigger = {
 }
 
 portrait_english_clothing_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = english
-	}
+	always = no
 }
 
 portrait_welsh_clothing_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = welsh
-	}
+	always = no
 }
 
 portrait_cornish_clothing_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = cornish
-	}
+	always = no
 }
 
 portrait_swabian_clothing_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = swabian
-	}
+	always = no
 }
 
 portrait_breton_clothing_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = breton
-	}
+	always = no
 }
 
 portrait_norman_clothing_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = norman
-	}
+	always = no
 }
 
 portrait_pommeranian_clothing_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = pommeranian
-	}
+	always = no
 }
 
 portrait_english_clothing_spouse_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = english
-	}
+	always = no
 }
 
 portrait_swabian_clothing_spouse_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = swabian
-	}
+	always = no
 }
 
 portrait_breton_clothing_spouse_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = breton
-	}
+	always = no
 }
 portrait_norman_clothing_spouse_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = norman
-	}
+	always = no
 }
 portrait_welsh_clothing_spouse_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = welsh
-	}
+	always = no
 }
 portrait_cornish_clothing_spouse_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = cornish
-	}
+	always = no
 }
 portrait_pommeranian_clothing_spouse_trigger = {
-	has_cp5_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = pommeranian
-	}
+	always = no
 }
 
 ### CCP7 EMISHI AINU / NIVKH NANAI ###
 
 portrait_emishi_clothing_trigger = {
-	has_cp7_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = emishi
-	}
+	always = no
 }
 
 portrait_emishi_clothing_spouse_trigger = {
-	has_cp7_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = emishi
-	}
+	always = no
 }
 
 portrait_nivkh_clothing_trigger = {
-	has_cp7_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = nivkh
-	}
+	always = no
 }
 
 portrait_nivkh_clothing_spouse_trigger = {
-	has_cp7_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = nivkh
-	}
+	always = no
 }
 
 ### FP1 ###
 
 portrait_fp1_norse_clothing_trigger = {
-	has_fp1_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = fp1_norse
-	}
+	always = no
 }
 
 portrait_fp1_norse_clothing_spouse_trigger = {
-	has_fp1_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = fp1_norse
-	}
+	always = no
 }
 
 portrait_steppe_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = mongol
-	}
+	always = no
 }
 
 portrait_steppe_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = mongol
-	}
+	always = no
 }
 
 portrait_western_clothing_trigger = {
@@ -1242,17 +1025,11 @@ portrait_western_clothing_spouse_trigger = {
 }
 
 portrait_french_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = french
-	}
+	always = no
 }
 
 portrait_french_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = french
-	}
+	always = no
 }
 
 portrait_dde_hre_clothing_trigger = {
@@ -1272,19 +1049,11 @@ portrait_dde_hre_clothing_spouse_trigger = {
 }
 
 portrait_dde_abbasid_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = dde_abbasid
-	}
-	has_dlc = "Fashion of the Abbasid Court"
+	always = no
 }
 
 portrait_dde_abbasid_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = dde_abbasid
-	}
-	has_dlc = "Fashion of the Abbasid Court"
+	always = no
 }
 
 ### SP2 - Elegance of the Empire ###
@@ -1306,29 +1075,11 @@ portrait_sp2_western_clothing_spouse_trigger = {
 }
 
 portrait_rus_clothing_trigger = {
-	OR = {
-		portrait_shared_clothing_contents_trigger = {
-			CULTURE_SCOPE = scope:culture
-			CULTURE_FLAG = east_slavic
-		}
-		portrait_shared_clothing_contents_trigger = {
-			CULTURE_SCOPE = scope:culture
-			CULTURE_FLAG = west_slavic
-		}
-	}
+	always = no
 }
 
 portrait_rus_clothing_spouse_trigger = {
-	OR = {
-		portrait_shared_clothing_contents_trigger = {
-			CULTURE_SCOPE = culture
-			CULTURE_FLAG = east_slavic
-		}
-		portrait_shared_clothing_contents_trigger = {
-			CULTURE_SCOPE = culture
-			CULTURE_FLAG = west_slavic
-		}
-	}
+	always = no
 }
 
 portrait_can_use_noble_headgear_trigger = {
@@ -1351,17 +1102,11 @@ portrait_can_use_noble_headgear_trigger = {
 ### EP4 - Asia ###
 
 portrait_chinese_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = chinese
-	}
+	always = no
 }
 
 portrait_chinese_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = chinese
-	}
+	always = no
 }
 
 portrait_japanese_clothing_trigger = {
@@ -1379,215 +1124,119 @@ portrait_japanese_clothing_spouse_trigger = {
 }
 
 portrait_korean_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = korean
-	}
+	always = no
 }
 
 portrait_korean_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = korean
-	}
+	always = no
 }
 
 portrait_malay_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = malay
-	}
+	always = no
 }
 
 portrait_malay_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = malay
-	}
+	always = no
 }
 
 portrait_southeast_asian_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = southeast_asian
-	}
+	always = no
 }
 
 portrait_southeast_asian_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = southeast_asian
-	}
+	always = no
 }
 
 portrait_papuan_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = papuan
-	}
+	always = no
 }
 
 portrait_papuan_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = papuan
-	}
+	always = no
 }
 
 portrait_viet_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = viet
-	}
+	always = no
 }
 
 portrait_viet_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = viet
-	}
+	always = no
 }
 
 portrait_tai_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = tai
-	}
+	always = no
 }
 
 portrait_tai_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = tai
-	}
+	always = no
 }
 
 portrait_ainu_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = ainu
-	}
+	always = no
 }
 
 portrait_ainu_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = ainu
-	}
+	always = no
 }
 
 ### CCP9 ###
 
-portrait_khitan_clothing_trigger = { 
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = khitan
-	}
+portrait_khitan_clothing_trigger = {
+	always = no
 }
 
 portrait_khitan_clothing_spouse_trigger = {
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = khitan
-	}
+	always = no
 }
 
-portrait_dali_clothing_trigger = { #DALI DYNASTY
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = scope:culture
-		CULTURE_FLAG = dali
-	}
+portrait_dali_clothing_trigger = {
+	always = no
 }
 
 portrait_dali_clothing_spouse_trigger = {
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = dali
-	}
+	always = no
 }
 
-portrait_uyghur_clothing_trigger = { #UYGHUR DYNASTY
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = uyghur
-	}
+portrait_uyghur_clothing_trigger = {
+	always = no
 }
 
 portrait_uyghur_clothing_spouse_trigger = {
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = uyghur
-	}
+	always = no
 }
 
-portrait_tangut_clothing_trigger = { #TANGUT DYNASTY
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = tangut
-	}
+portrait_tangut_clothing_trigger = {
+	always = no
 }
 
 portrait_tangut_clothing_spouse_trigger = {
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = tangut
-	}
+	always = no
 }
 
-portrait_jurchen_clothing_trigger = { #TANGUT DYNASTY
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = jurchen
-	}
+portrait_jurchen_clothing_trigger = {
+	always = no
 }
 
 portrait_jurchen_clothing_spouse_trigger = {
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = jurchen
-	}
+	always = no
 }
 
-portrait_sogdian_clothing_trigger = { #TANGUT DYNASTY
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = sogdian
-	}
+portrait_sogdian_clothing_trigger = {
+	always = no
 }
 
 portrait_sogdian_clothing_spouse_trigger = {
-	#has_cp9_dlc_trigger = yes
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = sogdian
-	}
+	always = no
 }
 
 ### GDP ###
 
 portrait_italian_clothing_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = italian
-	}
+	always = no
 }
 
 portrait_italian_clothing_spouse_trigger = {
-	portrait_shared_clothing_contents_trigger = {
-		CULTURE_SCOPE = culture
-		CULTURE_FLAG = italian
-	}
+	always = no
 }
 
 ### General clothing triggers ###
@@ -2067,13 +1716,14 @@ portrait_high_nobles_trigger = {
 	trigger_if = {
 		limit = { exists = this } # To check if this is an actual character
 		OR = {
-			AND = { # Rulers
+			AND = {
 				OR = {
 					trigger_if = {
-						limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
-						tgp_japanese_high_nobility_clothing_trigger = yes
+						limit = {
+							always = no
+						}
+						always = no
 					}
-					# Most cultures do not have specific clothes for royalty and imperial tier, so we use the high nobility for anything from duke/duchess and up
 					trigger_else = { highest_held_title_tier >= tier_duchy }
 					AND = {
 						government_has_flag = government_is_republic
@@ -2105,7 +1755,7 @@ portrait_high_nobles_trigger = {
 				}
 				portrait_$CULTURE_INPUT$_clothing_trigger = yes
 			}
-			AND = { # Spouses of rulers
+			AND = {
 				OR = {
 					is_ruler = no
 					highest_held_title_tier <= tier_county
@@ -2113,10 +1763,11 @@ portrait_high_nobles_trigger = {
 				primary_spouse ?= {
 					OR = {
 						trigger_if = {
-							limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
-							tgp_japanese_high_nobility_clothing_trigger = yes
+							limit = {
+								always = no
+							}
+							always = no
 						}
-						# Most cultures do not have specific clothes for royalty and imperial tier, so we use the high nobility for anything from duke/duchess and up
 						trigger_else = { highest_held_title_tier >= tier_duchy }
 						AND = {
 							government_has_flag = government_is_republic
@@ -2192,12 +1843,13 @@ portrait_high_nobles_headgear_trigger = {
 	exists = this
 	portrait_can_use_noble_headgear_trigger = yes
 	OR = {
-		AND = { # Rulers
+		AND = {
 			OR = {
-				# Most cultures do not have specific clothes for royalty and imperial tier, so we use the high nobility for anything from duke/duchess and up
 				trigger_if = {
-					limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
-					tgp_japanese_high_nobility_clothing_trigger = yes
+					limit = {
+						always = no
+					}
+					always = no
 				}
 				trigger_else = { highest_held_title_tier = tier_duchy }
 				AND = {
@@ -2235,7 +1887,7 @@ portrait_high_nobles_headgear_trigger = {
 			}
 			portrait_$CULTURE_INPUT$_clothing_trigger = yes
 		}
-		AND = { # Spouses of rulers
+		AND = {
 			exists = primary_spouse
 			OR = {
 				is_ruler = no
@@ -2243,10 +1895,11 @@ portrait_high_nobles_headgear_trigger = {
 			}
 			primary_spouse = {
 				OR = {
-					# Most cultures do not have specific clothes for royalty and imperial tier, so we use the high nobility for anything from duke/duchess and up
 					trigger_if = {
-						limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
-						tgp_japanese_high_nobility_clothing_trigger = yes
+						limit = {
+							always = no
+						}
+						always = no
 					}
 					trigger_else = { highest_held_title_tier >= tier_duchy }
 					AND = {
@@ -2443,14 +2096,6 @@ portrait_royalty_african_headgear_trigger = {
 				NOT = { government_has_flag = government_is_republic }
 				OR = {
 					portrait_african_clothing_trigger = yes
-					AND = {
-						culture = {
-							has_cultural_pillar = heritage_east_african
-						}
-						NOT = {
-							religion = religion:islam_religion
-						}
-					}
 				}
 			}
 			AND = {
@@ -2481,14 +2126,6 @@ portrait_royalty_african_headgear_trigger = {
 					NOT = { government_has_flag = government_is_republic }
 					OR = {
 						portrait_african_clothing_spouse_trigger = yes
-						AND = {
-							culture = {
-								has_cultural_pillar = heritage_east_african
-							}
-							NOT = {
-								religion = religion:islam_religion
-							}
-						}
 					}
 				}
 			}
@@ -2725,11 +2362,11 @@ portrait_war_nobles_helmet_trigger = {
 	portrait_$CULTURE_INPUT$_clothing_trigger = yes
 	NOR = {
 		AND = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			government_has_flag = government_is_military_holy_order
 		}
 		AND = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			is_playable_character = no
 			portrait_wear_armor_trigger = yes
 			liege ?= {
@@ -2737,7 +2374,7 @@ portrait_war_nobles_helmet_trigger = {
 			}
 		}
 		AND = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			portrait_wear_armor_trigger = yes
 			OR = {
 				any_character_war = {
@@ -2825,7 +2462,7 @@ portrait_western_crusades_trigger = {
 	portrait_era3_armor_trigger = yes
 	
 	OR = {
-		faith = faith:catholic
+		faith = faith:faith_golden
 		portrait_commoner_armor_trigger = {
 			CULTURE_INPUT = western
 		}
@@ -3050,71 +2687,23 @@ portrait_religious_devoted_trigger = {
 # Historical Latin monastic orders grouped by habit color (PAM art), in landed title scope
 # Dynamic orders have no static title key and fall back to the mixed devoted pool
 portrait_pam_black_habit_order_title_trigger = {
-	OR = {
-		this = title:d_benedictine_order
-		this = title:d_cluniacs
-		this = title:d_iberian_cluniacs
-		this = title:d_eastern_cluniacs
-		this = title:d_fleurians
-		this = title:d_columban_benedictines
-		this = title:d_sankt_gallen_benedictines
-		this = title:d_maurian_benedictines
-		this = title:d_ottonian_benedictines
-		this = title:d_guntherian_benedictines
-		this = title:d_hirsau_benedictines
-		this = title:d_princely_benedictines
-		this = title:d_ripollese_benedictines
-		this = title:d_anianian_benedictines
-		this = title:d_st_denis_benedictines
-		this = title:d_corbine_benedictines
-		this = title:d_gurloesian_benedictines
-		this = title:d_gallic_benedictines
-		this = title:d_latin_benedictines
-		this = title:d_ugo_benedictines
-		this = title:d_glagolitic_benedictines
-		this = title:d_martinian_benedictines
-		this = title:d_edgaric_benedictines
-		this = title:d_pastoral_benedictines
-		this = title:d_norman_benedictines
-		this = title:d_augustinian_canons
-		this = title:d_fontevraud_order
-		this = title:d_dominicans # Blackfriars: the black template includes the black-and-white habits
-	}
+	always = no
 }
 
 portrait_pam_white_habit_order_title_trigger = {
-	OR = {
-		this = title:d_carthusians
-		this = title:d_premonstratensians
-		this = title:d_cistercians
-		this = title:d_norman_cistercians
-		this = title:d_baltic_cistercians
-		this = title:d_iberian_cistercians
-		this = title:d_eastern_cistercians
-		this = title:d_eremetic_benedictines # Romualdine hermits, precursors of the white-clad Camaldolese
-	}
+	always = no
 }
 
 portrait_pam_gray_habit_order_title_trigger = {
-	this = title:d_tironensians # The Grey Monks of Tiron
+	always = no
 }
 
 portrait_pam_brown_habit_order_title_trigger = {
-	OR = {
-		this = title:d_vallombrosans
-		this = title:d_franciscans
-		this = title:d_carmelites
-		# Insular abbeys: undyed wool habits
-		this = title:d_ulaid_monasteries
-		this = title:d_midlands_monasteries
-		this = title:d_gaelic_columbans
-		this = title:d_brythonic_abbeys
-		this = title:d_gaelic_abbeys
-	}
+	always = no
 }
 
 portrait_pam_camaldolese_order_title_trigger = {
-	this = title:d_camaldolese
+	always = no
 }
 
 # Ruler of a historical monastic order, or a monk/nun in its court.
@@ -3251,7 +2840,7 @@ portrait_iconoclast_high_trigger = {
 	exists = this
 	AND = {
 		rite = { rite_has_tenet = tenet_aniconism }
-		faith = { religion_tag = christianity_religion }
+		faith = { religion_tag = order_religion }
 	}
 	OR = {
 		has_character_flag = need_priest_outfit
@@ -3455,15 +3044,15 @@ portrait_religious_orthodox_landed_clergy_trigger = {
 }
 
 portrait_religious_jewish_trigger = {
-	religion = religion:judaism_religion
+	always = no
 }
 
 portrait_religious_hellenism_trigger = {
-	religion = religion:hellenism_religion
+	religion = religion:destined_death_religion
 }
 
 portrait_religious_muslim_trigger = {
-	religion = religion:islam_religion
+	always = no
 }
 
 portrait_western_christian_clean_shaven_clergy_trigger = {
@@ -3495,11 +3084,7 @@ should_always_have_beard_trigger = {
 
 portrait_religious_norse_trigger = {
 	OR = {
-		religion = religion:germanic_religion
-		religion = religion:baltic_religion
-		religion = religion:finno_ugric_religion
-		religion = religion:paganism_religion
-		religion = religion:slavic_religion
+		religion = religion:badlands_religion
 	}
 }
 
@@ -3507,44 +3092,33 @@ portrait_religious_norse_trigger = {
 
 portrait_religious_siberian_trigger = { # these probably need dlc check?
 	has_cp4_dlc_trigger = yes
-	religion = religion:siberian_religion
+	religion = religion:spirits_religion
 }
 
 
 portrait_religious_sami_trigger = {
-	has_cp4_dlc_trigger = yes
-	religion = religion:finno_ugric_religion
-	portrait_sami_clothing_trigger = yes
+	always = no
 }
 
 ## CCP7 EMISHI AINU / NIVKH NANAI ##
 
 portrait_religious_emishi_trigger = {
-	has_cp7_dlc_trigger = yes
-	religion = religion:kamuyism_religion
+	always = no
 }
 portrait_religious_shamanism_trigger = {
 	# technically this just makes it so shamanists wear vanilla steppe religious clothing so probably doesn't need a dlc check
-	religion = religion:shamanism_religion
+	religion = religion:shaman_religion
 }
 portrait_religious_shamanism_nivkh_trigger = { # same as above but shamanists with nivkh aesthetics will sometimes wear ainu sapanpe headgear
 	has_cp7_dlc_trigger = yes
 	portrait_nivkh_clothing_trigger = yes
-	religion = religion:shamanism_religion
+	religion = religion:shaman_religion
 }
 
 
 portrait_religious_steppe_trigger = {
 	OR = {
-		religion = religion:tengrism_religion
-		religion = religion:qiangic_religion
-		religion = religion:siberian_religion
-		religion = religion:mundhum_religion
-		religion = religion:tani_religion
-		religion = religion:magyar_religion
-		faith = {
-			portrait_religious_faith_or_foundational_trigger = { FAITH = faith:old_bon }
-		}
+		religion = religion:spirits_religion
 	}
 }
 
@@ -3566,27 +3140,13 @@ portrait_religious_jain_trigger = {
 
 portrait_religious_zoroastrian_trigger = {
 	OR = {
-		religion = religion:zoroastrianism_religion
-		religion = religion:yazidi_religion
-		religion = religion:zunism_religion
-		faith = {
-			portrait_religious_faith_or_foundational_trigger = { FAITH = faith:mandaean_faith }
-		}
-		religion = religion:dualism_religion
-		religion = religion:basque_religion
+		religion = religion:giant_religion
+		religion = religion:frenzied_religion
 	}
 }
 
 portrait_religious_african_trigger = {
-	OR = {
-		religion = religion:akom_religion
-		religion = religion:waaqism_religion
-		religion = religion:west_african_religion
-		religion = religion:west_african_bori_religion
-		religion = religion:west_african_roog_religion
-		religion = religion:kushitism_religion
-		religion = religion:west_african_orisha_religion
-	}
+	always = no
 }
 
 
@@ -3703,22 +3263,7 @@ portrait_travelling_trigger = {
 }
 
 portrait_ep2_hajj_clothes_trigger = {
-	age > 4
-	# Must be traveling on a pilgrimage
-	exists = current_travel_plan.travel_plan_activity
-	current_travel_plan = {
-		travel_plan_activity = {
-			has_activity_type = activity_pilgrimage
-		}
-	}
-	religion = religion:islam_religion
-	# Used for the following cultures
-	OR = {
-		portrait_mena_clothing_trigger = yes
-		portrait_african_clothing_trigger = yes
-		portrait_indian_clothing_trigger = yes
-		portrait_steppe_clothing_trigger = yes
-	}
+	always = no
 }
 
 portrait_ep2_ihram_clothes_trigger = {
@@ -3777,7 +3322,7 @@ portrait_shared_makeup_trigger = {
 }
 
 use_longsword_default_trigger = {
-	culture = { has_cultural_pillar = heritage_japonic }
+	culture = { has_cultural_pillar = heritage_reedlander }
 }
 
 royal_councillor_or_regent_trigger = {

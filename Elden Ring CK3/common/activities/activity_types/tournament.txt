@@ -617,16 +617,6 @@
         }
 		add = activity_general_ai_will_do_value
     	#we don't want the Pope to host tournaments
-    	if = {
-    		limit = {
-    			government_has_flag = government_is_theocracy
-    			has_title = title:k_papal_state
-    		}
-    		add = {
-    			value = -1000
-    			desc = "Is Pope"
-    		}
-    	}
     	# Celestial gov has better things to do
     	if = {
     		limit = {
@@ -2804,14 +2794,11 @@
 					}
 				}
 				if = {
-					limit = { 
-						culture = { 
+					limit = {
+						culture = {
 							OR = {
-								has_cultural_pillar = heritage_central_germanic
-								has_cultural_pillar = heritage_frankish
-								has_cultural_pillar = heritage_iberian
-								has_cultural_pillar = heritage_west_germanic
-								has_cultural_pillar = heritage_west_slavic
+								culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+								has_cultural_pillar = heritage_astrologer
 							}
 						}
 					}
@@ -3103,13 +3090,6 @@
 					}
 				}
 				if = {
-					limit = { religion = religion:islam_religion }
-					add = {
-						value = 50
-						desc = contest_ai_maysir
-					}
-				}
-				if = {
 					limit = { government_has_flag = government_is_tribal }
 					add = {
 						value = 50
@@ -3117,21 +3097,11 @@
 					}
 				}
 				if = {
-					limit = { 
-						culture = { 
+					limit = {
+						culture = {
 							OR = {
-								has_cultural_pillar = heritage_akan
-								has_cultural_pillar = heritage_brythonic
-								has_cultural_pillar = heritage_central_african
-								has_cultural_pillar = heritage_east_african
-								has_cultural_pillar = heritage_goidelic
-								has_cultural_pillar = heritage_west_african
-								has_cultural_pillar = heritage_somalian
-								has_cultural_pillar = heritage_indo_aryan
-								has_cultural_pillar = heritage_magyar
-								has_cultural_pillar = heritage_mongolic
-								has_cultural_pillar = heritage_yoruba
-								has_cultural_pillar = heritage_sahelian
+								has_cultural_pillar = heritage_hornsent
+								has_cultural_pillar = heritage_badlands
 							}
 						}
 					}
@@ -3437,34 +3407,7 @@
 					}
 					if = {
 						limit = {
-							has_cultural_pillar = heritage_brythonic
-						}
-						add = {
-							value = 25
-							desc = heritage_brythonic_name
-						}
-					}
-					if = {
-						limit = {
-							has_cultural_pillar = heritage_goidelic
-						}
-						add = {
-							value = 25
-							desc = heritage_goidelic_name
-						}
-					}
-					if = {
-						limit = {
-							has_cultural_pillar = heritage_north_germanic
-						}
-						add = {
-							value = 25
-							desc = heritage_north_germanic_name
-						}
-					}
-					if = {
-						limit = {
-							has_cultural_pillar = heritage_latin
+							OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer }
 						}
 						add = {
 							value = 25
@@ -3841,9 +3784,8 @@
 					limit = { 
 						culture = { 
 							OR = {
-								has_cultural_pillar = heritage_frankish
-								has_cultural_pillar = heritage_west_germanic
-								has_cultural_pillar = heritage_central_germanic
+								culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+								has_cultural_pillar = heritage_astrologer
 							}
 						}
 					}
@@ -4103,27 +4045,14 @@
 					}
 				}
 				if = {
-					limit = { 
-						culture = { 
+					limit = {
+						culture = {
 							OR = {
-								has_cultural_pillar = heritage_akan
-								has_cultural_pillar = heritage_arabic
-								has_cultural_pillar = heritage_balto_finnic
-								has_cultural_pillar = heritage_berber
-								has_cultural_pillar = heritage_burman
-								has_cultural_pillar = heritage_central_african
-								has_cultural_pillar = heritage_dravidian
-								has_cultural_pillar = heritage_east_african
-								has_cultural_pillar = heritage_east_slavic
-								has_cultural_pillar = heritage_goidelic
-								has_cultural_pillar = heritage_west_african
-								has_cultural_pillar = heritage_indo_aryan
-								has_cultural_pillar = heritage_yoruba
-								has_cultural_pillar = heritage_north_germanic
-								has_cultural_pillar = heritage_sahelian
-								has_cultural_pillar = heritage_senegambian
-								has_cultural_pillar = heritage_ugro_permian
-								has_cultural_pillar = heritage_west_slavic
+								has_cultural_pillar = heritage_nomad
+								has_cultural_pillar = heritage_rauh
+								has_cultural_pillar = heritage_hornsent
+								culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+								has_cultural_pillar = heritage_astrologer
 							}
 						}
 					}
@@ -4136,9 +4065,9 @@
 					limit = { 
 						culture = { 
 							OR = {
-								has_cultural_pillar = heritage_burman
-								has_cultural_pillar = heritage_iranian
-								has_cultural_pillar = heritage_mongolic
+								has_cultural_pillar = heritage_rauh
+								has_cultural_pillar = heritage_eochaid
+								has_cultural_pillar = heritage_badlands
 							}
 						}
 					}
@@ -4944,7 +4873,7 @@
 				}
 				if = {
 					limit = {
-						culture = { has_cultural_pillar = heritage_arabic }
+						culture = { has_cultural_pillar = heritage_nomad }
 					}
 					add = {
 						value = 50
@@ -5006,19 +4935,10 @@
 					}
 				}
 				if = {
-					limit = { religion = religion:islam_religion }
-					add = {
-						value = 50
-						desc = contest_ai_maysir
-					}
-				}
-				if = {
-					limit = { 
-						culture = { 
+					limit = {
+						culture = {
 							OR = {
-								has_cultural_pillar = heritage_magyar
-								has_cultural_pillar = heritage_mongolic
-								has_cultural_pillar = heritage_turkic
+								has_cultural_pillar = heritage_badlands
 							}
 						}
 					}
@@ -5322,10 +5242,6 @@
    		   		government_has_flag = government_is_mercenary
    		   		government_has_flag = government_is_monastic_holy_order
    		   	}
-   		   add = -5000
-   		}
-		modifier = {
-   		   has_title = title:h_china
    		   add = -5000
    		}
 

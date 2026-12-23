@@ -1,0 +1,6329 @@
+﻿# Vanilla values without the real-world checks, second batch
+# Each entry overrides the vanilla one of the same name
+
+diarch_loyalty_score_type_grand_chancellor_value = {
+	### PLEASE NOTE ####
+	# It's deliberate design that we don't double up on lots of values between loyalty and succession score (e.g., familial bonuses).
+	# If the two values become too synced, then you'll either always be fine or else always be screwed. Neither of these are fun or interesting.
+	# The intention is that societal ties govern your succession score whilst loyalty is more about personal relations and outlook (which is why we pepper in some traits and cultural traditions to break the score up a bit).
+
+	if = {
+		# For performance reasons, you'll sometimes check this when you don't have a liege, so we need to check beforehand for error purposes.
+		limit = { exists = liege }
+		# Add raw opinion.
+		add = {
+			desc = diarch_loyalty_score.regency.opinion_of_you
+			value = "opinion(liege)"
+		}
+		# High-Tier Relationships.
+		add = diarch_loyalty_score_standard_values_high_tier_relationships_value
+		# Traits.
+		add = diarch_loyalty_score_standard_values_general_traits_value
+		# Cultural Traditions.
+		add = diarch_loyalty_score_standard_values_general_culture_value
+		# Sympathies.
+		## General factors.
+		add = diarch_loyalty_score_standard_values_general_sympathies_value
+		# Overrides.
+		## Loyalty overrides.
+		add = diarch_loyalty_score_standard_values_overrides_loyalty_value
+		if = {
+			limit = { liege = { has_legitimacy = yes } }
+			add = {
+				desc = diarch_loyalty_score.regency.liege_legitimacy
+				value = 0
+				if = {
+					limit = {
+						liege.legitimacy_level > 4
+					}
+					add = diarch_loyalty_score_add_major_gain
+				}
+				else_if = {
+					limit = {
+						liege.legitimacy_level >= 2
+					}
+					add = diarch_loyalty_score_add_medium_gain
+				}
+				else_if = {
+					limit = {
+						liege.legitimacy_level = 1
+					}
+					add = diarch_loyalty_score_add_medium_loss
+				}
+				else = {
+					add = diarch_loyalty_score_add_omega_loss
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = var:movement_power
+			}
+			add = {
+				desc = grand_secretariat_aptitude.movement_power
+				value = var:movement_power
+				multiply = -0.1
+			}
+		}
+		if = {
+			limit = { always = no }
+		}
+		else = {
+			add = {
+				desc = grand_secretariat_aptitude.favored_movement_not
+				value = diarch_loyalty_score_add_minor_loss
+			}
+		}
+		if = {
+			limit = {
+				has_court_position = favored_minister_court_position
+			}
+			add = {
+				desc = grand_secretariat_aptitude.favored_minister
+				value = diarch_loyalty_score_add_minor_gain
+			}
+		}
+		else = {
+			add = {
+				desc = grand_secretariat_aptitude.favored_minister_not
+				value = diarch_loyalty_score_add_minor_loss
+			}
+		}
+		if = {
+			limit = {
+				liege.hegemon_favored_stability_phase_value >= 0
+			}
+			add = {
+				desc = grand_secretariat_aptitude.favored_era
+				value = diarch_loyalty_score_add_minor_gain
+			}
+		}
+		else = {
+			add = {
+				desc = grand_secretariat_aptitude.favored_era_not
+				value = diarch_loyalty_score_add_minor_loss
+			}
+		}
+	}
+}
+
+diarch_loyalty_score_type_grand_marshall_value = {
+	### PLEASE NOTE ####
+	# It's deliberate design that we don't double up on lots of values between loyalty and succession score (e.g., familial bonuses).
+	# If the two values become too synced, then you'll either always be fine or else always be screwed. Neither of these are fun or interesting.
+	# The intention is that societal ties govern your succession score whilst loyalty is more about personal relations and outlook (which is why we pepper in some traits and cultural traditions to break the score up a bit).
+
+	if = {
+		# For performance reasons, you'll sometimes check this when you don't have a liege, so we need to check beforehand for error purposes.
+		limit = { exists = liege }
+		# Add raw opinion.
+		add = {
+			desc = diarch_loyalty_score.regency.opinion_of_you
+			value = "opinion(liege)"
+		}
+		# High-Tier Relationships.
+		add = diarch_loyalty_score_standard_values_high_tier_relationships_value
+		# Traits.
+		add = diarch_loyalty_score_standard_values_general_traits_value
+		# Cultural Traditions.
+		add = diarch_loyalty_score_standard_values_general_culture_value
+		# Sympathies.
+		## General factors.
+		add = diarch_loyalty_score_standard_values_general_sympathies_value
+		# Overrides.
+		## Loyalty overrides.
+		add = diarch_loyalty_score_standard_values_overrides_loyalty_value
+		if = {
+			limit = { liege = { has_legitimacy = yes } }
+			add = {
+				desc = diarch_loyalty_score.regency.liege_legitimacy
+				value = 0
+				if = {
+					limit = {
+						liege.legitimacy_level > 4
+					}
+					add = diarch_loyalty_score_add_major_gain
+				}
+				else_if = {
+					limit = {
+						liege.legitimacy_level >= 2
+					}
+					add = diarch_loyalty_score_add_medium_gain
+				}
+				else_if = {
+					limit = {
+						liege.legitimacy_level = 1
+					}
+					add = diarch_loyalty_score_add_medium_loss
+				}
+				else = {
+					add = diarch_loyalty_score_add_omega_loss
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = var:movement_power
+			}
+			add = {
+				desc = grand_secretariat_aptitude.movement_power
+				value = var:movement_power
+				multiply = -0.1
+			}
+		}
+		if = {
+			limit = { always = no }
+		}
+		else = {
+			add = {
+				desc = grand_secretariat_aptitude.favored_movement_not
+				value = diarch_loyalty_score_add_minor_loss
+			}
+		}
+		if = {
+			limit = {
+				has_court_position = favored_minister_court_position
+			}
+			add = {
+				desc = grand_secretariat_aptitude.favored_minister
+				value = diarch_loyalty_score_add_minor_gain
+			}
+		}
+		else = {
+			add = {
+				desc = grand_secretariat_aptitude.favored_minister_not
+				value = diarch_loyalty_score_add_minor_loss
+			}
+		}
+		if = {
+			limit = {
+				liege.hegemon_favored_stability_phase_value < 0
+			}
+			add = {
+				desc = grand_secretariat_aptitude.favored_era
+				value = diarch_loyalty_score_add_minor_gain
+			}
+		}
+		else = {
+			add = {
+				desc = grand_secretariat_aptitude.favored_era_not
+				value = diarch_loyalty_score_add_minor_loss
+			}
+		}
+	}
+}
+
+historic_regent_loyal_after_death_hook_duration_years_char_214_value = {
+	value = 21
+}
+
+viking_conquest_ai_score_value = {
+	value = 1
+	scope:attacker = {
+		if = {
+			limit = {
+				can_use_viking_invasion_cbs_trigger = yes
+			}
+			if = {
+				limit = { culture != scope:defender.culture }
+				add = 0.5
+				if = {
+					limit = {
+						NOT = { culture = { has_same_culture_heritage = scope:defender.culture } }
+					}
+					add = 0.5
+				}
+			}
+			if = {
+				limit = { faith != scope:defender.faith }
+				add = 0.5
+				if = {
+					limit = { faith.religion != scope:defender.faith.religion }
+					add = 0.5
+				}
+			}
+			if = {
+				limit = {
+					scope:defender.faith = {
+						has_doctrine_parameter = unreformed
+					}
+				}
+				multiply = 0.2
+			}
+			if = {
+				limit = {
+					scope:defender.faith = scope:attacker.faith
+				}
+				multiply = 0.2
+			}
+			if = { # Russian Vikings stay home
+				limit = {
+					scope:attacker = {
+						capital_province = {
+							geographical_region = world_europe_east
+						}
+						NOT = {
+							character_is_realm_neighbor = scope:defender
+						}
+					}
+				}
+				multiply = 0.1
+			}
+			if = { # Norsemen should prefer their historical targets
+				limit = {
+					scope:attacker = {
+						OR = {
+							capital_province = {
+								geographical_region = world_europe_north
+							}
+							capital_province = {
+								geographical_region = world_europe_west
+							}
+							capital_province = {
+								geographical_region = world_europe_west_francia
+							}
+							capital_province = {
+								geographical_region = world_europe_west_germania
+							}
+						}
+					}
+					scope:defender = {
+						OR = {
+							capital_province = {
+								geographical_region = world_europe_west
+							}
+							capital_province = {
+								geographical_region = world_europe_west_francia
+							}
+							capital_province = {
+								geographical_region = world_europe_west_germania
+							}
+						}
+					}
+				}
+				multiply = 10
+			}
+		}
+		# Haesteinn needs to stop merc'ing East Francia when the resulting kingdom simply will not last.
+	}
+}
+
+struggle_conquest_ai_score_value = {
+	value = 1
+	scope:attacker = {
+		# Are they a different faith than me?
+		if = {
+			limit = {
+				faith != scope:defender.faith
+			}
+			add = 1
+		}
+		# Are they a different culture than me?
+		if = {
+			limit = {
+				culture != scope:defender.culture
+			}
+			add = 1
+		}
+		# Do I have a negative relationship with them?
+		if = {
+			limit = { has_relation_nemesis = scope:defender }
+			add = 2
+		}
+		else_if = {
+			limit = {
+				has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:defender }
+			}
+			add = 1
+		}
+		# Do I have a positive relationship with them?
+		if = {
+			limit = {
+				OR = {
+					has_relation_soulmate = scope:defender
+					has_relation_best_friend = scope:defender
+				}
+			}
+			add = -5
+		}
+		else_if = {
+			limit = {
+				has_any_good_relationship_with_character_trigger = { CHARACTER = scope:defender }
+			}
+			add = -1
+		}
+		# Multiply this up or down per the phase.
+		## Some phases make people hunger for violence...
+		## ... but in others, it seems abhorrent.
+	}
+}
+
+byzantium_conquests_ai_score_value = {
+	value = 1
+	# Are we part of the Roman empire?
+	if = {
+		limit = {
+			scope:attacker = {
+				highest_held_title_tier >= tier_duchy
+				OR = {
+					is_roman_emperor_trigger = yes
+					any_liege_or_above = {
+						is_roman_emperor_trigger = yes
+					}
+				}
+			}
+		}
+		# Ok, cool. Now let's set some historical priorities.
+		every_target_title = {
+			title_province = {
+				# Constantinople is king.
+				if = {
+					limit = { always = no }
+				}
+				## We literally do not care about Rome: New York beats OG York, New Rome beats OG Rome.
+				# Next, we prioritise Anatolia.
+				else_if = {
+					limit = { geographical_region = ghw_region_anatolia }
+					add = 5
+				}
+				# Then Greece and the Balkans.
+				else_if = {
+					limit = {
+						OR = {
+							geographical_region = ghw_region_greece
+							geographical_region = ghw_region_thessalonika
+							geographical_region = custom_eastern_balkans
+						}
+					}
+					add = 4.5
+				}
+				# Then Syria and co.
+				else_if = {
+					limit = { geographical_region = custom_roman_syria_palestina }
+					add = 4
+				}
+				# Egypt.
+				else_if = {
+					limit = { geographical_region = custom_roman_aegyptus }
+					add = 3.5
+				}
+				# Mesopotamia.
+				else_if = {
+					limit = { geographical_region = custom_roman_mesopotamia }
+					add = 3
+				}
+				# Illyria.
+				else_if = {
+					limit = { geographical_region = custom_roman_illyricum }
+					add = 2.5
+				}
+				# North Africa.
+				else_if = {
+					limit = {
+						OR = {
+							geographical_region = custom_roman_cyrenaica
+							geographical_region = custom_roman_africa
+							geographical_region = custom_roman_mauretania
+						}
+					}
+					add = 2
+				}
+				# Italy.
+				else_if = {
+					limit = { geographical_region = ghw_region_italy }
+					add = 1.8
+				}
+				# Iberia.
+				else_if = {
+					limit = { geographical_region = custom_roman_hispania }
+					add = 1.5
+				}
+				# The remainder.
+				## Anything we missed in the east.
+				else_if = {
+					# You say "why not use Eastern Roman Empire borders?", I say, if the players are gonna obsess over historical borders then so too shall the AI.
+					limit = { geographical_region = custom_theodosian_ere }
+					add = 1
+				}
+				## Then total.
+				else_if = {
+					limit = { geographical_region = custom_roman_empire }
+					add = 0.5
+				}
+				# And _otherwise_, we probably don't want to even look at this thing.
+				## May be overridden by weird preferance combination from other values, but generally we'll hopefully get a fairly insular, naval gazing Rome.
+			}
+		}
+	}
+}
+
+muslim_invasions_prefer_nonmuslims_ai_score_value = {
+	value = 1
+}
+
+court_chaplain_conversion_contextual_bonuses = {
+	#Perk Bonus
+	if = {
+		limit = {
+			scope:councillor_liege = { has_perk = zealous_proselytizer_perk }
+		}
+		add = {
+			value = scope:councillor.court_chaplain_conversion_monthly_increase_perk_bonus
+			desc = CONVERSION_PERK_BONUS_VALUE
+		}
+	}
+	if = {
+		limit = {
+			councillor_liege_has_erudition_legacy_5_perk = yes
+		}
+		add = {
+			value = scope:councillor.court_chaplain_conversion_monthly_increase_dynasty_perk_bonus
+			desc = CONVERSION_DYNASTY_PERK_BONUS_VALUE
+		}
+	}
+	if = {
+		limit = {
+			councillor_liege_has_family_business_bonus = yes
+		}
+		add = {
+			value = scope:councillor.court_chaplain_conversion_monthly_increase_family_business_bonus
+			desc = FAMILY_BUSINESS_BONUS_VALUE
+		}
+	}
+	if = {
+		limit = {
+			councillor_liege_has_consulted_house_bonus = yes
+		}
+		add = {
+			value = scope:councillor.court_chaplain_conversion_monthly_increase_consulted_house_bonus
+			desc = CONSULTED_HOUSE_BONUS_VALUE
+		}
+	}
+	# Relation Bonuses/Penalties
+	if = {
+		limit = {
+			# Best friends and nemeses also count as friends and rivals
+			scope:councillor_liege = {
+				OR = {
+					has_relation_friend = scope:councillor
+					has_relation_rival = scope:councillor
+				}
+			}
+		}
+		if = { # Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_friend = scope:councillor
+					NOT = { has_relation_best_friend = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_conversion_monthly_increase_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_FRIEND
+			}
+		}
+		if = { # Best Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_best_friend = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_conversion_monthly_increase_best_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+			}
+		}
+		if = { # Rival
+			limit = {
+				scope:councillor_liege = {
+					has_relation_rival = scope:councillor
+					NOT = { has_relation_nemesis = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_conversion_monthly_increase_rival_bonus
+				desc = COUNCILLOR_IS_YOUR_RIVAL
+			}
+		}
+		if = { # Nemesis
+			limit = {
+				scope:councillor_liege = {
+					has_relation_nemesis = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_conversion_monthly_increase_nemesis_bonus
+				desc = COUNCILLOR_IS_YOUR_NEMESIS
+			}
+		}
+	}
+	#Conversion modifiers from where the Faith is on the Pluralism spectrum.
+	if = {
+		limit = {
+			scope:councillor.rite = {
+				rite_has_parameter = pluralism_fundamentalist_proselytization_bonus
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_fundamentalist_faith_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_FUNDAMENTALIST_FAITH_BONUS
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor.rite = {
+				rite_has_parameter = pluralism_pluralistic_proselytization_penalty
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_pluralistic_faith_penalty
+			desc = COURT_CHAPLAIN_CONVERSION_PLURALISTIC_FAITH_PENALTY
+		}
+	}
+	
+	#Conversion penalties for County Faith Tenets
+	# Shared parameter; breakdown credits the tenet that grants it
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite = {
+				rite_has_parameter = sanctioned_false_conversion_county_resistance
+			}
+		}
+		if = {
+			limit = {
+				scope:county.rite = { rite_has_tenet = tenet_false_conversion_sanction }
+			}
+			add = {
+				value = scope:councillor.conversion_false_conversion_sanction_resistance
+				desc = COURT_CHAPLAIN_CONVERSION_FALSE_CONVERSION_MODIFIER
+			}
+		}
+		else_if = {
+			limit = {
+				scope:county.rite = { rite_has_tenet = tenet_pastoral_isolation }
+			}
+			add = {
+				value = scope:councillor.conversion_pastoral_isolation_resistance
+				desc = COURT_CHAPLAIN_CONVERSION_PASTORAL_ISOLATION_MODIFIER
+			}
+		}
+		else = {
+			add = {
+				value = scope:councillor.conversion_pure_land_resistance
+				desc = COURT_CHAPLAIN_CONVERSION_PURE_LAND_MODIFIER
+			}
+		}
+	}
+	# Two tenets grant this, so we check once and a faith with both still resists only once
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite = {
+				rite_has_parameter = reincarnation_resistance_to_conversion
+			}
+		}
+		if = {
+			limit = {
+				scope:county.rite = { rite_has_tenet = tenet_reincarnation }
+			}
+			add = {
+				value = scope:councillor.conversion_reincarnation_resistance
+				desc = COURT_CHAPLAIN_CONVERSION_REINCARNATION_MODIFIER
+			}
+		}
+		else = {
+			# Dharmic Pacifism is the only other tenet granting the parameter; add a branch if that changes.
+			add = {
+				value = scope:councillor.conversion_dharmic_pacifism_resistance
+				desc = COURT_CHAPLAIN_CONVERSION_DHARMIC_PACIFISM_MODIFIER
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite = {
+				rite_has_parameter = tenet_adaptive_conversion_resistance
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_adaptive_resistance
+			desc = COURT_CHAPLAIN_CONVERSION_ADAPTIVE_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor.liege.rite = { rite_has_parameter = other_culture_conversion_penalty_active }
+			exists = scope:county
+			scope:county.culture != scope:councillor.liege.culture
+		}
+		add = {
+			value = scope:councillor.conversion_communal_identity_resistance
+			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_PENALTY_MODIFIER
+		}
+	}
+
+	# Tenet Modifiers
+	## Bonuses
+	### Mendicant Preachers
+	if = {
+		limit = {
+			scope:councillor.rite = {
+				rite_has_parameter = mendicant_preachers_conversion_active
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_mendicant_preachers_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_MENDICANT_PREACHERS_MODIFIER
+		}
+	}
+	### Alexandrian Catechism
+	if = {
+		limit = {
+			scope:councillor_liege ?= {
+				has_personal_tenet_flag = tenet_alexandrian_catechism_catechesis_conversion
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_alexandrian_catechism_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_ALEXANDRIAN_CATECHISM_MODIFIER
+		}
+	}
+	### Communal Identity
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor.rite = {
+				rite_has_parameter = same_culture_conversion_bonus_active
+			}
+			scope:county.culture = scope:councillor.liege.culture
+		}
+		add = {
+			value = scope:councillor.conversion_communal_identity_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_BONUS_MODIFIER
+		}
+	}
+	### GHW sans HoF buffs
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor.faith = {
+				has_doctrine_parameter = ghw_no_hof_conversion_buffs_active
+				OR = {
+					has_doctrine_parameter = no_head_of_faith
+					NOT = { exists = religious_head }
+				}
+				holy_sites_controlled >= 1
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_ghw_tenet_no_hof_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_GHW_TENET_NO_HOF_MODIFIER
+		}
+	}
+	### Chthonic Redoubts
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor.rite = { rite_has_parameter = easier_to_convert_faith_in_mountains }
+			scope:county = {
+				# We check any province and not just title province, to be generous.
+				county_has_province_with_terrain = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+		add = {
+			value = scope:councillor.easier_to_convert_faith_in_mountains_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_EASIER_TO_CONVERT_FAITH_IN_MOUNTAINS_BONUS_MODIFIER
+		}
+	}
+	## Maluses
+	### Chthonic Redoubts
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = {
+				rite = { rite_has_parameter = harder_to_convert_faith_away_in_mountains }
+				# We check any province and not just title province, to be generous.
+				county_has_province_with_terrain = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+		add = {
+			value = scope:councillor.harder_to_convert_faith_away_in_mountains_malus
+			desc = COURT_CHAPLAIN_CONVERSION_HARDER_TO_CONVERT_FAITH_AWAY_IN_MOUNTAINS_MALUS_MODIFIER
+		}
+	}
+	### Syncretics
+	#### Syncretic tenets aim to allow a faith and a separate religion/family to coexist without one eating the other. Accordingly, we make it harder for you to syncretise with a faith *then* wipe it out.
+	if = {
+		limit = {
+			exists = scope:county.faith
+			scope:county.faith != scope:councillor.faith
+			scope:councillor.faith = { faith_is_syncretic_with = { FAITH = scope:county.faith } }
+		}
+		add = {
+			value = scope:councillor.conversion_syncretic_with_religion_malus
+			desc = COURT_CHAPLAIN_CONVERSION_SYNCRETIC_WITH_RELIGION_MODIFIER
+		}
+	}
+
+	#Various Modifier Penalties
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = tougher_to_convert }
+		}
+		add = {
+			value = -0.25
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = easier_to_convert }
+		}
+		add = {
+			value = 0.25
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = governance_1074_local_faith_respected_modifier }
+		}
+		add = {
+			value = scope:councillor.local_faith_respected_modifier_value
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = governance_1074_population_fled_persecution_modifier }
+		}
+		add = {
+			value = scope:councillor.population_fled_persecution_modifier_value
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor.liege = {
+				OR = {
+					has_character_modifier = defiant_high_king_conversion_boost_modifier
+					has_character_modifier = defiant_high_queen_conversion_boost_modifier
+				}
+				religion = religion:badlands_religion
+			}
+			scope:county.faith = {
+				NOT = { has_doctrine_parameter = unreformed }
+			}
+		}
+		add = {
+			value = scope:councillor.defiant_high_monarch_conversion_boost_value
+			desc = COURT_CHAPLAIN_CONVERSION_LIEGE_IS_DEFIANT_HIGH_MONARCH
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = court_6090_almoners_county_modifier }
+		}
+		add = {
+			value = scope:councillor.court_6090_almoners_modifier_value
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = hold_court_8200_vassal_modifier }
+		}
+		add = {
+			value = scope:councillor.court_8200_vassal_modifier_value
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}	
+	if = {
+		limit = {
+			scope:county ?= { has_county_modifier = petition_liege_county_convert_modifier }
+		}
+		add = {
+			value = scope:councillor.petition_liege_county_convert_modifier_value
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			scope:county ?= { has_county_modifier = pam_cardinal_order_convert_faith_modifier }
+		}
+		add = {
+			value = cardinal_order_convert_faith
+			desc = pam_cardinal_order_convert_faith_modifier
+		}
+	}
+	#Baptistery domicile buildings, evaluated from the councillor doing the task
+	add = {
+		value = scope:councillor.estate_increase_conversion_speed
+		desc = estate_increase_conversion_speed_desc
+	}
+
+	#Conversion bonuses from certain Holy Sites.
+
+	#Tradition modifiers
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = {
+				has_cultural_parameter = more_easily_converted
+			}
+		}
+		add = {
+			value = conversion_culture_more_easily_converted
+			desc = TRADITION_RELIGION_BLENDING_CONVERSION_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = {
+				has_cultural_parameter = harder_to_convert_county_faith
+			}
+		}
+		add = {
+			value = conversion_culture_harder_to_convert
+			desc = TRADITION_HARDER_TO_CONVERT_CONVERSION_MODIFIER
+		}
+	}
+
+	# Struggle Bonuses/Penalties
+	## Boost conversion in some phases.
+	## Reduce it in others.
+
+	# FP3 ending
+	if = {
+		limit = { always = no }
+	}
+
+	#Other
+	if = {
+		limit = {
+			scope:councillor.liege = {
+				has_trait = savior
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_savior_liege
+			desc = COURT_CHAPLAIN_CONVERSION_LIEGE_IS_SAVIOR
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor.liege = {
+				has_trait = divine_blood
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_divine_blood_liege
+			desc = COURT_CHAPLAIN_CONVERSION_LIEGE_IS_DIVINE_BLOOD
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor.liege = {
+				has_personal_tenet_flag = tenet_literalism_scholar_conversion
+				has_trait = lifestyle_scholar
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_literalism_scholar_liege
+			desc = COURT_CHAPLAIN_CONVERSION_LIEGE_IS_LITERALIST_SCHOLAR
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor.liege = {
+				has_personal_tenet_flag = tenet_monophysitism_conversion_conviction
+			}
+			exists = scope:county.faith
+			NOT = { scope:county.faith = scope:councillor.liege.faith }
+			scope:county.faith.religion = scope:councillor.liege.faith.religion
+		}
+		add = {
+			value = scope:councillor.conversion_monophysite_conviction_liege
+			desc = COURT_CHAPLAIN_CONVERSION_LIEGE_IS_MONOPHYSITE_CONVICTION
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = {
+				has_variable = learning_encouraged_conversion
+			}
+		}
+		add = {
+			value = scope:councillor.conversion_learning_theology
+			desc = COURT_CHAPLAIN_CONVERSION_LEARNING_THEOLOGY
+		}
+	}
+	#Foreign-raised reformer is enforcing uniform faith
+	if = {
+		limit = {
+			scope:councillor.liege = {
+				has_character_flag = reformer_conversion
+			}
+		}
+		add = {
+			value = scope:councillor.court_chaplain_conversion_monthly_increase_perk_bonus
+			desc = CONVERSION_REFORMER_BONUS_VALUE
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = {
+				has_county_modifier = internal_affairs_county_religious_tensions_modifier
+			}
+		}
+		add = {
+			value = -0.2
+			desc = RELIGIOUS_TENSIONS_DESC
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = {
+				has_county_modifier = internal_affairs_county_religious_tolerance_modifier
+			}
+		}
+		add = {
+			value = -0.1
+			desc = RELIGIOUS_TOLERANCE_DESC
+		}
+	}
+
+	# Faster conversion for certain special doctrines
+	if = {
+		limit = {
+			scope:councillor_liege.faith = { has_doctrine_parameter = adoptionists_attractively_intuitive_theology }
+			exists = scope:county
+			scope:county.faith.religion = religion:order_religion
+		}
+		add = {
+			value = fp2_lyonese_monk_conversion_bonus_actual_value
+			desc = fp2_lyonese_monk_faith_conversion_task_desc
+		}
+	}
+}
+
+court_chaplain_conversion_factors = {
+	value = 1
+	if = {
+		limit = { exists = scope:county.title_province }
+		multiply = {
+			value = 1
+			subtract = {
+				value = scope:county.title_province.province_size_level
+				multiply = convert_faith_settlement_size_penalty_step
+			}
+			desc = COURT_CHAPLAIN_CONVERSION_SETTLEMENT_SIZE
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county.faith
+			exists = scope:councillor.faith
+			scope:councillor.faith = {
+				faith_hostility_level = {
+					target = scope:county.faith
+					value >= faith_evil_level
+				}
+			}
+		}
+		multiply = {
+			value = convert_faith_hostility_evil_mult
+			desc = COURT_CHAPLAIN_CONVERSION_HOSTILITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county.faith
+			exists = scope:councillor.faith
+			scope:councillor.faith = {
+				faith_hostility_level = {
+					target = scope:county.faith
+					value >= faith_hostile_level
+				}
+			}
+		}
+		multiply = {
+			value = convert_faith_hostility_hostile_mult
+			desc = COURT_CHAPLAIN_CONVERSION_HOSTILITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county.faith
+			exists = scope:councillor.faith
+			scope:councillor.faith = {
+				faith_hostility_level = {
+					target = scope:county.faith
+					value >= faith_astray_level
+				}
+			}
+		}
+		multiply = {
+			value = convert_faith_hostility_astray_mult
+			desc = COURT_CHAPLAIN_CONVERSION_HOSTILITY
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = {
+				OR = {
+					is_divergent_culture = yes
+					is_hybrid_culture = yes
+				}
+			}
+			scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+		}
+		multiply = {
+			value = convert_faith_divergence_shared_root_mult
+			desc = COURT_CHAPLAIN_CONVERSION_DIVERGENCE
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = scope:councillor_liege.culture
+		}
+		multiply = {
+			value = convert_faith_cultural_same_culture_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+		}
+		multiply = {
+			value = convert_faith_cultural_same_heritage_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				cultural_acceptance = { target = scope:county.culture value < 25 }
+			}
+		}
+		multiply = {
+			value = convert_faith_cultural_acceptance_alien_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				cultural_acceptance = { target = scope:county.culture value < 50 }
+			}
+		}
+		multiply = {
+			value = convert_faith_cultural_acceptance_low_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				cultural_acceptance = { target = scope:county.culture value < 75 }
+			}
+		}
+		multiply = {
+			value = convert_faith_cultural_acceptance_mid_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+
+	if = {
+		limit = {
+			scope:councillor.faith = {
+				has_doctrine_parameter = unreformed
+			}
+		}
+		multiply = {
+			value = conversion_unreformed_faith_penalty
+			desc = COURT_CHAPLAIN_CONVERSION_UNREFORMED_FAITH_PENALTY
+		}
+	}
+
+	# Off-rite Chaplain: applies on every path (faith and rite) when the Chaplain's rite differs from the Liege's.
+	if = {
+		limit = {
+			scope:councillor.rite != scope:councillor_liege.rite
+		}
+		multiply = {
+			value = chaplain_off_rite_conversion_penalty
+			desc = COURT_CHAPLAIN_CONVERSION_OFF_RITE_CHAPLAIN_PENALTY
+		}
+	}
+
+	# Additive fervor is 0 on same faith
+	if = {
+		limit = {
+			exists = scope:county
+			exists = scope:councillor.faith
+			exists = scope:councillor_liege.faith
+			exists = scope:county.faith
+			OR = {
+				scope:county.faith = scope:councillor_liege.faith
+				scope:county.faith = scope:councillor.faith
+			}
+		}
+		multiply = {
+			value = rite_conversion_fervor_mult
+			desc = COURT_CHAPLAIN_CONVERSION_RITE_FERVOR_IMPACT
+		}
+	}
+	
+	# Faster conversion for FP2 Hostility ending, if county is in Iberia and faith was involved
+	if = {
+		limit = {
+			exists = scope:councillor.liege.house
+			scope:councillor.liege.house = {
+				OR = {
+					has_house_modifier = fp2_struggle_hostility_house_faith_modifier
+					has_house_modifier = fp2_struggle_hostility_house_combined_modifier
+				}
+			}
+			any_in_global_list = {
+				variable = fp2_struggle_ending_faith_list
+				this = scope:county.faith
+			}
+			scope:county.title_province = { geographical_region = world_europe_west_iberia }
+		}
+		multiply = {
+			value = fp2_struggle_hostility_conversion_value
+			desc = fp2_struggle_hostility_faith_conversion_task_desc
+		}
+	}
+	# Faster conversion of infidels for FP2 Council Toledo Conversion
+	if = {
+		limit = {
+			scope:councillor.liege = { has_character_modifier = fp2_council_conversion_modifier }
+			scope:county.religion != scope:councillor.liege.religion
+		}
+		multiply = {
+			value = council_toledo_conversion_modifier_value
+			desc = council_toledo_conversion_task_desc
+		}
+	}
+	# Faster conversion of heretics for FP2 Council Toledo Heresies
+	if = {
+		limit = {
+			scope:councillor.liege = { has_character_modifier = fp2_council_conversion_modifier }
+			scope:county.faith = {
+				religion = scope:councillor.liege.religion
+				NOT = { exists = religious_head }
+			}
+		}
+		multiply = {
+			value = council_toledo_conversion_modifier_value
+			desc = council_toledo_heresies_task_desc
+		}
+	}
+
+	# Faster conversion of Persian counties with the FP3 Promote Persian Scripture decision
+	if = {
+		limit = {
+			scope:councillor.liege = { 
+				has_character_modifier = fp3_promoted_persian_scripture_modifier 
+				is_ai = no #this is so that we don't get AI converting and homogenizing Persia too quickly
+			}
+			scope:county.culture = { has_cultural_pillar = heritage_eochaid } 
+		}
+		multiply = {
+			value = promote_persian_scripture_conversion_modifier_value
+			desc = fp3_promote_persian_scripture_task_desc
+		}
+	}
+
+	# Court events
+	if = {	#court.6010
+		limit = {
+			scope:councillor.liege = {
+				var:6010_harsh_conversion ?= scope:county.faith
+			}
+		}
+		multiply = {
+			value = 1.2
+			desc = court_6010_harsh_conversions
+		}
+	}
+	if = {	#court.6010
+		limit = {
+			scope:councillor.liege = {
+				var:6010_tolerant_conversion ?= scope:county.faith
+			}
+		}
+		multiply = {
+			value = 0.8
+			desc = court_6010_tolerant_conversions
+		}
+	}
+	#If someone has done some buddhist teaching in this province
+	if = {
+		limit = {
+			scope:county ?= {
+				has_county_modifier = buddhist_teachings_conversion_modifier
+			}
+			scope:councillor.liege.religion = religion:dragon_religion 
+		}
+		multiply = {
+			value = 2
+			desc = buddhist_teachings_conversion_modifier
+		}
+	}
+	# State Rite Boost
+	if = {
+		limit = {
+			scope:councillor.top_liege.primary_title.state_rite ?= {
+				this != scope:county.rite
+				this = scope:councillor.top_liege.rite
+			}
+		}
+		multiply = {
+			value = ep3_state_faith_conversion_mult_value
+			desc = ep3_convert_county_to_state_faith
+		}
+	}
+
+	# The Christian Church situation bonus
+	
+	# The Christian Church situation malus
+
+	# Conversion speed game rules
+	if = {
+		limit = {
+			has_game_rule = slower_faith_conversion_speed
+		}
+		multiply = {
+			value = slower_game_rule_value
+			desc = GAME_RULE_SLOWER_REASON
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = significantly_slower_faith_conversion_speed
+		}
+		multiply = {
+			value = significantly_slower_game_rule_value
+			desc = GAME_RULE_SIGNIFICANTLY_SLOWER_REASON
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = faster_faith_conversion_speed
+		}
+		multiply = {
+			value = faster_game_rule_value
+			desc = GAME_RULE_FASTER_REASON
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = significantly_faster_faith_conversion_speed
+		}
+		multiply = {
+			value = significantly_faster_game_rule_value
+			desc = GAME_RULE_SIGNIFICANTLY_FASTER_REASON
+		}
+	}
+}
+
+court_chaplain_sunni_promotion = {
+}
+
+court_chaplain_shia_promotion = {
+}
+
+pam_investiture_crisis_years_left_value = {
+	value = pam_investiture_crisis_duration_days
+	divide = 365
+	min = 0
+	max = pam_investiture_crisis_duration_years
+}
+
+pam_investiture_council_host_score_value = {
+	value = 0
+	# +300 outranks the tie-breaks, so a cardinal hosts only if no prelate is available
+	if = {
+		limit = {
+			NOT = { has_character_flag = cardinal_flag }
+			any_held_title = { has_clerical_region = yes }
+		}
+		add = 300
+	}
+	add = {
+		value = piety_level
+		multiply = 10
+	}
+	add = {
+		value = highest_held_title_tier
+		multiply = 5
+	}
+	if = {
+		limit = {
+			exists = scope:investiture_hof_capital
+			capital_province ?= {
+				squared_distance = { target = scope:investiture_hof_capital value < squared_distance_medium }
+			}
+		}
+		add = 100
+	}
+}
+
+pam_theocratic_candidacy_situation_multiplier_value = {
+	value = 1
+}
+
+pam_increase_theocratic_heir_candidacy_piety_cost_mult_value = {
+	value = 1
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_cheaper_candidacy_1 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_mult_1
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_cheaper_candidacy_2 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_mult_2
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_cheaper_candidacy_3 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_mult_3
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_chapter_1 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_1
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_chapter_2 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_2
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_chapter_3 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_3
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_benefice_1 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_1
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_benefice_2 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_2
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_benefice_3 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_3
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_cartulary_1 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_1
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_cartulary_2 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_2
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_cartulary_3 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_3
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_audience_1 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_1
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_audience_2 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_2
+	}
+	if = {
+		limit = {
+			domicile ?= { has_domicile_parameter = estate_candidacy_audience_3 }
+		}
+		multiply = ecclesiastical_domicile_cheaper_candidacy_minor_mult_3
+	}
+}
+
+ecumenical_council_scaled_cost = {
+	value = 0
+	if = {
+		limit = { factor_zero_if_entitled_to_freebie_activity_trigger = no }
+		add = {
+			value = ecumenical_council_base_cost
+			desc = ecumenical_council_base_cost
+		}
+		add = {
+			value = ecumenical_council_base_cost
+			multiply = activity_cost_scale_by_era
+			subtract = ecumenical_council_base_cost
+			desc = activity_cost_scale_by_era_desc
+		}
+		# If you've been HoF for a long time
+		if = {
+			limit = {
+				exists = primary_title
+				primary_title.title_held_years >= 5
+				is_ai = yes
+			}
+			multiply = 0.8
+		}
+		else_if = {
+			limit = {
+				exists = primary_title
+				primary_title.title_held_years >= 10
+				is_ai = yes
+			}
+			multiply = 0.6
+		}
+
+		# Make it a multiple of 5 (rounded up)
+		divide = 5
+		ceiling = yes 
+		multiply = 5
+		min = 0
+	}
+}
+
+cathedral_construction_time_multiplier_value = {
+	value = 1
+	if = {
+		limit = {
+			scope:province.county ?= {
+				any_county_province = {
+					has_building_or_higher = stone_resource_building_1
+				}
+			}
+		}
+		add = -0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				stewardship >= extremely_high_skill_rating
+			}
+		}
+		add = -0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				stewardship >= monumentally_high_skill_rating
+			}
+		}
+		add = -0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				stewardship < low_skill_rating
+			}
+		}
+		add = 0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				stewardship < 2
+			}
+		}
+		add = 0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				learning >= extremely_high_skill_rating
+			}
+		}
+		add = -0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				learning >= monumentally_high_skill_rating
+			}
+		}
+		add = -0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				learning < low_skill_rating
+			}
+		}
+		add = 0.05
+	}
+	if = {
+		limit = {
+			scope:founder = {
+				learning < 2
+			}
+		}
+		add = 0.05
+	}
+	if = {
+		limit = {
+			culture = {
+				has_innovation = innovation_burhs
+			}
+		}
+		add = -0.02
+	}
+	if = {
+		limit = {
+			culture = {
+				has_innovation = innovation_prosperity_03
+			}
+		}
+		add = -0.03
+	}
+	if = {
+		limit = {
+			culture = {
+				has_innovation = innovation_cranes
+			}
+		}
+		add = -0.05
+	}
+}
+
+ecumenical_council_doctrine_desire_core_value = {
+	value = 0
+	save_temporary_scope_as = voter
+	# generally
+	# good to me-> +100
+	# very good to me-> +125
+	# alternative option but still good to me -> +75
+	# bad to opposite of me -> +50
+	# bad to me -> -100
+	# I don't like but not harmful to me -> -50
+
+	switch = {
+		trigger = scope:ec_desire_target
+		doctrine:doctrine_monogamy = {
+			# A chaste ruler favours monogamy over concubinage.
+			if = {
+				limit = {
+					has_trait = chaste
+					faith = {
+						NOT = { has_doctrine = doctrine_monogamy }
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = lustful
+						any_personal_tenet = { tenet_has_virtue = lustful }
+						rite = { trait_is_virtue_rite = lustful }
+						any_consort = { count > 1 }
+					}
+				}
+				add = -100
+			}
+		}
+		doctrine:doctrine_polygamy = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						has_trait = lustful
+						any_personal_tenet = { tenet_has_virtue = lustful }
+						rite = { trait_is_virtue_rite = lustful }
+					}
+					# don't switch between polygamy and concubines - it make no sense.
+					faith = {
+						has_doctrine = doctrine_monogamy
+					}
+				}
+				add = 75
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = chaste
+						any_consort = { count <= 1 }
+					}
+				}
+				add = -50
+			}
+		}
+		doctrine:doctrine_concubines = {
+			# A lustful ruler favours being able to take concubines.
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						has_trait = lustful
+						any_personal_tenet = { tenet_has_virtue = lustful }
+						rite = { trait_is_virtue_rite = lustful }
+					}
+					faith = {
+						has_doctrine = doctrine_monogamy
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = chaste
+						any_consort = { count <= 1 }
+					}
+				}
+				add = -50
+			}
+		}
+
+		doctrine:doctrine_divorce_disallowed = {
+			# A chaste or content ruler favours disallowing divorce.
+			if = {
+				limit = {
+					OR = {
+						has_trait = chaste
+						has_trait = content
+					}
+					faith = {
+						NOT = { has_doctrine = doctrine_divorce_disallowed }
+					}
+					# and don't have any spouse you really don't like
+					NOT = {
+						any_spouse = {
+							reverse_opinion = {
+								target = prev
+								value < -25
+							}
+						}
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = lustful
+						has_trait = ambitious
+						any_spouse = {
+							OR = {
+								reverse_opinion = {
+									target = prev
+									value < -25
+								}
+								# average Anglican behavior
+								AND = {
+									fertility < 0
+									prev.fertility > 0
+									is_pregnant = no
+									NOT = {
+										any_child = {
+											is_child_of = scope:voter
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				add = -100
+			}
+		}
+		doctrine:doctrine_divorce_approval = {
+			# I'm the one approve things!
+			if = {
+				limit = {
+					is_clergy = yes
+					NOR = {
+						has_trait = chaste
+						has_trait = content
+					}
+					faith = {
+						NOT = { has_doctrine = doctrine_divorce_approval }
+					}
+				}
+				add = 100
+			}
+			# Second choice
+			else_if = {
+				limit = {
+					is_clergy = no
+					OR = {
+						has_trait = lustful
+						has_trait = ambitious
+						any_spouse = {
+							OR = {
+								reverse_opinion = {
+									target = prev
+									value < -25
+								}
+								# average Anglican behavior
+								AND = {
+									fertility < 0
+									prev.fertility > 0
+									is_pregnant = no
+									NOT = {
+										any_child = {
+											is_child_of = scope:voter
+										}
+									}
+								}
+							}
+						}
+					}
+					faith = {
+						NOT = { has_doctrine = doctrine_divorce_allowed }
+					}
+				}
+				add = 75
+			}
+			else_if = {
+				limit = {
+					has_trait = chaste
+				}
+				add = -50
+			}
+		}
+		doctrine:doctrine_divorce_allowed = {
+			# A lustful or ambitious ruler favours being able to divorce freely.
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						has_trait = lustful
+						has_trait = ambitious
+						any_spouse = {
+							OR = {
+								reverse_opinion = {
+									target = prev
+									value < -25
+								}
+								# average Anglican behavior
+								AND = {
+									fertility < 0
+									prev.fertility > 0
+									is_pregnant = no
+									NOT = {
+										any_child = {
+											is_child_of = scope:voter
+										}
+									}
+								}
+							}
+						}
+					}
+					faith = {
+						NOT = { has_doctrine = doctrine_divorce_allowed }
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					has_trait = chaste
+				}
+				add = -50
+			}
+		}
+
+		doctrine:doctrine_bastardry_none = {
+			# A ruler with bastard children favours allowing bastards to inherit.
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							is_clergy = no
+							any_child = {
+								has_trait = bastard
+								prev.faith = { has_dominant_ruling_gender = prev }
+								has_weak_physical_health_traits_trigger = yes
+							}
+							NOT = {
+								any_child = {
+									prev.faith = { has_dominant_ruling_gender = prev }
+									has_weak_physical_health_traits_trigger = no
+								}
+							}
+						}
+						has_trait = bastard
+					}
+				}
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = {
+							NOT = { has_doctrine = doctrine_bastardry_none }
+						}
+					}
+					add = 125
+				}
+			}
+			# bastard siblings don't steal my title!
+			else_if = {
+				limit = {
+					any_heir_title = {
+						NOR = {
+							has_order_of_succession = appointment
+							has_order_of_succession = election
+						}
+					}
+					any_sibling = {
+						has_trait = bastard
+					}
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = celibate
+						has_trait = chaste
+					}
+				}
+				add = -50
+			}
+		}
+		doctrine:doctrine_bastardry_legitimization = {
+			# A ruler with bastard children favours allowing bastards to inherit.
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							is_clergy = no
+							any_child = {
+								has_trait = bastard
+								prev.faith = { has_dominant_ruling_gender = prev }
+								has_weak_physical_health_traits_trigger = yes
+							}
+							NOT = {
+								any_child = {
+									prev.faith = { has_dominant_ruling_gender = prev }
+									has_weak_physical_health_traits_trigger = no
+								}
+							}
+						}
+						has_trait = bastard
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							has_doctrine = doctrine_bastardry_all
+						}
+					}
+					add = 100
+				}
+			}
+			# bastard siblings don't steal my title!
+			else_if = {
+				limit = {
+					any_heir_title = {
+						NOR = {
+							has_order_of_succession = appointment
+							has_order_of_succession = election
+						}
+					}
+					any_sibling = {
+						has_trait = bastard
+					}
+				}
+				add = -75
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = celibate
+						has_trait = chaste
+					}
+					faith = {
+						has_doctrine = doctrine_bastardry_none
+					}
+				}
+				add = -25
+			}
+		}
+		doctrine:doctrine_bastardry_all = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							is_clergy = no
+							any_child = {
+								has_trait = bastard
+								prev.faith = { has_dominant_ruling_gender = prev }
+								has_weak_physical_health_traits_trigger = yes
+							}
+							NOT = {
+								any_child = {
+									prev.faith = { has_dominant_ruling_gender = prev }
+									has_weak_physical_health_traits_trigger = no
+								}
+							}
+						}
+						has_trait = bastard
+					}
+				}
+				add = -100
+			}
+			# A ruler without bastard children favours barring bastards from inheritance.
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = celibate
+						has_trait = chaste
+					}
+					faith = {
+						NOT = { has_doctrine = doctrine_bastardry_all }
+					}
+				}
+				add = 100
+			}
+		}
+
+		doctrine:doctrine_homosexuality_crime = {
+			if = {
+				limit = {
+					OR = {
+						is_attracted_to_gender_of = this
+						is_sodomite_trigger = yes
+					}
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					has_sexuality = heterosexual
+					faith = {
+						NOT = { has_doctrine = doctrine_homosexuality_crime }
+					}
+				}
+				add = 50
+			}
+		}
+		doctrine:doctrine_homosexuality_shunned = {
+			if = {
+				limit = {
+					OR = {
+						is_attracted_to_gender_of = this
+						is_sodomite_trigger = yes
+					}
+					faith = {
+						has_doctrine = doctrine_homosexuality_crime
+					}
+				}
+				add = 75
+			}
+			else_if = {
+				limit = {
+					has_sexuality = heterosexual
+					faith = {
+						has_doctrine = doctrine_homosexuality_crime
+					}
+				}
+				add = -25
+			}
+		}
+		doctrine:doctrine_homosexuality_accepted = {
+			# A homosexual character whose faith does not accept it strongly favours the accepted doctrine
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						is_attracted_to_gender_of = this
+						is_sodomite_trigger = yes
+					}
+					faith = {
+						NOT = { has_doctrine = doctrine_homosexuality_accepted }
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					has_sexuality = heterosexual
+				}
+				add = -50
+			}
+		}
+
+		doctrine:doctrine_deviancy_crime = {
+			if = {
+				limit = {
+					is_deviant_trigger = yes
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					has_trait = chaste
+					faith = {
+						NOT = { has_doctrine = doctrine_deviancy_crime }
+					}
+				}
+				add = 50
+			}
+		}
+		doctrine:doctrine_deviancy_shunned = {
+			if = {
+				limit = {
+					is_deviant_trigger = yes
+				}
+				if = {
+					limit = {
+						faith = {
+							NOT = { has_doctrine = doctrine_deviancy_crime }
+						}
+					}
+					add = -75
+				}
+				else = {
+					add = 75
+				}
+			}
+			else_if = {
+				limit = {
+					has_trait = chaste
+					faith = {
+						NOT = { has_doctrine = doctrine_deviancy_crime }
+					}
+				}
+				add = -25
+			}
+			else_if = {
+				limit = {
+					has_trait = chaste
+					faith = {
+						has_doctrine_parameter = deviancy_accepted
+					}
+				}
+				add = 25
+			}
+		}
+		doctrine:doctrine_deviancy_accepted = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					is_deviant_trigger = yes
+					faith = {
+						NOT = { has_doctrine_parameter = deviancy_accepted }
+					}
+				}
+				add = 100
+			}
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						has_trait = lustful
+						any_personal_tenet = { tenet_has_virtue = lustful }
+						rite = { trait_is_virtue_rite = lustful }
+					}
+					faith = {
+						NOT = { has_doctrine_parameter = deviancy_accepted }
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					has_trait = chaste
+					faith = {
+						NOT = { has_doctrine_parameter = deviancy_accepted }
+					}
+				}
+				add = -50
+			}
+			else_if = {
+				limit = { is_deviant_trigger = no }
+				add = -25
+			}
+		}
+		doctrine:doctrine_deviancy_virtuous = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					is_deviant_trigger = yes
+					faith = {
+						NOT = { has_doctrine_parameter = deviancy_accepted }
+					}
+				}
+				add = 125
+			}
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						has_trait = lustful
+						any_personal_tenet = { tenet_has_virtue = lustful }
+						rite = { trait_is_virtue_rite = lustful }
+					}
+					faith = {
+						NOT = { has_doctrine_parameter = deviancy_accepted }
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					has_trait = chaste
+					faith = {
+						NOT = { has_doctrine_parameter = deviancy_accepted }
+					}
+				}
+				add = -75
+			}
+			else_if = {
+				limit = { is_deviant_trigger = no }
+				add = -50
+			}
+		}
+
+		doctrine:doctrine_adultery_men_crime = {
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_adultery_men_crime }
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = 50
+				}
+				# A lustful man favours having male adultery accepted.
+				else_if = {
+					limit = {
+						is_male = yes
+						OR = {
+							has_trait = lustful
+							any_personal_tenet = { tenet_has_virtue = lustful }
+							rite = { trait_is_virtue_rite = lustful }
+						}
+					}
+					add = -100
+				}
+			}
+		}
+		doctrine:doctrine_adultery_men_shunned = {
+			if = {
+				limit = {
+					faith = {
+						has_doctrine = doctrine_adultery_men_crime
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = -25
+				}
+				# A lustful man favours having male adultery accepted.
+				else_if = {
+					limit = {
+						is_male = yes
+						OR = {
+							has_trait = lustful
+							any_personal_tenet = { tenet_has_virtue = lustful }
+							rite = { trait_is_virtue_rite = lustful }
+						}
+					}
+					add = 75
+				}
+			}
+			else_if = {
+				limit = {
+					faith = {
+						has_doctrine = doctrine_adultery_men_accepted
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = 25
+				}
+				# A lustful man favours having male adultery accepted.
+				else_if = {
+					limit = {
+						is_male = yes
+						has_trait = lustful
+					}
+					add = -100
+				}
+			}
+		}
+		doctrine:doctrine_adultery_men_accepted = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_adultery_men_accepted }
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = -50
+				}
+				# A lustful man favours having male adultery accepted.
+				else_if = {
+					limit = {
+						is_male = yes
+						OR = {
+							has_trait = lustful
+							any_personal_tenet = { tenet_has_virtue = lustful }
+							rite = { trait_is_virtue_rite = lustful }
+						}
+					}
+					add = 100
+				}
+			}
+		}
+
+		doctrine:doctrine_adultery_women_crime = {
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_adultery_women_crime }
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = 50
+				}
+				# A lustful woman favours having female adultery accepted.
+				else_if = {
+					limit = {
+						is_female = yes
+						OR = {
+							has_trait = lustful
+							any_personal_tenet = { tenet_has_virtue = lustful }
+							rite = { trait_is_virtue_rite = lustful }
+						}
+					}
+					add = -100
+				}
+			}
+		}
+		doctrine:doctrine_adultery_women_shunned = {
+			if = {
+				limit = {
+					faith = {
+						has_doctrine = doctrine_adultery_women_crime
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = -25
+				}
+				# A lustful woman favours having female adultery accepted.
+				else_if = {
+					limit = {
+						is_female = yes
+						OR = {
+							has_trait = lustful
+							any_personal_tenet = { tenet_has_virtue = lustful }
+							rite = { trait_is_virtue_rite = lustful }
+						}
+					}
+					add = 75
+				}
+			}
+			else_if = {
+				limit = {
+					faith = {
+						has_doctrine = doctrine_adultery_women_accepted
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = 25
+				}
+				# A lustful man favours having female adultery accepted.
+				else_if = {
+					limit = {
+						is_female = yes
+						has_trait = lustful
+					}
+					add = -100
+				}
+			}
+		}
+		doctrine:doctrine_adultery_women_accepted = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_adultery_women_accepted }
+					}
+				}
+				# A chaste people favours criminalising adultery.
+				if = {
+					limit = {
+						has_trait = chaste
+					}
+					add = -50
+				}
+				# A lustful woman favours having female adultery accepted.
+				else_if = {
+					limit = {
+						is_female = yes
+						OR = {
+							has_trait = lustful
+							any_personal_tenet = { tenet_has_virtue = lustful }
+							rite = { trait_is_virtue_rite = lustful }
+						}
+					}
+					add = 100
+				}
+			}
+		}
+
+		doctrine:doctrine_kinslaying_any_dynasty_member_crime = {
+			if = {
+				limit = {
+					is_kinslayer = yes
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					has_trait = family_first
+				}
+				add = 100
+			}
+			else = {
+				add = 50
+			}
+		}
+		doctrine:doctrine_kinslaying_extended_family_crime = {
+			if = {
+				limit = {
+					OR = {
+						has_trait = kinslayer_3
+						has_trait = kinslayer_2
+						any_secret = {
+							type = secret_murder
+							secret_target = { is_close_or_extended_family_of = scope:voter }
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							NOR = {
+								has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+								has_doctrine = doctrine_kinslaying_extended_family_crime
+							}
+						}
+					}
+					add = -100
+				}
+				# tiny chance to have another EC again..
+				else = {
+					add = 50
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_trait = kinslayer_1
+						any_secret = {
+							type = secret_murder
+							secret_target = {
+								OR = {
+									is_close_or_extended_family_of = scope:voter
+									AND = {
+										exists = scope:voter.dynasty
+										dynasty ?= scope:voter.dynasty
+									}
+								}
+							}
+						}
+					}
+					faith = {
+						has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					has_trait = family_first
+				}
+				add = -25
+			}
+		}
+		doctrine:doctrine_kinslaying_close_kin_crime = {
+			if = {
+				limit = {
+					OR = {
+						has_trait = kinslayer_3
+						any_secret = {
+							type = secret_murder
+							secret_target = { is_close_family_of = scope:voter }
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							OR = {
+								has_doctrine = doctrine_kinslaying_shunned
+								has_doctrine = doctrine_kinslaying_accepted
+							}
+						}
+					}
+					add = -100
+				}
+				# tiny chance to have another EC again..
+				else = {
+					add = 50
+				}
+			}
+			else_if = {
+				limit = {
+					is_kinslayer = yes
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					has_trait = family_first
+				}
+				add = -50
+			}
+			else = {
+				add = -25
+			}
+		}
+		doctrine:doctrine_kinslaying_shunned = {
+			if = {
+				limit = {
+					is_kinslayer = yes
+				}
+				if = {
+					limit = {
+						faith = {
+							NOR = {
+								has_doctrine = doctrine_kinslaying_shunned
+								has_doctrine = doctrine_kinslaying_accepted
+							}
+						}
+					}
+					add = 75
+				}
+				else_if = {
+					limit = {
+						faith = {
+							has_doctrine = doctrine_kinslaying_accepted
+						}
+					}
+					add = -100
+				}
+			}
+			else_if = {
+				limit = {
+					has_trait = family_first
+				}
+				add = -75
+			}
+			else = {
+				add = -25
+			}
+		}
+		doctrine:doctrine_kinslaying_accepted = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					is_kinslayer = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_kinslaying_accepted }
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					is_kinslayer = no
+				}
+				if = {
+					limit = {
+						has_trait = family_first
+					}
+					add = -100
+				}
+				else = {
+					add = -50
+				}
+			}
+		}
+
+		doctrine:doctrine_witchcraft_crime = {
+			if = {
+				limit = {
+					OR = {
+						is_witch_trigger = yes
+						rite = { rite_has_tenet = tenet_astrology }
+						has_personal_tenet = tenet_astrology
+					}
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					faith = { NOT = { has_doctrine = doctrine_witchcraft_crime } }
+				}
+				add = ai_zeal
+				multiply = 0.5
+			}
+		}
+		doctrine:doctrine_witchcraft_shunned = {
+			if = {
+				limit = { is_witch_trigger = yes }
+				if = {
+					limit = {
+						faith = { NOT = { has_doctrine = doctrine_witchcraft_crime } }
+					}
+					add = -75
+				}
+				else = {
+					add = 75
+				}
+			}
+			else_if = {
+				limit = {
+					faith = { NOT = { has_doctrine = doctrine_witchcraft_crime } }
+				}
+				add = ai_zeal
+				divide = 4
+			}
+			else_if = {
+				limit = {
+					faith = { has_doctrine_parameter = witchcraft_accepted }
+				}
+				add = ai_zeal
+				divide = -4
+			}
+		}
+		doctrine:doctrine_witchcraft_accepted = {
+			if = {
+				limit = { is_witch_trigger = yes }
+				if = {
+					limit = {
+						faith = {
+							NOT = { has_doctrine_parameter = witchcraft_accepted }
+						}
+						the_christian_church_radical_change_allowed_trigger = yes
+					}
+					add = 100
+				}
+				else_if = {
+					limit = {
+						faith = { has_doctrine = doctrine_witchcraft_virtuous }
+					}
+					add = -100
+				}
+			}
+			else_if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				subtract = ai_zeal
+				multiply = 0.5
+			}
+		}
+		doctrine:doctrine_witchcraft_virtuous = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					is_witch_trigger = yes
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				add = 125
+			}
+			else_if = {
+				limit = {
+					has_trait = zealous
+					faith = {
+						NOT = { has_doctrine_parameter = witchcraft_accepted }
+					}
+				}
+				subtract = ai_zeal
+				multiply = 0.75
+			}
+		}
+
+		doctrine:doctrine_gender_male_dominated = {
+			# A ruler favours having their own gender dominate the faith.
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					is_male = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_gender_male_dominated }
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					is_female = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_gender_male_dominated }
+					}
+				}
+				add = -100
+			}
+		}
+		doctrine:doctrine_gender_equal = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					faith = {
+						NOT = { has_dominant_ruling_gender = prev }
+					}
+				}
+				add = 75
+			}
+			else = {
+				add = -75
+			}
+		}
+		doctrine:doctrine_gender_female_dominated = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					is_female = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_gender_female_dominated }
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					is_male = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_gender_female_dominated }
+					}
+				}
+				add = -100
+			}
+		}
+
+		doctrine:doctrine_consanguinity_dynastic = {
+			if = {
+				limit = {
+					OR = {
+						has_trait = inbred
+						has_trait = pure_blooded
+						has_personal_tenet = tenet_divine_marriage
+						rite = { rite_has_tenet = tenet_divine_marriage }
+						any_relation = {
+							type = lover
+							OR = {
+								is_close_or_extended_family_of = prev
+								trigger_if = {
+									limit = { exists = dynasty }
+									prev.dynasty ?= dynasty
+								}
+							}
+						}
+						any_consort = {
+							OR = {
+								is_close_or_extended_family_of = prev
+								trigger_if = {
+									limit = { exists = dynasty }
+									prev.dynasty ?= dynasty
+								}
+							}
+						}
+					}
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_consanguinity_dynastic }
+					}
+				}
+				add = 25
+			}
+		}
+		doctrine:doctrine_consanguinity_restricted = {
+			if = {
+				limit = {
+					OR = {
+						has_trait = inbred
+						has_trait = pure_blooded
+						has_personal_tenet = tenet_divine_marriage
+						rite = { rite_has_tenet = tenet_divine_marriage }
+						any_relation = {
+							type = lover
+							is_close_or_extended_family_of = prev
+						}
+						any_consort = {
+							is_close_or_extended_family_of = prev
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = { has_doctrine = doctrine_consanguinity_dynastic }
+					}
+					add = -100
+				}
+				else = {
+					add = 50
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						any_relation = {
+							type = lover
+							NOT = { is_close_or_extended_family_of = prev }
+							exists = dynasty
+							prev.dynasty ?= dynasty
+						}
+						any_consort = {
+							NOT = { is_close_or_extended_family_of = prev }
+							exists = dynasty
+							prev.dynasty ?= dynasty
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							has_doctrine = doctrine_consanguinity_dynastic
+						}
+					}
+					add = 75
+				}
+				else = {
+					add = -75
+				}
+			}
+			else = {
+				add = 50
+			}
+		}
+		doctrine:doctrine_consanguinity_cousins = {
+			if = {
+				limit = {
+					OR = {
+						has_trait = inbred
+						has_trait = pure_blooded
+						has_personal_tenet = tenet_divine_marriage
+						rite = { rite_has_tenet = tenet_divine_marriage }
+						any_relation = {
+							type = lover
+							OR = {
+								is_close_family_of = prev
+								is_uncle_or_aunt_of = prev
+								is_nibling_of = prev
+							}
+						}
+						any_consort = {
+							OR = {
+								is_close_family_of = prev
+								is_uncle_or_aunt_of = prev
+								is_nibling_of = prev
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							OR = {
+								has_doctrine = doctrine_consanguinity_restricted
+								has_doctrine = doctrine_consanguinity_dynastic
+							}
+						}
+					}
+					add = 50
+				}
+				else = {
+					add = -100
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						any_relation = {
+							type = lover
+							OR = {
+								trigger_if = {
+									limit = { exists = dynasty }
+									prev.dynasty ?= dynasty
+								}
+								is_close_or_extended_family_of = prev
+							}
+						}
+						any_consort = {
+							OR = {
+								trigger_if = {
+									limit = { exists = dynasty }
+									prev.dynasty ?= dynasty
+								}
+								is_close_or_extended_family_of = prev
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							OR = {
+								has_doctrine = doctrine_consanguinity_dynastic
+								has_doctrine = doctrine_consanguinity_restricted
+							}
+						}
+					}
+					add = 50
+				}
+				else = {
+					add = -50
+				}
+			}
+			else = {
+				add = 50
+			}
+		}
+		doctrine:doctrine_consanguinity_aunt_nephew_and_uncle_niece = {
+			if = {
+				limit = {
+					OR = {
+						has_trait = inbred
+						has_trait = pure_blooded
+						has_personal_tenet = tenet_divine_marriage
+						rite = { rite_has_tenet = tenet_divine_marriage }
+						any_relation = {
+							type = lover
+							is_close_family_of = prev
+						}
+						any_consort = {
+							is_close_family_of = prev
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							NOR = {
+								has_doctrine = doctrine_consanguinity_aunt_nephew_and_uncle_niece
+								has_doctrine = doctrine_consanguinity_unrestricted
+							}
+						}
+					}
+					add = 50
+				}
+				else = {
+					add = -100
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						any_relation = {
+							type = lover
+							OR = {
+								trigger_if = {
+									limit = { exists = dynasty }
+									prev.dynasty ?= dynasty
+								}
+								is_close_or_extended_family_of = prev
+							}
+						}
+						any_consort = {
+							OR = {
+								trigger_if = {
+									limit = { exists = dynasty }
+									prev.dynasty ?= dynasty
+								}
+								is_close_or_extended_family_of = prev
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						faith = {
+							has_doctrine = doctrine_consanguinity_unrestricted
+						}
+					}
+					add = -75
+				}
+				else = {
+					add = 100
+				}
+			}
+			else = {
+				add = 25
+			}
+		}
+		doctrine:doctrine_consanguinity_unrestricted = {
+			if = {
+				limit = {
+					OR = {
+						has_trait = inbred
+						has_trait = pure_blooded
+						has_personal_tenet = tenet_divine_marriage
+						rite = { rite_has_tenet = tenet_divine_marriage }
+						any_relation = {
+							type = lover
+							is_close_family_of = prev
+						}
+						any_consort = {
+							is_close_family_of = prev
+						}
+					}
+				}
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+					}
+					add = 100
+				}
+			}
+			else = {
+				add = -100
+			}
+		}
+
+		doctrine:doctrine_pluralism_fundamentalist = {
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_pluralism_fundamentalist }
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_personal_tenet = tenet_alexandrian_catechism
+							has_personal_tenet = tenet_adaptive
+							rite = { rite_has_tenet = tenet_alexandrian_catechism }
+							rite = { rite_has_tenet = tenet_adaptive }
+						}
+					}
+					add = -100
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_trait = zealous
+							has_personal_tenet = tenet_literalism
+							rite = { rite_has_tenet = tenet_literalism }
+						}
+					}
+					add = 100
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_trait = cynical
+							has_any_syncretism_personal_tenet_trigger = yes
+						}
+					}
+					add = -100
+				}
+			}
+		}
+		doctrine:doctrine_pluralism_righteous = {
+			if = {
+				limit = {
+					faith = {
+						has_doctrine = doctrine_pluralism_fundamentalist
+					}
+				}
+				if = {
+					limit = {
+						has_trait = zealous
+					}
+					add = -100
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_trait = cynical
+							has_any_syncretism_personal_tenet_trigger = yes
+						}
+					}
+					add = 100
+				}
+				else_if = {
+					limit = { ai_zeal < medium_positive_ai_value }
+					add = 50
+				}
+			}
+			else_if = {
+				limit = {
+					faith = {
+						has_doctrine = doctrine_pluralism_pluralistic
+					}
+				}
+				if = {
+					limit = {
+						has_trait = zealous
+					}
+					add = 100
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_trait = cynical
+							has_any_syncretism_personal_tenet_trigger = yes
+						}
+					}
+					add = -100
+				}
+				else_if = {
+					limit = { ai_zeal < medium_positive_ai_value }
+					add = 50
+				}
+			}
+		}
+		doctrine:doctrine_pluralism_pluralistic = {
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_pluralism_pluralistic }
+					}
+				}
+				if = {
+					limit = { has_trait = zealous }
+					add = -100
+				}
+				else_if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						OR = {
+							has_trait = cynical
+							has_any_syncretism_personal_tenet_trigger = yes
+						}
+					}
+					add = 100
+				}
+			}
+		}
+
+		doctrine:doctrine_theocracy_temporal = {
+			# Clergy push to restore the theocratic church where a rite has lost it
+			if = {
+				limit = {
+					is_clergy = yes
+					faith = {
+						NOT = { has_doctrine = doctrine_theocracy_temporal }
+					}
+				}
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+					}
+					add = 100
+				}
+			}
+			else_if = {
+				limit = {
+					is_clergy = no
+				}
+				add = -75
+			}
+		}
+		# The laity would take the church's lands; the clergy will not hand them over
+		doctrine:doctrine_theocracy_lay_clergy = {
+			if = {
+				limit = {
+					is_clergy = no
+					faith = {
+						NOT = { has_doctrine = doctrine_theocracy_lay_clergy }
+					}
+				}
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+					}
+					add = 75
+				}
+			}
+			else_if = {
+				limit = {
+					is_clergy = yes
+				}
+				add = -100
+			}
+		}
+
+		# if you really want no head, create a new faith instead.
+		doctrine:doctrine_no_head = {
+			value = -100
+		}
+		doctrine:doctrine_spiritual_head = {
+			# A member of the clergy favours a spiritual head over a lay temporal head.
+			if = {
+				limit = { is_clergy = yes }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = {
+							NOT = { has_doctrine = doctrine_spiritual_head }
+						}
+					}
+					add = 100
+				}
+			}
+			else = {
+				add = -50
+				if = {
+					limit = { highest_held_title_tier >= tier_kingdom }
+					add = -50
+				}
+			}
+		}
+		doctrine:doctrine_temporal_head = {
+			# A powerful lay ruler favours becoming the temporal head of the faith.
+			if = {
+				limit = { is_clergy = no }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						highest_held_title_tier >= tier_kingdom
+						faith = {
+							# can_pick rejects temporal_head with these doctrines, so debating it first wastes the council
+							NOR = {
+								has_doctrine = doctrine_temporal_head
+								has_doctrine = doctrine_theocracy_temporal
+								has_doctrine = doctrine_clerical_succession_spiritual_appointment
+								has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
+							}
+						}
+					}
+					add = 100
+				}
+			}
+			else = {
+				add = -100
+			}
+		}
+
+		doctrine:doctrine_clerical_function_taxation = {
+			# A greedy ruler favours taxing the clergy.
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_clerical_function_taxation }
+					}
+				}
+				add = ai_greed
+			}
+		}
+		doctrine:doctrine_clerical_function_alms_and_pacification = {
+			# A generous ruler favours directing the clergy towards alms over taxation.
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_clerical_function_alms_and_pacification }
+					}
+				}
+				subtract = ai_greed
+			}
+		}
+		doctrine:doctrine_clerical_function_recruitment = {
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_clerical_function_recruitment }
+					}
+					OR = {
+						has_trait = crusader_king
+						has_trait = holy_warrior
+						any_personal_tenet = {
+							tenet_has_virtue = brave
+						}
+						has_personal_tenet = tenet_struggle_submission
+					}
+				}
+				add = 90
+			}
+		}
+
+		doctrine:doctrine_clerical_gender_male_only = {
+			# A male ruler favours restricting clergy to men.
+			if = {
+				limit = {
+					is_male = yes
+					the_christian_church_radical_change_allowed_trigger = yes
+				}
+				if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_female_only } }
+					add = 100
+				}
+				else_if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_either } }
+					add = 75
+				}
+			}
+			else_if = {
+				limit = { is_male = no }
+				if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_female_only } }
+					add = -100
+				}
+				else_if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_either } }
+					add = -75
+				}
+			}
+		}
+		doctrine:doctrine_clerical_gender_either = {
+			if = {
+				limit = { faith = { has_allowed_gender_for_clergy = prev } }
+				add = -75
+			}
+			else_if = {
+				limit = { the_christian_church_radical_change_allowed_trigger = yes }
+				add = 75
+			}
+		}
+		doctrine:doctrine_clerical_gender_female_only = {
+			# A female ruler favours restricting clergy to women.
+			if = {
+				limit = {
+					is_female = yes
+					the_christian_church_radical_change_allowed_trigger = yes
+				}
+				if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_male_only } }
+					add = 100
+				}
+				else_if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_either } }
+					add = 75
+				}
+			}
+			else_if = {
+				limit = { is_female = no }
+				if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_male_only } }
+					add = -100
+				}
+				else_if = {
+					limit = { faith = { has_doctrine = doctrine_clerical_gender_either } }
+					add = -75
+				}
+			}
+		}
+
+		doctrine:doctrine_clerical_marriage_allowed = {
+			# A lustful member of the clergy favours allowing clerical marriage.
+			if = {
+				limit = { has_trait = lustful }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = {
+							NOT = { has_doctrine = doctrine_clerical_marriage_allowed }
+						}
+					}
+					add = 50
+				}
+			}
+			else_if = {
+				limit = { has_trait = chaste }
+				add = -30
+			}
+			if = {
+				limit = { is_clergy = yes }
+				multiply = 2
+			}
+		}
+		doctrine:doctrine_clerical_marriage_disallowed = {
+			# A chaste member of the clergy favours disallowing clerical marriage.
+			if = {
+				limit = { has_trait = chaste }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = {
+							NOT = { has_doctrine = doctrine_clerical_marriage_disallowed }
+						}
+					}
+					add = 50
+				}
+			}
+			else_if = {
+				limit = { has_trait = lustful }
+				add = -30
+			}
+			if = {
+				limit = { is_clergy = yes }
+				multiply = 2
+			}
+		}
+
+		doctrine:doctrine_clerical_succession_temporal_appointment = {
+			# A lay ruler favours appointing clergy themselves.
+			if = {
+				limit = { is_clergy = no }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = {
+							NOT = { has_doctrine = doctrine_clerical_succession_temporal_appointment }
+						}
+					}
+					if = {
+						limit = { faith = { has_doctrine = doctrine_clerical_succession_conditional } }
+						add = 75
+					}
+					else = {
+						add = 100
+					}
+				}
+			}
+			else = {
+				add = -100
+			}
+		}
+		doctrine:doctrine_clerical_succession_spiritual_appointment = {
+			if = {
+				limit = { is_clergy = no }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = { has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment }
+					}
+					add = 75
+				}
+				else_if = {
+					limit = {
+						faith = { has_doctrine = doctrine_clerical_succession_temporal_appointment }
+					}
+					add = -75
+				}
+				else_if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = { has_doctrine = doctrine_clerical_succession_conditional }
+					}
+					add = 50
+				}
+			}
+			# clergy does not want this change unless is from worse
+			else_if = {
+				limit = {
+					faith = { has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment }
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					faith = {
+						OR = {
+							has_doctrine = doctrine_clerical_succession_temporal_appointment
+							has_doctrine = doctrine_clerical_succession_temporal_fixed_appointment
+							has_doctrine = doctrine_clerical_succession_conditional
+						}
+					}
+				}
+				add = 75
+			}
+		}
+		doctrine:doctrine_clerical_succession_temporal_fixed_appointment = {
+			if = {
+				limit = { is_clergy = no }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = { has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment }
+					}
+					if = {
+						limit = {
+							cp:councillor_court_chaplain ?= {
+								opinion = {
+									target = prev
+									value < 0
+								}
+							}
+						}
+						add = -100
+					}
+					else = {
+						add = 75
+					}
+				}
+				else_if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = { has_doctrine = doctrine_clerical_succession_spiritual_appointment }
+						cp:councillor_court_chaplain ?= {
+							opinion = {
+								target = prev
+								value < 0
+							}
+						}
+					}
+					add = -100
+				}
+				else_if = {
+					limit = {
+						faith = { has_doctrine = doctrine_clerical_succession_temporal_appointment }
+					}
+					add = -75
+				}
+			}
+			# clergy does not want this change unless is from worse
+			else_if = {
+				limit = {
+					faith = { has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment }
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					faith = {
+						OR = {
+							has_doctrine = doctrine_clerical_succession_temporal_appointment
+							has_doctrine = doctrine_clerical_succession_temporal_fixed_appointment
+						}
+					}
+				}
+				add = 75
+			}
+		}
+		doctrine:doctrine_clerical_succession_spiritual_fixed_appointment = {
+			# A clergy ruler favours fixed clergy.
+			if = {
+				limit = { is_clergy = yes }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = {
+							NOT = { has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment }
+						}
+					}
+					add = 100
+				}
+			}
+			else = {
+				add = -100
+			}
+		}
+		doctrine:doctrine_clerical_succession_conditional = {
+			# Lay rulers warm to Conditional appointment
+			if = {
+				limit = { is_clergy = no }
+				if = {
+					limit = {
+						the_christian_church_radical_change_allowed_trigger = yes
+						faith = {
+							NOT = { has_doctrine = doctrine_clerical_succession_conditional }
+						}
+					}
+					add = 50
+				}
+			}
+			else = {
+				add = -50
+			}
+		}
+
+		doctrine:doctrine_pilgrimage_forbidden = {
+			if = {
+				limit = {
+					OR = {
+						has_personal_tenet = tenet_simony
+						rite = { rite_has_tenet = tenet_simony }
+						has_trait = pilgrim
+					}
+				}
+				add = -100
+			}
+			else_if = {
+				limit = {
+					NOT = { faith = { has_doctrine = doctrine_pilgrimage_forbidden } }
+					OR = {
+						has_personal_tenet = tenet_aniconism
+						rite = { rite_has_tenet = tenet_aniconism }
+					}
+				}
+				if = {
+					limit = { the_christian_church_radical_change_allowed_trigger = yes }
+					add = 50
+				}
+			}
+			else = {
+				add = -50
+			}
+		}
+		doctrine:doctrine_pilgrimage_encouraged = {
+			if = {
+				limit = {
+					NOT = { faith = { has_doctrine = doctrine_pilgrimage_encouraged } }
+				}
+				if = {
+					limit = {
+						OR = {
+							has_personal_tenet = tenet_simony
+							rite = { rite_has_tenet = tenet_simony }
+							has_trait = pilgrim
+						}
+					}
+					add = 75
+				}
+				else_if = {
+					limit = {
+						NOR = {
+							has_personal_tenet = tenet_aniconism
+							rite = { rite_has_tenet = tenet_aniconism }
+						}
+					}
+					add = ai_zeal
+					multiply = 0.5
+				}
+				else = {
+					add = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+		doctrine:doctrine_pilgrimage_local_rites = {
+			# bro are you mad?
+			if = {
+				limit = {
+					NOT = { faith = { has_doctrine = doctrine_pilgrimage_local_rites } }
+					religion_is_broadly_asian_trigger = yes
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					NOT = { faith = { has_doctrine = doctrine_pilgrimage_local_rites } }
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						rite = { rite_has_parameter = sinitic_syncretic_actor }
+						rite = { rite_has_parameter = eastern_syncretic_actor }
+						has_personal_tenet = tenet_sinitic_syncretism
+						has_personal_tenet = tenet_eastern_syncretism
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				# don't remove my virtue
+				limit = { has_trait = pilgrim }
+				subtract = 50
+			}
+			else = {
+				subtract = ai_zeal
+				multiply = 0.5
+			}
+		}
+		doctrine:doctrine_pilgrimage_mandatory = {
+			if = {
+				limit = {
+					NOT = { faith = { has_doctrine = doctrine_pilgrimage_mandatory } }
+					the_christian_church_radical_change_allowed_trigger = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							has_personal_tenet = tenet_simony
+							rite = { rite_has_tenet = tenet_simony }
+							has_trait = pilgrim
+						}
+					}
+					add = 100
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_personal_tenet = tenet_aniconism
+							rite = { rite_has_tenet = tenet_aniconism }
+						}
+					}
+					subtract = ai_zeal
+				}
+				else = {
+					add = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+		doctrine:doctrine_pilgrimage_mandatory_hajj = {
+			# bro are you mad?
+			if = {
+				limit = { always = no }
+			}
+			else = {
+				add = -100
+			}
+		}
+
+		doctrine:doctrine_funeral_stoic = {
+			if = {
+				limit = {
+					faith = {
+						OR = {
+							has_doctrine = doctrine_funeral_sky_burial
+							has_doctrine = doctrine_funeral_mummification
+						}
+					}
+				}
+				subtract = 100
+			}
+		}
+		doctrine:doctrine_funeral_bewailment = {
+			if = {
+				limit = {
+					faith = {
+						OR = {
+							has_doctrine = doctrine_funeral_sky_burial
+							has_doctrine = doctrine_funeral_mummification
+						}
+					}
+				}
+				subtract = 100
+			}
+		}
+		doctrine:doctrine_funeral_cremation = {
+			if = {
+				limit = {
+					faith = {
+						OR = {
+							has_doctrine = doctrine_funeral_sky_burial
+							has_doctrine = doctrine_funeral_mummification
+						}
+					}
+				}
+				subtract = 100
+			}
+			else_if = {
+				limit = {
+					OR = {
+						rite = { trait_is_virtue_rite = cannibal }
+						any_personal_tenet = { tenet_has_virtue = cannibal }
+						is_cannibal_trigger = yes
+					}
+				}
+				subtract = 50
+			}
+		}
+		doctrine:doctrine_funeral_sky_burial = {
+			# strange to those not adopt it yet.
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_funeral_sky_burial }
+					}
+				}
+				add = -100
+			}
+		}
+		doctrine:doctrine_funeral_mummification = {
+			# strange to those not adopt it yet.
+			if = {
+				limit = {
+					faith = {
+						NOT = { has_doctrine = doctrine_funeral_mummification }
+					}
+				}
+				add = -100
+			}
+		}
+		doctrine:doctrine_family_rites = {
+			if = {
+				limit = {
+					faith = {
+						OR = {
+							has_doctrine = doctrine_funeral_sky_burial
+							has_doctrine = doctrine_funeral_mummification
+						}
+					}
+				}
+				subtract = 100
+			}
+		}
+
+		doctrine:doctrine_no_anointment = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					faith = { NOT = { has_doctrine = doctrine_no_anointment } }
+					has_trait = cynical
+				}
+				add = 100
+			}
+			else_if = {
+				limit = { is_clergy = yes }
+				subtract = 100
+			}
+		}
+		doctrine:doctrine_anointment_permitted = {
+			if = {
+				limit = {
+					has_realm_law = uncrowned
+					highest_held_title_tier >= tier_empire
+					faith = { has_doctrine = doctrine_imperial_anointment }
+					the_christian_church_radical_change_allowed_trigger = yes
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					is_clergy = yes
+					faith = { has_doctrine = doctrine_no_anointment }
+					the_christian_church_radical_change_allowed_trigger = yes
+				}
+				add = 50
+			}
+			else_if = {
+				limit = { is_clergy = yes }
+				add = -50
+			}
+		}
+		doctrine:doctrine_imperial_anointment = {
+			if = {
+				limit = {
+					is_clergy = yes
+					NOT = { faith = { has_doctrine = doctrine_imperial_anointment } }
+					the_christian_church_radical_change_allowed_trigger = yes
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					NOT = { faith = { has_doctrine = doctrine_imperial_anointment } }
+					OR = {
+						AND = {
+							has_realm_law = uncrowned
+							highest_held_title_tier >= tier_empire
+						}
+						has_trait = cynical
+					}
+				}
+				add = -100
+			}
+		}
+
+		# you must be mad to do this...
+		doctrine:doctrine_monotheist = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					has_trait = lunatic
+					faith = { NOT = { has_doctrine = doctrine_monotheist } }
+				}
+				add = 100
+			}
+			# Lunatics skip the distaste for the held side, so mad theology does not always top the pick
+			else_if = {
+				limit = {
+					NOT = { has_trait = lunatic }
+				}
+				add = -100
+			}
+		}
+		doctrine:doctrine_polytheist = {
+			if = {
+				limit = {
+					the_christian_church_radical_change_allowed_trigger = yes
+					has_trait = lunatic
+					faith = { NOT = { has_doctrine = doctrine_polytheist } }
+				}
+				add = 100
+			}
+			else_if = {
+				limit = {
+					NOT = { has_trait = lunatic }
+				}
+				add = -100
+			}
+		}
+
+		doctrine:doctrine_monasticism_encouraged = {
+			if = {
+				limit = { NOT = { faith = { has_doctrine = doctrine_monasticism_encouraged } } }
+				if = {
+					limit = {
+						OR = {
+							has_personal_tenet = tenet_pastoral_isolation
+							has_personal_tenet = tenet_vows_of_poverty
+							has_personal_tenet = tenet_ora_et_labora
+							rite = { rite_has_tenet = tenet_pastoral_isolation }
+							rite = { rite_has_tenet = tenet_vows_of_poverty }
+							rite = { rite_has_tenet = tenet_ora_et_labora }
+							has_trait = devoted
+						}
+					}
+					add = 100
+				}
+				else_if = {
+					limit = {
+						OR = {
+							rite = { rite_has_tenet = tenet_hedonistic }
+							has_personal_tenet = tenet_hedonistic
+						}
+					}
+					subtract = 50
+					if = {
+						limit = { is_clergy = yes }
+						multiply = 2
+					}
+				}
+			}
+		}
+		doctrine:doctrine_monasticism_accepted = {
+			if = {
+				limit = { NOT = { faith = { has_doctrine = doctrine_monasticism_accepted } } }
+				if = {
+					limit = {
+						OR = {
+							has_personal_tenet = tenet_pastoral_isolation
+							has_personal_tenet = tenet_vows_of_poverty
+							has_personal_tenet = tenet_ora_et_labora
+							rite = { rite_has_tenet = tenet_pastoral_isolation }
+							rite = { rite_has_tenet = tenet_vows_of_poverty }
+							rite = { rite_has_tenet = tenet_ora_et_labora }
+							has_trait = devoted
+						}
+					}
+					add = 75
+				}
+				else_if = {
+					limit = {
+						OR = {
+							rite = { rite_has_tenet = tenet_hedonistic }
+							has_personal_tenet = tenet_hedonistic
+						}
+					}
+					subtract = 25
+					if = {
+						limit = { is_clergy = yes }
+						multiply = 2
+					}
+				}
+			}
+		}
+		doctrine:doctrine_monasticism_absent = {
+			# Absent means monasticism never took root, so a faith that already has monasteries has nothing to gain by claiming otherwise. Rites that legitimately sit here are filtered by rite_can_choose_doctrine on the council option instead.
+			add = -100
+		}
+		doctrine:doctrine_monasticism_forbidden = {
+			if = {
+				limit = { NOT = { faith = { has_doctrine = doctrine_monasticism_forbidden } } }
+				if = {
+					limit = {
+						OR = {
+							has_personal_tenet = tenet_pastoral_isolation
+							has_personal_tenet = tenet_vows_of_poverty
+							has_personal_tenet = tenet_ora_et_labora
+							rite = { rite_has_tenet = tenet_pastoral_isolation }
+							rite = { rite_has_tenet = tenet_vows_of_poverty }
+							rite = { rite_has_tenet = tenet_ora_et_labora }
+							has_trait = devoted
+						}
+					}
+					add = -100
+				}
+				else_if = {
+					limit = {
+						OR = {
+							rite = { rite_has_tenet = tenet_hedonistic }
+							has_personal_tenet = tenet_hedonistic
+						}
+					}
+					add = 50
+				}
+			}
+		}
+
+		doctrine:doctrine_sacraments_central = {
+			if = {
+				limit = {
+					faith = { has_doctrine = doctrine_sacraments_absent }
+					the_christian_church_radical_change_allowed_trigger = yes
+					OR = {
+						is_clergy = yes
+						has_personal_tenet = tenet_holy_myron
+						has_personal_tenet = tenet_divine_liturgy
+						has_personal_tenet = tenet_transubstantiation
+						has_personal_tenet = tenet_communion
+						has_personal_tenet = tenet_confession
+						rite = { rite_has_tenet = tenet_holy_myron }
+						rite = { rite_has_tenet = tenet_divine_liturgy }
+						rite = { rite_has_tenet = tenet_transubstantiation }
+						rite = { rite_has_tenet = tenet_communion }
+						rite = { rite_has_tenet = tenet_confession }
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = { has_trait = cynical }
+				subtract = 100
+			}
+		}
+		doctrine:doctrine_sacraments_absent = {
+			if = {
+				limit = {
+					faith = { has_doctrine = doctrine_sacraments_central }
+					the_christian_church_radical_change_allowed_trigger = yes
+					has_trait = cynical
+					NOR = {
+						has_personal_tenet = tenet_holy_myron
+						has_personal_tenet = tenet_divine_liturgy
+						has_personal_tenet = tenet_transubstantiation
+						has_personal_tenet = tenet_communion
+						has_personal_tenet = tenet_confession
+					}
+				}
+				add = 100
+			}
+			else_if = {
+				limit = { is_clergy = yes }
+				subtract = 100
+			}
+		}
+	}
+}
+
+pam_request_ecclesiastical_title_split_cost_value = {
+	value = 0
+
+	# We charge piety per Christian de jure county
+	# A secular duke or above uses their own primary title, otherwise the liege's
+	if = {
+		limit = {
+			scope:puppet_or_actor ?= {
+				NOT = { pam_government_is_religious_playable_trigger = yes }
+				is_landed = yes
+				highest_held_title_tier >= tier_duchy
+			}
+		}
+		add = {
+			scope:puppet_or_actor.primary_title = {
+				every_de_jure_county = {
+					limit = { faith.religion = religion:order_religion }
+					add = minor_piety_value
+				}
+			}
+		}
+	}
+	else = {
+		add = {
+			scope:puppet_or_actor.liege.primary_title = {
+				every_de_jure_county = {
+					limit = { faith.religion = religion:order_religion }
+					add = minor_piety_value
+				}
+			}
+		}
+	}
+}
+
+pam_new_clerical_region_cost_value = {
+	value = 0
+
+	# create_clerical_region always uses the de jure kingdom of the title you pick, whatever its tier
+	if = {
+		limit = {
+			exists = scope:target
+			exists = scope:target.title_capital_county
+			exists = scope:target.title_capital_county.kingdom
+		}
+		add = {
+			scope:target.title_capital_county.kingdom = {
+				every_de_jure_county = {
+					limit = {
+						faith.religion = religion:order_religion
+						NOT = { exists = clerical_region_title }
+					}
+					add = minor_piety_value
+				}
+			}
+		}
+	}
+}
+
+pam_split_ecclesiastical_title_cost_value = {
+	value = 0
+
+	# Piety cost for each Christian de jure county in the chosen secular ruler's primary title
+	add = {
+		scope:secondary_actor.primary_title ?= {
+			every_de_jure_county = {
+				limit = { faith.religion = religion:order_religion }
+				add = minor_piety_value
+			}
+		}
+	}
+}
+
+pam_new_ecclesiastical_title_cost_value = {
+	value = 0
+
+	# * piety cost for each Christian county in the title
+	if = {
+		limit = { exists = scope:target }
+		add = {
+			scope:target = {
+				every_de_jure_county = {
+					limit = { faith.religion = religion:order_religion }
+					add = minor_piety_value
+				}
+			}
+		}
+	}
+}
+
+pam_request_ecclesiastical_title_merger_cost_value = {
+	value = 0
+
+	# Exact piety cost per Christian county in the selected absorbed clerical region; guarded for when scope:target is not yet set (pre-selection tooltip)
+	if = {
+		limit = { exists = scope:target }
+		add = {
+			scope:target = {
+				every_county_in_clerical_region = {
+					limit = { faith.religion = religion:order_religion }
+					add = medium_piety_value
+				}
+			}
+		}
+	}
+}
+
+pam_merge_new_ecclesiastical_title_cost_value = {
+	value = 0
+
+	# Piety cost for each Christian county in the absorbed clerical region
+	if = {
+		limit = { exists = scope:target }
+		add = {
+			scope:target = {
+				every_county_in_clerical_region = {
+					limit = { faith.religion = religion:order_religion }
+					add = minor_piety_value
+				}
+			}
+		}
+	}
+}
+
+pam_request_elevation_title_cost_value = {
+	value = 0
+	
+	add = monumental_piety_value
+	if = {
+		limit = {
+			scope:puppet_or_actor.piety_level > scope:recipient.piety_level
+		}
+		subtract = {
+			value = major_piety_value
+			multiply = {
+				value = scope:puppet_or_actor.piety_level
+				subtract = scope:recipient.piety_level
+			}
+			desc = higher_piety_level_than_hof
+		}
+	}
+	else_if = {
+		limit = {
+			scope:puppet_or_actor.piety_level < scope:recipient.piety_level
+		}
+		add = {
+			value = major_piety_value
+			multiply = {
+				value = scope:recipient.piety_level
+				subtract = scope:puppet_or_actor.piety_level
+			}
+			desc = lower_piety_level_than_hof
+		}
+	}
+	min = 0
+}
+
+pam_request_clerical_elector_title_cost_value = {
+	value = 0
+	
+	add = monumental_piety_value
+	if = {
+		limit = {
+			scope:puppet_or_actor.piety_level > scope:recipient.piety_level
+		}
+		subtract = {
+			value = medium_piety_value
+			multiply = {
+				value = scope:puppet_or_actor.piety_level
+				subtract = scope:recipient.piety_level
+			}
+			desc = higher_piety_level_than_hof
+		}
+	}
+	else_if = {
+		limit = {
+			scope:puppet_or_actor.piety_level < scope:recipient.piety_level
+		}
+		add = {
+			value = major_piety_value
+			multiply = {
+				value = scope:recipient.piety_level
+				subtract = scope:puppet_or_actor.piety_level
+			}
+			desc = lower_piety_level_than_hof
+		}
+	}
+	min = 0
+}
+
+prevent_schism_requirement_value = {
+	save_temporary_scope_as = ruler_temp
+}
+
+mend_schism_hof_support_requirement_value = {
+	save_temporary_scope_as = ruler_temp
+	religion = {
+		every_faith = {
+			limit = {
+				NOR = {
+					this = faith:faith_golden
+					this = faith:faith_kind
+				}
+				religious_head ?= {
+					NOT = { this = root }
+					OR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						root = { has_hook = prev }
+					}
+				}
+			}
+		}
+	}
+}
+
+mend_schism_clerical_support_count_value = {
+	save_temporary_scope_as = ruler_temp
+	max = 5
+}
+
+mend_schism_clerical_support_requirement_value = {
+	save_temporary_scope_as = ruler_temp
+}
+
+mend_schism_secondary_support_count_value = {
+	save_temporary_scope_as = ruler_temp
+	max = 5
+}
+
+mend_schism_secondary_support_requirement_value = {
+	save_temporary_scope_as = ruler_temp
+}
+
+excommunication_piety_cost_value = {
+	# Explicit ladder by the target's standing. A small base multiplied by the tier enum left dukes and kings costing almost nothing.
+	if = {
+		limit = { scope:recipient = { is_ruler = no } }
+		add = 50
+	}
+	else_if = {
+		limit = { scope:recipient = { highest_held_title_tier <= tier_county } }
+		add = 150
+	}
+	else_if = {
+		limit = { scope:recipient = { highest_held_title_tier = tier_duchy } }
+		add = 300
+	}
+	else_if = {
+		limit = { scope:recipient = { highest_held_title_tier = tier_kingdom } }
+		add = 600
+	}
+	else = {
+		add = 1200
+	}
+	# A conspicuously pious target is harder to condemn.
+	if = {
+		limit = {
+			scope:recipient.piety_level >= 2
+		}
+		multiply = {
+			value = scope:recipient.piety_level
+			multiply = 0.1
+			add = 1
+		}
+	}
+	# Sanctity cuts both ways: virtues make a target harder to condemn, sins make the condemnation easier to justify.
+	multiply = {
+		value = scope:recipient.num_virtuous_traits
+		subtract = scope:recipient.num_sinful_traits
+		multiply = 0.1
+		add = 1
+		min = 0.5
+	}
+	if = {
+		limit = {
+			scope:recipient = {
+				government_has_flag = government_is_theocracy
+			}
+		}
+		multiply = {
+			value = 2
+		}
+	}
+	round_to = 5
+}
+
+request_excommunication_piety_cost_value = {
+	# Half again the direct ladder: you are spending your head of faith's authority rather than your own, but not at double the price.
+	if = {
+		limit = { scope:secondary_recipient = { is_ruler = no } }
+		add = 75
+	}
+	else_if = {
+		limit = { scope:secondary_recipient = { highest_held_title_tier <= tier_county } }
+		add = 225
+	}
+	else_if = {
+		limit = { scope:secondary_recipient = { highest_held_title_tier = tier_duchy } }
+		add = 450
+	}
+	else_if = {
+		limit = { scope:secondary_recipient = { highest_held_title_tier = tier_kingdom } }
+		add = 900
+	}
+	else = {
+		add = 1800
+	}
+	# A conspicuously pious target is harder to condemn.
+	if = {
+		limit = {
+			scope:secondary_recipient.piety_level >= 2
+		}
+		multiply = {
+			value = scope:secondary_recipient.piety_level
+			multiply = 0.1
+			add = 1
+		}
+	}
+	# Sanctity cuts both ways: virtues make a target harder to condemn, sins make the condemnation easier to justify.
+	multiply = {
+		value = scope:secondary_recipient.num_virtuous_traits
+		subtract = scope:secondary_recipient.num_sinful_traits
+		multiply = 0.1
+		add = 1
+		min = 0.5
+	}
+	if = {
+		limit = {
+			scope:secondary_recipient = {
+				government_has_flag = government_is_theocracy
+			}
+		}
+		multiply = {
+			value = 2
+		}
+	}
+	round_to = 5
+}
+
+pam_ecclesiastic_incite_holy_war_cost_value = {
+	value = 50
+	if = {
+		limit = {
+			exists = scope:target
+		}
+		multiply = {
+			value = scope:target.tier
+			subtract = 1
+			multiply = 2
+		}
+	}
+}
+
+pam_enact_a_bull_cost_value = {
+	value = massive_piety_value
+}
+
+pam_enact_a_crusade_bull_cost_value = {
+	value = undirected_ghw_piety_cost_value
+}
+
+ep3_iconoclast_vassal_count = {
+	value = 0
+	every_vassal_or_below = {
+		limit = { always = no }
+		add = 1
+	}
+}
+
+administrative_house_power_score = {
+	value = {
+		value = 0
+
+		save_temporary_scope_as = target_house
+		# Add a small amount of score for each house member within the realm (less for Japan)
+		if = {
+			limit = {
+				exists = house_head
+			}
+			if = {
+				limit = {
+					house_head = { government_is_japanese_trigger = yes }
+				}
+				add = {
+					add = list_size:house_member
+					multiply = 1.5
+					desc = members_in_realm_desc
+				}
+			}
+			else = {
+				add = {
+					add = list_size:house_member
+					multiply = 3
+					desc = members_in_realm_desc
+				}
+			}
+
+			# Add scoring based on the House Head's Level of Influence
+			if = {
+				limit = {
+					house_head = {
+						NOT = { government_has_flag = government_has_merit }
+						influence_level >= 1
+					}
+				}
+				add = {
+					value = house_head.influence_level
+					multiply = 5
+					desc = house_head_influence_level_desc
+				}
+			}
+			
+			# Add scoring based on the House head's Merit Rank
+			if = {
+				limit = {
+					house_head = {
+						government_has_flag = government_has_merit
+						merit_level >= 1
+					}
+				}
+				add = {
+					value = house_head.merit_level
+					multiply = 5
+					desc = house_head_merit_level_desc
+				}
+			}
+			
+			# House head is a movement leader
+
+			# Add scoring for every house member on top liege's council - Higher for ministers
+			if = {
+				limit = {
+					exists = house_head.top_liege
+					house_head.top_liege = {
+						any_councillor = {
+							exists = house
+							scope:target_house ?= house
+						}
+					}
+				}
+				add = {
+					house_head.top_liege = {
+						every_councillor = {
+							limit = {
+								exists = house
+								scope:target_house ?= house
+							}
+							add = 15
+						}
+						if = {
+							limit = {
+								tgp_has_access_to_ministry_trigger = yes
+							}
+							multiply = 2
+						}
+					}
+					desc = house_members_on_council_desc
+				}
+			}
+			
+			# A house member is the favored ministers
+			if = {
+				limit = {
+					house_head.top_liege ?= {
+						employs_court_position = favored_minister_court_position
+						court_position:favored_minister_court_position = {
+							house ?= scope:target_house
+						}
+					}
+				}
+				add = {
+					value = 10
+					desc = house_member_is_favored_minister_desc
+				}
+			}
+
+			# Malus for not practicing the state rite
+			if = {
+				limit = {
+					house_head.top_liege ?= { government_allows = state_faith }
+					NOT = { house_head.top_liege.primary_title.state_rite ?= scope:target_house.house_head.rite }
+				}
+				add = {
+					value = -25
+					desc = house_head_different_faith_powerful_family_rating
+				}
+			}
+
+			# Estate building bonuses
+			if = { # Market
+				limit = {
+					house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_6 }
+				}
+				add = {
+					value = estate_powerful_family_rating_6_value
+					desc = estate_buildings_desc
+				}
+			}
+			else_if = {
+				limit = {
+					house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_5 }
+				}
+				add = {
+					value = estate_powerful_family_rating_5_value
+					desc = estate_buildings_desc
+				}
+			}
+			else_if = {
+				limit = {
+					house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_4 }
+				}
+				add = {
+					value = estate_powerful_family_rating_4_value
+					desc = estate_buildings_desc
+				}
+			}
+			else_if = {
+				limit = {
+					house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_3 }
+				}
+				add = {
+					value = estate_powerful_family_rating_3_value
+					desc = estate_buildings_desc
+				}
+			}
+			else_if = {
+				limit = {
+					house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating_2 }
+				}
+				add = {
+					value = estate_powerful_family_rating_2_value
+					desc = estate_buildings_desc
+				}
+			}
+			else_if = {
+				limit = {
+					house_head.domicile ?= { has_domicile_parameter = estate_increase_powerful_family_rating }
+				}
+				add = {
+					value = estate_powerful_family_rating_1_value
+					desc = estate_buildings_desc
+				}
+			}
+			if = { # Catacombs
+				limit = {
+					exists = house_head.dynasty
+					house_head.domicile ?= { has_domicile_parameter = estate_powerful_family_rating_per_dynasty_level }
+				}
+				add = {
+					value = estate_increase_powerful_famil_rating_per_dynasty_level_value
+					multiply = house_head.dynasty.dynasty_prestige_level
+					desc = estate_buildings_desc
+				}
+			}
+
+			# When your estate is located in the realm's capital
+			if = {
+				limit = {
+					house_head = {
+						exists = top_liege.capital_province
+						domicile ?= {
+							domicile_is_estate_trigger = yes
+							domicile_location = prev.top_liege.capital_province
+						}
+					}
+				}
+				add = {
+					value = 10
+					desc = estate_in_capital_desc
+				}
+			}
+
+			# Obligation/Theme Administration bonus
+			if = {
+				limit = {
+					house_head = { vassal_contract_has_flag = admin_prestige_obligation_bonus }
+				}
+				add = {
+					value = 10
+					desc = imperial_theme_type_desc
+				}
+			}
+
+			# Heart of the Family Diplomacy Lifestyle Perk
+			if = {
+				limit = { house_head = { has_perk = familial_familiar_perk } }
+				add = {
+					value = 10
+					desc = familial_familiar_perk_name
+				}
+			}
+
+			# Base score increase from Power is a Ladder dynasty legacy perk
+			if = {
+				limit = {
+					house_head.dynasty ?= { ep3_administrative_legacy_track_perks >= 3 }
+				}
+				add = {
+					value = 15
+					desc = house_power_ep3_administrative_legacy_3
+				}
+			}
+
+			# Merit Dynasty Legacy Perk
+			if = {
+				limit = {
+					house_head.dynasty ?= { has_dynasty_perk = tgp_chinese_legacy_4 }
+				}
+				add = {
+					value = 15
+					desc = movement_power_chinese_legacy_4
+				}
+			}
+
+			# From Mass Arrests Decision
+			if = {
+				limit = { house_head = { has_character_flag = mass_arrests_house_power_malus } }
+				add = {
+					value = -15
+					desc = ep3_mass_arrests_house_power_malus
+				}
+			}
+
+			if = {
+				limit = { house_head.confederation ?= { leading_house ?= scope:target_house } }
+				add = {
+					value = 0
+					house_head.confederation = {
+						add = {
+							value = list_size:confederation_member_house
+							multiply = 10
+						}
+					}
+					desc = led_bloc_size_desc
+				}
+			}
+
+			# The number of governorships the house holds
+			multiply = {
+				value = 1
+				every_house_member = {
+					limit = {
+						# Using the triggers of is_governor directly to save performance
+						is_landed = yes
+						government_has_mechanic = administrative
+						top_liege != this
+						highest_held_title_tier >= main_administrative_tier
+						house.house_head.top_liege ?= top_liege
+					}
+					add = 0.4 # Let's add a multiplier to the overall score for each governorship
+				}
+				desc = held_governoships_desc
+			}
+
+			# Bonus for being the Ceremonial house
+			if = {
+				limit = { house_head = { tgp_is_in_ceremonial_house_trigger = yes } }
+				add = {
+					value = 100
+					desc = tgp_ceremonial_house_desc
+				}
+			}
+
+			# Bonus for being the imperial house (we deliberately but this at the end, behind the governorship multiplier, as an added bonus on top of everything else)
+			if = {
+				limit = {
+					this = house_head.top_liege.house
+				}
+				add = {
+					value = 100
+					if = {
+						limit = {
+							house_head.top_liege = {
+								primary_title.tier < tier_empire
+							}
+						}
+						subtract = 50 #For Kings and below the bonus is not quite as high - they are not a far ahead of everyone else as an emperor
+					}
+					desc = imperial_house_desc
+				}
+			}
+
+			# Status Challenged
+			if = {
+				limit = { has_variable_list = status_challenged_by }
+				save_temporary_value_as = temp_total
+				subtract = {
+					value = scope:temp_total
+					multiply = {
+						value = 0.05
+						multiply = {
+							value = 0
+							every_in_list = {
+								variable = status_challenged_by
+								add = 1
+							}
+						}
+						min = -0.8
+					}
+					desc = challenge_status_powerful_family_rating_modifier
+				}
+			}
+		}
+		else = {
+			add = {
+				value = -100
+				desc = house_is_lowborn_desc
+			}
+		}
+	}
+
+	round = yes
+}
+
+ep3_byz_reward_levy_size_value = {
+	value = 100
+	if = {
+		limit = {
+			highest_held_title_tier = tier_duchy
+		}
+		multiply = 1.33
+	}
+	if = {
+		limit = {
+			highest_held_title_tier >= tier_kingdom
+		}
+		multiply = 1.66
+	}
+}
+
+ep3_sacking_byz_capital_payoff_value = {
+	value = 220
+
+}
+
+hybridization_threshold_value = {
+	value = hybridization_threshold_flat_number_value
+	# Cultural Parameters
+	if = {
+		limit = {
+			root.culture = {
+				has_cultural_parameter = easier_to_hybridize
+			}
+		}
+		multiply = 0.5
+	}
+	else_if = {
+		limit = {
+			root = {
+				has_trait = nomadic_philosophy
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		multiply = 0.5
+	}
+	if = {
+		limit = {
+			root.culture = {
+				has_cultural_parameter = harder_to_hybridize
+			}
+		}
+		multiply = 2
+	}
+	if = {
+		limit = {
+			exists = scope:culture
+			scope:culture = {
+				has_cultural_parameter = harder_to_hybridize
+			}
+		}
+		multiply = 2
+	}
+	# Struggles
+	# Events
+	if = {
+		limit = {
+			root = {
+				exists = var:special_culture
+				var:special_culture = scope:culture
+			}
+		}
+		multiply = 0.75
+	}
+	# Council Position
+	if = {
+		limit = {
+			root = {
+				has_variable = kurultai_culture_variable_value
+			}
+		}
+		multiply = {
+			value = 100
+			subtract = root.var:kurultai_culture_variable_value
+			divide = 100
+		}
+	}
+	max = 100
+	min = 0
+}
+
+language_soft_cap = {
+	value = 2
+	if = {
+		limit = {
+			learning >= language_learning_divide_value
+		}
+		add = {
+			add = learning
+			divide = language_learning_divide_value
+			floor = yes
+		}
+	}
+	if = {
+		limit = {
+			has_perk = open_minded_perk
+		}
+		add = 2
+	}
+	if = {
+		limit = {
+			has_perk = smooth_operator_perk
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			has_perk = been_there_done_that_perk
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			government_has_flag = government_is_nomadic
+			domicile ?= { has_domicile_parameter = nomad_yurt_language_cap }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			dynasty ?= {
+				has_dynasty_perk = ep1_culture_legacy_1
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			culture = {
+				has_cultural_parameter = extra_language_cap
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			culture = {
+				has_cultural_parameter = extra_language_cap_2
+			}
+		}
+		add = 1
+	}
+	# Clergy get a free slot for their rite's liturgical tongue so it does not crowd out others
+}
+
+court_language_ai_score = {
+	add = scope:their_language_counties
+
+	# Bit of relative score for percentage too
+	add = {
+		value = scope:their_language_counties
+		multiply = 10
+		divide = {
+			value = scope:total_counties
+			min = 1
+		}
+	}
+	if = {
+		limit = { scope:checking_native_language = no }
+		subtract = scope:my_language_counties
+		min = 1
+	}
+
+	#Increase from number of other courts using the Language (1.5 per court).
+	add = {
+		value = scope:courts_with_language
+		multiply = 1.5
+	}
+
+	#Adjust for Court Grandeur.
+	#World religions primarily cares about other courts that share their faith.
+	add = {
+		value = 0
+		if = {
+			limit = { always = no }
+		}
+		else_if = {	#Christian cares about other Christians - especially of the same faith
+			limit = {
+				faith.religion = religion:order_religion
+				scope:target.faith.religion = religion:order_religion
+			}
+			add = {
+				value = scope:target.court_grandeur_current
+				if = { #Reduce further if not same faith
+					limit = {
+						faith != scope:target.faith
+					}
+					divide = 3
+				}
+			}
+		}
+		else_if = {	#Eastern Faiths
+			limit = {
+				OR = {
+					faith.religion = religion:crucible_religion
+					faith.religion = religion:dragon_religion
+				}
+				OR = {
+					scope:target.faith.religion = religion:crucible_religion
+					scope:target.faith.religion = religion:dragon_religion
+				}
+			}
+			add = {
+				value = scope:target.court_grandeur_current
+				if = { #Reduce further if not same Religion
+					limit = {
+						faith.religion != scope:target.faith.religion
+					}
+					divide = 2
+				}
+			}
+		}
+		else_if = { #Abrahamic religion matching vs non co-religionist - CGV Ignored
+			limit = {
+				OR = {
+					faith.religion = religion:order_religion
+				}
+				faith.religion != scope:target.faith.religion
+			}
+			#Add nothing
+		}
+		else_if = { # Immaterial harmony wants immaterial harmony languages
+			limit = {
+				faith = { has_doctrine = special_doctrine_immaterial_harmony }
+				NOT = {
+					scope:target.faith = { has_doctrine = special_doctrine_immaterial_harmony }
+				}
+			}
+			#Add nothing
+		}
+		else_if = { #Eastern religion matching vs non Eastern religion - CGV Ignored
+			limit = {
+				OR = {
+					faith.religion = religion:crucible_religion
+					faith.religion = religion:dragon_religion
+				}
+				NOR = {
+					scope:target.faith.religion = religion:crucible_religion
+					scope:target.faith.religion = religion:dragon_religion
+				}
+			}
+			#Add nothing
+		}
+		else = { #Everyone else just cares about the Grandeur directly
+			add = scope:target.court_grandeur_current
+		}
+		if = { # Only care about checking rulers who speak the language that their court speaks
+			limit = {
+				scope:target = {
+					NOT = {
+						knows_court_language_of = scope:target
+					}
+				}
+			}
+			multiply = 0
+		}
+		else_if = { # Reduce if the target does not have the court language of their own culture
+			limit = {
+				scope:target = {
+					is_ai = yes
+					NOT = {
+						has_court_language_of_culture = scope:target.culture
+					}
+				}
+			}
+			multiply = 0.5
+		}
+	}
+
+	#Arbitrary Geographical Bias - if our courts are not in the same region the score is divided by 2.
+	divide = {
+		value = 1
+		if = {
+			limit = {
+				OR = {
+					#Europe:
+					AND = {
+						capital_province = { geographical_region = world_europe_west_britannia }
+						NOT = { scope:target.capital_province = { geographical_region = world_europe_west_britannia } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_europe_west_germania }
+						NOT = { scope:target.capital_province = { geographical_region = world_europe_west_germania } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_europe_west_francia }
+						NOT = { scope:target.capital_province = { geographical_region = world_europe_west_francia } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_europe_west_iberia }
+						NOT = { scope:target.capital_province = { geographical_region = world_europe_west_iberia } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_europe_north }
+						NOT = { scope:target.capital_province = { geographical_region = world_europe_north } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_europe_south_east }
+						NOT = { scope:target.capital_province = { geographical_region = world_europe_south_east } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_europe_south_italy }
+						NOT = { scope:target.capital_province = { geographical_region = world_europe_south_italy } }
+					}
+					#South Asia:
+					AND = {
+						capital_province = { geographical_region = world_india_rajastan }
+						scope:target.capital_province = { geographical_region = world_india_rajastan }
+					}
+					AND = {
+						capital_province = { geographical_region = world_india_bengal }
+						NOT = { scope:target.capital_province = { geographical_region = world_india_bengal } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_india_deccan }
+						NOT = { scope:target.capital_province = { geographical_region = world_india_deccan } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_himalaya }
+						NOT = { scope:target.capital_province = { geographical_region = world_himalaya } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_middle_east }
+						NOT = { scope:target.capital_province = { geographical_region = world_middle_east } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_middle_east_persia }
+						NOT = { scope:target.capital_province = { geographical_region = world_middle_east_persia } }
+					}
+					#Africa
+					AND = {
+						capital_province = { geographical_region = world_africa_north }
+						NOT = { scope:target.capital_province = { geographical_region = world_africa_north } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_africa_west }
+						NOT = { scope:target.capital_province = { geographical_region = world_africa_west } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_africa_east }
+						NOT = { scope:target.capital_province = { geographical_region = world_africa_east } }
+					}
+					#Central Asia
+					AND = {
+						capital_province = { geographical_region = world_steppe_west }
+						NOT = { scope:target.capital_province = { geographical_region = world_steppe_west } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_steppe_east }
+						NOT = { scope:target.capital_province = { geographical_region = world_steppe_east } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_tibet }
+						NOT = { scope:target.capital_province = { geographical_region = world_tibet } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_asia_china }
+						NOT = { scope:target.capital_province = { geographical_region = world_asia_china } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_asia_japan }
+						NOT = { scope:target.capital_province = { geographical_region = world_asia_japan } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_asia_korea }
+						NOT = { scope:target.capital_province = { geographical_region = world_asia_korea } }
+					}
+					AND = {
+						capital_province = { geographical_region = world_asia_southeast }
+						NOT = { scope:target.capital_province = { geographical_region = world_asia_southeast } }
+					}
+				}
+			}
+			add = 1
+		}
+	}
+
+	# Prefer the status quo slightly. Needs to be last
+	if = {
+		limit = {
+			scope:checking_native_language = yes
+			has_court_language_of_culture = culture
+		}
+		multiply = 1.5
+	}
+	else_if = {
+		limit = {
+			scope:checking_native_language = no
+			scope:target = { has_royal_court = yes }
+			has_same_court_language = scope:target
+		}
+		multiply = 1.5
+	}
+	min = 1
+}
+
+dynastic_cycle_legitimacy_expectation = {
+	value = 7 #max
+}
+
+appointment_title_value = {
+	value = 0
+	# We value titles differently depending on if it is a civilian or military appointment
+	if = {
+		limit = {
+			OR = {
+				holder ?= { vassal_contract_has_flag = meritocratic_civil_appointment }
+				holder ?= { vassal_contract_has_flag = celestial_civil_appointment }
+			}
+		}
+		# General gold income
+		if = {
+			limit = {
+				tier >= tier_duchy
+			}
+			add = {
+				every_de_jure_county = {
+					add = {
+						value = title_province.total_monthly_tax_income
+						multiply = 24
+					}
+				}
+				desc = appointment_title_value.county_income
+			}
+		}
+		else = {
+			add = {
+				value = title_province.total_monthly_tax_income
+				multiply = 24
+				desc = appointment_title_value.capital_income
+			}
+		}
+		
+		# Distance to capital
+		add = {
+			value = 500
+			subtract = {
+				value = "title_province.squared_distance(root.holder.top_liege.capital_province)"
+				multiply = 0.0001
+			}
+			min = 0
+			desc = appointment_title_value.distance_to_capital
+		}
+	}
+	else_if = {
+		limit = {
+			holder ?= {
+				OR = {
+					vassal_contract_has_flag = meritocratic_military_appointment
+					vassal_contract_has_flag = celestial_military_appointment
+					vassal_contract_has_flag = celestial_grand_marshal_obligation
+				}
+			}
+		}
+		
+		# Army size
+		add = {
+			every_owned_title_maa_regiment = {
+				add = {
+					value = maa_size
+				}
+			}
+			desc = appointment_title_value.maa_size
+		}
+
+		# Settlement Size (to make larger provinces more attractive)
+		if = {
+			limit = {
+				tier >= tier_duchy
+			}
+			add = {
+				every_de_jure_county = {
+					add = 10
+				}
+				desc = appointment_title_value.counties
+			}
+		}
+		add = {
+			every_title_to_title_neighboring_county = {
+				limit = {
+					holder.top_liege != prev.holder.top_liege
+				}
+				add = {
+					value = 10
+				}
+			}
+			desc = appointment_title_value.neighboring_enemy_counties
+		}
+		# A protectorate is more attractive
+		if = {
+			limit = {
+				holder = { vassal_contract_has_flag = celestial_province_protectorate }
+			}
+			multiply = {
+				value = 2
+				desc = appointment_title_value.protectorate
+			}
+		}
+	}
+	
+	# Minister titles
+	if = {
+		limit = {
+			holder ?= {
+				tgp_is_any_minister = yes
+			}
+		}
+		add = {
+			value = holder.top_liege.capital_province.total_monthly_tax_income
+			multiply = 1000
+			desc = appointment_title_value.capital_income
+		}
+		if = {
+			limit = { always = no }
+		}
+	}
+}
+
+common_cb_piety_cost_multiplier = {
+	value = common_cb_piety_cost_multiplier_core
+	# Struggle Multipliers
+	## Generic modifiers.
+	if = {
+		limit = {
+			scope:attacker = {
+				OR = {
+					any_character_struggle = {
+						involvement = involved
+						is_struggle_parameter_active_variable_cb_target_secondary_county_trigger = { PARAMETER = involved_or_interloper_wars_in_struggle_region_cheaper_piety_costs }
+					}
+					any_character_struggle = {
+						involvement = interloper
+						is_struggle_parameter_active_variable_cb_target_secondary_county_trigger = { PARAMETER = involved_or_interloper_wars_in_struggle_region_cheaper_piety_costs }
+					}
+				}
+			}
+		}
+		multiply = {
+			value = 0.5
+			desc = CB_STRUGGLE_PHASE_DISCOUNT
+		}
+	}
+	#Guelphs & Ghibellines 
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					gg_phase_has_cheaper_opposite_party_wars_trigger = yes
+					gg_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = scope:defender }
+				}
+			}
+		}
+		multiply = {
+			value = 0.5
+			desc = CB_SITUATION_PHASE_DISCOUNT
+		}
+	}
+	# Common multiplier
+	multiply = common_cb_cost_multiplier_core
+}
+
+holy_war_cb_piety_cost_multiplier = {
+	value = 1
+
+	if = {
+		limit = {
+			scope:attacker = {
+				rite = { rite_has_parameter = cheaper_holy_wars_active }
+			}
+		}
+		multiply = {
+			value = 0.8
+			desc = CB_REDUCED_HOLY_WAR_COST
+		}
+	}
+
+	# Ghazi reduction
+	if = {
+		limit = {
+			scope:attacker = {
+				top_liege != this
+				vassal_contract_has_flag = vassal_contract_cheaper_religious_war
+			}
+		}
+		multiply = {
+			value = ghazi_religious_war_cost_reduction
+			desc = "CB_ATTACKER_VASSAL_CONTRACT"
+		}
+	}
+
+	if = {
+		limit = {
+			scope:attacker = {
+				any_active_accolade = {
+					accolade_parameter = acclaimed_knight_piety_from_battle_high
+				}
+			}
+		}
+		multiply = {
+			value = accolade_piety_reduction_value_high
+			desc = "fanatic_attribute"
+		}
+	}
+	else_if = {
+		limit = {
+			scope:attacker = {
+				any_active_accolade = {
+					accolade_parameter = acclaimed_knight_piety_from_battle
+				}
+			}
+		}
+		multiply = {
+			value = accolade_piety_reduction_value
+			desc = "fanatic_attribute"
+		}
+	}
+}
+
+common_cb_prestige_cost_multiplier = {
+	value = common_cb_prestige_cost_multiplier_core
+	# Struggle Multipliers
+	## Discounts
+	if = {
+		limit = {
+			# Pre-filter struggle CB types, as we don't want to double-modify their costs. Makes for weird balancing.
+			# And then the main event.
+			scope:attacker = {
+				OR = {
+					any_character_struggle = {
+						involvement = involved
+						is_struggle_parameter_active_variable_cb_target_secondary_county_trigger = { PARAMETER = involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs }
+					}
+					any_character_struggle = {
+						involvement = interloper
+						is_struggle_parameter_active_variable_cb_target_secondary_county_trigger = { PARAMETER = involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs }
+					}
+				}
+			}
+		}
+		multiply = {
+			value = 0.5
+			desc = CB_STRUGGLE_PHASE_DISCOUNT
+		}
+	}
+	if = {
+		limit = {
+			scope:attacker.house ?= {
+				NOT = { scope:defender.house ?= this }
+				any_house_relation = {
+					has_house_relation_parameter = reduced_casus_belli_prestige_cost
+					any_relation_house = { scope:defender.house ?= this }
+				}
+			}
+		}
+		multiply = {
+			value = house_relation_casus_belli_discount_value
+			desc = CB_HOUSE_RELATION_DISCOUNT
+		}
+	}
+	## Surcharges
+	if = {
+		limit = {
+			# Pre-filter struggle CB types, as we don't want to double-modify their costs. Makes for weird balancing.
+			# And then the main event.
+			scope:attacker = {
+				OR = {
+					any_character_struggle = {
+						involvement = involved
+						is_struggle_parameter_active_variable_cb_target_secondary_county_trigger = { PARAMETER = involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs }
+					}
+					any_character_struggle = {
+						involvement = interloper
+						is_struggle_parameter_active_variable_cb_target_secondary_county_trigger = { PARAMETER = involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs }
+					}
+				}
+			}
+		}
+		multiply = {
+			value = 1.5
+			desc = CB_STRUGGLE_PHASE_SURCHARGE
+		}
+	}
+
+	#Guelphs & Ghibellines 
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					gg_phase_has_cheaper_opposite_party_wars_trigger = yes
+					gg_first_and_second_are_opposite_sides_trigger = { FIRST = scope:attacker SECOND = scope:defender }
+				}
+			}
+		}
+		multiply = {
+			value = 0.5
+			desc = CB_SITUATION_PHASE_DISCOUNT
+		}
+	}
+
+	# Common modifier
+	multiply = common_cb_cost_multiplier
+}
+
+struggle_cb_phase_modifier_cost = {
+	# Phase modifiers.
+	## Note that these aren't hooked up to the actual _parameters_ for tooltip reasons: we'd have to check what the phase is anyway, so we just check off of the phase to begin with and save ourselves a worthless parameter check.
+	add = {
+		value = 0
+		# Cheap.
+		# Standard.
+		# Expensive.
+		if = { # Post Struggle cost
+			limit = {
+				scope:attacker = {
+					exists = scope:attacker.house
+					scope:attacker.house = {
+						OR ={
+							has_house_modifier = fp2_struggle_hostility_house_combined_modifier
+							has_house_modifier = fp2_struggle_hostility_house_faith_modifier
+							has_house_modifier = fp2_struggle_hostility_house_culture_modifier
+						}
+					}
+				}
+			}
+			add = {
+				every_in_list = {
+					list = target_titles
+					limit = { tier = tier_county }
+					add = {
+						value = major_prestige_value
+					}
+				}
+				multiply = {
+					value = 0.9
+					every_in_list = {
+						list = target_titles
+						limit = { tier = tier_county }
+						add = {
+							value = 0.1
+						}
+					}
+					max = 2
+				}
+				desc = CB_BASE_COST
+			}
+		}
+	}
+}
+
+claim_mandate_china_control_total_value = {
+	value = 0
+}
+
+claim_mandate_china_control_held_value = {
+	value = 0
+	save_temporary_scope_as = holder_temp
+}
+
+below_legitimacy_catalyst_over_time_value = {
+	value = 20
+	# increasing the value in stability as you are expected to be more legitimate the longer you are stable
+}
+
+fp2_expel_interloper_ai_targeting_value = {
+	value = 100
+	scope:attacker = {
+		# Weight up religious enemies.
+		if = {
+			limit = {
+				faith = {
+					faith_hostility_level = {
+						target = scope:defender.faith
+						value > faith_astray_level
+					}
+				}
+			}
+			add = 100
+		}
+		# Weight up culture enemies.
+		if = {
+			limit = {
+				culture = {
+					cultural_acceptance = {
+						target = scope:defender.culture
+						value < -25
+					}
+				}
+			}
+			add = 100
+		}
+	}
+	# Weight up with interloper land
+	scope:defender = {
+		every_realm_county = {
+			limit = { always = no }
+			add = fp2_expel_interloper_county_cost_value
+		}
+	}
+}
+
+struggle_iberia_ending_ending_decision_foreign_realm_total_value = {
+	value = 0
+}
+
+fp2_struggle_ending_kingdom_counter_value = {
+	every_held_title = {
+		title_tier = kingdom
+		limit = { always = no }
+		add = 1
+	}
+}
+
+fp2_struggle_hostility_region_counter_value = {
+}
+
+struggle_iberia_ending_compromise_decision_opinion_counter_value = {
+	value = 0
+}
+
+struggle_iberia_ending_compromise_decision_independent_counter_value = {
+	value = 0
+}
+
+struggle_iberia_ending_compromise_decision_war_counter_value = {
+}
+
+struggle_iberia_ending_conciliation_decision_alliance_counter_value = {
+	value = 0
+}
+
+pt_sum_small_value = {
+	value = 0
+	add = {
+		# If scope:actor makes more money, we use them as a base.
+		if = {
+			limit = { scope:actor.yearly_character_income > scope:recipient.yearly_character_income }
+			add = scope:actor.purchase_truce_interaction_small_sum
+		}
+		# Otherwise, we take scope:recipient.
+		else = { add = scope:recipient.purchase_truce_interaction_small_sum }
+	}
+	if = {
+		limit = {
+			scope:recipient.rite ?= { rite_has_parameter = tenet_peace_of_god_cheaper_truce_purchase }
+		}
+		multiply = 0.5
+	}
+	# Struggle Reduction
+	if = { # double the cost if you're just buying off a nomad without any prerequisites
+		limit = {
+			OR = {
+				fp2_purchase_truce_interaction_soft_requirements_trigger = no
+				has_personal_tenet_flag = tenet_peace_of_god_personal_truce
+			}
+		}
+		multiply = 2
+	}
+}
+
+pt_sum_medium_value = {
+	value = 0
+	# If scope:actor makes more money, we use them as a base.
+	if = {
+		limit = { scope:actor.yearly_character_income > scope:recipient.yearly_character_income }
+		add = scope:actor.purchase_truce_interaction_medium_sum
+	}
+	# Otherwise, we take scope:recipient.
+	else = { add = scope:recipient.purchase_truce_interaction_medium_sum }
+
+	if = {
+		limit = {
+			scope:recipient.rite ?= { rite_has_parameter = tenet_peace_of_god_cheaper_truce_purchase }
+		}
+		multiply = 0.5
+	}
+	# Struggle Reduction
+	if = { # double the cost if you're just buying off a nomad without any prerequisites
+		limit = {
+			OR = {
+				fp2_purchase_truce_interaction_soft_requirements_trigger = no
+				has_personal_tenet_flag = tenet_peace_of_god_personal_truce
+			}
+		}
+		multiply = 2
+	}
+}
+
+pt_sum_large_value = {
+	value = 0
+	# If scope:actor makes more money, we use them as a base.
+	if = {
+		limit = { scope:actor.yearly_character_income > scope:recipient.yearly_character_income }
+		add = scope:actor.purchase_truce_interaction_major_sum
+	}
+	# Otherwise, we take scope:recipient.
+	else = { add = scope:recipient.purchase_truce_interaction_major_sum }
+
+	if = {
+		limit = {
+			scope:recipient.rite ?= { rite_has_parameter = tenet_peace_of_god_cheaper_truce_purchase }
+		}
+		multiply = 0.5
+	}
+	# Struggle Reduction
+	if = { # double the cost if you're just buying off a nomad without any prerequisites
+		limit = {
+			OR = {
+				fp2_purchase_truce_interaction_soft_requirements_trigger = no
+				has_personal_tenet_flag = tenet_peace_of_god_personal_truce
+			}
+		}
+		multiply = 2
+	}
+}
+
+steward_collect_taxes_scale_tooltip_total = {
+	add = steward_collect_taxes_scale_base
+	if = {
+		limit = {
+			scope:councillor_liege = { has_perk = tax_man_perk }
+		}
+		add = steward_collect_taxes_perk_bonus_scale
+	}
+	if = {
+		limit = {
+			councillor_liege_has_erudition_legacy_5_perk = yes
+		}
+		add = steward_collect_taxes_erudition_bonus_scale
+	}
+	if = {
+		limit = {
+			councillor_liege_has_family_business_bonus = yes
+		}
+		add = steward_collect_taxes_family_business_bonus_scale # 0.1
+	}
+	if = {
+		limit = {
+			councillor_liege_has_consulted_house_bonus = yes
+		}
+		add = steward_collect_taxes_consulted_house_bonus_scale # 0.1
+	}
+}
+
+steward_promote_culture_contextual_bonuses = {
+	# Relation Bonuses/Penalties
+	if = { # Friend
+		limit = {
+			scope:councillor_liege = {
+				has_relation_friend = scope:councillor
+				NOT = { has_relation_best_friend = scope:councillor }
+			}
+		}
+		add = {
+			value = scope:councillor.steward_promote_culture_monthly_increase_friend_bonus
+			desc = COUNCILLOR_IS_YOUR_FRIEND
+		}
+	}
+	if = { # Best Friend
+		limit = {
+			scope:councillor_liege = {
+				has_relation_best_friend = scope:councillor
+			}
+		}
+		add = {
+			value = scope:councillor.steward_promote_culture_monthly_increase_best_friend_bonus
+			desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+		}
+	}
+	if = { # Rival
+		limit = {
+			scope:councillor_liege = {
+				has_relation_rival = scope:councillor
+				NOT = { has_relation_nemesis = scope:councillor }
+			}
+		}
+		add = {
+			value = scope:councillor.steward_promote_culture_monthly_increase_rival_bonus
+			desc = COUNCILLOR_IS_YOUR_RIVAL
+		}
+	}
+	if = { # Nemesis
+		limit = {
+			scope:councillor_liege = {
+				has_relation_nemesis = scope:councillor
+			}
+		}
+		add = {
+			value = scope:councillor.steward_promote_culture_monthly_increase_nemesis_bonus
+			desc = COUNCILLOR_IS_YOUR_NEMESIS
+		}
+	}
+	if = {
+		limit = {
+			councillor_liege_has_erudition_legacy_5_perk = yes
+		}
+		add = {
+			value = steward_promote_culture_erudition_bonus
+			desc = ERUDITION_DYNASTY_PERK_BONUS_VALUE
+		}
+	}
+	if = {
+		limit = {
+			councillor_liege_has_family_business_bonus = yes
+		}
+		add = {
+			value = scope:councillor.steward_promote_culture_family_business_bonus
+			desc = FAMILY_BUSINESS_BONUS_VALUE
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				is_hybrid_culture = yes
+				culture_age < culture_hybrid_cooldown
+				any_parent_culture = {
+					this = scope:county.culture
+				}
+			}
+		}
+		add = {
+			value = scope:councillor.promote_culture_hybrid_culture_vs_parents_bonus
+			desc = STEWARD_PROMOTE_CULTURE_HYBRID_VS_PARENTS_BONUS_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				is_divergent_culture = yes
+				culture_age < culture_hybrid_cooldown # Intentional
+				any_parent_culture = {
+					this = scope:county.culture
+				}
+			}
+		}
+		add = {
+			value = scope:councillor.promote_culture_divergent_culture_vs_parents_bonus
+			desc = STEWARD_PROMOTE_CULTURE_DIVERGENT_VS_PARENTS_BONUS_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.rite = {
+				rite_has_parameter = same_faith_promote_culture_bonus_active
+			}
+			scope:county.faith = scope:councillor_liege.faith
+		}
+		add = {
+			value = scope:councillor.promote_culture_communal_identity_bonus
+			desc = STEWARD_PROMOTE_CULTURE_COMMUNAL_IDENTITY_BONUS_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.rite = { rite_has_parameter = easier_to_convert_culture_in_same_faith_mountains }
+			scope:county = {
+				faith = scope:councillor_liege.faith
+				county_has_province_with_terrain = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+		add = {
+			value = scope:councillor.promote_culture_easier_to_convert_culture_in_same_faith_mountains_bonus
+			desc = STEWARD_PROMOTE_CULTURE_EASIER_TO_CONVERT_CULTURE_IN_SAME_FAITH_MOUNTAINS_BONUS
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor_liege.culture = {
+				has_innovation = innovation_east_settling
+			}
+		}
+		add = {
+			value = scope:councillor.promote_culture_east_settling_bonus
+			desc = STEWARD_PROMOTE_CULTURE_INNOVATION_BONUS_EAST_SETTLING
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = 6210_architect_county_modifier }
+		}
+		add = {
+			value = scope:councillor.6210_architect_promote_culture_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = easier_to_culture_convert }
+		}
+		add = {
+			value = scope:councillor.easier_to_convert_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor_liege = { has_character_modifier = court_fashion_culture_modifier }
+		}
+		add = {
+			value = scope:councillor.steward_fashion_bonus
+			desc = COUNCILLOR_LIEGE_MODIFIERS_BONUS
+		}
+	}
+	#Reduce for various county modifiers.
+	# Cultural Traditions
+	## Bonuses
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = { has_cultural_parameter = easier_to_convert_county_culture_with_heritage }
+			scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+		}
+		add = {
+			value = conversion_culture_easier_to_culture_change_with_heritage_value
+			desc = TRADITION_EASIER_TO_CULTURE_CONVERT_WITH_HERITAGE_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			councillor_liege_has_consulted_house_bonus = yes
+		}
+		add = {
+			value = steward_promote_culture_consulted_house_monthly_increase
+			desc = CONSULTED_HOUSE_BONUS_VALUE
+		}
+	}
+	if = {
+		limit = {
+			scope:county = {
+				OR = {
+					has_county_modifier = 3020_own_culture_monument
+					has_county_modifier = 3020_multicultural_monument
+				}
+			}
+		}
+		add = {
+			value = hold_court_3020_culture_bonus
+			desc = 3020_MONUMENT_VALUE
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor_liege.rite ?= {
+				rite_has_parameter = tenet_original_sin_county_conversion_bonus
+				this = scope:county.rite
+			}
+		}
+		add = {
+			value = original_sin_easier_to_convert_culture_modifier_value
+			desc = PAM_ORIGINAL_SIN_EASIER_TO_CONVERT_CULTURE_MODIFIER
+		}
+	}
+	## Penalties
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = { has_cultural_parameter = harder_to_convert_county_culture_without_heritage }
+			NOT = {
+				scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+			}
+		}
+		add = {
+			value = conversion_culture_resistant_to_culture_change_without_heritage_value
+			desc = TRADITION_HARDER_TO_CULTURE_CONVERT_WITHOUT_HERITAGE_MODIFIER
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = { has_cultural_parameter = harder_to_convert_county_culture }
+		}
+		add = {
+			value = conversion_culture_resistant_to_culture_change
+			desc = TRADITION_HARDER_TO_CULTURE_CONVERT
+		}
+	}
+
+	# PAM ORIGINAL SIN TENET
+
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite ?= { rite_has_parameter = tenet_original_sin_county_conversion_resistance }
+			scope:county.faith != scope:councillor_liege.faith
+		}
+		add = {
+			value = conversion_culture_resistant_to_culture_change
+			desc = PAM_ORIGINAL_SIN_HARDER_TO_CONVERT_CULTURE_MODIFIER
+		}
+	}
+
+	# Struggles
+	## Penalties
+	## Bonuses
+	# Decisions
+
+	if = {
+		limit = {
+			scope:councillor_liege.culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
+			exists = scope:county
+			scope:county = {
+				has_county_modifier = promote_culture_beth_nahrain_modifier
+				NOT = {
+					culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
+				}
+			}
+		}
+		add = {
+			value = promote_culture_beth_nahrain_bonus
+			desc = steward_promote_culture_beth_nahrain
+		}
+	}
+
+	if = {
+		limit = {
+			scope:county.culture ?= { has_cultural_pillar = heritage_eochaid }
+			exists = global_var:fp3_struggle_ending  
+			global_var:fp3_struggle_ending = flag:fp3_struggle_rekindle_iran_ending
+
+			NOT = {
+				scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+			}
+		}
+		add = {
+			value = conversion_culture_resistant_to_culture_change
+			desc = struggle_persia_ending_rekindle_iran_harder_to_convert_culture_reason
+		}
+	}
+
+	if = {
+		limit = {
+			scope:councillor_liege.culture = { has_cultural_pillar = heritage_eochaid }
+			exists = global_var:fp3_struggle_ending  
+			global_var:fp3_struggle_ending = flag:fp3_struggle_rekindle_iran_ending
+
+			NOT = {
+				scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+			}
+		}
+		add = {
+			value = conversion_culture_easy
+			desc = struggle_persia_ending_rekindle_iran_harder_to_convert_culture_reason
+		}
+	}
+
+	# Events
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = {
+				has_county_modifier = governance_1073_conversion_resistance_modifier
+			}
+		}
+		add = {
+			value = scope:councillor.promote_culture_local_traditions_respected_penalty
+			desc = STEWARD_PROMOTE_CULTURE_LOCAL_TRADITIONS_RESPECTED
+		}
+	}
+	if = {
+		limit  = {
+			exists = scope:county
+			scope:county = {
+				has_county_modifier = county_shuubiyya_modifier
+			}
+		}
+		add = {
+			value = scope:councillor.promote_culture_shuubiyya_penalty
+			desc = STEWARD_PROMOTE_CULTURE_SHUUBIYYA
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = {
+				OR = {
+					has_county_modifier = enthusiastic_nomad_settlement_saharan_modifier
+					has_county_modifier = nomad_settlement_saharan_modifier
+				}
+			}
+		}
+		add = {
+			value = scope:councillor.promote_culture_allowed_nomad_settlement_penalty
+			desc = STEWARD_PROMOTE_CULTURE_ALLOWED_NOMAD_SETTLEMENT
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county = { has_county_modifier = hold_court_8190_vassal_modifier }
+		}
+		add = {
+			value = scope:councillor.court_8190_vassal_modifier_value
+			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
+		}
+	}
+}
+
+pam_heresy_pulse_no_event_value = {
+	if = {
+		limit = { fervor > 30 }
+		value = 99
+	}
+	else_if = {
+		limit = { fervor > 20 }
+		value = 32
+	}
+	else_if = {
+		limit = { fervor > 10 }
+		value = 11
+	}
+	else = { value = 2 }
+	# In the more turbulent phases we lower this, so outbreaks happen more often
+	if = {
+		limit = { always = no }
+	}
+	# For a small faith we make outbreaks much rarer
+	if = {
+		limit = { NOT = { pam_heresy_main_rite_substantial_trigger = yes } }
+		multiply = 4
+	}
+	if = {
+		limit = { has_game_rule = much_less_heresy_outbreak_frequency }
+		multiply = 4
+	}
+	else_if = {
+		limit = { has_game_rule = less_heresy_outbreak_frequency }
+		multiply = 2
+	}
+	else_if = {
+		limit = { has_game_rule = more_heresy_outbreak_frequency }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = { has_game_rule = much_more_heresy_outbreak_frequency }
+		multiply = 0.25
+	}
+	min = 1
+}
+
+# No handgunners or fire lancers in the Lands Between
+gunpowder_raise_limit_existing_gunpowder_units = {
+	value = 0
+}
+
+fp3_persia_supporter_rulers_max_value = {
+	value = 0
+	struggle:persian_struggle ?= {
+		every_involved_ruler = {
+			limit = {
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+			}
+			add = 1
+		}
+	}
+}
+
+fp3_persia_supporter_rulers_count_value = {
+	value = 0
+	struggle:persian_struggle ?= {
+		every_involved_ruler = {
+			limit = {
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				has_trait = fp3_struggle_supporter
+			}
+			add = 1
+		}
+	}
+	floor = yes
+}
+
+fp3_persia_iranian_rulers_count_value = {
+	value = 0
+	struggle:persian_struggle ?= {
+		every_involved_ruler = {
+			limit = { always = no }
+			add = 1
+		}
+		every_interloper_ruler = {
+			limit = { always = no }
+			add = 1
+		}
+	}
+	floor = yes
+}
+
+fp3_persia_independent_non_sunni_rulers_count_value = {
+	value = 0
+	struggle:persian_struggle ?= {
+		every_involved_ruler = {
+			limit = {
+				top_liege = this
+				is_landed = yes
+				highest_held_title_tier >= tier_duchy
+			}
+			add = 1
+		}
+		every_interloper_ruler = {
+			limit = {
+				top_liege = this
+				is_landed = yes
+				highest_held_title_tier >= tier_duchy
+			}
+			add = 1
+		}
+	}
+	floor = yes
+}
+
+fp3_iranian_sub_realm_counties_value = {
+	value = 0
+	every_sub_realm_county = {
+		limit = { always = no }
+		add = 1
+	}
+	floor = yes
+}
+
+fp3_persia_flame_of_iran_independent_value = {
+	value = 0
+	struggle:persian_struggle ?= {
+		every_involved_ruler = {
+			limit = { always = no }
+			add = 1
+		}
+	}
+}
+
+fp3_iranian_culture_current_persian_culture_value = {
+	value = 0
+	every_county_in_region = {
+		region = world_persian_empire
+		limit = { always = no }
+		add = 1
+	}
+	divide = {
+		value = 0
+		every_county_in_region = {
+			region = world_persian_empire
+			add = 1
+		}
+	}
+	multiply = 100
+}
+
+fp3_struggle_switch_sides_value = {
+	value = 0
+	if = {
+		limit = { always = no }
+	}
+}
+
+anathema_to_faith = {
+	value = 0
+	# Abrahamic faiths
+	if = {
+		limit = {
+			OR = {
+				this = tenet:tenet_human_sacrifice
+				this = tenet:tenet_ritual_cannibalism
+				this = tenet:tenet_cranial_trophies
+				this = tenet:tenet_gruesome_festivals
+				this = tenet:tenet_sacrificial_ceremonies
+				this = tenet:tenet_divine_marriage
+				this = tenet:tenet_household_gods
+			}
+			scope:affinity_faith = {
+				OR = {
+					this = faith:faith_golden
+					this = faith:faith_kind
+				}
+			}
+		}
+		value = 1
+	}
+	# Zoroastrian, dualist and Jain faiths. Divine Marriage stays off this list, as Mazdayasna holds it
+	else_if = {
+		limit = {
+			OR = {
+				this = tenet:tenet_human_sacrifice
+				this = tenet:tenet_ritual_cannibalism
+				this = tenet:tenet_cranial_trophies
+				this = tenet:tenet_gruesome_festivals
+				this = tenet:tenet_sacrificial_ceremonies
+			}
+			scope:affinity_faith = {
+				OR = {
+					this = faith:faith_frenzy
+				}
+			}
+		}
+		value = 1
+	}
+	# Buddhist faiths. Vajrayana uses skull cups, so Cranial Trophies stays off this list
+	else_if = {
+		limit = {
+			OR = {
+				this = tenet:tenet_human_sacrifice
+				this = tenet:tenet_ritual_cannibalism
+				this = tenet:tenet_gruesome_festivals
+				this = tenet:tenet_sacrificial_ceremonies
+			}
+			scope:affinity_faith = {
+				OR = {
+					this = faith:faith_ancient_dragon
+				}
+			}
+		}
+		value = 1
+	}
+	# Chalcedonian faiths
+	else_if = {
+		limit = {
+			OR = {
+				this = tenet:tenet_monophysitism
+				this = tenet:tenet_miaphysitism
+				this = tenet:tenet_adoptionism
+			}
+			scope:affinity_faith = {
+				OR = {
+					this = faith:faith_golden
+					this = faith:faith_kind
+				}
+			}
+		}
+		value = 1
+	}
+}
+
+intrinsic_to_faith = {
+	value = 0
+}

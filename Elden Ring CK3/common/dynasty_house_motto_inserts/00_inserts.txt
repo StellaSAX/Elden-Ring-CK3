@@ -2544,8 +2544,7 @@ weapon = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -2598,8 +2597,7 @@ the_weapon = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -2644,14 +2642,7 @@ creature = {
 	unicorn = {
 		trigger = {
 			NOR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_central_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_akan }
-				culture = { has_cultural_pillar = heritage_yoruba }
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
@@ -2671,17 +2662,14 @@ creature = {
 	tiger = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
 	elephant = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
-				culture = { has_cultural_pillar = heritage_sahelian }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
@@ -2693,8 +2681,7 @@ creature = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -2702,42 +2689,16 @@ creature = {
 		}
 	}
 	leopard = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	gazelle = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	hippopotamus = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	reindeer = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_balto_finnic }
-				culture = { has_cultural_pillar = heritage_ugro_permian }
-			}
-		}
+		trigger = { always = no }
 		weight = {
 			value = 1000
 			if = {
@@ -2777,20 +2738,14 @@ the_creature = {
 	the_tiger = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
 	the_elephant = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_central_african }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
@@ -2802,8 +2757,7 @@ the_creature = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -2811,42 +2765,16 @@ the_creature = {
 		}
 	}
 	the_leopard = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	the_gazelle = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	the_hippopotamus = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	the_reindeer = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_balto_finnic }
-				culture = { has_cultural_pillar = heritage_ugro_permian }
-			}
-		}
+		trigger = { always = no }
 		weight = {
 			value = 1000
 		}

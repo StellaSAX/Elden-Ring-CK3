@@ -56,14 +56,14 @@ tradition_carian_royal = {
 	
 	is_shown = {
 		OR = {
-			dynasty = dynasty:dynn_caria
+			scope:character ?= { dynasty = dynasty:dynn_caria }
 			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
 		}
 	}
 
 	can_pick = {
 		OR = {
-			dynasty = dynasty:dynn_caria
+			scope:character = { dynasty = dynasty:dynn_caria }
 			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
 		}
 	}

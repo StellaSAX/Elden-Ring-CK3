@@ -1635,21 +1635,6 @@ can_build_in_tributaries = {
 			house ?= { has_house_head_parameter = can_build_in_tributaries }
 			is_house_head = yes
 		}
-		top_participant_group:dynastic_cycle ?= {
-			has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-		}
-		AND = {
-			has_title = title:e_minister_of_works
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
-		}
-		AND = {
-			has_title = title:e_minister_of_rites
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
-		}
 	}
 }
 
@@ -1660,29 +1645,11 @@ can_build_in_liege_tributaries = {
 			house ?= { has_house_head_parameter = can_build_in_tributaries }
 			is_house_head = yes
 		}
-		top_participant_group:dynastic_cycle ?= {
-			has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-		}
-		AND = {
-			has_title = title:e_minister_of_works
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
-		}
-		AND = {
-			has_title = title:e_minister_of_rites
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
-		}
 	}
 }
 
 can_build_in_same_realm = {
-	OR = {
-		has_title = title:e_minister_of_works
-		has_title = title:e_minister_of_war
-	}
+	OR = { always = no }
 }
 
 # Should a character be able to construct a trade post in a holding they do not control themselves?

@@ -388,79 +388,6 @@ mpo_nomad_invasion_cb = {
 					}
 				}
 				#IF THERE IS A SHOT ON ANATOLIA, TAKE IT TURKS!
-				if = {
-					limit = {
-						scope:attacker = {
-							culture = {
-								has_cultural_pillar = heritage_turkic
-							}
-						}
-						any_in_list = {
-							list = target_titles
-							tier = tier_kingdom
-							this = title:k_anatolia
-							OR = {
-								scope:defender.culture = {
-									has_cultural_pillar = heritage_byzantine
-								}
-								scope:defender = {
-									primary_title = title:e_byzantium
-								}
-								NOT = {
-									any_de_jure_county = {
-										culture = {
-											has_cultural_pillar = heritage_turkic
-										}
-									}
-								}
-							}
-						}
-					}
-					multiply = 20
-				}
-				if = {
-					limit = {
-						scope:attacker = {
-							any_character_situation = {
-								this = situation:the_great_steppe
-							}
-						}
-						any_in_list = {
-							list = target_titles
-							tier = tier_kingdom
-							OR = {
-								this = title:k_anatolia
-								this = title:k_pontus
-								this = title:k_delhi
-								this = title:k_bulgaria
-								this = title:k_syria
-								this = title:k_nikaea
-								this = title:k_georgia
-								this = title:k_armenia
-								this = title:k_galicia-volhynia
-								this = title:k_goguryeo
-								this = title:k_ruthenia
-								empire = {
-									OR = {
-										this = title:e_persia
-										this = title:e_turan
-										this = title:e_yongliang
-										this = title:e_zhongyuan
-										this = title:e_carpathia
-										this = title:e_great_yuan
-										this = title:e_chagatai
-										this = title:e_ilkhanate
-										this = title:e_golden_horde
-										this = title:e_tartaria
-										this = title:e_andong
-										this = title:e_caspian-pontic_steppe
-									}
-								}
-							}
-						}
-					}
-					multiply = 5
-				}
 				#weigh down non-neighboring states
 				if = {
 					limit = {
@@ -493,20 +420,6 @@ mpo_nomad_invasion_cb = {
 				if = {
 					limit = {
 						scope:defender = {
-							culture = {
-								OR = {
-									has_cultural_pillar = heritage_turkic
-									has_cultural_pillar = heritage_mongolic
-									has_cultural_pillar = heritage_berber
-								}
-							}
-						}
-					}
-					multiply = 0.25
-				}
-				if = {
-					limit = {
-						scope:defender = {
 							any_character_war = {
 								using_cb = mpo_nomad_invasion_cb
 							}
@@ -524,30 +437,6 @@ mpo_nomad_invasion_cb = {
 					multiply = 0.2
 				}
 				#Should not target islands... ever
-				if = {
-					limit = {
-						any_in_list = {
-							list = target_titles
-							tier = tier_kingdom
-							OR = {
-								this = title:k_hitakami
-								this = title:k_aynumosir
-								this = title:k_sardinia
-								this = title:k_krete
-								this = title:k_cyprus
-								empire ?= {
-									OR = {
-										this = title:e_japan
-										this = title:e_britannia
-										this = title:e_nusantara
-										this = title:e_srivijaya
-									}
-								}
-							}
-						}
-					}
-					multiply = 0
-				}
 				if = {
 					limit = {
 						scope:defender = {
@@ -1645,49 +1534,6 @@ mpo_nomad_duchy_invasion_cb = {
 						}
 					}
 				}
-				if = {
-					limit = {
-						scope:attacker = {
-							any_character_situation = {
-								this = situation:the_great_steppe
-							}
-						}
-						any_in_list = {
-							list = target_titles
-							tier = tier_duchy
-							OR = {
-								kingdom ?= title:k_anatolia
-								kingdom ?= title:k_pontus
-								kingdom ?= title:k_delhi
-								kingdom ?= title:k_bulgaria
-								kingdom ?= title:k_syria
-								kingdom ?= title:k_nikaea
-								kingdom ?= title:k_georgia
-								kingdom ?= title:k_armenia
-								kingdom ?= title:k_galicia-volhynia
-								kingdom ?= title:k_goguryeo
-								kingdom ?= title:k_ruthenia
-								empire ?= {
-									OR = {
-										this = title:e_persia
-										this = title:e_turan
-										this = title:e_yongliang
-										this = title:e_zhongyuan
-										this = title:e_carpathia
-										this = title:e_great_yuan
-										this = title:e_chagatai
-										this = title:e_ilkhanate
-										this = title:e_golden_horde
-										this = title:e_tartaria
-										this = title:e_andong
-										this = title:e_caspian-pontic_steppe
-									}
-								}
-							}
-						}
-					}
-					multiply = 5
-				}
 				#weigh down non-neighboring states, nomadic heritage, already invaded targets
 				if = {
 					limit = {
@@ -1696,13 +1542,6 @@ mpo_nomad_duchy_invasion_cb = {
 								NOT = {
 									any_land_neighboring_realm_with_tributaries_owner = {
 										this = scope:attacker
-									}
-								}
-								culture = {
-									OR = {
-										has_cultural_pillar = heritage_turkic
-										has_cultural_pillar = heritage_mongolic
-										has_cultural_pillar = heritage_berber
 									}
 								}
 								any_character_war = {
@@ -1727,36 +1566,6 @@ mpo_nomad_duchy_invasion_cb = {
 					multiply = 0.2
 				}
 				#Should not target islands... ever
-				if = {
-					limit = {
-						any_in_list = {
-							list = target_titles
-							tier = tier_duchy
-							OR = {
-								this = title:d_iceland
-								this = title:d_mallorca
-								this = title:d_canarias
-								this = title:d_socotra
-								this = title:d_tamna
-								this = title:d_northern_isles
-								kingdom ?= title:k_hitakami
-								kingdom ?= title:k_aynumosir
-								kingdom ?= title:k_sardinia
-								kingdom ?= title:k_krete
-								kingdom ?= title:k_cyprus
-								empire ?= {
-									OR = {
-										this = title:e_japan
-										this = title:e_britannia
-										this = title:e_nusantara
-										this = title:e_srivijaya
-									}
-								}
-							}
-						}
-					}
-					multiply = 0
-				}
 			}
 			if = {
 				limit = {
@@ -2551,25 +2360,6 @@ humiliation_cb = {
 				desc = CB_BASE_COST
 			}
 			multiply = common_cb_prestige_cost_multiplier
-			if = {
-				limit = {
-					scope:attacker = {
-						any_character_situation = {
-							any_situation_sub_region = {
-								has_sub_region_phase_parameter = the_great_steppe_free_humiliation
-								any_situation_sub_region_participant_group = {
-									participant_group_type = nomad_rulers_capital
-									participant_group_has_character = scope:attacker
-								}
-							}
-						}
-					}
-				}
-				multiply = {
-					value = 0
-					desc = CB_STEPPE_SEASON_DISCOUNT
-				}
-			}
 		}
 	}
 
@@ -2872,25 +2662,6 @@ retaliation_cb = {
 				desc = CB_BASE_COST
 			}
 			multiply = common_cb_prestige_cost_multiplier
-			if = {
-				limit = {
-					scope:attacker = {
-						any_character_situation = {
-							any_situation_sub_region = {
-								has_sub_region_phase_parameter = the_great_steppe_free_retaliation
-								any_situation_sub_region_participant_group = {
-									participant_group_type = nomad_rulers_capital
-									participant_group_has_character = scope:attacker
-								}
-							}
-						}
-					}
-				}
-				multiply = {
-					value = 0
-					desc = CB_STEPPE_SEASON_DISCOUNT
-				}
-			}
 		}
 	}
 
@@ -4069,7 +3840,6 @@ mpo_great_war_of_defiance_cb = {
 		}
 		scope:defender = {
 			add_prestige = medium_prestige_gain
-			remove_decision_cooldown = mpo_become_greatest_of_khans_decision
 			remove_character_modifier = aspiring_great_khan_modifier
 		}
 		mpo_gok_war_of_defiance_cleanup_effect = yes
@@ -4698,44 +4468,6 @@ mpo_gok_onslaught_cb = {
 		on_victory_aggressive_war_effect = yes
 
 		#Catalyst if used against China
-		if = {
-			limit = {
-				exists = situation:dynastic_cycle
-				scope:defender = {
-					any_character_situation = {
-						this = situation:dynastic_cycle
-					}
-				}
-			}
-			situation:dynastic_cycle = {
-				if = {
-					limit = {
-						scope:defender = {
-							any_realm_county = {
-								count >= 20
-								any_county_situation = {
-									this = situation:dynastic_cycle
-								}
-							}
-						}
-						situation_top_has_catalyst = catalyst_event_mongol_empire_attacks_major
-					}
-					trigger_situation_catalyst = {
-						catalyst = catalyst_event_mongol_empire_attacks_major
-						character = scope:attacker
-					}
-				}
-				else_if = {
-					limit = {
-						situation_top_has_catalyst = catalyst_event_mongol_empire_attacks_minor
-					}
-					trigger_situation_catalyst = {
-						catalyst = catalyst_event_mongol_empire_attacks_minor
-						character = scope:attacker
-					}
-				}
-			}
-		}
 		scope:attacker = {
 			save_scope_as = gok
 		}

@@ -378,19 +378,7 @@ fp2_yearly.1004 = {
 	}
 
 
-	trigger = {
-		has_fp2_dlc_trigger = yes
-
-		has_religion = religion:islam_religion
-
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-
-		NOT = {
-			has_character_flag = fp2_yearly.1004
-		}
-	}
+	trigger = { always = no }
 
 	cooldown = {
 		years = 50
@@ -846,32 +834,9 @@ fp2_yearly.2020 = {
 			has_trait = gluttonous
 		}
 	}
-	trigger = {
-		has_fp2_dlc_trigger = yes
-		is_landed = yes
-		is_ai = no # The AI has no use for narrative-focused events
-		OR = {
-			has_title = title:c_valencia
-			title:c_valencia = {
-				holder = {
-					OR = {
-						liege = root
-						top_liege = root
-					}
-				}
-			}
-		}
-		title:c_valencia = {
-			NOR = {
-				has_county_modifier = fp2_horchata_colonialism_modifier
-				has_county_modifier = governance_1054_satisfied_peasants_modifier
-				has_county_modifier = fp2_funded_agriculture_modifier
-			}
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
-		title:c_valencia.title_province = { save_scope_as = fp2_2020_valencia }
 
 		create_character = {
 			age = { 19 36 }
@@ -1121,16 +1086,7 @@ fp2_yearly.2025 = {
 # By Alexander Oltner
 ###################################
 scripted_trigger rice_field_potential = {
-	is_available_ai_adult = yes
-	faith.religion = religion:islam_religion
-	capital_county.faith.religion = religion:islam_religion
-	capital_province = {
-		geographical_region = world_europe_west_iberia
-	}
-	capital_county = {
-		county_control >= county_control_baseline
-		prosperity_level >= root.capital_county.prosperity_level
-	}
+	always = no
 }
 
 fp2_yearly.3000 = {
@@ -1151,30 +1107,18 @@ fp2_yearly.3000 = {
 	cooldown = { years = 30 }
 
 	trigger = {
-		# DLC checking
 		has_fp2_dlc_trigger = yes
 		is_landed = yes
-
 		trigger_if = {
 			limit = {
 				fp2_character_any_involvement_iberian_struggle_trigger = yes
 			}
-			struggle:iberian_struggle = {
-				OR = {
-					is_struggle_phase = struggle_iberia_phase_compromise
-					is_struggle_phase = struggle_iberia_phase_conciliation
-					is_struggle_phase = struggle_iberia_phase_opportunity
-				}
-			}
+			always = no
 		}
-
 		capital_province = {
 			geographical_region = world_europe_west_iberia
 		}
-
-		NOR = { # Non-muslim with non-muslim capital
-			capital_county.faith.religion = religion:islam_religion
-			faith.religion = religion:islam_religion
+		NOR = {
 			capital_county = {
 				has_county_modifier = terraced_hills_modifier
 			}
@@ -1499,33 +1443,7 @@ fp2_yearly.3001 = {
 	}
 	override_background = { reference = throne_room }
 
-	trigger = {
-		has_fp2_dlc_trigger = yes
-		is_landed = yes
-		is_available_even_at_war_adult = yes
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-		OR = {
-			AND = {
-				age >= 45
-				has_trait = wounded_2
-			}
-			AND = {
-				age >= 45
-				has_trait = ill
-			}
-			has_trait = wounded_3
-			has_trait = cancer
-			age >= 75
-		}
-		NOT = { has_character_flag = had_event_fp2_flavor_3001 }
-		OR = {
-			religion = religion:christianity_religion
-			religion = religion:judaism_religion
-			religion = religion:islam_religion
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		play_music_cue = "mx_cue_illness"
@@ -2147,25 +2065,7 @@ fp2_yearly.4001 = {
 		animation = boredom
 	}
 
-	trigger = {
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_playable_character = yes
-		is_available_at_peace_adult = yes
-
-		#is Iberian
-		culture = { has_cultural_pillar = heritage_iberian }
-
-		#has more than 5 stress
-		stress > 5
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	option = { #No, I have work to do!
 		name = fp2_yearly.4001.a
@@ -2225,30 +2125,7 @@ fp2_yearly.4002 = {
 
 	cooldown = { years = 30 }
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_available_at_peace_adult = yes
-
-		#is Iberian
-		culture = { has_cultural_pillar = heritage_iberian }
-
-		#has a court chaplain
-		exists = cp:councillor_court_chaplain
-
-		#has a county that doesn't match your faith
-		any_directly_owned_province = {
-			faith != root.faith
-		}
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		random_directly_owned_province = {
@@ -2361,57 +2238,12 @@ fp2_yearly.4003 = {
 		animation = worry
 	}
 
-	trigger = {
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_available_at_peace_adult = yes
-
-		#is Iberian
-		culture = { has_cultural_pillar = heritage_iberian }
-
-		#has a steward
-		exists = cp:councillor_steward
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-
-		#and is Christian
-		religion = religion:christianity_religion
-
-		#and owns at least one county on the road to Santiago
-		OR = {
-			has_title = title:c_santiago
-			has_title = title:c_astorga
-			has_title = title:c_leon
-			has_title = title:c_burgos
-			has_title = title:c_amaya
-			has_title = title:c_najera
-			has_title = title:c_navarra
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		every_county_in_region = {
 			region = world_europe_west_iberia
-				limit = { # all counties on the road to Santiago
-					OR = {
-						this = title:c_santiago
-						this = title:c_astorga
-						this = title:c_leon
-						this = title:c_burgos
-						this = title:c_amaya
-						this = title:c_najera
-						this = title:c_navarra
-					}
-					OR = {
-						holder = root
-						holder.top_liege = root
-					}
-				}
+				limit = { always = no }
 			add_to_list = camino_de_santiago
 		}
 
@@ -2558,98 +2390,9 @@ fp2_yearly.4004 = {
 		animation = marshal
 	}
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_landed = yes
-		is_available_at_peace_adult = yes
-
-		#Mozarabic exists...
-		exists = rite:mozarabic_church
-
-		#...but you are not Mozarabic
-		NOT = {
-			rite = rite:mozarabic_church
-		}
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
-		create_character = {
-			age = { 20 40 }
-			location = root.capital_province
-			gender_female_chance = root_faith_dominant_gender_female_chance
-			random_traits_list = {
-				count = 1
-				education_martial_3 = {}
-				education_martial_4 = {}
-			}
-			random_traits_list = { #Something nice
-				count = 2
-				brave = {}
-				honest = {}
-				gregarious = {}
-				trusting = {}
-				compassionate = {}
-				generous = {}
-				humble = {}
-				calm = {}
-			}
-			random_traits_list = {
-				count = 1
-				lustful = {}
-				chaste = {}
-				wrathful = {}
-				arrogant = {}
-				impatient = {}
-				patient = {}
-				impatient  = {}
-				ambitious = {}
-				cynical = {}
-				zealous = {}
-				stubborn = {}
-			}
-
-			trait = lifestyle_blademaster
-
-			random_traits = no
-
-			diplomacy = { min_template_low_skill max_template_average_skill }
-			martial = { min_template_decent_skill max_template_high_skill }
-			stewardship = { min_template_low_skill max_template_average_skill }
-			intrigue = { min_template_low_skill max_template_average_skill }
-			learning = { min_template_low_skill max_template_average_skill }
-			prowess = { min_template_decent_skill max_template_high_skill }
-
-			culture = root.culture
-			faith = root.faith
-			rite = rite:mozarabic_church
-
-			dynasty = none
-			save_scope_as = mozarab_wanderer
-
-			after_creation = {
-				add_gold = { minor_gold_value medium_gold_value }
-				add_prestige = { minor_prestige_gain medium_prestige_gain }
-				add_piety = { minor_piety_gain medium_piety_gain }
-				add_trait_xp = {
-					trait = lifestyle_blademaster
-					value = {
-						integer_range = {
-							min = medium_lifestyle_random_xp_low
-							max = medium_lifestyle_random_xp_high
-						}
-					}
-				}
-			}
-		}
 	}
 
 	option = { #Of course you may join my court!
@@ -2795,7 +2538,7 @@ fp2_yearly.4005 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { religion = religion:islam_religion }
+				trigger = { always = no }
 				desc = fp2_yearly.4005.desc.muslim
 			}
 			triggered_desc = {
@@ -2817,34 +2560,7 @@ fp2_yearly.4005 = {
 
 	cooldown = { years = 10 }
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_available_at_peace_adult = yes
-
-		#Mozarabic exists...
-		exists = rite:mozarabic_church
-
-		#...but you are not Mozarabic
-		NOT = {
-			rite = rite:mozarabic_church
-		}
-
-		#and you have a county that has a city holding
-		any_held_county= {
-			any_county_province = {
-				has_holding_type = city_holding
-			}
-		}
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		random_held_county = {
@@ -2857,44 +2573,10 @@ fp2_yearly.4005 = {
 		}
 
 		if = {
-			limit = {
-				any_pool_character = {
-					province = scope:mozarab_quarter.title_province
-					rite = rite:mozarabic_church
-					is_available_healthy_ai_adult = yes
-				}
-			}
-			random_pool_character = {
-				province = scope:mozarab_quarter.title_province
-				limit = {
-					rite = rite:mozarabic_church
-					is_available_healthy_ai_adult = yes
-				}
-				save_scope_as = mozarab_merchant
-			}
+			limit = { always = no }
 		}
 
 		else = {
-			create_character = {
-				age = { 20 40 }
-				location = root.capital_province
-				gender_female_chance = root_faith_dominant_gender_female_chance
-				random_traits_list = {
-					count = 1
-					education_stewardship_3 = {}
-					education_stewardship_4 = {}
-				}
-
-				random_traits = yes
-
-				culture = scope:mozarab_quarter.culture
-				faith = scope:mozarab_quarter.faith
-				rite = rite:mozarabic_church
-
-				dynasty = none
-
-				save_scope_as = mozarab_merchant
-			}
 		}
 	}
 
@@ -2968,9 +2650,6 @@ fp2_yearly.4005 = {
 		every_vassal = {
 			limit = {
 				has_trait = zealous
-				NOT = {
-					rite = rite:mozarabic_church
-				}
 			}
 			add_opinion = {
 				target = liege
@@ -2980,9 +2659,7 @@ fp2_yearly.4005 = {
 		}
 
 		every_vassal = {
-			limit = {
-				rite = rite:mozarabic_church
-			}
+			limit = { always = no }
 			add_opinion = {
 				target = root
 				modifier = disappointed_opinion
@@ -3035,36 +2712,7 @@ fp2_yearly.4006 = {
 
 	cooldown = { years = 30 }
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_available_at_peace_adult = yes
-
-		#Mozarabic exists
-		exists = rite:mozarabic_church
-
-		#You are not Christian at all
-		NOT = {
-			faith = { religion_tag = christianity_religion }
-		}
-
-		#and you have a county that has a free holding slot
-		any_held_county = {
-			any_county_province = {
-				has_holding = no
-			}
-		}
-
-		#and your capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-
-		exists = cp:councillor_court_chaplain
-	}
+	trigger = { always = no }
 
 	immediate = {
 		random_sub_realm_county = {
@@ -3077,47 +2725,10 @@ fp2_yearly.4006 = {
 		}
 
 		if = {
-			limit = {
-				any_pool_character = {
-					province = scope:mozarab_church.title_province
-					rite = rite:mozarabic_church
-					is_available_healthy_ai_adult = yes
-					has_trait = devoted
-				}
-			}
-			random_pool_character = {
-				province = scope:mozarab_church.title_province
-				limit = {
-					rite = rite:mozarabic_church
-					is_available_healthy_ai_adult = yes
-				}
-				save_scope_as = mozarab_priest
-			}
+			limit = { always = no }
 		}
 
 		else = {
-			create_character = {
-				age = { 20 40 }
-				location = root.capital_province
-				gender_female_chance = root_faith_dominant_gender_female_chance
-				random_traits_list = {
-					count = 1
-					education_learning_3 = {}
-					education_learning_4 = {}
-				}
-
-				trait = devoted
-
-				random_traits = yes
-
-				culture = scope:mozarab_church.culture
-				faith = rite:mozarabic_church.faith
-				rite = rite:mozarabic_church
-
-				dynasty = none
-
-				save_scope_as = mozarab_priest
-			}
 		}
 		cp:councillor_court_chaplain = {
 			save_scope_as = realm_priest
@@ -3196,9 +2807,7 @@ fp2_yearly.4006 = {
 		}
 
 		every_vassal = {
-			limit = {
-				rite = rite:mozarabic_church
-			}
+			limit = { always = no }
 			add_opinion = {
 				target = root
 				modifier = disappointed_opinion
@@ -3253,41 +2862,7 @@ fp2_yearly.4007 = {
 		animation = disapproval
 	}
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_available_at_peace_adult = yes
-
-		#You have a realm priest
-		exists = cp:councillor_court_chaplain
-
-		#You are Christian
-		faith = { religion_tag = christianity_religion }
-
-		#You can see sea shells on the sea shore
-		NOT = {
-			has_trait = blind
-		}
-
-		#You own a county on the road to Santiago
-		OR = {
-			has_title = title:c_santiago
-			has_title = title:c_astorga
-			has_title = title:c_leon
-			has_title = title:c_burgos
-			has_title = title:c_amaya
-			has_title = title:c_najera
-			has_title = title:c_navarra
-		}
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		cp:councillor_court_chaplain = {
@@ -3563,43 +3138,11 @@ fp2_yearly.4008 = {
 		animation = throne_room_conversation_1
 	}
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_landed_or_landless_administrative_or_theocratic = yes
-		is_available_at_peace_adult = yes
-
-		#You are Iberian
-		culture = { has_cultural_pillar = heritage_iberian }
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		if = {
-			limit = {
-				any_pool_character = {
-					province = root.capital_province
-					age = { 50 80 }
-					culture = { has_cultural_pillar = heritage_iberian }
-					is_available_healthy_ai_adult = yes
-				}
-			}
-			random_pool_character = {
-				province = root.capital_province
-				limit = {
-					age = { 50 80 }
-					culture = { has_cultural_pillar = heritage_iberian }
-					is_available_healthy_ai_adult = yes
-				}
-				save_scope_as = old_crone
-			}
+			limit = { always = no }
 		}
 
 		else = {
@@ -3710,28 +3253,9 @@ fp2_yearly.4009 = {
 
 	cooldown = { years = 30 }
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_available_at_peace_adult = yes
-
-		#You are Basque
-		culture = culture:basque
-
-		#You own the county where the tree is
-		has_title = title:c_viscaya
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
-		title:c_viscaya = { save_scope_as = viscaya }
 		culture = {save_scope_as = root_culture}
 	}
 
@@ -3880,45 +3404,12 @@ fp2_yearly.4010 = {
 
 	cooldown = { years = 20 }
 
-	trigger = {
-
-		#DLC check
-		has_fp2_dlc_trigger = yes
-
-		#Standard check
-		is_available_at_peace_adult = yes
-
-		#owns land formerly inhabited by the Vettones
-		OR = {
-			has_title = title:c_plasencia
-			has_title = title:c_caceres
-			has_title = title:c_merida
-			has_title = title:c_malagon
-			has_title = title:c_almader
-			has_title = title:c_medellin
-			has_title = title:c_toledo
-		}
-
-		#and capital is located in Iberia
-		capital_province = {
-			geographical_region = world_europe_west_iberia
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		every_county_in_region = {
 			region = world_europe_west_iberia
-			limit = { # all relevant counties
-				OR = {
-					this = title:c_plasencia
-					this = title:c_caceres
-					this = title:c_merida
-					this = title:c_malagon
-					this = title:c_almader
-					this = title:c_medellin
-					this = title:c_toledo
-				}
-			}
+			limit = { always = no }
 			add_to_list = verracos_counties
 		}
 		random_in_list = {
@@ -3930,9 +3421,7 @@ fp2_yearly.4010 = {
 	option = { # Maybe these were tombs for religious figures?
 		name = fp2_yearly.4010.a
 
-		trigger = {
-			faith = { religion_tag = christianity_religion }
-		}
+		trigger = { always = no }
 
 		duel = {
 			skill = learning
@@ -3996,11 +3485,7 @@ fp2_yearly.4010 = {
 	option = { # We can use these for buildings
 		name = fp2_yearly.4010.b
 
-		trigger = {
-			NOT = {
-				faith = { religion_tag = islam_religion }
-			}
-		}
+		trigger = { always = yes }
 
 		scope:verraco_county = {
 			add_county_modifier = {
@@ -4035,9 +3520,7 @@ fp2_yearly.4010 = {
 	option = { # Tear these blasphemous things down!
 		name = fp2_yearly.4010.c
 
-		trigger = {
-			faith = { religion_tag = islam_religion }
-		}
+		trigger = { always = no }
 
 		add_piety = minor_piety_gain
 
@@ -4086,18 +3569,14 @@ fp2_yearly.8000 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					has_religion = religion:islam_religion
-				}
+				trigger = { always = no }
 				desc = fp2_yearly.8000.desc_muslim_opening
 			}
 			desc = fp2_yearly.8000.desc_jewish_opening
 		}
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					has_title = title:c_cadiz
-				}
+				trigger = { always = no }
 				desc = fp2_yearly.8000.desc_jerez
 			}
 			desc = fp2_yearly.8000.desc_not_jerez
@@ -4122,39 +3601,7 @@ fp2_yearly.8000 = {
 
 
 
-	trigger = {
-		has_fp2_dlc_trigger = yes
-
-		OR = {
-			has_religion = religion:islam_religion
-			has_religion = religion:judaism_religion
-		}
-
-		root.rite = {
-			OR = {
-				rite_has_tenet = tenet_religious_legal_pronouncements
-				rite_has_tenet = tenet_literalism
-				rite_has_tenet = tenet_adaptive
-			}
-		}
-
-		faith.religious_head != root
-
-		exists = root.faith.religious_head
-
-		root.faith.religious_head = { is_ai = yes }
-
-		fp2_character_involved_in_struggle_trigger = yes
-
-		any_held_county = {
-			county_has_province_with_terrain = {
-				terrain = farmlands
-				terrain = plains
-				terrain = hills
-				terrain = floodplains
-			}
-		}
-	}
+	trigger = { always = no }
 
 	cooldown = { years = 50 }
 
@@ -4162,7 +3609,7 @@ fp2_yearly.8000 = {
 
 
 		random_held_county = {
-			limit = { this = title:c_cadiz }
+			limit = { always = no }
 			save_scope_as = vineyard_county
 		}
 
@@ -4185,21 +3632,6 @@ fp2_yearly.8000 = {
 			}
 		}
 
-		title:b_jerez = {
-			if = {
-				limit = {
-					OR = {
-						holder = root
-						holder = {
-							any_liege_or_above = {
-								this = root
-							}
-						}
-					}
-				}
-				save_scope_as = jerez_vineyards
-			}
-		}
 
 		root.faith.religious_head = { save_scope_as = vinoclast_caliph }
 
@@ -4313,13 +3745,6 @@ fp2_yearly.8000 = {
 			}
 		}
 
-		if = {
-			limit = { has_title = title:c_cadiz }
-			add_hook = {
-  				type = favor_hook
-				target = scope:vinoclast_caliph
-			}
-		}
    	}
 
 
@@ -4387,21 +3812,7 @@ fp2_yearly.8001 = {
 		animation = chancellor
 	}
 
-	trigger = {
-		has_fp2_dlc_trigger = yes
-
-		highest_held_title_tier >= tier_kingdom
-
-		government_has_flag = government_is_feudal
-
-		culture = { has_cultural_pillar = heritage_iberian }
-
-		gold < medium_gold_value
-
-		any_held_county = { any_county_province = { geographical_region = world_europe_west_iberia } }
-
-		any_councillor = {	people_loving_councillor_trigger = yes }
-	}
+	trigger = { always = no }
 
  	cooldown = { years = 30 }
 
@@ -4576,28 +3987,7 @@ fp2_yearly.8002 = {
 		animation = worry
 	}
 
-	trigger = {
-		has_fp2_dlc_trigger = yes
-
-		OR = {
-			has_religion = religion:islam_religion
-			has_religion = religion:judaism_religion
-		}
-
-		rite = {
-			OR = {
-				rite_has_tenet = tenet_religious_legal_pronouncements
-				rite_has_tenet = tenet_literalism
-				rite_has_tenet = tenet_adaptive
-			}
-		}
-
-		any_realm_province = { is_coastal = yes	}
-
-		any_held_title = { is_head_of_faith = no }
-
-		exists = cp:councillor_court_chaplain
-	}
+	trigger = { always = no }
 
 	cooldown = { years = 50 }
 
@@ -4820,7 +4210,6 @@ fp2_yearly.8003 = {
 		has_trait = eccentric
 		OR = {
 			capital_province = { geographical_region = world_europe_west_iberia }
-			culture = { has_cultural_pillar = heritage_iberian }
 		}
 	}
 
@@ -4857,28 +4246,6 @@ fp2_yearly.8003 = {
 					current_year < 890
 				}
 				NOT = { exists = global_var:ibnfirnas_created } #makes sure that he wasn't already spawned by the event elsewhere (mostly relevant in multiplayer, since this is a player-only event)
-			}
-			create_character = {
-				age = { 56 80 } #their rough age during the period of their flourishing
-				location = root.capital_province
-				name = "Abbas ibn Firnas" #Armen Firman
-				gender = male
-				template = scholar_character
-				trait = intellect_good_1
-				trait = lifestyle_poet
-				trait = education_learning_4
-				random_traits_list = { #his personality
-					count = 3
-					ambitious = {}
-					brave = {}
-					diligent = {}
-					impatient = {}
-				}
-				culture = culture:baranis
-				dynasty = none
-				faith = faith:sunni
-				rite = rite:maliki
-				save_scope_as = flying_polymath
 			}
 			set_global_variable = ibnfirnas_created
 		}
@@ -5169,16 +4536,10 @@ fp2_yearly.8004 = {
 		has_fp2_dlc_trigger = yes
 		OR = {
 			AND = {
-				exists = struggle:iberian_struggle
-				struggle:iberian_struggle = { is_struggle_phase = struggle_iberia_phase_conciliation }
-				fp2_character_involved_in_struggle_trigger = yes
-			}
-			AND = {
 				has_global_variable = fp2_struggle_conciliation_ending
 				root.capital_province = { geographical_region = world_europe_west_iberia }
 			}
 		}
-
 		culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
 	}
 
@@ -5194,26 +4555,6 @@ fp2_yearly.8004 = {
 				}
 				NOT = { exists = global_var:gerard_of_cremona_created } #makes sure that he wasn't already spawned by the event elsewhere
 				is_ai = no
-			}
-			create_character = {
-				age = { 34 70 } #his rough age during the period of his flourishing
-				location = root.capital_province
-				name = "Gherardo da Cremona" #Gerard of Cremona
-				gender = male
-				template = scholar_character
-				trait = erudite
-				trait = education_learning_4
-				random_traits_list = { #his personality
-					count = 3
-					diligent = {}
-					impatient = {}
-					calm = {}
-					cynical = {}
-				}
-				culture = culture:italian
-				dynasty = none
-				faith = faith:catholic
-				save_scope_as = translation_enthusiast #this is needed to get the loc right
 			}
 			set_global_variable = gerard_of_cremona_created
 		}
@@ -5301,14 +4642,6 @@ fp2_yearly.8004 = {
 				modifier = {
 					add = 40
 					culture = {	has_cultural_tradition = tradition_xenophilic }
-				}
-				modifier = {
-					add = 60
-					any_held_county = {
-						any_county_province = {
-							barony = title:b_toledo
-						}
-					}
 				}
 				modifier = {
 					add = 60
@@ -5471,15 +4804,11 @@ fp2_yearly.8005 = {
 		desc = fp2_yearly.8005.desc_opening
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					culture = { has_cultural_pillar = language_iberian }
-				}
+				trigger = { always = no }
 				desc = fp2_yearly.8005.desc_iberian
 			}
 			triggered_desc = {
-				trigger = {
-					culture = { has_cultural_pillar = language_arabic }
-				}
+				trigger = { always = no }
 				desc = fp2_yearly.8005.desc_arabic
 			}
 			desc = fp2_yearly.8005.desc_language_neutral
@@ -5506,7 +4835,6 @@ fp2_yearly.8005 = {
 		is_landed_or_landless_administrative_or_theocratic = yes
 		OR = {
 			capital_province = { geographical_region = world_europe_west_iberia }
-			culture = { has_cultural_pillar = heritage_iberian }
 		}
 	}
 
@@ -5657,7 +4985,7 @@ scripted_trigger fp2_yearly.8006_province_trigger = {
 }
 
 scripted_trigger fp2_yearly.8006_ruler_trigger = {
-	has_religion = religion:islam_religion
+	always = no
 	is_ai = yes
 }
 
@@ -5687,10 +5015,8 @@ fp2_yearly.8006 = {
 		is_landed = yes
 		any_neighboring_top_liege_realm_owner = { fp2_yearly.8006_ruler_trigger = yes }
 		any_held_county = { any_county_province = {	fp2_yearly.8006_province_trigger = yes } }
-
-		OR = { #implemented for FP3 to prevent triggering in Iran
+		OR = {
 			capital_province = { geographical_region = world_europe_west_iberia }
-			culture = { has_cultural_pillar = heritage_iberian }
 		}
 	}
 
@@ -5944,7 +5270,6 @@ fp2_yearly.9000 = {
 	}
 
 	trigger = {
-		NOT = { root.religion = religion:judaism_religion }
 		highest_held_title_tier >= tier_county
 		any_sub_realm_barony = {
 			valid_grantable_county_barony = yes
@@ -6087,18 +5412,6 @@ fp2_yearly.9000 = {
 }
 
 scripted_effect fp2_polish_should_heritage_israelite_get_upset_effect = {
-	if = {
-		limit = {
-			scope:fp2_james_0002_conversos_character = { culture = { has_cultural_pillar = heritage_israelite } }
-		}
-		scope:fp2_james_0002_conversos_character.culture = {
-			change_cultural_acceptance = {
-				target = root.culture
-				value = low_negative_culture_acceptance
-				desc = cultural_acceptance_loss_conversos_tolerance
-			}
-		}
-	}
 }
 
 # Suspect Conversos of secretly praciticing Judaism
@@ -6119,70 +5432,22 @@ fp2_yearly.9001 = {
 		animation = personality_cynical
 	}
 
-	trigger = {
-		root.religion = religion:christianity_religion
-		is_landed = yes
-		NOT = { faith = faith:conversos }
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
-		modifier = {
-			add = 1
-			any_character_struggle = {
-				is_struggle_type = iberian_struggle
-				is_struggle_phase = struggle_iberia_phase_hostility
-			}
-		}
 	}
 
 	immediate = {
 		every_sub_realm_county = {
-			limit = {
-				faith = faith:conversos
-				holder = {
-					liege = { # Don't convert player-Conversos territory
-						OR = {
-							is_ai = yes
-							NOT = { faith = faith:conversos }
-						}
-					}
-				}
-			}
+			limit = { always = no }
 			add_to_list = fp2_james_0002_conversos_county
 		}
 		# Try to find a Conversos vassal if one exists
 		if = {
-			limit = {
-				any_vassal = {
-					faith = faith:conversos
-					is_available_ai = yes
-				}
-			}
-			random_vassal = {
-				limit = {
-					faith = faith:conversos
-					is_available_ai = yes
-				}
-				save_scope_as = fp2_james_0002_conversos_character
-			}
+			limit = { always = no }
 		}
 		# Otherwise find a pool character
-		else_if = {
-			limit = {
-				any_pool_character = {
-					province = root.capital_province
-					faith = faith:conversos
-				}
-			}
-			random_pool_character = {
-				province = root.capital_province
-				limit = {
-					faith = faith:conversos
-				}
-				save_scope_as = fp2_james_0002_conversos_character
-			}
-		}
 		# Otherwise create one
 		else = {
 			create_character = {
@@ -6201,12 +5466,6 @@ fp2_yearly.9001 = {
 			}
 		}
 		# Get a religion for them to potentially be secretly praciticing
-		religion:judaism_religion = {
-			random_faith = {
-				limit = { is_mainstream_jewish_faith = yes }
-				save_scope_as = fp2_james_0002_jewish_faith
-			}
-		}
 	}
 
 	option = {
@@ -6227,10 +5486,7 @@ fp2_yearly.9001 = {
 					scope:fp2_james_0002_conversos_character = {
 						set_character_faith = scope:fp2_james_0002_jewish_faith
 						every_vassal = {
-							limit = {
-								faith = faith:conversos
-								is_available_ai = yes
-							}
+							limit = { always = no }
 							set_character_faith = scope:fp2_james_0002_jewish_faith
 						}
 					}
@@ -6313,16 +5569,7 @@ fp2_yearly.9001 = {
 
 					every_sub_realm_county = {
 						custom = fp2_james_0002.b.failed_interrogation.tt
-						limit = {
-							faith = {
-								religion = {
-									OR = {
-										this = religion:christianity_religion
-										this = religion:judaism_religion
-									}
-								}
-							}
-						}
+						limit = { always = no }
 						add_popular_opinion = -25
 					}
 					reverse_add_opinion = {
@@ -6409,13 +5656,9 @@ fp2_yearly.9002 = {
 	}
 
 	trigger = {
-		NOT = { root.religion = religion:judaism_religion }
-		NOT = { faith = faith:conversos }
-		any_neighboring_and_across_water_top_liege_realm = { # There is someone to do persecuting
+		any_neighboring_and_across_water_top_liege_realm = {
 			holder = {
 				is_ai = yes
-				NOT = { root.religion = religion:judaism_religion }
-				NOT = { faith = faith:conversos }
 			}
 		}
 		highest_held_title_tier >= tier_county
@@ -6439,13 +5682,6 @@ fp2_yearly.9002 = {
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			add = 1
-			any_character_struggle = {
-				is_struggle_type = iberian_struggle
-				is_struggle_phase = struggle_iberia_phase_hostility
-			}
-		}
-		modifier = {
 			factor = 0.1
 			any_county_in_region = {
 				region = world_europe_west_iberia
@@ -6460,27 +5696,13 @@ fp2_yearly.9002 = {
 			limit = {
 				holder = {
 					is_ai = yes
-					NOT = { root.religion = religion:judaism_religion }
-					NOT = { faith = faith:conversos }
 				}
 			}
 			holder = { save_scope_as = fp2_james_003_intolerant_ruler }
 		}
 		# find a pool character
 		if = {
-			limit = {
-				any_pool_character = {
-					province = root.capital_province
-					religion = religion:judaism_religion
-				}
-			}
-			random_pool_character = {
-				province = root.capital_province
-				limit = {
-					religion = religion:judaism_religion
-				}
-				save_scope_as = fp2_james_003_jewish_refugee_leader
-			}
+			limit = { always = no }
 		}
 		# Otherwise create one
 		else = {
@@ -6491,12 +5713,6 @@ fp2_yearly.9002 = {
 			}
 		}
 		# Get a religion for them to potentially be secretly praciticing
-		religion:judaism_religion = {
-			random_faith = {
-				limit = { is_mainstream_jewish_faith = yes }
-				save_scope_as = fp2_james_0003_jewish_faith
-			}
-		}
 		random_held_county = {
 			limit = {
 				is_landless_type_title = no
@@ -6757,15 +5973,11 @@ fp2_yearly.9006 = {
 		desc = fp2_james.0005.desc.intro
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					religion = religion:christianity_religion
-				}
+				trigger = { always = no }
 				desc = fp2_james.0005.desc.christian
 			}
 			triggered_desc = {
-				trigger = {
-					religion = religion:islam_religion
-				}
+				trigger = { always = no }
 				desc = fp2_james.0005.desc.muslim
 			}
 		}
@@ -6781,43 +5993,11 @@ fp2_yearly.9006 = {
 		animation = personality_zealous
 	}
 
-	trigger = {
-		any_sub_realm_barony = { # There's a church held by a right-faith bishop in a wrong-faith province
-			holder != root # Ensure it's not a lay-clergy player
-			holder.faith = root.faith
-			holder.capital_province = { has_holding_type = church_holding }
-			is_unprotected_hostile_faith = yes
-			OR = { # Mosque is now church or church is now mosque
-				AND = {
-					root.religion = religion:christianity_religion
-					faith = { religion = religion:islam_religion }
-				}
-				AND = {
-					root.religion = religion:islam_religion
-					faith = { religion = religion:christianity_religion }
-				}
-			}
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		random_sub_realm_barony = {
-			limit = {
-				holder != root
-				holder.faith = root.faith
-				holder.capital_province = { has_holding_type = church_holding }
-				is_unprotected_hostile_faith = yes
-				OR = {
-					AND = {
-						root.religion = religion:christianity_religion
-						faith = { religion = religion:islam_religion }
-					}
-					AND = {
-						root.religion = religion:islam_religion
-						faith = { religion = religion:christianity_religion }
-					}
-				}
-			}
+			limit = { always = no }
 			save_scope_as = fp2_james_wrong_temple
 			holder = { save_scope_as = fp2_james_angry_priest }
 		}

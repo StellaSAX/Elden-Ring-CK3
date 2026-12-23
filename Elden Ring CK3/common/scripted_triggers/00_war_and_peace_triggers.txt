@@ -442,11 +442,6 @@ allows_declaring_war_against_target_trigger = {
 					liege ?= {
 						has_realm_law_flag = vassal_all_wars_banned_permanent
 					}
-					NOT = {
-						top_participant_group:dynastic_cycle ?= {
-							has_participant_group_parameter = dynastic_cycle_vassal_internal_wars_allowed
-						}
-					}
 				}
 				custom_tooltip = {
 					text = admin_all_vassal_wars_banned
@@ -508,7 +503,6 @@ allows_declaring_war_against_target_trigger = {
 			}
 		}
 	}
-	# Republican rulers must seek approval if the law demands it
 	trigger_if = {
 		limit = {
 			has_realm_law_flag = republic_war_approval_required
@@ -519,57 +513,27 @@ allows_declaring_war_against_target_trigger = {
 			has_variable = has_assembly_approval_declare_war
 		}
 	}
-	#You're under Peace Privilege; no wars allowed against the opposite side
 	custom_tooltip = {
 		text = not_attack_gg_during_repose_tt
 		trigger_if = {
 			limit = {
-				situation:guelph_ghibelline ?= { situation_current_phase = repose }
-				OR = {
-					is_guelph_trigger = yes
-					is_ghibelline_trigger = yes
-				}
+				always = no
 			}
-			NOR = {
-				AND = {
-					is_guelph_trigger = yes
-					scope:recipient = { is_ghibelline_trigger = yes }
-				}
-				AND = {
-					is_ghibelline_trigger = yes
-					scope:recipient = { is_guelph_trigger = yes }
-				}
-			}
+			always = no
 		}
 	}
-
-	#The Guelphs won the GG Situation; no HRE wars against theocratic vassals
 	custom_tooltip = {
 		text = guelph_victory_hre_no_theocracy_cb_tt
 		trigger_if = {
 			limit = { exists = var:gg_ended_in_guelph_victory_no_hre_wars_on_theocratic_vassals }
-			NOT = {
-				this = title:e_hre.holder
-				scope:defender_check = {
-					is_vassal_of = title:e_hre.holder
-					government_has_flag = government_is_ecclesiastical
-				}
-			}
+			always = yes
 		}
 	}
-	#... nor against rulers in Northern Italy
 	custom_tooltip = {
 		text = guelph_victory_hre_no_cb_tt
 		trigger_if = {
 			limit = { exists = var:gg_hre_no_cb_northern_italy }
-			NOT = {
-				this = title:e_hre.holder
-				scope:defender_check = {
-					primary_title = {
-						title_province = { geographical_region = gdp_guelph_ghibelline_northern_italy_region }
-					}
-				}
-			}
+			always = yes
 		}
 	}
 }
@@ -873,8 +837,6 @@ using_de_jure_cb_trigger = {
 		using_cb = imperial_reconquest_cb
 		using_cb = dismantle_holy_pretender_cb
 		using_cb = dismantle_byz_pretender_cb
-		using_cb = norman_conquest_cb
-		using_cb = norwegian_invasion_cb
 	}
 }
 
@@ -1288,41 +1250,13 @@ religious_war_faith_hostility_trigger = {
 }
 
 religious_war_struggle_check_trigger = {
-	# Filter for struggles
 	trigger_if = {
 		limit = {
-			scope:defender = {
-				any_character_struggle = {
-					involvement = involved
-					has_struggle_phase_parameter = holy_wars_in_region_cannot_be_declared
-				}
-			}
+			always = no
 		}
-		exists = scope:target
-		trigger_if = {
-			limit = { scope:target.tier = tier_county }
-			scope:target = {
-				NOT = {
-					any_county_struggle = {
-						has_struggle_phase_parameter = holy_wars_in_region_cannot_be_declared
-					}
-				}
-			}
-		}
-		trigger_else = { # For Duchy and Kingdom Holy War
-			scope:target = {
-				any_in_de_facto_hierarchy = {  # We only consider county within the realm of the target's holder
-					tier = tier_county
-					NOT = {
-						any_county_struggle = {
-							has_struggle_phase_parameter = holy_wars_in_region_cannot_be_declared
-						}
-					}
-				}
-			}
-		}
+		always = no
 	}
-	are_holy_wars_disabled_by_struggle_conciliation_trigger = no # Disabled against other involved faiths in FP2 Conciliation ending
+	are_holy_wars_disabled_by_struggle_conciliation_trigger = no
 }
 
 herders_and_tributary_constraints = {

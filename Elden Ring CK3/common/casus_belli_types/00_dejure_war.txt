@@ -1072,7 +1072,7 @@ dismantle_holy_pretender_cb = {
 	}
 
 	valid_to_start = {
-		scope:target = title:e_hre
+		always = no
 	}
 
 	on_declaration = {
@@ -1089,25 +1089,14 @@ dismantle_holy_pretender_cb = {
 		scope:defender = { save_scope_as = hre_emperor }
 		scope:attacker = {
 			save_scope_as = byz_emperor
-			destroy_title = title:e_hre
 			add_character_flag = { #No repeats.
 				flag = flag_emperor_challenged_hre
 			}
 		}
 		hidden_effect = {
-			title:e_hre = {
-				every_in_de_jure_hierarchy = {
-					limit = {
-						tier = tier_kingdom
-					}
-					set_de_jure_liege_title = scope:attacker.primary_title #Drift all the HRE vassal titles to de jure Roman Empire.
-				}
-			}
 			scope:attacker = {
-				trigger_event = roman_restoration.0162
 			}
 			scope:defender = {
-				trigger_event = roman_restoration.0163
 			}
 		}
 	}
@@ -1146,10 +1135,8 @@ dismantle_holy_pretender_cb = {
 
 		hidden_effect = {
 			scope:attacker = {
-				trigger_event = roman_restoration.0164
 			}
 			scope:defender = {
-				trigger_event = roman_restoration.0165
 			}
 		}
 	}
@@ -1218,7 +1205,7 @@ dismantle_byz_pretender_cb = {
 	}
 
 	valid_to_start = {
-		scope:target = title:e_byzantium
+		always = no
 	}
 
 	on_declaration = {
@@ -1234,25 +1221,14 @@ dismantle_byz_pretender_cb = {
 		scope:defender = { save_scope_as = byz_emperor }
 		scope:attacker = {
 			save_scope_as = hre_emperor
-			destroy_title = title:e_byzantium
 			add_character_flag = { #No repeats.
 				flag = flag_emperor_challenged_hre
 			}
 		}
 		hidden_effect = {
-			title:e_byzantium = {
-				every_in_de_jure_hierarchy = {
-					limit = {
-						tier = tier_kingdom
-					}
-					set_de_jure_liege_title = scope:attacker.primary_title #Drift all the HRE vassal titles to de jure Roman Empire.
-				}
-			}
 			scope:attacker = {
-				trigger_event = roman_restoration.0172
 			}
 			scope:defender = {
-				trigger_event = roman_restoration.0173
 			}
 		}
 	}
@@ -1291,10 +1267,8 @@ dismantle_byz_pretender_cb = {
 
 		hidden_effect = {
 			scope:attacker = {
-				trigger_event = roman_restoration.0174
 			}
 			scope:defender = {
-				trigger_event = roman_restoration.0175
 			}
 		}
 	}

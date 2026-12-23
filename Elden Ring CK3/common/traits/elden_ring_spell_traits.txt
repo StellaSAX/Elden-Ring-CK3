@@ -3134,7 +3134,7 @@ incantation_crucible = {
 			movement_speed = 0.02
 			accolade_glory_gain_mult = 0.04
 			monthly_prestige_gain_mult = 0.02
-			development_decline_factor = -0.1
+			prosperity_decline_factor = -0.1
 		}
 	}
 	
@@ -3542,7 +3542,7 @@ incantation_dragon_communion = {
 			stress_gain_mult = 0.2
 			life_expectancy = 100
 			dread_gain_mult = 0.1
-			can_have_children = no
+			fertility = -10
 			character_travel_speed = 2
 		}
 	}

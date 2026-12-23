@@ -702,7 +702,7 @@
 			artifact_region_trigger = { CHARACTER = scope:owner REGION = material_cloth_linen }
 			trigger_if = {
 				limit = { exists = scope:owner }
-				NOT = { scope:owner.religion = religion:judaism_religion }
+				always = yes
 			}
 		}	
 		weight = 30
@@ -1398,7 +1398,7 @@
 			value = 10
 			if = {
 				limit = { #Mostly in Middle East and Europe
-					culture = { has_cultural_pillar = heritage_arabic }
+					culture = { has_cultural_pillar = heritage_nomad }
 					culture_has_european_heritage_pillar_trigger = yes
 				}
 				add = 10
@@ -1588,11 +1588,10 @@
 					OR = {
 						culture_has_north_african_heritage_pillar_trigger = yes
 						culture_has_west_asian_heritage_pillar_trigger = yes
-						culture = { has_cultural_pillar = heritage_turkic }
-						culture = { has_cultural_pillar = heritage_latin }
-						culture = { has_cultural_pillar = heritage_byzantine }
-						culture = { has_cultural_pillar = heritage_caucasian }
-						culture = { has_cultural_pillar = heritage_syriac }
+						culture = { has_cultural_pillar = heritage_badlands }
+						culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
+						culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
+						culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 					}
 				}
 				add = 10
@@ -1935,12 +1934,12 @@
 # regalia_accessory
 	regalia_accessory_orb = {
 		group = regalia_accessory
-		trigger = { scope:owner = { religion = religion:christianity_religion } }
+		trigger = { scope:owner = { religion = religion:order_religion } }
 		weight = 100
 	}
 	regalia_accessory_necklace = {
 		group = regalia_accessory
-		trigger = { NOT = { scope:owner = { religion = religion:christianity_religion } } }
+		trigger = { NOT = { scope:owner = { religion = religion:order_religion } } }
 		weight = 100
 	}
 
@@ -2002,15 +2001,13 @@
 	brooch_centerpiece_cross = {
 		group = brooch_centerpiece
 		trigger = {
-			religion ?= religion:christianity_religion
+			religion ?= religion:order_religion
 		}
 		weight = 33
 	}
 	brooch_centerpiece_sword = {
 		group = brooch_centerpiece
-		trigger = {
-			scope:owner.faith ?= { NOT = { has_doctrine_parameter = pacifist_opinion_active } }
-		}
+		trigger = { always = yes }
 		weight = 33
 	}
 	brooch_centerpiece_cabochon = {
@@ -2202,12 +2199,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:historical
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2221,12 +2213,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:religious
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2240,12 +2227,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:hunt
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2259,12 +2241,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:myth
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2278,12 +2255,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:bucolic
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2297,12 +2269,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:coronation
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2316,12 +2283,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:ships
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2335,12 +2297,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:banquet
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2354,12 +2311,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:hearing
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -2373,12 +2325,7 @@
 				scope:owner.var:artifact_tapestry_scene = flag:battle
 			}
 			trigger_else = {
-				scope:owner = {
-					NOR = {
-						religion = religion:islam_religion
-						faith = { has_doctrine = tenet_aniconism }
-					}
-				}
+				always = yes
 			}
 		}
 		weight = 1
@@ -3785,7 +3732,7 @@
 					OR = { #Mystic lifestyle, adventurers, scholarly educated or scholarly court - not formal theologian
 						has_trait = lifestyle_mystic
 						has_trait = scholarly_court
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_trait = education_learning
 						has_trait = adventurer
 					}
@@ -3797,7 +3744,7 @@
 					OR = { #Mystic lifestyle, adventurers, scholarly educated or scholarly court - not formal theologian
 						has_trait = lifestyle_mystic
 						has_trait = scholarly_court
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_trait = education_learning
 						has_trait = adventurer
 					}
@@ -3844,7 +3791,7 @@
 					OR = { #Herbalist lifestyle, adventurers, gardener, scholarly educated or scholarly court
 						has_trait = lifestyle_herbalist
 						has_trait = scholarly_court
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_trait = education_learning
 						has_trait = adventurer
 						has_trait = lifestyle_gardener
@@ -3856,7 +3803,7 @@
 					OR = { #Herbalist lifestyle, adventurers, gardener, scholarly educated or scholarly court
 						has_trait = lifestyle_herbalist
 						has_trait = scholarly_court
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_trait = education_learning
 						has_trait = adventurer
 						has_trait = lifestyle_gardener
@@ -4740,10 +4687,10 @@
 		group = book_topic
 		trigger = {
 			has_artifact_feature = book_subject_diplomacy
-			scope:owner.culture = { has_cultural_pillar = heritage_latin }
+			scope:owner.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_artifact_author }
-				scope:owner.var:book_artifact_author.culture = { has_cultural_pillar = heritage_latin }
+				scope:owner.var:book_artifact_author.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 			}
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_topic_category }
@@ -4815,10 +4762,10 @@
 					scope:owner.var:book_artifact_topic = flag:hitopadesa
 				}
 				AND = {
-					scope:owner.faith.religion = religion:hinduism_religion
+					scope:owner.faith.religion = religion:crucible_religion
 					trigger_if = {
 						limit = { exists = scope:owner.var:book_artifact_author }
-						scope:owner.var:book_artifact_author.faith.religion = religion:hinduism_religion
+						scope:owner.var:book_artifact_author.faith.religion = religion:crucible_religion
 					}
 				}
 				AND = {
@@ -4837,22 +4784,7 @@
 
 	book_topic_diplomacy_kalila = {
 		group = book_topic
-		trigger = {
-			has_artifact_feature = book_subject_diplomacy
-			trigger_if = {
-				limit = { exists = scope:owner.var:book_topic_category }
-				scope:owner.var:book_topic_category = flag:diplomacy_entertainment
-			}
-			trigger_if = { # If the topic has been pre-saved from events etc. we make sure it's picked
-				limit = { exists = scope:owner.var:book_artifact_topic }
-				scope:owner.var:book_artifact_topic = flag:kalila
-			}
-			scope:owner.faith.religion = religion:islam_religion
-			trigger_if = {
-				limit = { exists = scope:owner.var:book_artifact_author }
-				scope:owner.var:book_artifact_author.faith.religion = religion:islam_religion
-			}
-		}
+		trigger = { always = no }
 		weight = 1
 	}
 
@@ -4874,11 +4806,11 @@
 				limit = { exists = scope:owner.var:book_artifact_topic }
 				scope:owner.var:book_artifact_topic = flag:edda
 			}
-			scope:owner.faith.religion = religion:germanic_religion
+			scope:owner.faith.religion = religion:badlands_religion
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_artifact_author }
 				scope:owner.var:book_artifact_author = {
-					faith.religion = religion:germanic_religion
+					faith.religion = religion:badlands_religion
 					has_trait = lifestyle_poet
 				}
 			}
@@ -4898,10 +4830,10 @@
 				limit = { exists = scope:owner.var:book_artifact_topic }
 				scope:owner.var:book_artifact_topic = flag:orkneyinga
 			}
-			scope:owner.faith.religion = religion:germanic_religion
+			scope:owner.faith.religion = religion:badlands_religion
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_artifact_author }
-				scope:owner.var:book_artifact_author.faith.religion = religion:germanic_religion
+				scope:owner.var:book_artifact_author.faith.religion = religion:badlands_religion
 			}
 		}
 		weight = 1
@@ -5204,10 +5136,10 @@
 				limit = { exists = scope:owner.var:book_artifact_topic }
 				scope:owner.var:book_artifact_topic = flag:hours
 			}
-			scope:owner.faith.religion = religion:christianity_religion
+			scope:owner.faith.religion = religion:order_religion
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_artifact_author }
-				scope:owner.var:book_artifact_author.faith.religion = religion:christianity_religion
+				scope:owner.var:book_artifact_author.faith.religion = religion:order_religion
 			}
 		}
 		weight = 1
@@ -5225,10 +5157,10 @@
 				limit = { exists = scope:owner.var:book_artifact_topic }
 				scope:owner.var:book_artifact_topic = flag:golden_legend
 			}
-			scope:owner.faith.religion = religion:christianity_religion
+			scope:owner.faith.religion = religion:order_religion
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_artifact_author }
-				scope:owner.var:book_artifact_author.faith.religion = religion:christianity_religion
+				scope:owner.var:book_artifact_author.faith.religion = religion:order_religion
 			}
 		}
 		weight = 1
@@ -5246,10 +5178,10 @@
 				limit = { exists = scope:owner.var:book_artifact_topic }
 				scope:owner.var:book_artifact_topic = flag:iliad
 			}
-			scope:owner.culture = { has_cultural_pillar = heritage_byzantine }
+			scope:owner.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_artifact_author }
-				scope:owner.var:book_artifact_author.culture = { has_cultural_pillar = heritage_byzantine }
+				scope:owner.var:book_artifact_author.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 			}
 		}
 		weight = 1
@@ -5269,9 +5201,9 @@
 					scope:owner.var:book_artifact_topic = flag:mahabharata
 				}
 				AND = {
-					scope:owner.faith.religion = religion:hinduism_religion
+					scope:owner.faith.religion = religion:crucible_religion
 					exists = scope:owner.var:book_artifact_author
-					scope:owner.var:book_artifact_author.faith.religion = religion:hinduism_religion
+					scope:owner.var:book_artifact_author.faith.religion = religion:crucible_religion
 				}
 				AND = {
 					exists = scope:owner.capital_province
@@ -5289,21 +5221,7 @@
 
 	book_topic_learning_mufaddaliyat = {
 		group = book_topic
-		trigger = {
-			has_artifact_feature = book_subject_learning
-			trigger_if = {
-				limit = { exists = scope:owner.var:book_topic_category }
-				scope:owner.var:book_topic_category = flag:learning_learning
-			}
-			trigger_if = { # If the topic has been pre-saved from events etc. we make sure it's picked
-				limit = { exists = scope:owner.var:book_artifact_topic }
-				scope:owner.var:book_artifact_topic = flag:mufaddaliyat
-			}
-			scope:owner.faith.religion = religion:islam_religion
-			exists = scope:owner.var:book_artifact_author
-			scope:owner.var:book_artifact_author.faith.religion = religion:islam_religion
-			scope:owner.var:book_artifact_author = { has_trait = scholar }
-		}
+		trigger = { always = no }
 		weight = 1
 	}
 
@@ -5459,21 +5377,21 @@
 				AND = {
 					scope:owner.culture = {
 						OR = {
-							has_cultural_pillar = heritage_byzantine
-							has_cultural_pillar = heritage_caucasian
-							has_cultural_pillar = heritage_syriac
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+							culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 						}
 					}
 					trigger_if = {
 						limit = { exists = scope:owner.var:book_artifact_author }
-						scope:owner.var:book_artifact_author.culture = { has_cultural_pillar = heritage_byzantine }
+						scope:owner.var:book_artifact_author.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 					}
 				}
 				AND = {
-					scope:owner.culture = { has_cultural_pillar = heritage_latin }
+					scope:owner.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 					trigger_if = {
 						limit = { exists = scope:owner.var:book_artifact_author }
-						scope:owner.var:book_artifact_author.culture = { has_cultural_pillar = heritage_latin }
+						scope:owner.var:book_artifact_author.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 					}
 				}
 			}
@@ -5493,10 +5411,10 @@
 				limit = { exists = scope:owner.var:book_artifact_topic }
 				scope:owner.var:book_artifact_topic = flag:speculum
 			}
-			scope:owner.culture = { has_cultural_pillar = heritage_latin }
+			scope:owner.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 			trigger_if = {
 				limit = { exists = scope:owner.var:book_artifact_author }
-				scope:owner.var:book_artifact_author.culture = { has_cultural_pillar = heritage_latin }
+				scope:owner.var:book_artifact_author.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 			}
 		}
 		weight = 1
@@ -6363,18 +6281,6 @@
 		}
 		weight = {
 			value = 1
-			if = { #An alchemist from the Islamic Golden Age, so more likely to show up if you have a stronger connection to, and easier access to, the materials
-				limit = {
-					OR = {
-						scope:owner.faith.religion = religion:islam_religion
-						AND = {
-							exists = scope:owner.var:book_artifact_author
-							scope:owner.var:book_artifact_author.faith.religion = religion:islam_religion
-						}
-					}
-				}
-				add = 10
-			}
 		}
 	}
 
@@ -6390,18 +6296,6 @@
 		}
 		weight = {
 			value = 1
-			if = { #An alchemist from the Islamic Golden Age, so more likely to show up if you have a stronger connection to, and easier access to, the materials
-				limit = {
-					OR = {
-						scope:owner.faith.religion = religion:islam_religion
-						AND = {
-							exists = scope:owner.var:book_artifact_author
-							scope:owner.var:book_artifact_author.faith.religion = religion:islam_religion
-						}
-					}
-				}
-				add = 10
-			}
 		}
 	}
 
@@ -7788,5 +7682,27 @@
 		trigger = { # Will only trigger if it's set through events
 			exists = scope:owner.var:animal_type
 		}
+		weight = 1
+	}
+
+### Added from the current vanilla file
+book_subject_religious_text = {
+		group = book_subject
+		trigger = {
+			exists = scope:owner.var:book_artifact_subject
+			scope:owner.var:book_artifact_subject = flag:religious_text
+		}
+		weight = 1
+	}
+
+book_topic_religious_text = {
+		group = book_topic
+		trigger = { always = no }
+		weight = 1
+	}
+
+book_title_religious_text = {
+		group = book_title
+		trigger = { always = no }
 		weight = 1
 	}

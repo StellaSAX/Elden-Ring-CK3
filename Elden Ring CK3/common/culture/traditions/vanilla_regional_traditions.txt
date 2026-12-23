@@ -76,13 +76,7 @@ tradition_byzantine_succession = {
 				}
 			}
 			if = {
-				limit = {
-					NOT = {
-						scope:character = {
-							has_title = title:c_byzantion
-						}
-					}
-				}
+				limit = { always = yes }
 				add = {
 					value = tradition_unfulfilled_criteria_penalty
 					desc = byzantion_desc
@@ -197,12 +191,7 @@ tradition_lords_of_the_elephant = {
 	ai_will_do = {
 		value = 1000
 		if = {
-			limit = {
-				NOR = {
-					has_cultural_pillar = heritage_indo_aryan
-					has_cultural_pillar = heritage_dravidian
-				}
-			}
+			limit = { always = yes }
 			multiply = 0
 		}
 	}
@@ -2625,15 +2614,6 @@ tradition_mpo_wolves_of_the_deep_steppe = {
 				multiply = 4
 				desc = BASE
 				format = "BASE_VALUE_FORMAT"
-			}
-			if = {
-				limit = {
-					has_cultural_pillar = heritage_mongolic
-				}
-				multiply = {
-					value = 0.5
-					desc = heritage_mongolic_name
-				}
 			}
 			
 			if = {

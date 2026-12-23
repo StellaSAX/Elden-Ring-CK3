@@ -216,7 +216,7 @@ er_knights.0001 = { #become a knight
 			}
 			modifier = {  
 				add = 20
-				scope:ROOT = { learning >= 15 }
+				learning >= 15
 			}
 			modifier = {  
 				add = 20

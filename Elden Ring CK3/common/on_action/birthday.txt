@@ -121,15 +121,6 @@ on_birthday_childhood = {
 						limit = {
 							any_relation = {
 								type = guardian
-								religion = religion:taoism_religion
-							}
-						}
-						add = 5
-					}
-					if = {
-						limit = {
-							any_relation = {
-								type = guardian
 								learning >= 16
 							}
 						}
@@ -300,12 +291,6 @@ on_birthday_childhood = {
 			}
 		}
 		#Japanese and Korean noblemen(dominate gender) learn to speak Chinese along with some other edge cases
-		random = {
-			chance = {
-				value = 30		
-			}
-			tgp_learn_chinese_effect_birthday = yes
-		}
 	}
 	random_events = {
 		900 = 0

@@ -1,0 +1,182 @@
+﻿namespace = neutral_struggle
+
+##################################################
+# MAINTENANCE EVENTS
+
+##################################################
+# Activate Passing of Time
+# by Ewan Cowhig Croft
+# 0001 - 0010
+##################################################
+
+neutral_struggle.0001 = {
+	hidden = yes
+	scope = struggle
+
+	immediate = {
+		# Passage of Time catalyst ticks towards default phases.
+		# Other time-based catalysts.
+		## Missing the Arabian Empire or Sunni Caliphate.
+		if = {
+			limit = { always = yes }
+		}
+		# House Unity catalysts.
+		## Disharmonious houses.
+		## Harmonious houses.
+
+		# Finally, queue the event up again for a year hence.
+		trigger_event = {
+			id = neutral_struggle.0001
+			years = 1
+		}
+	}
+}
+
+##################################################
+# MAINTENANCE FOR SITUATIONS
+#
+
+namespace = neutral_situation
+
+neutral_situation.0001 = { # CHINA
+	hidden = yes
+	scope = situation
+	trigger = { exists = situation:silk_road_situation }
+	immediate = {
+		situation:silk_road_situation.situation_sub_region:region_silk_road_proper_china = {  }
+		# Finally, queue the event up again for a year hence.
+		trigger_event = {
+			id = neutral_situation.0002 # Tibet
+			months = 2
+		}
+	}
+}
+
+neutral_situation.0002 = { # TIBET
+	hidden = yes
+	scope = situation
+	trigger = { exists = situation:silk_road_situation }
+	immediate = {
+		situation:silk_road_situation.situation_sub_region:region_silk_road_proper_tibet = {  }
+		# Finally, queue the event up again for a year hence.
+		trigger_event = {
+			id = neutral_situation.0005 # Transcaspia
+			months = 2
+		}
+	}
+}
+
+neutral_situation.0003 = { # INDIA
+	hidden = yes
+	scope = situation
+	trigger = { exists = situation:silk_road_situation }
+	immediate = {
+		situation:silk_road_situation.situation_sub_region:region_silk_road_proper_india = {  }
+		# Finally, queue the event up again for a year hence.
+		trigger_event = {
+			id = neutral_situation.0004 # Central Asia
+			months = 2
+		}
+	}
+}
+
+neutral_situation.0004 = { # CENTRAL ASIA
+	hidden = yes
+	scope = situation
+	trigger = { exists = situation:silk_road_situation }
+	immediate = {
+		situation:silk_road_situation.situation_sub_region:region_silk_road_proper_central_asia = {  }
+		# Finally, queue the event up again for a year hence.
+		trigger_event = {
+			id = neutral_situation.0003 # Tibet
+			months = 2
+		}
+	}
+}
+
+neutral_situation.0005 = { # TRANSCASPIA
+	hidden = yes
+	scope = situation
+	trigger = { exists = situation:silk_road_situation }
+	immediate = {
+		situation:silk_road_situation.situation_sub_region:region_silk_road_proper_transcaspia = {  }
+		# Finally, queue the event up again for a year hence.
+		trigger_event = {
+			id = neutral_situation.0006 # Occident
+			months = 2
+		}
+	}
+}
+
+neutral_situation.0006 = { # OCCIDENT
+	hidden = yes
+	scope = situation
+	trigger = { exists = situation:silk_road_situation }
+	immediate = {
+		situation:silk_road_situation.situation_sub_region:region_silk_road_proper_occident = {  }
+		# Finally, queue the event up again for a year hence.
+		trigger_event = {
+			id = neutral_situation.0001 # China
+			months = 2
+		}
+	}
+}
+
+neutral_situation.0007 = {
+	orphan = yes # INNOVATION SETUP
+	hidden = yes
+	scope = situation
+	trigger = { exists = situation:silk_road_situation }
+	immediate = {
+		if = {
+			limit = { always = no }
+		}
+		else = {
+			if = {
+				limit = { game_start_date = 867.1.1 }
+				situation_sub_region:region_silk_road_proper_china = {
+				}
+				situation_sub_region:region_silk_road_proper_tibet = {
+				}
+				situation_sub_region:region_silk_road_proper_central_asia = {
+				}
+				situation_sub_region:region_silk_road_proper_india = {
+				}
+				situation_sub_region:region_silk_road_proper_transcaspia = {
+				}
+				situation_sub_region:region_silk_road_proper_occident = {
+				}
+			}
+			else_if = {
+				limit = { game_start_date = 1066.9.15 }
+				situation_sub_region:region_silk_road_proper_china = {
+				}
+				situation_sub_region:region_silk_road_proper_tibet = {
+				}
+				situation_sub_region:region_silk_road_proper_central_asia = {
+				}
+				situation_sub_region:region_silk_road_proper_india = {
+				}
+				situation_sub_region:region_silk_road_proper_transcaspia = {
+				}
+				situation_sub_region:region_silk_road_proper_occident = {
+				}
+			}
+			else_if = {
+				limit = { game_start_date = 1178.10.1 }
+				situation_sub_region:region_silk_road_proper_china = {
+				}
+				situation_sub_region:region_silk_road_proper_tibet = {
+				}
+				situation_sub_region:region_silk_road_proper_central_asia = {
+				}
+				situation_sub_region:region_silk_road_proper_india = {
+				}
+				situation_sub_region:region_silk_road_proper_transcaspia = {
+				}
+				situation_sub_region:region_silk_road_proper_occident = {
+				}
+			}
+		}
+	}
+}

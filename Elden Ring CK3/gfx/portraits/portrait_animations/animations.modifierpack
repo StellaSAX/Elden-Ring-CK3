@@ -26,7 +26,7 @@ one_handed_axe = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_axe_steppe_prop
 		animations = council_marshal_decal
@@ -39,9 +39,9 @@ one_handed_axe = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_nomad
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -54,7 +54,7 @@ one_handed_axe = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_axe_mediterranean_prop
 		animations = council_marshal_decal
@@ -65,7 +65,7 @@ one_handed_axe = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = { has_clothing_gfx = african_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = artisan_axe_african_prop
 		animations = council_marshal_decal
@@ -77,8 +77,8 @@ one_handed_axe = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_axe_indian_prop
@@ -91,7 +91,7 @@ one_handed_axe = {
 	portrait_modifier = { # Chinese
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = chinese_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_reedlander }
 				culture = { has_unit_gfx = japanese_unit_gfx }
 			}
 		}
@@ -137,7 +137,7 @@ one_handed_mace = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_mace_steppe_prop
 		animations = AI_vengeful_decal
@@ -150,9 +150,9 @@ one_handed_mace = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_nomad
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -165,7 +165,7 @@ one_handed_mace = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_mace_byzantine_prop
 		animations = council_marshal_decal
@@ -176,7 +176,7 @@ one_handed_mace = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = { has_clothing_gfx = african_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = artisan_mace_african_prop
 		animations = council_marshal_decal
@@ -188,8 +188,8 @@ one_handed_mace = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_mace_indian_prop
@@ -230,7 +230,7 @@ one_handed_mace_no_additives = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_mace_steppe_prop
 		animations = AI_vengeful_decal
@@ -241,9 +241,9 @@ one_handed_mace_no_additives = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_nomad
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -254,7 +254,7 @@ one_handed_mace_no_additives = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_mace_byzantine_prop
 		animations = council_marshal_decal
@@ -263,7 +263,7 @@ one_handed_mace_no_additives = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = { has_clothing_gfx = african_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = artisan_mace_african_prop
 		animations = council_marshal_decal
@@ -273,8 +273,8 @@ one_handed_mace_no_additives = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_mace_indian_prop
@@ -340,7 +340,7 @@ one_handed_sword = {
 		trigger = {
 			AND = {
 				has_dlc_feature = west_slavic_attire
-				culture = { has_clothing_gfx = west_slavic_clothing_gfx }
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 			}
 		}
 		animations_props = marshal_pol_prop
@@ -350,7 +350,7 @@ one_handed_sword = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = marshal_afr_prop
 		animations = council_marshal_decal
@@ -382,7 +382,7 @@ one_handed_sword = {
 
 	portrait_modifier = { # Iberian Muslim
 		trigger = {
-			culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_eochaid }
 		}
 		animations_props = marshal_fp2_muslim_prop
 		animations = council_marshal_decal
@@ -393,7 +393,7 @@ one_handed_sword = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_sword_steppe_prop
 		animations = council_marshal_decal
@@ -404,7 +404,7 @@ one_handed_sword = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_sword_byzantine_prop
 		animations = council_marshal_decal
@@ -416,8 +416,8 @@ one_handed_sword = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_sword_indian_prop
@@ -429,7 +429,7 @@ one_handed_sword = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_sword_01
 		animations = council_marshal_decal
@@ -453,8 +453,8 @@ one_handed_sword = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
 				}
 			}
 		}
@@ -525,7 +525,7 @@ one_handed_dagger = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = spymaster_afr_prop
 		animations = AI_vengeful_decal
@@ -547,7 +547,7 @@ one_handed_dagger = {
 			culture = {
 				OR = {
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -560,7 +560,7 @@ one_handed_dagger = {
 
 	portrait_modifier = { # MENA
 		trigger = {
-			culture = { has_clothing_gfx = mena_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = spymaster_mena_prop
 		animations = AI_vengeful_decal
@@ -571,7 +571,7 @@ one_handed_dagger = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_dagger_01
 		animations = AI_vengeful_decal
@@ -595,10 +595,10 @@ one_handed_dagger = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = indian_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
-					has_clothing_gfx = southeast_asian_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_hornsent
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_rauh
 				}
 			}
 		}
@@ -653,8 +653,8 @@ two_handed_spear = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_indian_spear_prop_right_hand
@@ -665,10 +665,10 @@ two_handed_spear = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_badlands
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -678,7 +678,7 @@ two_handed_spear = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = artisan_african_spear_prop_right_hand
 		animations = AI_vengeful_decal
@@ -688,7 +688,7 @@ two_handed_spear = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -717,10 +717,10 @@ two_handed_hammer = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_badlands
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -774,7 +774,7 @@ lefthanded_one_handed_sword = {
 		trigger = {
 			AND = {
 				has_dlc_feature = west_slavic_attire
-				culture = { has_clothing_gfx = west_slavic_clothing_gfx }
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 			}
 		}
 		animations_props = marshal_pol_prop_left
@@ -784,7 +784,7 @@ lefthanded_one_handed_sword = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = marshal_afr_prop_left
 		animations = council_marshal_decal
@@ -816,7 +816,7 @@ lefthanded_one_handed_sword = {
 
 	portrait_modifier = { # Iberian Muslim
 		trigger = {
-			culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_eochaid }
 		}
 		animations_props = marshal_fp2_muslim_prop_left
 		animations = council_marshal_decal
@@ -827,7 +827,7 @@ lefthanded_one_handed_sword = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_sword_steppe_prop_left
 		animations = council_marshal_decal
@@ -838,7 +838,7 @@ lefthanded_one_handed_sword = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_sword_byzantine_prop_left
 		animations = council_marshal_decal
@@ -850,8 +850,8 @@ lefthanded_one_handed_sword = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_sword_indian_prop_left
@@ -863,7 +863,7 @@ lefthanded_one_handed_sword = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_sword_01_left
 		animations = council_marshal_decal
@@ -887,8 +887,8 @@ lefthanded_one_handed_sword = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
 				}
 			}
 		}
@@ -915,10 +915,9 @@ horse_sword_shield = {
 			any_equipped_character_artifact = { artifact_type = sword }
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = afr_berber_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -936,7 +935,7 @@ horse_sword_shield = {
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
 			culture = {
-				has_unit_gfx = southeast_asian_unit_gfx
+				has_cultural_pillar = heritage_rauh
 			}
 		}
 		animations_props = ep2_horse_01_cgallop
@@ -952,7 +951,7 @@ horse_sword_shield = {
 	portrait_modifier = { # Indian shield with artifact sword
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
-			culture = { has_clothing_gfx = indian_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = artifact_sword_equipped_prop
@@ -967,7 +966,7 @@ horse_sword_shield = {
 	portrait_modifier = { # Chinese shield with artifact sword
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
-			has_clothing_gfx = chinese_clothing_gfx
+			has_cultural_pillar = heritage_reedlander
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = artifact_sword_equipped_prop
@@ -998,7 +997,7 @@ horse_sword_shield = {
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
 			culture = {
-				has_clothing_gfx = byzantine_clothing_gfx
+				OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } }
 			}
 		}
 		animations_props = ep2_horse_01_cgallop
@@ -1061,7 +1060,7 @@ horse_sword_shield = {
 	portrait_modifier = {   # POL
 		trigger = {
 			has_dlc_feature = west_slavic_attire
-			culture = { has_clothing_gfx = west_slavic_clothing_gfx }
+			culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = marshal_pol_prop
@@ -1112,7 +1111,7 @@ horse_sword_shield = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = marshal_afr_prop
@@ -1154,7 +1153,7 @@ horse_sword_shield = {
 
 	portrait_modifier = { # Iberian Muslim
 		trigger = {
-			culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_eochaid }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = marshal_fp2_muslim_prop
@@ -1168,7 +1167,7 @@ horse_sword_shield = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = artisan_sword_steppe_prop
@@ -1182,7 +1181,7 @@ horse_sword_shield = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = artisan_sword_byzantine_prop
@@ -1196,7 +1195,7 @@ horse_sword_shield = {
 
 	portrait_modifier = { # SEA
 		trigger = {
-			culture = { has_unit_gfx = southeast_asian_unit_gfx }
+			culture = { has_cultural_pillar = heritage_rauh }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = artisan_sword_indian_prop
@@ -1210,7 +1209,7 @@ horse_sword_shield = {
 
 	portrait_modifier = { # Indian
 		trigger = {
-			culture = { has_clothing_gfx = indian_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = artisan_sword_indian_prop
@@ -1224,7 +1223,7 @@ horse_sword_shield = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = ep2_horse_01_cgallop
 		animations_props = tgp_chinese_sword_01
@@ -1254,8 +1253,8 @@ horse_sword_shield = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
 				}
 			}
 		}
@@ -1325,7 +1324,7 @@ council_spymaster = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = spymaster_afr_prop
 		animations = AI_vengeful_decal
@@ -1345,7 +1344,7 @@ council_spymaster = {
 			culture = {
 				OR = {
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -1356,7 +1355,7 @@ council_spymaster = {
 
 	portrait_modifier = { # MENA
 		trigger = {
-			culture = { has_clothing_gfx = mena_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = spymaster_mena_prop
 		animations = AI_vengeful_decal
@@ -1365,7 +1364,7 @@ council_spymaster = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_dagger_01
 		animations = AI_vengeful_decal
@@ -1385,10 +1384,10 @@ council_spymaster = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = indian_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
-					has_clothing_gfx = southeast_asian_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_hornsent
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_rauh
 				}
 			}
 		}
@@ -1455,7 +1454,7 @@ council_marshal = {
 		trigger = {
 			AND = {
 				has_dlc_feature = west_slavic_attire
-				culture = { has_clothing_gfx = west_slavic_clothing_gfx }
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 			}
 		}
 		animations_props = marshal_pol_prop
@@ -1465,7 +1464,7 @@ council_marshal = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = marshal_afr_prop
 		animations = council_marshal_decal
@@ -1497,7 +1496,7 @@ council_marshal = {
 
 	portrait_modifier = { # Iberian Muslim
 		trigger = {
-			culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_eochaid }
 		}
 		animations_props = marshal_fp2_muslim_prop
 		animations = council_marshal_decal
@@ -1508,7 +1507,7 @@ council_marshal = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_sword_steppe_prop
 		animations = council_marshal_decal
@@ -1519,7 +1518,7 @@ council_marshal = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_sword_byzantine_prop
 		animations = council_marshal_decal
@@ -1531,8 +1530,8 @@ council_marshal = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_sword_indian_prop
@@ -1544,7 +1543,7 @@ council_marshal = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_sword_01
 		animations = council_marshal_decal
@@ -1568,8 +1567,8 @@ council_marshal = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
 				}
 			}
 		}
@@ -1638,7 +1637,7 @@ council_chancellor = {
 	portrait_modifier = {	# FP1
 		trigger = {
 			has_dlc_feature = the_northern_lords
-			culture = { has_unit_gfx = norse_unit_gfx }
+			culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
 		}
 		animations_props = chancellor_fp1_prop
 		animations = council_chancellor_decal
@@ -1649,7 +1648,7 @@ council_chancellor = {
 			culture = {
 				NOR = {
 					has_unit_gfx = western_unit_gfx
-					has_unit_gfx = norse_unit_gfx
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
 					has_unit_gfx = northern_unit_gfx
 				}
 			}
@@ -1671,10 +1670,9 @@ council_marshal_shield = {
 			any_equipped_character_artifact = { artifact_type = sword }
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = afr_berber_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -1688,7 +1686,7 @@ council_marshal_shield = {
 	portrait_modifier = { # Indian shield with artifact sword
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
-			culture = { has_clothing_gfx = indian_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 		animations_props = artifact_sword_equipped_prop
 		animations_props = ep1_indian_shield
@@ -1701,7 +1699,7 @@ council_marshal_shield = {
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
 			culture = {
-				has_clothing_gfx = byzantine_clothing_gfx
+				OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } }
 			}
 		}
 		animations_props = artifact_sword_equipped_prop
@@ -1729,7 +1727,7 @@ council_marshal_shield = {
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
 			culture = {
-				has_clothing_gfx = chinese_clothing_gfx
+				has_cultural_pillar = heritage_reedlander
 			}
 		}
 		animations_props = artifact_sword_equipped_prop
@@ -1743,7 +1741,7 @@ council_marshal_shield = {
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = sword }
 			culture = {
-				has_clothing_gfx = chinese_clothing_gfx
+				has_cultural_pillar = heritage_reedlander
 			}
 		}
 		animations_props = artifact_sword_equipped_prop
@@ -1777,7 +1775,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # SEA
 		trigger = {
-			culture = { has_unit_gfx = southeast_asian_unit_gfx }
+			culture = { has_cultural_pillar = heritage_rauh }
 		}
 		animations_props = artisan_sword_indian_prop
 		animations_props = tgp_sea_shield_01
@@ -1812,7 +1810,7 @@ council_marshal_shield = {
 	portrait_modifier = {   # POL
 		trigger = {
 			has_dlc_feature = west_slavic_attire
-			culture = { has_clothing_gfx = west_slavic_clothing_gfx }
+			culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 		}
 		animations_props = marshal_pol_prop
 		animations_props = ep1_western_shield
@@ -1857,12 +1855,6 @@ council_marshal_shield = {
 			has_dlc_feature = the_fate_of_iberia
 			OR = {
 				culture = { has_unit_gfx = iberian_christian_unit_gfx }
-				AND = {
-					any_character_struggle = {
-						is_struggle_type = iberian_struggle
-					}
-					religion = religion:christianity_religion
-				}
 			}
 		}
 		animations_props = marshal_fp2_christian_prop
@@ -1876,13 +1868,7 @@ council_marshal_shield = {
 		trigger = {
 			has_dlc_feature = the_fate_of_iberia
 			OR = {
-				culture = { has_unit_gfx = iberian_muslim_unit_gfx }
-				AND = {
-					any_character_struggle = {
-						is_struggle_type = iberian_struggle
-					}
-					religion = religion:islam_religion
-				}
+				culture = { has_cultural_pillar = heritage_eochaid }
 			}
 		}
 		animations_props = marshal_fp2_muslim_prop
@@ -1894,7 +1880,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # POL
 		trigger = {
-			culture = { has_clothing_gfx = west_slavic_clothing_gfx }
+			culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 		}
 		animations_props = marshal_pol_prop
 		animations_props = ep1_western_shield
@@ -1905,7 +1891,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = marshal_afr_prop
 		animations_props = ep1_mena_shield
@@ -1938,7 +1924,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # Iberian Muslim
 		trigger = {
-			culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_eochaid }
 		}
 		animations_props = marshal_fp2_muslim_prop
 		animations_props = ep1_mena_shield
@@ -1949,7 +1935,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_sword_steppe_prop
 		animations_props = ep1_mena_shield
@@ -1960,7 +1946,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_sword_byzantine_prop
 		animations_props = ep1_mediterranean_shield
@@ -1971,7 +1957,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # Indian
 		trigger = {
-			culture = { has_clothing_gfx = indian_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 		animations_props = artisan_sword_indian_prop
 		animations_props = ep1_indian_shield
@@ -1982,7 +1968,7 @@ council_marshal_shield = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_sword_01
 		animations_props = tgp_chinese_shield_01
@@ -2006,8 +1992,8 @@ council_marshal_shield = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
 				}
 			}
 		}
@@ -2090,7 +2076,7 @@ throneRoom_one_handed_passive_1 = {
 
 	portrait_modifier = { # POL
 		trigger = {
-			culture = { has_clothing_gfx = west_slavic_clothing_gfx }
+			culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } }
 		}
 		animations_props = marshal_pol_prop
 		animations = council_marshal_decal
@@ -2101,7 +2087,7 @@ throneRoom_one_handed_passive_1 = {
 
 	portrait_modifier = { # Berber
 		trigger = {
-			culture = { has_clothing_gfx = afr_berber_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_nomad }
 		}
 		animations_props = marshal_afr_prop
 		animations = council_marshal_decal
@@ -2122,7 +2108,7 @@ throneRoom_one_handed_passive_1 = {
 
 	portrait_modifier = { # Iberian Muslim
 		trigger = {
-			culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_eochaid }
 		}
 		animations_props = marshal_fp2_muslim_prop
 		animations = council_marshal_decal
@@ -2133,7 +2119,7 @@ throneRoom_one_handed_passive_1 = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_sword_steppe_prop
 		animations = council_marshal_decal
@@ -2144,7 +2130,7 @@ throneRoom_one_handed_passive_1 = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_sword_byzantine_prop
 		animations = council_marshal_decal
@@ -2156,8 +2142,8 @@ throneRoom_one_handed_passive_1 = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_sword_indian_prop
@@ -2169,7 +2155,7 @@ throneRoom_one_handed_passive_1 = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_sword_01
 		animations = council_marshal_decal
@@ -2193,8 +2179,8 @@ throneRoom_one_handed_passive_1 = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
 				}
 			}
 		}
@@ -2266,7 +2252,7 @@ throneRoom_one_handed_passive_2 = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = artisan_axe_steppe_prop
 		animations = council_marshal_decal
@@ -2279,9 +2265,9 @@ throneRoom_one_handed_passive_2 = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
+					has_cultural_pillar = heritage_nomad
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -2294,7 +2280,7 @@ throneRoom_one_handed_passive_2 = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artisan_axe_mediterranean_prop
 		animations = council_marshal_decal
@@ -2305,7 +2291,7 @@ throneRoom_one_handed_passive_2 = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = { has_clothing_gfx = african_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = artisan_axe_african_prop
 		animations = council_marshal_decal
@@ -2317,8 +2303,8 @@ throneRoom_one_handed_passive_2 = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_axe_indian_prop
@@ -2331,7 +2317,7 @@ throneRoom_one_handed_passive_2 = {
 	portrait_modifier = { # Chinese
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = chinese_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_reedlander }
 				culture = { has_unit_gfx = japanese_unit_gfx }
 			}
 		}
@@ -2379,8 +2365,8 @@ throneRoom_two_handed_passive_1 = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = artisan_indian_spear_prop_left_hand
@@ -2394,10 +2380,10 @@ throneRoom_two_handed_passive_1 = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_badlands
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -2410,7 +2396,7 @@ throneRoom_two_handed_passive_1 = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = artisan_african_spear_prop_left_hand
 		animations = council_marshal_decal
@@ -2423,7 +2409,7 @@ throneRoom_two_handed_passive_1 = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -2461,7 +2447,7 @@ throneRoom_two_handed_passive_shield = {
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = spear }
 			culture = {
-				has_unit_gfx = southeast_asian_unit_gfx
+				has_cultural_pillar = heritage_rauh
 			}
 		}
 		animations_props = artifact_spear_equipped_prop_left
@@ -2476,10 +2462,9 @@ throneRoom_two_handed_passive_shield = {
 			any_equipped_character_artifact = { artifact_type = spear }
 			culture = {
 				OR = {
-					has_clothing_gfx = african_clothing_gfx
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = afr_berber_clothing_gfx
+					has_cultural_pillar = heritage_ranah
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -2493,7 +2478,7 @@ throneRoom_two_handed_passive_shield = {
 	portrait_modifier = { # Indian shield with artifact spear
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = spear }
-			has_clothing_gfx = indian_clothing_gfx
+			has_cultural_pillar = heritage_hornsent
 		}
 		animations_props = artifact_spear_equipped_prop_left
 		animations_props = ep1_indian_shield_right
@@ -2505,7 +2490,7 @@ throneRoom_two_handed_passive_shield = {
 	portrait_modifier = { # Mediterranean shield with artifact spear
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = spear }
-			has_clothing_gfx = byzantine_clothing_gfx
+			OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } }
 		}
 		animations_props = artifact_spear_equipped_prop_left
 		animations_props = ep1_mediterranean_shield_right
@@ -2517,7 +2502,7 @@ throneRoom_two_handed_passive_shield = {
 	portrait_modifier = { # Chinese shield with artifact spear
 		trigger = {
 			any_equipped_character_artifact = { artifact_type = spear }
-			has_clothing_gfx = chinese_clothing_gfx
+			has_cultural_pillar = heritage_reedlander
 		}
 		animations_props = artifact_spear_equipped_prop_left
 		animations_props = tgp_chinese_shield_01_right
@@ -2552,7 +2537,7 @@ throneRoom_two_handed_passive_shield = {
 
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			culture = { has_clothing_gfx = byzantine_clothing_gfx }
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 		}
 		animations_props = artifact_spear_equipped_prop_left
 		animations = council_marshal_decal
@@ -2563,7 +2548,7 @@ throneRoom_two_handed_passive_shield = {
 
 	portrait_modifier = { # SEA
 		trigger = {
-			culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_rauh }
 		}
 		animations_props = artisan_indian_spear_prop_left_hand
 		animations = council_marshal_decal
@@ -2575,7 +2560,7 @@ throneRoom_two_handed_passive_shield = {
 
 	portrait_modifier = { # Indian
 		trigger = {
-			culture = { has_clothing_gfx = indian_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_hornsent }
 		}
 		animations_props = artisan_indian_spear_prop_left_hand
 		animations = council_marshal_decal
@@ -2589,10 +2574,10 @@ throneRoom_two_handed_passive_shield = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_badlands
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -2606,7 +2591,7 @@ throneRoom_two_handed_passive_shield = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = artisan_african_spear_prop_left_hand
 		animations = council_marshal_decal
@@ -2619,7 +2604,7 @@ throneRoom_two_handed_passive_shield = {
 	portrait_modifier = { # Chinese
 		trigger = {
 			culture = {
-				has_clothing_gfx = chinese_clothing_gfx
+				has_cultural_pillar = heritage_reedlander
 			}
 		}
 		animations_props = tgp_chinese_polearm_01_left
@@ -2660,7 +2645,7 @@ hunting_shortbow_rest_bluntarrow = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = ep2_steppe_bowBlunt_01_a_left_attachment
 		animations = council_marshal_decal
@@ -2670,9 +2655,10 @@ hunting_shortbow_rest_bluntarrow = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -2682,7 +2668,7 @@ hunting_shortbow_rest_bluntarrow = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = ep2_african_bowBlunt_01_left_attachment
 		animations = council_marshal_decal
@@ -2698,7 +2684,7 @@ hunting_shortbow_rest_arrow = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = ep2_steppe_bow_01_a_left_attachment
 		animations = council_marshal_decal
@@ -2708,9 +2694,10 @@ hunting_shortbow_rest_arrow = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -2720,7 +2707,7 @@ hunting_shortbow_rest_arrow = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = ep2_african_bow_01_left_attachment
 		animations = council_marshal_decal
@@ -2736,7 +2723,7 @@ hunting_shortbow_aim_arrow = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = ep2_steppe_bow_01_a_drawn_left_attachment
 		animations = council_marshal_decal
@@ -2746,9 +2733,10 @@ hunting_shortbow_aim_arrow = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -2758,7 +2746,7 @@ hunting_shortbow_aim_arrow = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = ep2_african_bow_01_drawn_left_attachment
 		animations = council_marshal_decal
@@ -2774,7 +2762,7 @@ hunting_shortbow_aim_bluntarrow = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = ep2_steppe_bow_01_a_aimBlunt_left_attachment
 		animations = council_marshal_decal
@@ -2784,9 +2772,10 @@ hunting_shortbow_aim_bluntarrow = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -2796,7 +2785,7 @@ hunting_shortbow_aim_bluntarrow = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = ep2_african_bow_01_aimBlunt_left_attachment
 		animations = council_marshal_decal
@@ -2815,8 +2804,8 @@ hunting_longbow_rest_bluntarrow = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = ep2_indian_bowBlunt_01_a_left_attachment
@@ -2842,8 +2831,8 @@ hunting_longbow_rest_arrow = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = ep2_indian_bow_01_a_left_attachment
@@ -2869,8 +2858,8 @@ hunting_longbow_aim_arrow = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = ep2_indian_bow_01_a_drawn_left_attachment
@@ -2896,8 +2885,8 @@ hunting_longbow_aim_bluntarrow = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = ep2_indian_bow_01_a_aimBlunt_left_attachment
@@ -2924,7 +2913,7 @@ horse_archer_short_bow_with_arrow = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = steppe_bow
 		animations = council_marshal_decal
@@ -2936,9 +2925,10 @@ horse_archer_short_bow_with_arrow = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -2950,7 +2940,7 @@ horse_archer_short_bow_with_arrow = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = african_bow
 		animations = council_marshal_decal
@@ -2970,7 +2960,7 @@ horse_archer_short_bow_without_arrow = {
 
 	portrait_modifier = { # Steppe
 		trigger = {
-			culture = { has_clothing_gfx = mongol_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_badlands }
 		}
 		animations_props = steppe_bow_no_arrow
 		animations = council_marshal_decal
@@ -2982,9 +2972,10 @@ horse_archer_short_bow_without_arrow = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_eochaid
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -2996,7 +2987,7 @@ horse_archer_short_bow_without_arrow = {
 
 	portrait_modifier = { # African
 		trigger = {
-			culture = {	has_clothing_gfx = african_clothing_gfx }
+			culture = {	has_cultural_pillar = heritage_ranah }
 		}
 		animations_props = african_bow_no_arrow
 		animations = council_marshal_decal
@@ -3025,8 +3016,8 @@ cultural_goblets = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = ep1_indian_goblet_basic
@@ -3034,7 +3025,7 @@ cultural_goblets = {
 
 	portrait_modifier = { # Chinese
 		trigger = {
-			culture = { has_clothing_gfx = chinese_clothing_gfx }
+			culture = { has_cultural_pillar = heritage_reedlander }
 		}
 		animations_props = tgp_chinese_goblet_01
 	}
@@ -3050,7 +3041,7 @@ cultural_goblets = {
 		trigger = {
 			OR = {
 				culture = { has_clothing_gfx = iberian_christian_clothing_gfx }
-				culture = { has_clothing_gfx = byzantine_clothing_gfx }
+				culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 			}
 		}
 		animations_props = ep1_mediterranean_goblet_basic
@@ -3059,9 +3050,9 @@ cultural_goblets = {
 	portrait_modifier = { # MENA
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = mena_clothing_gfx }
-				culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
-				culture = { has_clothing_gfx = african_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_nomad }
+				culture = { has_cultural_pillar = heritage_eochaid }
+				culture = { has_cultural_pillar = heritage_ranah }
 			}
 		}
 		animations_props = ep1_mena_goblet_basic
@@ -3086,8 +3077,8 @@ cultural_boxes = {
 	portrait_modifier = { # Indian
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
-				culture = { has_clothing_gfx = southeast_asian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
+				culture = { has_cultural_pillar = heritage_rauh }
 			}
 		}
 		animations_props = indian_box_01
@@ -3098,7 +3089,7 @@ cultural_boxes = {
 		trigger = {
 			OR = {
 				culture = { has_clothing_gfx = iberian_christian_clothing_gfx }
-				culture = { has_clothing_gfx = byzantine_clothing_gfx }
+				culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 			}
 		}
 		animations_props = mediterranean_box_01
@@ -3108,9 +3099,9 @@ cultural_boxes = {
 	portrait_modifier = { # MENA
 		trigger = {
 			OR = {
-				culture = { has_clothing_gfx = mena_clothing_gfx }
-				culture = { has_clothing_gfx = iberian_muslim_clothing_gfx }
-				culture = { has_clothing_gfx = african_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_nomad }
+				culture = { has_cultural_pillar = heritage_eochaid }
+				culture = { has_cultural_pillar = heritage_ranah }
 			}
 		}
 		animations_props = mena_box_01
@@ -3143,12 +3134,10 @@ coronation_crowns = {
 				limit = {
 					exists = involved_activity
 				}
-				involved_activity.activity_host = {
-					primary_title = title:e_hre
-				}
+				always = no
 			}
 			trigger_else = {
-				primary_title = title:e_hre
+				always = no
 			}
 		}
 		animations_props = male_headgear_secular_western_imperial
@@ -3163,15 +3152,15 @@ coronation_crowns = {
 				}
 				involved_activity.activity_host = {
 					OR = {
-						culture = { has_clothing_gfx = iranian_clothing_gfx }
-						culture = { has_clothing_gfx = turkic_clothing_gfx }
+						culture = { has_cultural_pillar = heritage_eochaid }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 			}
 			trigger_else = {
 				OR = {
-					culture = { has_clothing_gfx = iranian_clothing_gfx }
-					culture = { has_clothing_gfx = turkic_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_eochaid }
+					culture = { has_cultural_pillar = heritage_badlands }
 				}
 			}
 		}
@@ -3185,18 +3174,10 @@ coronation_crowns = {
 				limit = {
 					exists = involved_activity
 				}
-				involved_activity.activity_host = {
-					OR = {
-						primary_title = title:k_italy
-						primary_title = title:e_italy
-					}
-				}
+				always = no
 			}
 			trigger_else = {
-				OR = {
-					primary_title = title:k_italy
-					primary_title = title:e_italy
-				}
+				always = no
 			}
 		}
 		animations_props = male_headgear_secular_ep1_crown_of_lombardy
@@ -3239,12 +3220,12 @@ coronation_crowns = {
 				}
 				involved_activity.activity_host = {
 					is_female = yes
-					culture = { has_clothing_gfx = east_slavic_clothing_gfx }
+					culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_low_northerner } }
 				}
 			}
 			trigger_else = {
 				is_female = yes
-				culture = { has_clothing_gfx = east_slavic_clothing_gfx }
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_low_northerner } }
 			}
 		}
 		animations_props = f_headgear_sp4_rus_roy
@@ -3259,12 +3240,12 @@ coronation_crowns = {
 				}
 				involved_activity.activity_host = {
 					is_female = yes
-					culture = { has_clothing_gfx = byzantine_clothing_gfx }
+					culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 				}
 			}
 			trigger_else = {
 				is_female = yes
-				culture = { has_clothing_gfx = byzantine_clothing_gfx }
+				culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 			}
 		}
 		animations_props = f_headgear_sec_ep3_byzantine_era1_roy
@@ -3279,12 +3260,12 @@ coronation_crowns = {
 				}
 				involved_activity.activity_host = {
 					is_female = yes
-					culture = { has_clothing_gfx = mena_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_nomad }
 				}
 			}
 			trigger_else = {
 				is_female = yes
-				culture = { has_clothing_gfx = mena_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_nomad }
 			}
 		}
 		animations_props = f_headgear_sp4_mena_roy
@@ -3327,12 +3308,12 @@ coronation_crowns = {
 				}
 				involved_activity.activity_host = {
 					is_female = no
-					culture = { has_clothing_gfx = east_slavic_clothing_gfx }
+					culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_low_northerner } }
 				}
 			}
 			trigger_else = {
 				is_female = no
-				culture = { has_clothing_gfx = east_slavic_clothing_gfx }
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_low_northerner } }
 			}
 		}
 		animations_props = m_headgear_sp4_rus_roy
@@ -3375,12 +3356,12 @@ coronation_crowns = {
 				}
 				involved_activity.activity_host = {
 					is_female = no
-					culture = { has_clothing_gfx = mena_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_nomad }
 				}
 			}
 			trigger_else = {
 				is_female = no
-				culture = { has_clothing_gfx = mena_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_nomad }
 			}
 		}
 		animations_props = male_headgear_secular_mena_royalty
@@ -3415,12 +3396,12 @@ coronation_crowns = {
 				}
 				involved_activity.activity_host = {
 					highest_held_title_tier = tier_kingdom
-					culture = { has_clothing_gfx = byzantine_clothing_gfx }
+					culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 				}
 			}
 			trigger_else = {
 				highest_held_title_tier = tier_kingdom
-				culture = { has_clothing_gfx = byzantine_clothing_gfx }
+				culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 			}
 		}
 		animations_props = male_headgear_secular_byzantine_royalty
@@ -3434,11 +3415,11 @@ coronation_crowns = {
 					exists = involved_activity
 				}
 				involved_activity.activity_host = {
-					culture = { has_clothing_gfx = byzantine_clothing_gfx }
+					culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 				}
 			}
 			trigger_else = {
-				culture = { has_clothing_gfx = byzantine_clothing_gfx }
+				culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
 			}
 		}
 		animations_props = male_headgear_secular_byzantine_imperial
@@ -3470,12 +3451,12 @@ coronation_crowns = {
 					exists = involved_activity
 				}
 				involved_activity.activity_host = {
-					culture = { has_clothing_gfx = african_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_ranah }
 					highest_held_title_tier >= tier_empire
 				}
 			}
 			trigger_else = {
-				culture = { has_clothing_gfx = african_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_ranah }
 				highest_held_title_tier >= tier_empire
 			}
 		}
@@ -3490,11 +3471,11 @@ coronation_crowns = {
 					exists = involved_activity
 				}
 				involved_activity.activity_host = {
-					culture = { has_clothing_gfx = african_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_ranah }
 				}
 			}
 			trigger_else = {
-				culture = { has_clothing_gfx = african_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_ranah }
 			}
 		}
 		animations_props = male_headgear_secular_sub_saharan_royalty
@@ -3508,12 +3489,12 @@ coronation_crowns = {
 					exists = involved_activity
 				}
 				involved_activity.activity_host = {
-					culture = { has_clothing_gfx = indian_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_hornsent }
 					highest_held_title_tier >= tier_empire
 				}
 			}
 			trigger_else = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
 				highest_held_title_tier >= tier_empire
 			}
 		}
@@ -3528,11 +3509,11 @@ coronation_crowns = {
 					exists = involved_activity
 				}
 				involved_activity.activity_host = {
-					culture = { has_clothing_gfx = indian_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_hornsent }
 				}
 			}
 			trigger_else = {
-				culture = { has_clothing_gfx = indian_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 		animations_props = male_headgear_secular_indian_royalty
@@ -3546,12 +3527,12 @@ coronation_crowns = {
 					exists = involved_activity
 				}
 				involved_activity.activity_host = {
-					culture = { has_clothing_gfx = mongol_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_badlands }
 					highest_held_title_tier >= tier_empire
 				}
 			}
 			trigger_else = {
-				culture = { has_clothing_gfx = mongol_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_badlands }
 				highest_held_title_tier >= tier_empire
 			}
 		}
@@ -3566,11 +3547,11 @@ coronation_crowns = {
 					exists = involved_activity
 				}
 				involved_activity.activity_host = {
-					culture = { has_clothing_gfx = mongol_clothing_gfx }
+					culture = { has_cultural_pillar = heritage_badlands }
 				}
 			}
 			trigger_else = {
-				culture = { has_clothing_gfx = mongol_clothing_gfx }
+				culture = { has_cultural_pillar = heritage_badlands }
 			}
 		}
 		animations_props = male_headgear_secular_steppe_royalty
@@ -3686,7 +3667,7 @@ hu = {
 open_book = {
 	portrait_modifier = { # Christians
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 		}
 		animations_props = pam_bible_ornate_open_left
 		animations = female_prop_fix_additive
@@ -3695,7 +3676,7 @@ open_book = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -3710,7 +3691,7 @@ open_book = {
 open_book_w_writing_tool_left = {
 	portrait_modifier = { # Christians
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 		}
 		animations_props = open_book_left_writing_bible
 		animations = female_prop_fix_additive
@@ -3719,7 +3700,7 @@ open_book_w_writing_tool_left = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -3734,7 +3715,7 @@ open_book_w_writing_tool_left = {
 open_book_w_writing_tool_right = {
 	portrait_modifier = { # Christians
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 		}
 		animations_props = open_book_right_writing_bible
 		animations = female_prop_fix_additive
@@ -3743,7 +3724,7 @@ open_book_w_writing_tool_right = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -3760,7 +3741,7 @@ paged_book = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -3777,11 +3758,12 @@ paged_book = {
 closed_book = {
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			faith = faith:orthodox
+			faith = faith:faith_kind
 			culture = {
 				OR = {
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -3790,7 +3772,7 @@ closed_book = {
 	}
 	portrait_modifier = { # Christians
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 		}
 		animations_props = pam_bible_ornate_01
 		animations = female_prop_fix_additive
@@ -3799,9 +3781,9 @@ closed_book = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -3812,8 +3794,8 @@ closed_book = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = indian_clothing_gfx
-					has_clothing_gfx = southeast_asian_clothing_gfx
+					has_cultural_pillar = heritage_hornsent
+					has_cultural_pillar = heritage_rauh
 				}
 			}
 		}
@@ -3824,7 +3806,7 @@ closed_book = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -3841,11 +3823,12 @@ closed_book = {
 closed_book_left = {
 	portrait_modifier = { # Mediterranean
 		trigger = {
-			faith = faith:orthodox
+			faith = faith:faith_kind
 			culture = {
 				OR = {
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -3854,7 +3837,7 @@ closed_book_left = {
 	}
 	portrait_modifier = { # Christians
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 		}
 		animations_props = pam_bible_ornate_01_a_left
 		animations = female_prop_fix_additive
@@ -3863,9 +3846,9 @@ closed_book_left = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -3876,8 +3859,8 @@ closed_book_left = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = indian_clothing_gfx
-					has_clothing_gfx = southeast_asian_clothing_gfx
+					has_cultural_pillar = heritage_hornsent
+					has_cultural_pillar = heritage_rauh
 				}
 			}
 		}
@@ -3888,7 +3871,7 @@ closed_book_left = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -3905,7 +3888,7 @@ closed_book_left = {
 closed_book_w_writing_tool = {
 	portrait_modifier = { # Christians
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 		}
 		animations_props = pam_bible_ornate_writing
 		animations = female_prop_fix_additive
@@ -3914,9 +3897,9 @@ closed_book_w_writing_tool = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = mena_clothing_gfx
-					has_clothing_gfx = mongol_clothing_gfx
-					has_clothing_gfx = iberian_muslim_clothing_gfx
+					has_cultural_pillar = heritage_nomad
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_eochaid
 				}
 			}
 		}
@@ -3927,8 +3910,8 @@ closed_book_w_writing_tool = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = indian_clothing_gfx
-					has_clothing_gfx = southeast_asian_clothing_gfx
+					has_cultural_pillar = heritage_hornsent
+					has_cultural_pillar = heritage_rauh
 				}
 			}
 		}
@@ -3940,7 +3923,8 @@ closed_book_w_writing_tool = {
 			culture = {
 				OR = {
 					has_clothing_gfx = iberian_christian_clothing_gfx
-					has_clothing_gfx = byzantine_clothing_gfx
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 				}
 			}
 		}
@@ -3951,7 +3935,7 @@ closed_book_w_writing_tool = {
 		trigger = {
 			culture = {
 				OR = {
-					has_clothing_gfx = chinese_clothing_gfx
+					has_cultural_pillar = heritage_reedlander
 					has_unit_gfx = japanese_unit_gfx
 				}
 			}
@@ -3971,8 +3955,8 @@ crozier = {
 	portrait_modifier = { # Orthodox ornate
 		trigger = {
 			OR = {
-				faith = faith:orthodox
-				rite = rite:byzantine_rite
+				faith = faith:faith_kind
+				rite = rite:unalloyed_rite
 			}
 			any_held_title = { is_head_of_faith = yes }
 		}
@@ -3981,22 +3965,22 @@ crozier = {
 	portrait_modifier = { # Orthodox basic
 		trigger = {
 			OR = {
-				faith = faith:orthodox
-				rite = rite:byzantine_rite
+				faith = faith:faith_kind
+				rite = rite:unalloyed_rite
 			}
 		}
 		animations_props = pam_crozier_orthodox_basic
 	}
 	portrait_modifier = { # Catholic ornate
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			any_held_title = { is_head_of_faith = yes }
 		}
 		animations_props = pam_crozier_catholic_ornate
 	}
 	portrait_modifier = { # Catholic archbishop / prince-bishop / cardinal
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			OR = {
 				portrait_is_archbishop_trigger = yes
 				portrait_is_prince_bishop_trigger = yes
@@ -4014,8 +3998,8 @@ crozier_right = {
 	portrait_modifier = { # Orthodox ornate
 		trigger = {
 			OR = {
-				faith = faith:orthodox
-				rite = rite:byzantine_rite
+				faith = faith:faith_kind
+				rite = rite:unalloyed_rite
 			}
 			any_held_title = { is_head_of_faith = yes }
 		}
@@ -4024,22 +4008,22 @@ crozier_right = {
 	portrait_modifier = { # Orthodox basic
 		trigger = {
 			OR = {
-				faith = faith:orthodox
-				rite = rite:byzantine_rite
+				faith = faith:faith_kind
+				rite = rite:unalloyed_rite
 			}
 		}
 		animations_props = pam_crozier_orthodox_basic_right
 	}
 	portrait_modifier = { # Catholic ornate
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			any_held_title = { is_head_of_faith = yes }
 		}
 		animations_props = pam_crozier_catholic_ornate_right
 	}
 	portrait_modifier = { # Catholic archbishop / prince-bishop / cardinal
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			OR = {
 				portrait_is_archbishop_trigger = yes
 				portrait_is_prince_bishop_trigger = yes
@@ -4057,8 +4041,8 @@ crozier_w_bible = {
 	portrait_modifier = { # Orthodox ornate
 		trigger = {
 			OR = {
-				faith = faith:orthodox
-				rite = rite:byzantine_rite
+				faith = faith:faith_kind
+				rite = rite:unalloyed_rite
 			}
 			any_held_title = { is_head_of_faith = yes }
 		}
@@ -4068,8 +4052,8 @@ crozier_w_bible = {
 	portrait_modifier = { # Orthodox basic
 		trigger = {
 			OR = {
-				faith = faith:orthodox
-				rite = rite:byzantine_rite
+				faith = faith:faith_kind
+				rite = rite:unalloyed_rite
 			}
 		}
 		animations_props = pam_crozier_orthodox_basic_right
@@ -4077,7 +4061,7 @@ crozier_w_bible = {
 	}
 	portrait_modifier = { # Catholic ornate
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			any_held_title = { is_head_of_faith = yes }
 		}
 		animations_props = pam_crozier_catholic_ornate_right
@@ -4085,7 +4069,7 @@ crozier_w_bible = {
 	}
 	portrait_modifier = { # Catholic archbishop / prince-bishop / cardinal
 		trigger = {
-			religion = religion:christianity_religion
+			religion = religion:order_religion
 			OR = {
 				portrait_is_archbishop_trigger = yes
 				portrait_is_prince_bishop_trigger = yes

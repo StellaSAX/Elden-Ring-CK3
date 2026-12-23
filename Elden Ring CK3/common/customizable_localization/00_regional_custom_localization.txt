@@ -102,6 +102,15 @@ LevyMenWomen = {
 FortifiedBuilding = { #Castle, Fort, Kasbah etc.
 	type = character
 
+	# Elden Ring
+	text = {
+		trigger = {
+			NOT = { government_has_flag = government_is_landless_adventurer }
+			culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria } }
+		}
+		localization_key = er_fort_manor
+	}
+
 	text = {
 		trigger = {
 			government_has_flag = government_is_landless_adventurer
@@ -1565,59 +1574,132 @@ VenomousCreatureMovement = {
 RandomReligiousTextName = {
 	type = character
 
+	# Elden Ring
 	text = {
 		trigger = {
-			#Original implementation
+			NOT = { exists = scope:religious_book_title }
+			trigger_if = {
+				limit = { exists = scope:visiting_location }
+				location.faith.religion ?= religion:order_religion
+			}
+			trigger_else = {
+				faith.religion = religion:order_religion
+			}
+		}
+		localization_key = er_religious_text_order
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:religious_book_title }
+			trigger_if = {
+				limit = { exists = scope:visiting_location }
+				location.faith.religion ?= religion:cosmos_religion
+			}
+			trigger_else = {
+				faith.religion = religion:cosmos_religion
+			}
+		}
+		localization_key = er_religious_text_cosmos
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:religious_book_title }
+			trigger_if = {
+				limit = { exists = scope:visiting_location }
+				location.faith.religion ?= religion:moon_religion
+			}
+			trigger_else = {
+				faith.religion = religion:moon_religion
+			}
+		}
+		localization_key = er_religious_text_moon
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:religious_book_title }
+			trigger_if = {
+				limit = { exists = scope:visiting_location }
+				location.faith.religion ?= religion:giant_religion
+			}
+			trigger_else = {
+				faith.religion = religion:giant_religion
+			}
+		}
+		localization_key = er_religious_text_giant
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:religious_book_title }
+			trigger_if = {
+				limit = { exists = scope:visiting_location }
+				location.faith.religion ?= religion:destined_death_religion
+			}
+			trigger_else = {
+				faith.religion = religion:destined_death_religion
+			}
+		}
+		localization_key = er_religious_text_destined_death
+	}
+	text = {
+		trigger = {
+			NOT = { exists = scope:religious_book_title }
+			trigger_if = {
+				limit = { exists = scope:visiting_location }
+				location.faith.religion ?= religion:dragon_religion
+			}
+			trigger_else = {
+				faith.religion = religion:dragon_religion
+			}
+		}
+		localization_key = er_religious_text_dragon
+	}
+
+	text = {
+		trigger = {
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:golden_legend
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith.religion = religion:christianity_religion
+				always = no
 			}
-			#The book is of my religion
-			trigger_else = { faith.religion = religion:christianity_religion }
+			trigger_else = {
+				always = no
+			}
 		}
 		localization_key = random_religious_text_golden_legend
 	}
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:city_of_god
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith.religion = religion:christianity_religion
+				always = no
 			}
-			#The book is of my religion
-			trigger_else = { faith.religion = religion:christianity_religion }
+			trigger_else = {
+				always = no
+			}
 		}
 		localization_key = random_religious_text_city_of_god
 	}
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:summa_theologica
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith.religion = religion:christianity_religion
-				NOT = { location.faith = faith:orthodox }
+				always = no
 			}
-			#The book is of my religion
 			trigger_else = {
-				faith.religion = religion:christianity_religion
-				NOT = { faith = faith:orthodox }
+				always = no
 			}
 		}
 		localization_key = random_religious_text_summa_theologica
@@ -1625,21 +1707,16 @@ RandomReligiousTextName = {
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:sic_et_non
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith.religion = religion:christianity_religion
-				NOT = { location.faith = faith:orthodox }
+				always = no
 			}
-			#The book is of my religion
 			trigger_else = {
-				faith.religion = religion:christianity_religion
-				NOT = { faith = faith:orthodox }
+				always = no
 			}
 		}
 		localization_key = random_religious_text_sic_et_non
@@ -1647,90 +1724,85 @@ RandomReligiousTextName = {
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:chrysostomos
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith = faith:orthodox
+				always = no
 			}
-			#The book is of my religion
-			trigger_else = { faith = faith:orthodox }
+			trigger_else = {
+				always = no
+			}
 		}
 		localization_key = random_religious_text_chrysostomos
 	}
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:symeon_menologion
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith = faith:orthodox
+				always = no
 			}
-			#The book is of my religion
-			trigger_else = { faith = faith:orthodox }
+			trigger_else = {
+				always = no
+			}
 		}
 		localization_key = random_religious_text_symeon_menologion
 	}
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:god_and_christ
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith = faith:orthodox
+				always = no
 			}
-			#The book is of my religion
-			trigger_else = { faith = faith:orthodox }
+			trigger_else = {
+				always = no
+			}
 		}
 		localization_key = random_religious_text_god_and_christ
 	}
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:the_small_book_on_theism
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith.religion = religion:islam_religion
+				always = no
 			}
-			#The book is of my religion
-			trigger_else = { faith.religion = religion:islam_religion }
+			trigger_else = {
+				always = no
+			}
 		}
 		localization_key = random_religious_text_the_small_book_on_theism
 	}
 
 	text = {
 		trigger = {
-			#Original implementation
 			trigger_if = {
 				limit = { exists = scope:religious_book_title }
 				scope:religious_book_title = flag:modern_philosophy
 			}
-			#We're a LAAMP visiting somewhere
 			trigger_else_if = {
 				limit = { exists = scope:visiting_location }
-				location.faith.religion = religion:islam_religion
+				always = no
 			}
-			#The book is of my religion
-			trigger_else = { faith.religion = religion:islam_religion }
+			trigger_else = {
+				always = no
+			}
 		}
 		localization_key = random_religious_text_modern_philosophy
 	}
@@ -1945,6 +2017,119 @@ CulturalCurse = {
 	#Christian
 
 	#Swedish
+	# Elden Ring
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_curse_order_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = order_religion }
+		}
+		localization_key = er_curse_order_2
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = cosmos_religion }
+		}
+		localization_key = er_curse_cosmos_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = moon_religion }
+		}
+		localization_key = er_curse_moon_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = crucible_religion }
+		}
+		localization_key = er_curse_crucible_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = death_religion }
+		}
+		localization_key = er_curse_death_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = dragon_religion }
+		}
+		localization_key = er_curse_dragon_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = destined_death_religion }
+		}
+		localization_key = er_curse_destined_death_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = defilement_religion }
+		}
+		localization_key = er_curse_defilement_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = giant_religion }
+		}
+		localization_key = er_curse_giant_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = formless_religion }
+		}
+		localization_key = er_curse_formless_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = frenzied_religion }
+		}
+		localization_key = er_curse_frenzied_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = reedlands_religion }
+		}
+		localization_key = er_curse_reedlands_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = rot_religion }
+		}
+		localization_key = er_curse_rot_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = serpent_religion }
+		}
+		localization_key = er_curse_serpent_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = shaman_religion }
+		}
+		localization_key = er_curse_shaman_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = spirits_religion }
+		}
+		localization_key = er_curse_spirits_1
+	}
+	text = {
+		trigger = {
+			faith = { religion_tag = badlands_religion }
+		}
+		localization_key = er_curse_badlands_1
+	}
+	text = {
+		localization_key = curse_gods_wounds
+	}
+
 	text = {
 		trigger = {
 			OR = {
@@ -2123,6 +2308,38 @@ CulturalCurse = {
 
 GetOldBook = {
 	type = character
+	# Elden Ring
+	text = {
+		trigger = {
+			faith.religion = religion:order_religion
+		}
+		localization_key = er_old_book_order
+	}
+	text = {
+		trigger = {
+			faith.religion = religion:cosmos_religion
+		}
+		localization_key = er_old_book_cosmos
+	}
+	text = {
+		trigger = {
+			faith.religion = religion:moon_religion
+		}
+		localization_key = er_old_book_moon
+	}
+	text = {
+		trigger = {
+			faith.religion = religion:dragon_religion
+		}
+		localization_key = er_old_book_dragon
+	}
+	text = {
+		trigger = {
+			faith.religion = religion:crucible_religion
+		}
+		localization_key = er_old_book_crucible
+	}
+
 	text = {
 		trigger = { always = no }
 		fallback = yes
@@ -4436,13 +4653,8 @@ RegionalFarmAnimal = {
 				limit = { exists = var:local_farm_animal }
 				var:local_farm_animal = flag:pig
 			}
-			trigger_else = { 
-				location.faith = {
-					NOR = {
-						religion_tag = islam_religion
-						religion_tag = judaism_religion
-					}
-				}
+			trigger_else = {
+				always = yes
 			}
 		}
 		localization_key = regional_farm_animal_pig
@@ -4573,13 +4785,8 @@ RegionalFarmAnimalPlural = {
 				limit = { exists = var:local_farm_animal }
 				var:local_farm_animal = flag:pig
 			}
-			trigger_else = { 
-				location.faith = {
-					NOR = {
-						religion_tag = islam_religion
-						religion_tag = judaism_religion
-					}
-				}
+			trigger_else = {
+				always = yes
 			}
 		}
 		localization_key = regional_farm_animal_pig_plural
@@ -4670,13 +4877,8 @@ SoundingRegionalFarmAnimal = {
 				limit = { exists = var:local_farm_animal }
 				var:local_farm_animal = flag:pig
 			}
-			trigger_else = { 
-				location.faith = {
-					NOR = {
-						religion_tag = islam_religion
-						religion_tag = judaism_religion
-					}
-				}
+			trigger_else = {
+				always = yes
 			}
 		}
 		localization_key = regional_farm_animal_snorting_pig
@@ -4779,6 +4981,14 @@ RegionalShipType = {
 	type = character
 	random_valid = yes
 
+	# Elden Ring
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } } }
+		}
+		localization_key = regional_ship_knarr
+	}
+
 	text = {
 		trigger = { artifact_use_northern_unit_visuals_trigger = yes }
 		localization_key = regional_ship_longship
@@ -4807,6 +5017,26 @@ RegionalShipPlural = {
 # The trade ship type a character's culture sails, by heritage; cog heritages sail knarrs before 1150
 GetTgfCulturalTradeShip = {
 	type = character
+
+	# Elden Ring
+	text = {
+		trigger = {
+			culture = { has_cultural_pillar = heritage_reedlander }
+		}
+		localization_key = gdp_tgf_ship_junk
+	}
+	text = {
+		trigger = {
+			culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor } } }
+		}
+		localization_key = regional_ship_knarr
+	}
+	text = {
+		trigger = {
+			culture = { OR = { has_cultural_pillar = heritage_lands_between has_cultural_pillar = heritage_astrologer } }
+		}
+		localization_key = regional_ship_cog
+	}
 
 	text = {
 		localization_key = regional_ship_fallback
@@ -5260,6 +5490,32 @@ TerrainInspirationLoc = {
 
 GetProvinceTricksterSpirit = {
 	type = province
+
+	# Elden Ring
+	text = {
+		trigger = {
+			culture ?= { has_cultural_pillar = heritage_nightfolk }
+		}
+		localization_key = er_trickster_silver_mimic
+	}
+	text = {
+		trigger = {
+			culture ?= { OR = { has_cultural_pillar = heritage_hornsent has_cultural_pillar = heritage_rauh } }
+		}
+		localization_key = er_trickster_wraith
+	}
+	text = {
+		trigger = {
+			culture ?= { has_cultural_pillar = heritage_ancestral_follower }
+		}
+		localization_key = er_trickster_horned_spirit
+	}
+	text = {
+		trigger = {
+			culture ?= { OR = { has_cultural_pillar = heritage_lands_between has_cultural_pillar = heritage_astrologer } }
+		}
+		localization_key = er_trickster_imp
+	}
 
 	text = {
 		trigger = {

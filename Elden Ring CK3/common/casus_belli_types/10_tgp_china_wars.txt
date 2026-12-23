@@ -11,32 +11,7 @@ china_seize_county_cb = {
 		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
 		er_is_wilderness_ruler = no
 		is_independent_ruler = no
-		top_liege = {
-			has_title = title:h_china
-		}
-		top_participant_group:dynastic_cycle ?= {
-			OR = {
-				AND = {
-					has_participant_group_parameter = dynastic_cycle_vassal_internal_wars_allowed
-					root = {
-						NOT = {
-							government_has_flag = government_is_celestial
-						}
-					}
-				}
-				AND = {
-					has_participant_group_parameter = dynastic_cycle_vassal_seize_cb
-					root = {
-						OR = {
-							NOT = {
-								government_has_flag = government_is_celestial
-							}
-							vassal_contract_has_flag = celestial_military_appointment
-						}
-					}
-				}
-			}
-		}
+		top_liege = { always = no }
 	}
 
 	allowed_against_character = {
@@ -263,13 +238,7 @@ china_hegemon_seize_county_cb = {
 	allowed_for_character = {
 		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
 		er_is_wilderness_ruler = no
-		OR = {
-			has_title = title:h_china
-			has_title = title:e_minister_grand_marshal
-		}
-		situation:dynastic_cycle ?= {
-			has_situation_top_phase_parameter = dynastic_cycle_hegemon_unlocks_external_casus_belli
-		}
+		OR = { always = no }
 	}
 
 	allowed_for_character_display_regardless = {
@@ -351,19 +320,7 @@ china_hegemon_seize_county_cb = {
 			add_claim_on_loss = yes
 		}
 		if = {
-			limit = {
-				scope:attacker = {
-					has_title = title:e_minister_grand_marshal
-				}
-			}
-			# Grab the designated county.
-			every_in_list = {
-				list = target_titles
-				change_title_holder = {
-					holder = scope:attacker.top_liege
-					change = scope:change
-				}
-			}
+			limit = { always = no }
 		}
 		else = {
 			# Grab the designated county.
@@ -508,32 +465,7 @@ china_seize_duchy_cb = {
 		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
 		er_is_wilderness_ruler = no
 		is_independent_ruler = no
-		top_liege = {
-			has_title = title:h_china
-		}
-		top_participant_group:dynastic_cycle ?= {
-			OR = {
-				AND = {
-					has_participant_group_parameter = dynastic_cycle_vassal_internal_wars_allowed
-					root = {
-						NOT = {
-							government_has_flag = government_is_celestial
-						}
-					}
-				}
-				AND = {
-					has_participant_group_parameter = dynastic_cycle_vassal_seize_cb
-					root = {
-						OR = {
-							NOT = {
-								government_has_flag = government_is_celestial
-							}
-							vassal_contract_has_flag = celestial_military_appointment
-						}
-					}
-				}
-			}
-		}
+		top_liege = { always = no }
 	}
 
 	allowed_against_character = {
@@ -778,13 +710,7 @@ china_hegemon_seize_duchy_cb = {
 	allowed_for_character = {
 		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
 		er_is_wilderness_ruler = no
-		OR = {
-			has_title = title:h_china
-			has_title = title:e_minister_grand_marshal
-		}
-		situation:dynastic_cycle ?= {
-			has_situation_top_phase_parameter = dynastic_cycle_hegemon_unlocks_external_casus_belli
-		}
+		OR = { always = no }
 	}
 
 	allowed_for_character_display_regardless = {
@@ -867,36 +793,7 @@ china_hegemon_seize_duchy_cb = {
 		}
 		# Give land to the Hegemon
 		if = {
-			limit = {
-				scope:attacker = {
-					has_title = title:e_minister_grand_marshal
-				}
-			}
-			every_in_list = {
-				list = target_titles
-				# Grab the designated Duchy and it's vassals
-				change_title_holder_include_vassals = {
-					holder = scope:attacker.top_liege
-					change = scope:change
-					take_baronies = no
-				}
-				every_de_jure_county = {
-					limit = {
-						holder = {
-							OR = {
-								this = scope:defender
-								is_vassal_or_below_of = scope:defender
-							}
-						}
-					}
-					# Grab the Counties held directly by the Defender
-					change_title_holder = {
-						holder = scope:attacker.top_liege
-						change = scope:change
-						take_baronies = no
-					}
-				}
-			}
+			limit = { always = no }
 		}
 		else = {
 			every_in_list = {
@@ -1046,18 +943,8 @@ claim_the_mandate_cb = {
 	ai_only_against_neighbors = yes
 
 	allowed_for_character = {
-		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
-		er_is_wilderness_ruler = no
-		is_independent_ruler = yes
-		any_neighboring_top_liege_realm_owner = {
-			has_title = title:h_china
-		}
-		NAND = {
-			is_ai = yes
-			any_owned_story = {
-				story_type = story_mongol_invasion
-			}
-		}
+		# Chinese war goal: never available in the Lands Between
+		always = no
 	}
 	allowed_for_character_display_regardless = {
 		custom_tooltip = {
@@ -1071,15 +958,11 @@ claim_the_mandate_cb = {
 	}
 
 	allowed_against_character = {
-		has_title = title:h_china
 	}
 
 	allowed_against_character_display_regardless = {
 		custom_tooltip = {
 			text = dynastic_cycle_not_corruption_phase_desc
-			situation:dynastic_cycle ?= {
-				situation_current_phase = situation_dynastic_cycle_phase_instability
-			}
 		}
 	}
 
@@ -1182,22 +1065,6 @@ claim_the_mandate_cb = {
 			}
 
 			# Hand over the capital - Unless it's a player holding
-			if = {
-				limit = {
-					# or your capital already inside h_china - that means you keep old capital.
-					capital_county.hegemony != title:h_china
-					title:h_china.title_capital_county.holder = {
-						is_ai = yes
-						this != scope:defender
-					}
-				}
-				title:h_china.title_capital_county = {
-					change_title_holder = {
-						holder = scope:attacker
-						change = scope:change_capital_and_direct_holdings
-					}
-				}
-			}
 			resolve_title_and_vassal_change = scope:change_capital_and_direct_holdings
 		}
 
@@ -1342,52 +1209,8 @@ chinese_consolidation_cb = {
 	should_show_war_goal_subview = no
 
 	allowed_for_character = {
-		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
-		er_is_wilderness_ruler = no
-		situation:dynastic_cycle ?= {
-			situation_current_phase = situation_dynastic_cycle_phase_chaos
-		}
-		NAND = {
-			is_ai = yes
-			any_owned_story = {
-				story_type = story_mongol_invasion
-			}
-		}
-		trigger_if = { # Pace foreign invasions into Chaos-era China a bit
-			limit = {
-				is_ai = yes
-				NOR = {
-					exists = top_participant_group:dynastic_cycle
-					any_owned_story = {
-						story_type = story_take_mandate_of_heaven
-					}
-				}
-			}
-			OR = {
-				has_variable = conqueror
-				culture = { has_cultural_pillar = heritage_chinese }
-				AND = {
-					OR = {
-						government_has_flag = government_is_nomadic
-						government_has_flag = government_is_steppe_admin
-					}
-					static_group_filter = {
-						group = wants_to_conquer_china
-						match = 0.3
-					}
-				}
-				AND = {
-					static_group_filter = {
-						group = wants_to_conquer_china
-						match = 0.05
-					}
-					ai_has_warlike_personality = yes
-				}
-			}
-		}
-		any_character_to_title_neighboring_and_across_water_empire = {
-			hegemony ?= title:h_china
-		}
+		# Chinese war goal: never available in the Lands Between
+		always = no
 	}
 	allowed_for_character_display_regardless = {
 		tgp_dynastic_cycle_offensive_wars_ban_trigger = yes
@@ -1404,7 +1227,6 @@ chinese_consolidation_cb = {
 		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
 		scope:defender = { er_is_wilderness_ruler = no }
 		#Must be within Dynastic Cycle
-		exists = top_participant_group:dynastic_cycle
 	}
 
 	target_titles = neighbor_land_or_water
@@ -1474,17 +1296,11 @@ chinese_consolidation_cb = {
 		scope:defender = {
 			# take the relevant titles of same tier or higher and vassalize the rest
 			every_held_title = {
-				limit = {
-					hegemony = title:h_china
-					# Capital baronies change hands with their county
-					is_capital_barony = no
-				}
+				limit = { always = no }
 				add_to_list = titles_taken
 			}
 			every_vassal = {
-				limit = {
-					primary_title.hegemony = title:h_china
-				}
+				limit = { always = no }
 				if = {
 					limit = {
 						highest_held_title_tier >= scope:attacker.highest_held_title_tier
@@ -1497,14 +1313,7 @@ chinese_consolidation_cb = {
 				}
 			}
 			every_vassal_or_below = {
-				limit = {
-					primary_title.hegemony = title:h_china
-					liege = {
-						NOT = {
-							is_in_list = vassals_taken
-						}
-					}
-				}
+				limit = { always = no }
 				if = {
 					limit = {
 						highest_held_title_tier >= scope:attacker.highest_held_title_tier
@@ -1682,19 +1491,12 @@ chinese_reunification_cb = {
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
-		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
-		er_is_wilderness_ruler = no
-		situation:dynastic_cycle ?= {
-			NOT = { situation_current_phase = situation_dynastic_cycle_phase_chaos }
-		}
-		top_participant_group:dynastic_cycle ?= {
-			participant_group_type = hegemon_ruler
-		}
+		# Chinese war goal: never available in the Lands Between
+		always = no
 	}
 	allowed_against_character = {
 		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
 		scope:defender = { er_is_wilderness_ruler = no }
-		exists = top_participant_group:dynastic_cycle
 	}
 
 	target_title_tier = kingdom
@@ -1718,25 +1520,16 @@ chinese_reunification_cb = {
 	}
 
 	valid_to_start = {
-		scope:target.hegemony ?= title:h_china
 		scope:target = {
 			# can only target those encircled in China, not for border.
 			any_title_to_title_neighboring_and_across_water_kingdom = {
 				percent >= 0.6
-				hegemony ?= title:h_china
 			}
 		}
 	}
 
 	should_invalidate = {
 		OR = {
-			scope:attacker = {
-				top_participant_group:dynastic_cycle ?= {
-					NOT = {
-						participant_group_type = hegemon_ruler
-					}
-				}
-			}
 			war_should_invalidate_defender_lost_target_lands_trigger = yes
 		}
 	}
@@ -1744,15 +1537,7 @@ chinese_reunification_cb = {
 	on_invalidated_desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					scope:attacker = {
-						top_participant_group:dynastic_cycle ?= {
-							NOT = {
-								participant_group_type = hegemon_ruler
-							}
-						}
-					}
-				}
+				trigger = { always = no }
 				desc = msg_celestial_war_invalidation_no_longer_son_of_heaven
 			}
 			desc = msg_religious_war_invalidation_region_message
@@ -1941,13 +1726,8 @@ silk_road_vassalization_cb = {
 	defender_score_from_battles_scale = 150
 
 	allowed_for_character = {
-		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
-		er_is_wilderness_ruler = no
-		has_tgp_dlc_trigger = yes
-		title:h_china.holder ?= root
-		top_participant_group:dynastic_cycle ?= {
-			has_participant_group_parameter = dynastic_cycle_hegemon_unlocks_external_casus_belli
-		}
+		# Chinese war goal: never available in the Lands Between
+		always = no
 	}
 
 	allowed_against_character_display_regardless = {
@@ -1958,7 +1738,6 @@ silk_road_vassalization_cb = {
 		#Must be involved in the Silk Road
 		scope:defender = {
 			any_character_situation = {
-				situation_type = silk_road_situation
 			}
 			NOR = {
 				government_has_flag = government_is_landless_adventurer
@@ -2204,34 +1983,14 @@ grand_campaign_kingdom_invasion_cb = {
 	allow_hostages = no
 
 	allowed_for_character = {
-		# Elden Ring wilderness: the wilderness ruler never wages war (cheap first check for AI war evaluation)
-		er_is_wilderness_ruler = no
-		title:h_china.holder ?= {
-			OR = {
-				this = root.top_liege
-				this = root
-			}
-		}
-		any_great_project = {
-			great_project_type = grand_campaign_project
-			great_project_owner = root.top_liege
-			OR = {
-				any_contribution = {
-					contributor = root
-				}
-				root = {
-					has_title = title:e_minister_grand_marshal
-				}
-			}
-		}
+		# Chinese war goal: never available in the Lands Between
+		always = no
 	}
 
 	allowed_against_character = {
 		# Elden Ring wilderness: the untamed wilds can never be a casus belli target
 		scope:defender = { er_is_wilderness_ruler = no }
 		any_great_project = {
-			great_project_type = grand_campaign_project
-			great_project_owner = title:h_china.holder
 			any_in_list = {
 				variable = grand_campaign_titles
 				holder ?= {
@@ -2241,15 +2000,12 @@ grand_campaign_kingdom_invasion_cb = {
 							this = scope:defender
 						}
 					}
-					this != title:h_china.holder
-					top_overlord != title:h_china.holder
 				}
 			}
 		}
 	}
 	valid_to_start = {
 		any_great_project = {
-			great_project_type = grand_campaign_project
 			great_project_owner = root.top_liege
 			var:grand_campaign_target_kingdom ?= scope:target
 		}
@@ -2267,31 +2023,19 @@ grand_campaign_kingdom_invasion_cb = {
 
 	ai_score_mult = {
 		# Use this war if you are the Grand Marshal
-		if = {
-			limit = {
-				scope:attacker = { has_title = title:e_minister_grand_marshal }
-			}
-			add = 1000
-		}
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
 	}
 
 	should_invalidate = {
-		OR = {
-			war_should_invalidate_defender_lost_target_lands_trigger = yes
-			#invalidate when China gets into Chaos
-			NOT = { exists = title:h_china.holder }
-		}
+		OR = { always = yes }
 	}
 
 	on_invalidated_desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					NOT = { exists = title:h_china.holder }
-				}
+				trigger = { always = yes }
 				desc = msg_celestial_war_invalidation_chaos
 			}
 			desc = msg_religious_war_invalidation_region_message
@@ -2309,15 +2053,7 @@ grand_campaign_kingdom_invasion_cb = {
 	on_declaration = {
 		on_declared_war = yes
 		if = {
-			limit = {
-				NOT = {
-					any_great_project = {
-						great_project_type = grand_campaign_project
-						great_project_owner = scope:attacker.top_liege
-						exists = var:grand_campaign_war
-					}
-				}
-			}
+			limit = { always = yes }
 			scope:defender = {
 				save_scope_as = title_holder
 			}
@@ -2325,10 +2061,7 @@ grand_campaign_kingdom_invasion_cb = {
 				save_scope_as = grand_campaign_war
 			}
 			random_great_project = {
-				limit = {
-					great_project_type = grand_campaign_project
-					great_project_owner = scope:attacker.top_liege
-				}
+				limit = { always = no }
 				save_scope_as = great_project
 				great_project_owner = {
 					save_scope_as = owner
@@ -2405,10 +2138,7 @@ grand_campaign_kingdom_invasion_cb = {
 		}
 		else = {
 			random_great_project = {
-				limit = {
-					great_project_type = grand_campaign_project
-					great_project_owner = scope:attacker.top_liege
-				}
+				limit = { always = no }
 				every_in_list = {
 					variable = grand_campaign_titles
 					add_to_list = target_titles
