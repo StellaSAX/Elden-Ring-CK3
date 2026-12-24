@@ -176,6 +176,16 @@ er_start_generate_rulers = {
 				}
 			}
 		}
+		
+		if = {
+			limit = { game_start_date >= 8301 }
+			character:godrick_haight ?= {
+				start_tributary_interaction_effect = {
+					SUZERAIN = character:godrick
+					TRIBUTARY = this
+				}
+			}
+		}
 	}
 }
 
@@ -190,6 +200,26 @@ er_on_game_start = {
 			}
 			set_global_variable = {
 				name = rune_of_death_bound
+				value = yes
+			}
+		}
+		
+		if = {
+			limit = {
+				current_date > 1710.1.1
+			}
+			set_global_variable = {
+				name = land_of_shadows_sealed
+				value = yes
+			}
+		}
+		
+		if = {
+			limit = {
+				current_date > 1710.2.29
+			}
+			set_global_variable = {
+				name = messmers_crusade_active
 				value = yes
 			}
 		}
@@ -227,6 +257,21 @@ er_on_game_start = {
 					NOT = { has_title = title:k_golden_order }
 				}
 				remove_claim = title:k_golden_order
+			}
+		}
+		
+		#Custom contracts
+		if = {
+			limit = { current_date > 1710.4.10 }
+			title:k_messmer_army.holder ?= {
+				title:d_ensis.holder ?= {
+					vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 1 }
+					vassal_contract_set_obligation_level = { type = feudal_government_levies level = 3 }
+					vassal_contract_set_obligation_level = { type = council_rights level = 1 }
+					vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+					vassal_contract_set_obligation_level = { type = special_contract level = 2 }
+					set_subject_contract_modification_blocked = yes
+				}
 			}
 		}
 	}

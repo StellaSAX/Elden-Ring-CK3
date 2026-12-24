@@ -17286,19 +17286,6 @@ h_lands_between = {
 
 }
 
-k_goldveil_dynasty = {
-	color = { 151 189 31 }
-	capital = c_stormveil_throne
-
-	definite_form = yes
-	ruler_uses_title_name = no
-	destroy_if_invalid_heir = yes
-	destroy_on_succession = yes
-	ai_primary_priority = {
-		add = @always_primary_score
-	}
-}
-
 k_messmer_army = {
 	color = { 150 41 10 }
 	capital = c_R33G59B210
@@ -17319,17 +17306,6 @@ k_mohgwyn_dynasty = {
 
 	definite_form = yes
 	ruler_uses_title_name = no
-	destroy_if_invalid_heir = yes
-	destroy_on_succession = yes
-	ai_primary_priority = {
-		add = @always_primary_score
-	}
-}
-
-k_royal_capital = {
-	color = { 245 236 61 }
-	capital = c_elden_throne
-
 	destroy_if_invalid_heir = yes
 	destroy_on_succession = yes
 	ai_primary_priority = {

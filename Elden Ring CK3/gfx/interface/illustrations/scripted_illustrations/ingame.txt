@@ -129,6 +129,88 @@ character_view_bg = {
 			}
 		}
 	}
+	
+	#Shadowkeep Chamber
+	texture = {
+		reference = "character_view/eldl_shadowkeep_dark_chamber.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_R33G59B210
+			}
+		}
+	}
+	
+	#Shaded Castle
+	texture = {
+		reference = "character_view/eldl_shaded_castle.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_shaded_bog
+			}
+		}
+	}
+	
+	#Stormveil Throne Room
+	texture = {
+		reference = "character_view/eldl_stormveil_chamber.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_stormveil_throne
+			}
+		}
+	}
+	
+	#Volcano Manor
+	texture = {
+		reference = "character_view/eldl_volcano_manor.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_manor_area_one
+			}
+		}
+	}
+	
+	#Divine Towers
+	texture = {
+		reference = "character_view/eldl_divine_tower.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				OR = {
+					this = title:c_limgrave_divinetower
+					this = title:c_liurnia_divinetower
+					this = title:c_caelid_divinetower
+					this = title:c_westaltus_divinetower
+					this = title:c_eastaltus_divinetower
+					this = title:c_isolated_divinetower
+				}
+			}
+		}
+	}
 
 	texture = {
 		reference = "character_view/eldl_altus_ruins.dds"

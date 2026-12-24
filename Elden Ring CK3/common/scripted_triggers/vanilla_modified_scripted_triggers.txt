@@ -62,3 +62,3305 @@ can_be_drunkard = {
 	is_god_or_demigod = no
 	has_special_body = no
 }
+
+is_suitable_gg_leader_trigger = {
+	is_landed = yes
+	is_available_quick = {
+		adult = yes
+		incapable = no
+		imprisoned = no
+	}
+}
+
+is_ghibelline_with_advantage_trigger = {
+	always = no
+}
+
+is_guelph_with_advantage_trigger = {
+	always = no
+}
+
+gg_phase_is_pre_gg_trigger = {
+	always = no
+}
+
+gg_phase_has_catalysts_trigger = {
+	always = no
+}
+
+gg_phase_is_in_dictatus_papae_trigger = {
+	always = no
+}
+
+gg_phase_has_cheaper_opposite_party_wars_trigger = {
+	always = no
+}
+
+gg_phase_gives_involvement_trigger = {
+	always = no
+}
+
+gg_phase_gives_half_involvement_trigger = {
+	always = no
+}
+
+gg_phase_gives_double_involvement_trigger = {
+	always = no
+}
+
+gg_hre_causes_additional_tyranny_trigger = {
+	always = no
+	$TARGET$ = $TARGET$
+}
+
+gg_can_create_northern_italian_titles_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	trigger_else = { always = yes }
+}
+
+1178_titles_should_be_ghibelline_trigger = {
+	always = no
+}
+
+1178_titles_should_be_guelph_trigger = {
+	always = no
+}
+
+1178_variable_allegiance_titles_trigger = {
+	always = no
+}
+
+1066_titles_should_be_ghibelline_trigger = {
+	always = no
+}
+
+1066_titles_should_be_guelph_trigger = {
+	always = no
+}
+
+1066_variable_allegiance_titles_trigger = {
+	always = no
+}
+
+title_province_is_part_of_gg_in_northern_italy_trigger = {
+	always = no
+}
+
+is_hre_vassal_or_independent_trigger = {
+	OR = {
+		is_independent_ruler = yes
+		trigger_if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+	}
+}
+
+holder_would_join_lombard_league_via_decision_trigger = {
+	OR = {
+		opinion = {
+			target = scope:league_creator
+			value >= 50
+		}
+		has_relation_friend = scope:league_creator
+		is_guelph_trigger = yes
+		trigger_if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+	}
+}
+
+has_lombard_league_title_trigger = {
+	always = no
+}
+
+gg_available_displaced_guelph_rulers_exist = {
+	always = no
+}
+
+gg_available_displaced_ghibelline_rulers_exist = {
+	always = no
+}
+
+tgp_has_access_to_ministry_trigger = {
+	always = no
+}
+
+tgp_primary_title_is_ministry = {
+	always = no
+}
+
+tgp_has_minister_title = {
+	always = no
+}
+
+tgp_has_civilian_minister_title = {
+	always = no
+}
+
+tgp_is_civilian_minister_title = {
+	always = no
+}
+
+tgp_is_minister_title = {
+	always = no
+}
+
+tgp_celestial_military_governor_can_join_war_trigger = {
+	save_temporary_scope_as = joining_governor
+	OR = {
+		vassal_contract_has_flag = celestial_military_appointment
+		vassal_contract_has_flag = meritocratic_military_appointment
+	}
+	NOR = {
+		scope:joining_governor = $TARGET_GOVERNOR$
+		scope:joining_governor = $MINISTER_OF_WAR$
+		any_war_ally = { this = $TARGET_GOVERNOR$ }
+		is_at_war_with = $TARGET_GOVERNOR$
+		is_at_war_with = $MINISTER_OF_WAR$
+		$TARGET_GOVERNOR$ = {
+			any_war_enemy = {
+				OR = {
+					is_vassal_of = scope:joining_governor
+					is_liege_or_above_of = scope:joining_governor
+					is_allied_to = scope:joining_governor
+					is_tributary_of = scope:joining_governor
+					is_at_war_with = scope:joining_governor
+				}
+			}
+		}
+	}
+}
+
+is_valid_for_japan_events_trigger = {
+	always = no
+}
+
+tgp_can_become_celestial_trigger = {
+	top_liege = {
+		OR = {
+			has_government = celestial_government
+		}
+	}
+}
+
+tgp_mongol_vassal_will_become_admin = {
+	highest_held_title_tier > tier_barony
+	primary_title = {
+		OR = {
+			target_is_de_jure_liege_or_above = scope:administrative_liege.primary_title
+		}
+	}
+	OR = {
+		government_has_flag = government_is_feudal
+		government_has_flag = government_is_clan
+		government_has_flag = government_is_japan_feudal
+		government_has_flag = government_is_nomadic
+	}
+	OR = {
+		has_trait = governor
+		culture = { culture_is_historically_admin_trigger = yes }
+		government_has_flag = government_is_nomadic
+		has_trait = nomadic_philosophy
+	}
+}
+
+culture_use_standard_chinese_character_trigger = {
+	always = no
+}
+
+culture_use_variant_chinese_character_trigger = {
+	OR = {
+		has_cultural_tradition = tradition_sinophilic
+	}
+}
+
+is_valid_for_east_asian_events_trigger = {
+	always = no
+}
+
+should_use_asian_maa_graphics = {
+	OR = {
+		has_unit_gfx = japanese_unit_gfx
+	}
+}
+
+prefers_salary_favored_budget_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			AND = {
+				this = top_liege
+				OR = {
+					ai_compassion > 75
+					ai_honor > 75
+				}
+			}
+			ai_greed >= 0
+		}
+		trigger_if = {
+			limit = { this != top_liege }
+			NOT = { has_trait = loyal }
+		}
+	}
+}
+
+prefers_ministry_favored_budget_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			AND = {
+				this = top_liege
+				OR = {
+					ai_greed < 0
+					ai_rationality > 75
+				}
+			}
+		}
+		trigger_if = {
+			limit = { this != top_liege }
+			NOT = { has_trait = loyal }
+		}
+	}
+}
+
+prefers_military_favored_budget_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			AND = {
+				this = top_liege
+				OR = {
+					ai_boldness > 90
+				}
+			}
+			ai_greed < 0
+		}
+		trigger_if = {
+			limit = { this != top_liege }
+			NOT = { has_trait = loyal }
+		}
+	}
+}
+
+prefers_hegemon_favored_budget_trigger = {
+	$CHARACTER$ = {
+		OR = {
+			has_trait = loyal
+			AND = {
+				this = top_liege
+				ai_greed > 90
+			}
+		}
+	}
+}
+
+tgp_has_cultural_naming_in_chinese = {
+	OR = {
+		has_name_list = name_list_jurchen
+	}
+}
+
+culture_uses_eastern_siege_weapons_trigger = {
+	always = no
+}
+
+has_different_clothing_gfx = {
+	culture = {
+		switch = {
+			trigger = has_clothing_gfx
+			northern_clothing_gfx = {
+				NOT = {
+					$CHAR$.culture = { has_clothing_gfx = northern_clothing_gfx }
+				}
+			}
+			iberian_christian_clothing_gfx = {
+				NOT = {
+					$CHAR$.culture = { has_clothing_gfx = iberian_christian_clothing_gfx }
+				}
+			}
+			western_clothing_gfx = {
+				NOT = {
+					$CHAR$.culture = { has_clothing_gfx = western_clothing_gfx }
+				}
+			}
+			dde_hre_clothing_gfx = {
+				NOT = {
+					$CHAR$.culture = { has_clothing_gfx = dde_hre_clothing_gfx }
+				}
+			}
+		}
+	}
+}
+
+tgp_does_this_player_care_about_the_dynastic_cycle = {
+	always = no
+}
+
+tgp_is_hegemon_or_below_in_dynastic_cycle_trigger = {
+	custom_description = {
+		text = tgp_is_hegemon_or_below_in_dynastic_cycle_trigger_tt
+		trigger_if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+}
+
+is_valid_celestial_dynasty = {
+	always = no
+}
+
+tgp_dynastic_cycle_is_the_mandate_loser = {
+	always = no
+}
+
+tgp_dynastic_cycle_offensive_wars_ban_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+}
+
+tgp_dynastic_cycle_yearly_drift_blocked_trigger = {
+	trigger_if = {
+		limit = {
+			OR = {
+				situation_current_phase = situation_dynastic_cycle_phase_stability_expansion
+				situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+			}
+		}
+		always = no
+	}
+}
+
+is_in_same_movement_as = {
+	always = no
+	$TARGET$ = $TARGET$
+}
+
+is_in_pro_hegemon_or_hegemon_movement = {
+	always = no
+}
+
+is_movement_in_power = {
+	always = no
+	flag:$MOVEMENT$ = flag:$MOVEMENT$
+}
+
+is_any_movement_leader = {
+	always = no
+}
+
+is_any_movement_member_not_undecided = {
+	always = no
+}
+
+is_province_valid_confucian_education_trigger = {
+	exists = county
+	OR = {
+		geographical_region = world_asia_china
+	}
+}
+
+hegemon_favors_advancement_trigger = {
+	always = no
+}
+
+hegemon_favors_expansion_trigger = {
+	always = no
+}
+
+can_pass_candidate_score_prestige_law_trigger = {
+	top_liege = {
+		custom_description = {
+			text = conservative_ministers_tt
+			value = conservative_ministers_value
+			any_councillor = {
+				count >= needed_conservative_ministers_value
+				always = no
+			}
+		}
+		custom_description = {
+			text = conservative_powerful_families_tt
+			value = conservative_powerful_families_value
+			any_powerful_family = {
+				count >= needed_conservative_powerful_families_value
+				house_head = {
+					always = no
+				}
+			}
+		}
+	}
+}
+
+can_pass_candidate_score_merit_law_trigger = {
+	top_liege = {
+		custom_description = {
+			text = not_conservative_ministers_tt
+			value = not_conservative_ministers_value
+			any_councillor = {
+				count >= needed_conservative_ministers_value
+				always = no
+			}
+		}
+		custom_description = {
+			text = not_conservative_powerful_families_tt
+			value = not_conservative_powerful_families_value
+			any_powerful_family = {
+				count >= needed_conservative_powerful_families_value
+				house_head = {
+					always = no
+				}
+			}
+		}
+	}
+}
+
+should_pick_pro_hegemon_movement_trigger = {
+	always = no
+}
+
+has_mythical_founder_trigger = {
+	always = no
+}
+
+commune_roma_keeps_senate_trigger = {
+	always = no
+}
+
+commune_roma_tribune_holder_trigger = {
+	always = no
+}
+
+venice_doge_title_trigger = {
+	always = no
+}
+
+commune_roma_holder_has_realm_law_trigger = {
+	always = no
+	flag:$LAW$ = flag:$LAW$
+}
+
+commune_roma_holder_has_name_list_trigger = {
+	always = no
+	flag:$NAME_LIST$ = flag:$NAME_LIST$
+}
+
+commune_roma_holder_has_heritage_trigger = {
+	always = no
+	flag:$HERITAGE$ = flag:$HERITAGE$
+}
+
+passive_rite_learning_doctrine_is_learnable_trigger = {
+	NOR = {
+		this = doctrine:doctrine_pilgrimage_mandatory_hajj
+		this = doctrine:special_doctrine_ecumenical_christian
+		this = doctrine:special_doctrine_ecumenical_miaphysite
+		this = doctrine:special_doctrine_is_christian_faith
+		this = doctrine:special_doctrine_is_islamic_faith
+		this = doctrine:special_doctrine_is_jewish_faith
+		this = doctrine:special_doctrine_is_eastern_faith
+		this = doctrine:special_doctrine_is_sinitic_faith
+		this = doctrine:special_doctrine_is_gnostic_faith
+		this = doctrine:special_doctrine_naked_priests
+		this = doctrine:special_doctrine_full_tolerance
+		this = doctrine:special_doctrine_jizya
+		this = doctrine:divine_destiny_doctrine
+		this = doctrine:special_doctrine_immaterial_harmony
+		this = doctrine:special_doctrine_not_allowed_to_hof
+		this = doctrine:special_doctrine_prophecy_of_malachi
+		this = doctrine:special_doctrine_adoptionist_school_elipandic_doctrine
+		this = doctrine:special_doctrine_adoptionist_school_felicitous_doctrine
+		this = doctrine:special_doctrine_adoptionist_school_radical_doctrine
+		this = doctrine:abrahamic_hostility_doctrine
+		this = doctrine:pagan_hostility_doctrine
+		this = doctrine:eastern_hostility_doctrine
+		this = doctrine:sinitic_hostility_doctrine
+		this = doctrine:doctrine_scriptural
+		this = doctrine:doctrine_mythic_literary
+		this = doctrine:doctrine_oral_storytelling
+		this = doctrine:unreformed_faith_doctrine
+		this = doctrine:west_african_unreformed_faith_doctrine
+		this = doctrine:special_doctrine_maitreya_hostility
+		this = doctrine:special_doctrine_is_maitreya
+		this = doctrine:special_doctrine_is_western_christian_faith
+		this = doctrine:special_doctrine_is_eastern_christian_faith
+		this = doctrine:heresy_hostility_doctrine
+		this = doctrine:special_doctrine_pope_blessing
+	}
+}
+
+mpo_keep_prisoners_heads_trigger = {
+	OR = {
+		has_trait = greatest_of_khans
+		has_trait = nomadic_philosophy
+	}
+}
+
+mpo_overrunner_becomes_clan_trigger = {
+	scope:attacker = {
+		OR = {
+			#Personal reasons to go clan
+			always = no
+			culture = {
+				OR = {
+					always = no
+					always = no
+				}
+			}
+			#Person you're taking from has clan and presence in target region
+			scope:defender = {
+				government_has_flag = government_is_clan
+				scope:target = {
+					holder ?= scope:defender
+				}
+				scope:target = {
+					title_capital_county = {
+						holder.top_liege = scope:defender
+						OR = {
+							culture = { always = no }
+							culture = { always = no }
+							always = no
+						}
+					}
+				}
+			}
+			#Solid islamic presence in target region
+			trigger_if = {
+				limit = {
+					scope:defender = {
+						any_realm_de_jure_duchy = {
+							kingdom = scope:target
+							title_capital_county = {
+								holder.top_liege = scope:defender
+							}
+						}
+					}
+				}
+				scope:defender = {
+					any_realm_de_jure_duchy = {
+						count = all
+						kingdom = scope:target
+						title_capital_county = {
+							holder.top_liege = scope:defender
+							OR = {
+								culture = { always = no }
+								culture = { always = no }
+								always = no
+							}
+						}
+						
+					}
+				}
+			}
+			#Every county is islamic
+			trigger_else = {
+				scope:target = {
+					any_de_jure_county = {
+						count = all
+						holder.top_liege = scope:defender
+						OR = {
+							culture = { always = no }
+							culture = { always = no }
+							always = no
+						}
+					}
+				}
+			}
+
+		}
+	}
+}
+
+mpo_overrunner_becomes_clan_desc_trigger = {
+	scope:attacker = {
+		OR = {
+			#Personal reasons to go clan
+			always = no
+			culture = {
+				OR = {
+					always = no
+					always = no
+				}
+			}
+			#Person you're taking from has clan and presence in target region
+			scope:defender = {
+				government_has_flag = government_is_clan
+				any_in_list = {
+					list = target_titles
+					tier = tier_kingdom
+					holder ?= scope:defender
+				}
+				any_in_list = {
+					list = target_titles
+					tier = tier_kingdom
+					title_capital_county = {
+						holder.top_liege = scope:defender
+						OR = {
+							culture = { always = no }
+							culture = { always = no }
+							always = no
+						}
+					}
+				}
+			}
+			#Solid islamic presence in target region
+			trigger_if = {
+				limit = {
+					scope:defender = {
+						any_realm_de_jure_duchy = {
+							kingdom = {
+								is_in_list = target_titles
+							}
+							title_capital_county = {
+								holder.top_liege = scope:defender
+							}
+						}
+					}
+				}
+				scope:defender = {
+					any_realm_de_jure_duchy = {
+						count = all
+						kingdom = {
+							is_in_list = target_titles
+						}
+						title_capital_county = {
+							holder.top_liege = scope:defender
+							OR = {
+								culture = { always = no }
+								culture = { always = no }
+								always = no
+							}
+						}
+						
+					}
+				}
+			}
+			#Every county is islamic
+			trigger_else = {
+				any_in_list = {
+					list = target_titles
+					tier = tier_kingdom
+					any_de_jure_county = {
+						count = all
+						holder.top_liege = scope:defender
+						OR = {
+							culture = { always = no }
+							culture = { always = no }
+							always = no
+						}
+					}
+				}
+			}
+
+		}
+	}
+}
+
+mpo_valid_widow_marrier_trigger = {
+	OR = {
+		root.primary_heir ?= this
+		AND = {
+			highest_held_title_tier >= tier_county
+			is_playable_character = yes
+			OR = {
+				#Root is wandering landless
+				root = {
+					is_ruler = no
+					NOT = {
+						exists = liege
+					}
+				}
+				#Is root's liege
+				root.liege ?= this
+				#Is root's top liege
+				root.top_liege ?= this
+				#root has no primary heir
+				NOT = {
+					exists = root.primary_heir
+				}
+				#root's primary heir is not of house
+				NOT = {
+					exists = root.primary_heir.house
+				}
+				AND = {
+					exists = root.house
+					NOT = {
+						root.house = root.primary_heir.house
+					}
+				}
+			}
+			
+		}
+	}
+	OR = {
+		has_trait = nomadic_philosophy
+	}
+	rite = {
+		OR = {
+			rite_has_doctrine = doctrine_polygamy
+			rite_has_doctrine = doctrine_concubines
+		}
+	}
+	is_male = yes
+	is_adult = yes
+	NOR = {
+		has_trait = celibate
+		has_trait = eunuch
+		has_trait = devoted
+	}
+	OR = {
+		allowed_more_spouses = yes
+		allowed_more_concubines = yes
+	}
+	NOT = {
+		relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:widow }
+	}
+}
+
+mpo_nomad_invasion_war_ai_trigger = {
+	OR = {
+		has_realm_law = nomadic_authority_3
+		has_realm_law = nomadic_authority_4
+		has_realm_law = nomadic_authority_5
+	}
+	is_independent_ruler = yes
+	is_at_war = no
+	gold > 0
+	NOT = {
+		has_realm_law = uncrowned
+	}
+	OR = {
+		capital_county ?= {
+			any_county_situation_sub_region = {
+				situation_sub_region_has_county = prev
+				sub_region_current_phase = situation_steppe_havsarsan_zud_season
+			}
+		}
+		AND = {
+			is_landed = no
+			domicile.herd >= 8000
+		}
+		AND = {
+			ai_energy > low_negative_ai_value
+			is_gurkhan = no
+			sub_realm_size <= 30
+			domicile ?= { herd <= two_thirds_max_herd_value }
+			
+			exists = $NOMAD$.house
+			primary_title = {
+				previous_holder ?= {
+					house ?= $NOMAD$.house
+				}
+				any_past_holder = {
+					count >= 2
+					NOT = {
+						this = $NOMAD$
+					}
+					house ?= $NOMAD$.house
+					trigger_if = {
+						limit = {
+							is_alive = no
+						}
+						time_since_death = {
+							years <= 120
+						}
+					}
+				}
+			}
+		}
+		AND = {
+			ai_vengefulness < low_positive_ai_value
+			is_gurkhan = no
+			any_neighboring_realm_with_tributaries_owner = {
+				NOT = { is_tributary_of_suzerain_or_above = $NOMAD$ }
+				OR = {
+					#Is personally scary
+					AND = {
+						government_has_flag = government_is_nomadic
+						seventy_percent_of_current_military_strength >= $NOMAD$.current_military_strength
+						NOR = {
+							is_allied_to = $NOMAD$
+							has_truce = $NOMAD$
+						}
+					}
+					#Suzerain is scary
+					AND = {
+						is_tributary = yes
+						top_suzerain = {
+							NOT = { this = $NOMAD$ }
+							government_has_flag = government_is_nomadic
+							seventy_percent_of_current_military_strength > $NOMAD$.current_military_strength
+							NOR = {
+								is_tributary_of = $NOMAD$
+								is_allied_to = $NOMAD$
+								has_truce = $NOMAD$
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+mpo_nomad_duchy_invasion_war_ai_trigger = {
+	is_independent_ruler = yes
+	is_at_war = no
+	gold > 0
+	NOT = {
+		has_realm_law = uncrowned
+	}
+	has_realm_law = nomadic_authority_2
+	OR = {
+		capital_county ?= {
+			any_county_situation_sub_region = {
+				situation_sub_region_has_county = prev
+				sub_region_current_phase = situation_steppe_havsarsan_zud_season
+			}
+		}
+		AND = {
+			is_landed = no
+			domicile.herd >= 4000
+		}
+		AND = {
+			ai_energy >= 0
+			is_gurkhan = no
+			sub_realm_size <= 3
+			domicile ?= { herd <= two_thirds_max_herd_value }
+			
+			exists = $NOMAD$.house
+			primary_title = {
+				previous_holder ?= {
+					house ?= $NOMAD$.house
+				}
+				any_past_holder = {
+					count >= 2
+					this != $NOMAD$
+					house ?= $NOMAD$.house
+					OR = {
+						is_alive = yes
+						time_since_death = {
+							years <= 120
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+fp2_character_involved_in_struggle_trigger = {
+	always = no
+}
+
+fp2_character_interloper_in_struggle_trigger = {
+	always = no
+}
+
+eligible_for_fp2_urbanism_legacy_trigger = {
+	has_fp2_dlc_trigger = yes
+	dynasty.dynast = {
+		OR = {
+			game_rule_unrestricted_dynasty_legacies_trigger = yes
+			capital_province ?= {
+				geographical_region = world_europe_west_iberia
+			}
+			government_has_flag = government_is_republic
+		}
+	}
+}
+
+eligible_for_fp2_dynasty_legacies_trigger = {
+	has_fp2_dlc_trigger = yes
+	dynasty.dynast = {
+		OR = {
+			game_rule_unrestricted_dynasty_legacies_trigger = yes
+			capital_province ?= {
+				geographical_region = world_europe_west_iberia
+			}
+		}
+	}
+}
+
+is_toledo_ownership_valid_trigger = {
+	always = no
+}
+
+fp2_struggle_ending_hold_de_jure_kingdom_trigger = {
+	always = no
+}
+
+fp2_struggle_ending_compromise_titular_trigger = {
+	always = no
+}
+
+fp2_struggle_ending_compromise_create_title_trigger = {
+	NOR = {
+		exists = holder
+		is_in_list = assigned_title
+		any_direct_de_jure_vassal_title = {
+			exists = holder
+			holder != scope:new_owner_temp
+		}
+	}
+}
+
+fp2_struggle_secure_iberian_foothold_iberian_kingdom_trigger = {
+	always = no
+}
+
+fp2_struggle_secure_iberian_foothold_outsider_kingdom_trigger = {
+	exists = empire
+	kingdom.holder.top_liege = root
+}
+
+fp2_struggle_iberian_reclamation_should_vassalize_trigger = {
+	any_character_struggle = { always = no }
+	any_held_title = { tier < scope:attacker.primary_title.tier }
+	any_realm_county = {
+		count = all
+		duchy = { is_in_list = target_titles }
+		any_county_struggle = { always = no }
+	}
+}
+
+fp2_struggle_any_realm_county_in_hispania_trigger = {
+	always = no
+}
+
+fp2_iberian_reclamation_vassalize_iberian_trigger = {
+	always = no
+}
+
+fp2_iberian_reclamation_involved_county_trigger = {
+	always = no
+}
+
+fp2_iberian_reclamation_vassalize_vassal_trigger = {
+	primary_title.tier >= tier_county
+	primary_title.tier < scope:attacker.primary_title.tier
+	any_character_struggle = { always = no }
+	capital_county = {
+		duchy = { is_in_list = target_titles }
+	}
+	any_sub_realm_county = {
+		count = all
+		duchy = { is_in_list = target_titles }
+		any_county_struggle = { always = no }
+	}
+}
+
+struggle_can_access_unlocks_bargain_fealty_interaction_trigger = {
+	always = no
+}
+
+fp2_lyonese_monk_0002_papal_hof_trigger = {
+	always = no
+}
+
+fp2_lyonese_monk_0002_valid_court_trigger = {
+	fp2_lyonese_monk_0002_papal_hof_trigger = yes
+	is_physically_able = yes
+	fp2_lyonese_monk_0002_valid_character_configuration_trigger = yes
+	NOR = {
+		government_has_flag = government_is_theocracy
+		government_has_flag = government_is_republic
+	}
+}
+
+fp2_eligible_for_yearly_events_trigger = {
+	has_fp2_dlc_trigger = yes
+	OR = {
+		capital_province ?= {
+			geographical_region = world_europe_west_iberia
+		}
+	}
+}
+
+fp2_purchase_truce_interaction_soft_requirements_trigger = {
+	OR = {
+		always = no
+		AND = {
+			has_perk = defensive_negotiations_perk
+			NOT = { government_has_flag = government_is_merchant }
+		}
+		culture = { has_cultural_parameter = unlocks_purchase_truce }
+		has_personal_tenet_flag = tenet_peace_of_god_personal_truce
+	}
+}
+
+is_roman_emperor_trigger = {
+	always = no
+}
+
+is_roman_emperor_excluding_byzantium_trigger = {
+	always = no
+}
+
+is_eastern_roman_emperor_trigger = {
+	always = no
+}
+
+is_eastern_roman_emperor_primary_title_trigger = {
+	always = no
+}
+
+is_roman_emperor_primary_title_trigger = {
+	always = no
+}
+
+is_roman_emperor_primary_title_excluding_byzantium_trigger = {
+	always = no
+}
+
+show_byzantion_throne_room_background = {
+	always = no
+}
+
+valid_for_byz_governor_content_trigger = {
+	always = no
+}
+
+ep3_varangian_trigger = {
+	OR = {
+		culture = {
+			OR = {
+				has_cultural_tradition = tradition_fp1_coastal_warriors
+				has_cultural_tradition = tradition_hird
+				has_cultural_tradition = tradition_fp1_performative_honour
+			}
+		}
+		has_trait = varangian
+	}
+	can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root }
+	is_physically_able_adult = yes
+}
+
+valid_for_pagan_conversion_trigger = {
+	always = no
+}
+
+can_recruit_archer_cavalry_trigger = {
+	custom_tooltip = {
+		text = can_recruit_archer_cavalry_trigger_desc
+		OR = {
+			has_access_to_maa = horse_archers
+			has_access_to_maa = mangudai
+			has_access_to_maa = asawira
+			has_access_to_maa = accolade_maa_horse_archers
+			has_access_to_maa = kheshig
+			has_access_to_maa = heavy_horse_archers
+		}
+	}
+}
+
+ep3_is_clan_inclined_trigger = {
+	always = no
+}
+
+ep3_restored_rome_hard_mode_trigger = {
+	always = no
+}
+
+ep3_admin_faction_trigger = {
+	trigger_if = { # Enabled for all admin realms with EP3
+		limit = { has_ep3_dlc_trigger = yes }
+		$FACTION_TARGET$ = { government_has_mechanic = administrative }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+any_court_position_available_trigger = {
+	OR = {
+		NOT = { employs_court_position = royal_architect_court_position }
+		NOT = { employs_court_position = seneschal_court_position }
+		NOT = { employs_court_position = court_tutor_court_position }
+		NOT = { employs_court_position = court_guru_court_position }
+		NOT = { employs_court_position = high_almoner_court_position }
+		NOT = { employs_court_position = court_physician_court_position }
+		NOT = { employs_court_position = antiquarian_court_position }
+		NOT = { employs_court_position = master_of_horse_court_position }
+		AND = {
+			$CANDIDATE$ = {
+				can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = ROOT }
+			}
+			NOT = { employs_court_position = bodyguard_court_position }
+		}
+		AND = {
+			$CANDIDATE$ = {
+				can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = ROOT }
+			}
+			NOT = { employs_court_position = champion_court_position }
+		}
+		NOT = { employs_court_position = master_of_hunt_court_position }
+		NOT = { employs_court_position = court_poet_court_position }
+		NOT = { employs_court_position = court_musician_court_position }
+		NOT = { employs_court_position = cupbearer_court_position }
+		AND = {
+			is_female = yes
+			$CANDIDATE$ = { is_female = yes }
+			NOT = { employs_court_position = lady_in_waiting_court_position }
+		}
+		AND = {
+			culture = { has_cultural_parameter = can_appoint_chief_eunuch }
+			$CANDIDATE$ = { is_eunuch_trigger = yes }
+			NOT = { employs_court_position = chief_eunuch_court_position }
+		}
+		AND = {
+			culture = { has_cultural_parameter = can_appoint_court_gardener }
+			NOT = { employs_court_position = court_gardener_court_position }
+		}
+		AND = {
+			$CANDIDATE$ = {
+				can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = ROOT }
+			}
+			NOT = { employs_court_position = akolouthos_court_position }
+		}
+		AND = {
+			government_has_flag = government_is_nomadic
+			OR = {
+				has_religion = religion:spirits_religion
+				culture = { has_cultural_pillar = heritage_badlands }
+			}
+			NOT = { employs_court_position = court_astrologer_court_position }
+		}
+		AND = {
+			government_has_flag = government_is_nomadic
+			NOT = { employs_court_position = boyan_court_position }
+		}
+		AND = {
+			has_trait = military_engineer
+			NOT = { employs_court_position = siege_engineer_court_position }
+		}
+		AND = {
+			government_has_flag = government_is_nomadic
+			NOT = { employs_court_position = yurtchi_court_position }
+		}
+		AND = {
+			government_has_flag = government_is_nomadic
+			NOT = { employs_court_position = cherbi_court_position }
+		}
+		AND = {
+			government_has_flag = government_is_nomadic
+			NOT = { employs_court_position = yeke_jarquchi_court_position }
+		}
+		AND = {
+			NOT = { root.culture = $CANDIDATE$.culture }
+			NOT = { employs_court_position = foreign_emissary_court_position }
+		}
+		AND = {
+			government_has_flag = government_is_nomadic
+			NOT = { employs_court_position = keeper_of_the_horses_court_position }
+		}
+	}
+}
+
+court_brahmin_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	OR = {
+		has_religion = religion:dragon_religion
+		has_religion = religion:crucible_religion
+	}
+	learning >= 12
+}
+
+chief_qadi_validity_trigger = {
+	always = no
+	$EMPLOYER$ = $EMPLOYER$
+}
+
+akolouthos_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	is_landed = no
+	court_position_can_be_combatant_tt_trigger = { EMPLOYER = $EMPLOYER$ }
+	custom_tooltip = {
+		text = NONE_NOT_THE_SPOUSE_OF_CHARACTER_COURT_POSITION
+		NOT = { is_spouse_of = $EMPLOYER$ }
+	}
+	OR = {
+		culture = {
+			OR = {
+				custom_tooltip = {
+					text = court_position_fp1_coastal_warriors
+					has_cultural_tradition = tradition_fp1_coastal_warriors
+				}
+				custom_tooltip = {
+					text = court_position_hird
+					has_cultural_tradition = tradition_hird
+				}
+				custom_tooltip = {
+					text = court_position_fp1_performative_honour
+					has_cultural_tradition = tradition_fp1_performative_honour 
+				}
+				custom_tooltip = {
+					text = court_position_west_germanic
+					OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer }
+				}
+			}
+		}
+		AND = {
+			has_trait = loyal
+			culture = {
+				NOR = {
+					custom_tooltip = {
+						text = court_position_not_same_culture_heritage
+						has_same_culture_heritage = $EMPLOYER$.culture
+					}
+					custom_tooltip = {
+						text = court_position_not_same_culture_language
+						has_same_culture_language = $EMPLOYER$.culture
+					}
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { NOT = { has_court_position = akolouthos_court_position } }
+			court_position_does_not_already_have_a_job_trigger = yes # This positions is considered a job, and cannot be held at the same time as another similar position
+		}
+	}
+}
+
+court_astrologer_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	is_landed = no
+	OR = {
+		has_religion = religion:spirits_religion
+		custom_tooltip = {
+			text = court_position_mongolic
+			culture = { has_cultural_pillar = heritage_badlands }
+		}
+		custom_tooltip = {
+			text = court_position_turkic
+			culture = { has_cultural_pillar = heritage_badlands }
+		}
+		has_trait = nomadic_philosophy
+		has_trait = lifestyle_mystic
+		$EMPLOYER$.domicile.domicile_culture ?= culture
+	}
+	custom_tooltip = {
+		text = court_position_not_kurultai
+		is_councillor = no
+	}
+}
+
+court_guru_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	has_trait = lifestyle_mystic
+	OR = {
+		has_religion = religion:dragon_religion
+		has_religion = religion:crucible_religion
+	}
+	custom_tooltip = {
+		text = NONE_NOT_THE_SPOUSE_OF_CHARACTER_COURT_POSITION
+		NOT = { is_spouse_of = $EMPLOYER$ }
+	}
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { 
+				NOR = { 
+					has_court_position = court_tutor_court_position 
+					has_court_position = court_guru_court_position
+				}
+			}
+			court_position_does_not_already_have_a_job_trigger = yes # This positions is considered a job, and cannot be held at the same time as another similar position
+		}
+	}
+}
+
+artifact_use_african_unit_visuals_trigger = {
+	always = no
+}
+
+artifact_use_eastern_unit_visuals_trigger = {
+	always = no
+}
+
+artifact_use_indian_unit_visuals_trigger = {
+	culture = { has_cultural_pillar = heritage_hornsent }
+}
+
+artifact_use_mena_unit_visuals_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_nomad
+			has_cultural_pillar = heritage_eochaid
+		}
+	}
+}
+
+artifact_use_northern_unit_visuals_trigger = {
+	culture ?= {
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+			has_unit_gfx = northern_unit_gfx
+		}
+	}
+}
+
+artifact_use_mongol_unit_visuals_trigger = {
+	culture ?= { has_cultural_pillar = heritage_badlands }
+}
+
+artifact_use_western_unit_visuals_trigger = {
+	culture ?= {
+		OR = {
+			has_unit_gfx = western_unit_gfx
+			has_unit_gfx = iberian_christian_unit_gfx
+		}
+	}
+}
+
+artifact_use_chinese_unit_visuals_trigger = {
+	culture ?= { has_cultural_pillar = heritage_reedlander }
+}
+
+artifact_use_southeast_asian_unit_visuals_trigger = {
+	culture ?= { has_cultural_pillar = heritage_rauh }
+}
+
+artifact_use_iberian_muslim_unit_visuals_trigger = {
+	culture ?= {	has_cultural_pillar = heritage_eochaid }
+}
+
+artifact_use_iranian_unit_visuals_trigger = {
+	culture ?= { has_cultural_pillar = heritage_eochaid }
+}
+
+artifact_use_korean_clothing_visuals_trigger = {
+	always = no
+}
+
+artifact_feature_cloth_fustian_trigger = {
+	exists = scope:wealth
+	artifact_value_trigger = { VALUE = scope:wealth MIN = 40 MAX = 70 }
+	artifact_region_trigger = { CHARACTER = scope:owner REGION = material_cloth_linen }
+}
+
+artifact_feature_pattern_wolf_trigger = {
+	trigger_if = {
+		limit = {
+			exists = scope:newly_created_artifact
+			scope:newly_created_artifact = { artifact_type = book }
+		}
+		scope:newly_created_artifact = {
+			OR = {
+				has_artifact_feature = book_subject_hunter
+				has_artifact_feature = book_subject_cannibal
+				has_artifact_feature = book_subject_mystical_animal
+				has_artifact_feature = book_subject_animals
+				has_artifact_feature = book_subject_martial
+				has_artifact_feature = book_subject_intrigue
+			}
+		}
+	}
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_pattern_animals_trigger = {
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_pattern_local_animal_trigger = {
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_pattern_beasts_trigger = {
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_pattern_bird_trigger = {
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_pattern_religion_trigger = {
+	trigger_if = {
+		limit = {
+			exists = scope:newly_created_artifact
+			scope:newly_created_artifact = { artifact_type = book }
+		}
+		scope:newly_created_artifact = { has_artifact_feature = book_subject_learning }
+	}
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_pattern_eschatology_trigger = {
+	trigger_if = {
+		limit = {
+			exists = scope:newly_created_artifact
+			scope:newly_created_artifact = { artifact_type = book }
+		}
+		scope:newly_created_artifact = {
+			OR = {
+				has_artifact_feature = book_subject_learning
+				has_artifact_feature = book_subject_mystic
+			}
+		}
+	}
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_pattern_religious_symbol_trigger = {
+	trigger_if = {
+		limit = {
+			exists = scope:newly_created_artifact
+			scope:newly_created_artifact = { artifact_type = book }
+		}
+		scope:newly_created_artifact = {
+			NOT = { artifact_owner = { has_variable = religious_text } } # avoid random religious features on specific religious texts
+			OR = {
+				has_artifact_feature = book_subject_learning
+				has_artifact_feature = book_subject_mystic
+			}
+		}
+	}
+	scope:owner = {
+		NOR = {
+			rite = { rite_has_tenet = tenet_aniconism }
+		}
+	}
+}
+
+artifact_feature_earthware_stone_trigger = {
+	trigger_if = {
+		limit = { exists = scope:potter }
+		always = no
+	}
+	trigger_else = {
+		always = no
+	}
+	trigger_if = {
+		limit = { exists = scope:wealth }
+		scope:wealth < 80
+	}
+	trigger_else = {
+		always = yes
+	}
+}
+
+artifact_feature_earthware_porcelain_trigger = {
+	trigger_if = {
+		limit = { exists = scope:potter }
+		always = no
+	}
+	trigger_else = {
+		always = no
+	}
+	trigger_if = {
+		limit = { exists = scope:wealth }
+		scope:wealth >= 60
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+axe_unique_gfx_trigger = {
+	culture = {
+		OR = {
+			has_clothing_gfx = northern_clothing_gfx
+			has_cultural_pillar = heritage_badlands
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+			has_cultural_pillar = heritage_hornsent
+			has_cultural_pillar = heritage_ranah
+			has_cultural_pillar = heritage_nomad
+			has_cultural_pillar = heritage_eochaid
+			has_clothing_gfx = iberian_christian_clothing_gfx
+		}
+	}
+}
+
+sword_unique_gfx_trigger = {
+	culture = {
+		OR = {
+			has_clothing_gfx = northern_clothing_gfx
+			has_cultural_pillar = heritage_badlands
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+			has_cultural_pillar = heritage_hornsent
+			has_cultural_pillar = heritage_ranah
+			has_cultural_pillar = heritage_nomad
+			has_clothing_gfx = iberian_christian_clothing_gfx
+			has_cultural_pillar = heritage_eochaid
+		}
+	}
+}
+
+hammer_unique_gfx_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_ranah
+			has_cultural_pillar = heritage_badlands
+			has_cultural_pillar = heritage_hornsent
+			has_cultural_pillar = heritage_nomad
+			has_clothing_gfx = iberian_christian_clothing_gfx
+			has_cultural_pillar = heritage_eochaid
+		}
+	}
+}
+
+dagger_unique_gfx_trigger = {
+	culture = {
+		OR = {
+			has_clothing_gfx = iberian_christian_clothing_gfx
+			has_cultural_pillar = heritage_eochaid
+			has_cultural_pillar = heritage_hornsent
+		}
+	}
+}
+
+mace_unique_gfx_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_badlands
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+			has_cultural_pillar = heritage_hornsent
+			has_cultural_pillar = heritage_ranah
+			has_cultural_pillar = heritage_nomad
+			has_clothing_gfx = iberian_christian_clothing_gfx
+			has_cultural_pillar = heritage_eochaid
+		}
+	}
+}
+
+spear_unique_gfx_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_hornsent
+			has_cultural_pillar = heritage_badlands
+			has_cultural_pillar = heritage_ranah
+			has_cultural_pillar = heritage_nomad
+			has_clothing_gfx = iberian_christian_clothing_gfx
+			has_cultural_pillar = heritage_eochaid
+		}
+	}
+}
+
+eligible_for_scientific_apparatus_armillary_sphere_trigger = {
+	has_fp2_dlc_trigger = yes
+	$CHARACTER$ = {
+		culture = { has_innovation = innovation_armilary_sphere }
+		OR = {
+			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
+			AND = {
+				has_royal_court = yes
+				OR = {
+					has_court_type = court_scholarly
+				}
+			}
+		}
+	}
+}
+
+relic_war_valid_struggle_artifact_trigger = {
+	always = no
+}
+
+relic_war_valid_against_defender_trigger = {
+	any_character_artifact = {
+		OR = {
+			AND = {
+				is_holy_relic_for = scope:attacker.faith
+				NOT = {
+					is_holy_relic_for = scope:defender.faith
+				}
+			}
+		}
+	}
+}
+
+relic_war_valid_against_defender_vassal_trigger = {
+	any_vassal_or_below = {
+		faith != scope:attacker.faith
+		any_character_artifact = {
+			OR = {
+				AND = {
+					is_holy_relic_for = scope:attacker.faith
+					NOT = {
+						is_holy_relic_for = scope:defender.faith
+					}
+				}
+			}
+		}
+	}
+}
+
+portrait_should_wield_longbow_trigger = {
+	trigger_if = {
+		limit = {
+			any_equipped_character_artifact = {
+				OR = {
+					artifact_type = longbow
+					artifact_type = bow
+				}
+			}
+		}
+		OR = {
+			any_equipped_character_artifact = { artifact_type = longbow }
+			any_equipped_character_artifact = {
+				artifact_type = bow
+				creator ?= { artifact_use_indian_unit_visuals_trigger = yes }
+			}
+		}
+	}
+	trigger_else = {
+		culture = {
+			OR = {
+				has_cultural_tradition = tradition_longbow_competitions
+				has_cultural_pillar = heritage_hornsent
+			}
+		}
+	}
+}
+
+sword_could_be_longsword_trigger = {
+	trigger_if = {
+		limit = { exists = scope:artifact.creator.culture }
+		scope:artifact.creator.culture = {
+			has_unit_gfx = western_unit_gfx
+			has_cultural_era_or_later = culture_era_ninth_millenium_late
+		}
+	}
+	trigger_else_if = { #If the creator is not found we use the owner. Often this would be if the creator is a dummy, which has no culture
+		limit = { exists = culture }
+		culture = {
+			has_unit_gfx = western_unit_gfx
+			has_cultural_era_or_later = culture_era_ninth_millenium_late
+		}
+	}
+	trigger_else = {
+		always = no #We should never get here as all created artifacts should have an owner.
+	}
+}
+
+faith_forbids_alcohol_trigger = {
+	OR = {
+		rite = { rite_has_parameter = alcohol_forbidden }
+		AND = {
+			has_trait = zealous
+			religion = religion:dragon_religion # Discouraged as it disrupts progress along the eightfold path
+		}
+	}
+}
+
+culture_has_skirmisher_maa = {
+	OR = {
+		has_cultural_parameter = unlock_maa_horn_warrior
+		has_cultural_parameter = unlock_maa_shomer
+		has_cultural_parameter = unlock_maa_abudrar
+		has_cultural_parameter = unlock_maa_guinea_warrior
+		has_cultural_parameter = unlock_maa_akritai
+	}
+}
+
+culture_has_archer_maa = {
+	OR = {
+		has_cultural_parameter = unlock_maa_archers_of_the_nile
+		has_cultural_parameter = unlock_maa_bush_hunter
+		has_cultural_parameter = unlock_maa_metsanvartija
+		has_cultural_parameter = unlock_maa_maturkan_warriors
+		has_cultural_parameter = unlock_maa_longbowmen
+	}
+}
+
+culture_has_improved_crossbowmen = {
+	always = no
+}
+
+culture_has_heavy_infantry_maa = {
+	OR = {
+		has_cultural_parameter = unlock_maa_ayyar
+		has_cultural_parameter = unlock_maa_mubarizun
+		has_cultural_parameter = unlock_maa_druzhina
+		has_cultural_parameter = unlock_maa_khandayat
+		has_cultural_parameter = unlock_maa_garudas
+		has_cultural_parameter = unlock_maa_palace_guards
+		has_cultural_parameter = unlock_maa_huscarls
+		has_cultural_parameter = unlock_maa_mountaineer
+		has_cultural_parameter = unlock_maa_zbrojnosh
+		has_cultural_parameter = unlock_infantry_samurai_units
+		has_cultural_parameter = unlock_zhanmadao
+		has_cultural_parameter = unlock_burenjia
+		has_cultural_parameter = unlock_maa_varangian_guards
+	}
+}
+
+culture_has_pikemen_maa = {
+	OR = {
+		has_cultural_parameter = unlock_maa_zupin_warrior
+		has_cultural_parameter = unlock_warrior_monk_units
+		has_cultural_parameter = unlock_maa_skoutatoi
+	}
+}
+
+culture_has_light_cavalry_maa = {
+	OR = {
+		has_cultural_parameter = unlock_maa_mulaththamun
+		has_cultural_parameter = unlock_maa_hussar
+		has_cultural_parameter = unlock_maa_tawashi
+		has_cultural_parameter = unlock_maa_ayrudzi
+	}
+}
+
+culture_has_heavy_cavalry_maa = {
+	OR = {
+		has_cultural_parameter = unlock_maa_cataphract
+		has_cultural_parameter = unlock_maa_monaspa
+		has_cultural_parameter = unlock_maa_tarkhan
+		has_cultural_parameter = unlock_maa_conrois
+		has_cultural_parameter = unlock_maa_cataphract_archers
+		has_cultural_parameter = unlock_maa_black_armor_cavalry
+	}
+}
+
+exclave_independence_trigger = {
+	top_liege = this
+	exists = root.capital_province
+	any_sub_realm_title = {
+		tier = tier_county
+		NOT = {
+			is_connected_to = {
+				target = root.capital_province.county
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			exists = primary_heir
+		}
+		primary_heir = {
+			NOR = {
+				top_liege = this # Disallow this when the heir is independent, lest we risk breaking up realms that should be connected
+				is_ai = no # Players always inherit everything
+			}
+		}
+	}
+}
+
+game_rule_rig_norman_conquest_for_hereward_trigger = {
+	always = no
+}
+
+struggle_conquest_cb_is_warlike_phase_trigger = {
+	always = no
+	$CHAR1$ = $CHAR1$
+	$CHAR2$ = $CHAR2$
+}
+
+struggle_conquest_cb_is_average_phase_trigger = {
+	always = no
+	$CHAR1$ = $CHAR1$
+	$CHAR2$ = $CHAR2$
+}
+
+struggle_conquest_cb_is_peaceful_phase_trigger = {
+	always = no
+	$CHAR1$ = $CHAR1$
+	$CHAR2$ = $CHAR2$
+}
+
+can_keep_partition_succession_law_trigger = {
+	trigger_if = {
+		limit = {
+			has_realm_law = partition_succession_law
+		}
+		OR = {
+			can_have_partition_succession_law_trigger = yes
+		}
+	}
+	NOT = { government_has_flag = government_is_clan }
+}
+
+can_keep_high_partition_succession_law_trigger = {
+	trigger_if = {
+		limit = {
+			has_realm_law = high_partition_succession_law
+		}
+		OR = {
+			can_have_high_partition_succession_law_trigger = yes
+		}
+	}
+	NOT = { government_has_flag = government_is_clan }
+}
+
+can_have_single_heir_dynasty_house_trigger = {
+	exists = house
+	trigger_if = {
+		limit = {
+			culture = {
+				OR = {
+					NOT = {	has_innovation = innovation_heraldry }
+				}
+			}
+		}
+		culture = {
+			has_innovation = innovation_table_of_princes
+		}
+	}
+	trigger_else = {
+		culture = {
+			has_innovation = innovation_heraldry
+		}
+	}
+	custom_description = {
+		text = succession_laws_must_have_organised_government_tooltip
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = government_is_clan
+			government_has_flag = government_is_japan_feudal
+		}
+	}
+	NOT = { government_has_mechanic = administrative }
+}
+
+should_use_theocratic_elective_succession_law_trigger = {
+	faith = {
+		has_doctrine_parameter = has_clerical_electors
+		trigger_if = {
+			limit = { exists = religious_head_title }
+			religious_head ?= prev
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+}
+
+can_keep_acclamation_succession_law_trigger = {
+	has_ep3_dlc_trigger = yes
+	trigger_if = {
+		limit = {
+			has_realm_law = acclamation_succession_law
+		}
+		OR = {
+			can_have_acclamation_succession_law_trigger = yes
+		}
+	}
+}
+
+has_access_to_claim_throne_scheme_trigger = {
+	OR = {
+		has_perk = meritocracy_perk
+		AND = {
+			is_diarch_of_target = $TARGET$
+			$TARGET$ = {
+				NOT = { has_diarchy_parameter = can_be_instantly_dismissed }
+			}
+		}
+		has_character_flag = confederation_claim_throne
+	}
+	trigger_if = {
+		limit = {
+			government_has_flag = government_is_celestial
+		}
+		always = yes
+	}
+	NOT = { government_has_flag = government_is_republic }
+}
+
+eligible_for_fp3_khvarenah_legacy_trigger = {
+	has_fp3_dlc_trigger = yes
+	OR = {
+		game_rule_unrestricted_dynasty_legacies_trigger = yes
+		dynasty = {
+			OR = {
+				dynast = {
+					culture = {
+						OR = {
+							has_cultural_pillar = heritage_eochaid 
+							any_parent_culture_or_above = {
+								has_cultural_pillar = heritage_eochaid 
+							}
+						}
+					}
+				}
+				has_dynasty_perk = fp3_khvarenah_legacy_1
+			}
+		}
+	}
+}
+
+fp3_warrior_culture_trigger = {
+	AND = {
+		OR = {
+			has_cultural_pillar = ethos_bellicose
+			has_cultural_tradition = tradition_swords_for_hire
+		}
+		OR = {
+			has_cultural_pillar = heritage_eochaid
+			has_cultural_pillar = heritage_nomad
+			has_cultural_pillar = heritage_badlands
+		}
+	}
+}
+
+fp3_custom_divinity_for_zoroastrianism_faiths = {
+	always = no
+}
+
+fp3_sufism_enthusiast_trigger = {
+	always = no
+}
+
+fp3_eligible_for_yearly_events_trigger = {
+	has_fp3_dlc_trigger = yes
+	OR = {
+		culture = { has_cultural_pillar = heritage_eochaid }
+		culture = { has_cultural_pillar = heritage_badlands }
+		culture = { has_cultural_pillar = heritage_nomad }
+	}
+	# Most events are geographical in nature
+	capital_province ?= { geographical_region = world_persian_empire }
+}
+
+fp3_does_this_player_care_about_the_persian_struggle = {
+	save_temporary_scope_as = char_temp
+	OR = {
+		capital_province ?= {
+			OR = { # Is in region
+				geographical_region = world_middle_east_persia
+				geographical_region = world_africa_north_east
+			}
+		}
+		religion = religion:giant_religion
+		fp3_character_involved_in_struggle_trigger = yes
+		fp3_character_interloper_in_struggle_trigger = yes
+	}
+}
+
+fp3_reward_from_vassalization_ending = {
+	always = no
+}
+
+fp3_struggle_scoped_is_the_arabian_caliph_trigger = {
+	always = no
+}
+
+fp3_character_involved_in_struggle_trigger = {
+	always = no
+}
+
+fp3_character_interloper_in_struggle_trigger = {
+	always = no
+}
+
+fp3_struggle_is_the_caliph = {
+	always = no
+}
+
+fp3_name_read_in_friday_prayer_decision_liege_requirements_trigger = {
+	OR = {
+		top_liege = this
+		custom_description = {
+			text = name_read_in_friday_prayer_crown_authority
+			top_liege != this
+			liege ?= { has_realm_law = crown_authority_0  }
+		}
+		trigger_if = {
+			limit = { top_liege != this }
+			liege = { government_has_flag = government_is_tribal }
+		}
+	}
+}
+
+is_tributary_or_independent_neighbor_of_hegemon_trigger = {
+	always = no
+	flag:$HEGEMON$ = flag:$HEGEMON$
+}
+
+pam_can_canonize_saint_trigger = {
+	has_pam_dlc_trigger = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
+	is_adult = yes
+	is_ruler = yes
+	exists = faith
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+}
+
+can_use_befriend_scheme_trigger = {
+	OR = {
+		custom_tooltip = { 
+			text = sp_befriend_chaplain_tt
+			has_fulfillment_parameter = sp_befriend_chaplain
+			exists = cp:councillor_court_chaplain
+			$TARGET$ = { this = prev.cp:councillor_court_chaplain }
+		}
+		custom_tooltip = { 
+			text = sp_befriend_hor_tt
+			has_fulfillment_parameter = sp_befriend_hor
+			exists = rite.head_of_rite
+			$TARGET$ = { this = prev.rite.head_of_rite }
+		}
+		custom_tooltip = {
+			text = sp_befriend_hof_tt
+			has_fulfillment_parameter = sp_befriend_hof
+			exists = faith.religious_head
+			$TARGET$ = { this = prev.faith.religious_head }
+		}
+		AND = {
+			house ?= { has_house_head_parameter = unlock_befriend_scheme }
+			is_house_head = yes
+		}
+		has_perk = befriend_perk
+		has_character_modifier = gdp_toast_to_relations_modifier
+		AND = {
+			dynasty ?= {
+				has_dynasty_perk = fp1_adventure_legacy_5
+			}
+			target_is_vassal_or_below = $TARGET$
+		}
+		culture = { has_cultural_parameter = automatic_befriend_access }
+		AND = {
+			government_has_flag = government_uses_house_unity
+			house ?= { has_house_unity_parameter = unity_unlock_befriend_scheme }
+			$TARGET$.house ?= house	
+		}
+		government_has_flag = government_is_nomadic
+	}
+}
+
+accuse_krstjani_of_heresy_decision_suitable_krstjani_realm_owner_trigger = {
+	always = no
+}
+
+negotiate_the_danelaw_british_side_trigger = {
+	OR = {
+		culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
+	}
+	NOT = { religion = religion:badlands_religion }
+}
+
+negotiate_the_danelaw_norse_side_trigger = {
+	OR = {
+		culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
+		religion = religion:badlands_religion
+	}
+}
+
+negotiate_the_danelaw_additional_filter_trigger = {
+	always = no
+}
+
+negotiate_the_danelaw_valid_danelaw_opponent_trigger = {
+	always = no
+}
+
+favour_the_countryside_basques_rationale_virtuous_basque_pagan_traits_trigger = {
+	always = no
+}
+
+rebuke_roman_revanchism_counties_controlled_by_ere_trigger = {
+	always = no
+}
+
+rebuke_roman_revanchism_sicily_controls_unlisted_empire_trigger = {
+	highest_held_title_tier >= tier_empire
+}
+
+unify_italian_empire_kingdom_to_shift_trigger = {
+	exists = kingdom
+	NOT = {
+		kingdom = { is_in_list = italian_kingdoms_to_shift }
+	}
+	kingdom.title_capital_county.title_province ?= {
+		OR = {
+			geographical_region = world_europe_south_italy
+			geographical_region = custom_roman_illyricum
+		}
+	}
+}
+
+restore_roman_empire_decision_religion_culture_trigger = {
+	custom_tooltip = {
+		text = restore_roman_empire_decision_religion_culture_tt
+		OR = {
+			religion = {
+				OR = {
+					is_in_family = rf_order
+					is_in_family = rf_cosmos
+					is_in_family = rf_moon
+					this = religion:destined_death_religion
+				}
+			}
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+					has_cultural_pillar = heritage_astrologer
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+				}
+			}
+		}
+	}
+}
+
+hre_valid_prince_elector_trigger = {
+	is_landed = yes
+	faith = root.faith
+	OR = {
+		AND = {
+			capital_province.kingdom.holder ?= root
+		}
+		capital_province.empire.holder ?= root
+	}
+	NOT = { # not already selected
+		any_held_title = {
+			is_target_in_global_variable_list = {
+				name = hre_elector_list
+				target = this
+			}
+		}
+	}
+}
+
+catalyst_hybridise_or_diverge_regional_cultures_preliminary_trigger = {
+	always = no
+}
+
+catalyst_very_important_child_change_culture_or_faith_preliminary_trigger = {
+	always = no
+}
+
+activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+	always = no
+	flag:$CATALYST$ = flag:$CATALYST$
+	$CHAR$ = $CHAR$
+}
+
+activate_struggle_catalyst_secondary_character_involvement_interloper_trigger = {
+	always = no
+	flag:$CATALYST$ = flag:$CATALYST$
+	$CHAR$ = $CHAR$
+}
+
+activate_struggle_catalyst_secondary_character_involvement_either_trigger = {
+	always = no
+	flag:$CATALYST$ = flag:$CATALYST$
+	$CHAR$ = $CHAR$
+}
+
+activate_struggle_catalyst_secondary_character_involvement_neither_trigger = {
+	always = no
+	flag:$CATALYST$ = flag:$CATALYST$
+	$CHAR$ = $CHAR$
+}
+
+activate_struggle_catalyst_secondary_character_involvement_interloper_or_uninvolved_trigger = {
+	always = no
+	flag:$CATALYST$ = flag:$CATALYST$
+	$CHAR$ = $CHAR$
+}
+
+activate_struggle_catalyst_warfare_check_attacker_involvement_trigger = {
+	always = no
+	flag:$CATALYST$ = flag:$CATALYST$
+	flag:$INVOLVEMENT$ = flag:$INVOLVEMENT$
+	$VAR_SCOPE$ = $VAR_SCOPE$
+}
+
+is_struggle_parameter_active_interfaith_marriages_available_between_involved_characters_trigger = {
+	always = no
+}
+
+is_struggle_parameter_active_cheaper_to_convert_to_struggle_culture_trigger = {
+	always = no
+}
+
+is_struggle_parameter_active_secondary_character_involvement_involved_trigger = {
+	always = no
+	$CHAR$ = $CHAR$
+	flag:$PARAMETER$ = flag:$PARAMETER$
+}
+
+is_struggle_parameter_active_secondary_character_involvement_interloper_trigger = {
+	always = no
+	$CHAR$ = $CHAR$
+	flag:$PARAMETER$ = flag:$PARAMETER$
+}
+
+is_struggle_parameter_active_secondary_character_involvement_either_trigger = {
+	always = no
+	$CHAR$ = $CHAR$
+	flag:$PARAMETER$ = flag:$PARAMETER$
+}
+
+is_struggle_parameter_active_secondary_character_involvement_neither_trigger = {
+	always = no
+	$CHAR$ = $CHAR$
+	flag:$PARAMETER$ = flag:$PARAMETER$
+}
+
+is_struggle_parameter_active_secondary_county_trigger = {
+	always = no
+	$COUNTY$ = $COUNTY$
+	flag:$PARAMETER$ = flag:$PARAMETER$
+}
+
+is_struggle_parameter_active_variable_cb_target_secondary_county_trigger = {
+	always = no
+	flag:$PARAMETER$ = flag:$PARAMETER$
+}
+
+are_holy_wars_disabled_in_struggle_phase_trigger = {
+	exists = scope:target
+	trigger_if = {
+		scope:target.tier = tier_county
+		scope:target = {
+			any_county_struggle = {
+			}
+		}
+	}
+	trigger_else = {
+		scope:target = {
+			any_in_de_facto_hierarchy = {
+				tier = tier_county
+				any_county_struggle = {
+				}
+			}
+		}
+	}
+}
+
+struggle_blocks_invasion_conquest_cb_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	trigger_else = { always = yes }
+}
+
+steppe_building_gfx_use_mena_trigger = {
+	AND = {
+		culture ?= { has_building_gfx = steppe_building_gfx }
+		OR = {
+			NOR = {
+				geographical_region = world_steppe_west
+				geographical_region = world_europe
+				geographical_region = world_asia_minor
+				geographical_region = world_india
+				geographical_region = world_burma
+				geographical_region = world_tibet
+				geographical_region = world_asia
+				geographical_region = world_steppe_east
+			}
+		}
+	}
+}
+
+byzantine_governor_trigger = {
+	is_landed = yes
+	government_has_mechanic = administrative
+	liege ?= {
+		OR = {
+			is_roman_emperor_primary_title_trigger = yes
+			AND = {
+				culture = {
+					OR = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
+					}
+				}
+				primary_title.tier >= tier_empire
+			}
+		}
+	}
+}
+
+byzantine_governor_close_family_trigger = {
+	location = prev.location
+	is_landed = yes
+	government_has_mechanic = administrative
+	exists = top_liege
+	top_liege = {
+		OR = {
+			is_roman_emperor_primary_title_trigger = yes
+			AND = {
+				culture = {
+					OR = {
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+						culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
+					}
+				}
+				primary_title.tier >= tier_empire
+			}
+		}
+	}
+}
+
+east_asian_governor_trigger = {
+	is_landed = yes
+	government_has_mechanic = administrative
+	top_liege ?= {
+		OR = {
+			AND = {
+				culture_has_east_asian_heritage_pillar_trigger = yes
+				primary_title.tier >= tier_empire
+			}
+		}
+	}
+}
+
+east_asian_governor_close_family_trigger = {
+	location = prev.location
+	is_landed = yes
+	government_has_mechanic = administrative
+	top_liege ?= {
+		OR = {
+			AND = {
+				culture_has_east_asian_heritage_pillar_trigger = yes
+				primary_title.tier >= tier_empire
+			}
+		}
+	}
+}
+
+native_trepanning_trigger = {
+	OR = {
+		root.culture = {
+			OR = {
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+				has_cultural_pillar = heritage_astrologer
+				has_cultural_pillar = heritage_hornsent
+			}
+		}
+		root.capital_province = {
+			OR = {
+				geographical_region = ghw_region_mediterranean
+				geographical_region = ghw_region_anatolia
+				geographical_region = world_europe_west_germania
+				geographical_region = world_europe_west
+				geographical_region = world_africa_north_east
+				geographical_region = custom_slavia
+				geographical_region = world_india
+			}	
+		}
+	}
+}
+
+ai_has_warlike_personality = {
+	OR = {
+		AND = {
+			ai_boldness > 0
+			ai_greed >= 0
+			
+			OR = {
+				has_trait = wrathful
+				has_trait = impatient
+				has_trait = sadistic
+				has_trait = ambitious
+				has_trait = vengeful
+				has_trait = zealous
+				has_trait = irritable
+				AND = {
+					ai_boldness >= 50
+					ai_greed >= 50
+				}
+				AND = {
+					ai_boldness >= 25
+					ai_greed >= 100
+				}
+				AND = {
+					ai_boldness >= 100
+					ai_greed >= 25
+				}
+				government_has_flag = government_is_tribal
+				culture = { has_cultural_pillar = ethos_bellicose }
+			}
+			
+			NOR = {
+				ai_compassion >= 75
+				has_trait = compassionate
+				has_trait = craven
+				has_trait = calm
+				faith = { has_doctrine_parameter = pacifist }
+				culture = { has_cultural_parameter = reduced_cost_for_conversion_to_pacifist_faith }
+				house ?= {
+					has_house_modifier = unity_house_focused_on_economy_modifier
+				}
+				vassal_contract_has_flag = admin_ai_is_builder
+			}
+		}
+		vassal_contract_has_flag = admin_ai_is_warlike
+		house ?= { # The unity decision "Organize House Members for War" forces AI house members to adopt this stance
+			has_house_modifier = unity_house_organized_for_war_modifier
+		}
+		AND = {
+			has_trait = fp3_struggle_detractor
+			any_character_struggle = {
+				trigger_if = {
+					limit = {
+						always = no
+					}
+					always = no
+				}
+				trigger_else = { always = no }
+			}
+		}
+		AND = { # Nomads are not 'unpredictable', they are Warlike instead
+			government_has_flag = government_is_nomadic
+			ai_has_cautious_personality = no
+			economical_ai_guts_trigger = no
+		}
+		has_variable = imperial_expedition_charged
+		AND = {
+			overlord ?= { has_realm_law_flag = subjects_appear_more_warlike }
+			OR = {
+				is_tributary = yes
+				is_independent_ruler = no
+			}
+		}
+		house ?= { has_house_aspiration_parameter = aspect_of_destruction }
+	}
+	NOR = { 
+		has_variable = conqueror
+		#Weight the AI according to their Aspect
+		house ?= {
+			OR = {
+				has_house_aspiration_parameter = aspect_of_creation
+				has_house_aspiration_parameter = aspect_of_serenity
+				has_house_aspiration_parameter = aspect_of_trickery
+			}		
+		}
+	}
+}
+
+ai_has_cautious_personality = {
+	ai_boldness <= 0
+	OR = {
+		has_trait = paranoid
+		has_trait = craven
+		AND = {
+			ai_boldness <= -25
+			OR = {
+				has_trait = patient
+				has_trait = calm
+				has_trait = content
+				culture = { has_cultural_pillar = ethos_stoic }
+				culture = { has_cultural_tradition = tradition_stalwart_defenders }
+			}
+		}
+	}
+	NOR = {
+		has_trait = fickle
+		has_trait = lunatic
+		house ?= {
+			OR = {
+				has_house_modifier = unity_house_organized_for_war_modifier
+				has_house_modifier = unity_house_focused_on_economy_modifier
+				#Weight the AI according to their Aspect
+				has_house_aspiration_parameter = aspect_of_creation
+				has_house_aspiration_parameter = aspect_of_serenity
+				has_house_aspiration_parameter = aspect_of_trickery
+			}
+		}
+		AND = {
+			has_trait = fp3_struggle_detractor
+			any_character_struggle = {
+				trigger_if = {
+					limit = {
+						always = no
+					}
+					always = no
+				}
+				trigger_else = { always = no }
+			}
+		}
+		vassal_contract_has_flag = admin_ai_is_warlike
+		vassal_contract_has_flag = admin_ai_is_builder
+		has_variable = conqueror
+	}
+}
+
+ai_wants_high_unity = {
+	government_has_flag = government_uses_house_unity
+	OR = {
+		AND = {
+			OR = {
+				has_trait_benevolent_trigger = yes
+				has_trait_submissive_trigger = yes
+			}
+			has_trait_malicious_trigger = no
+		}
+		ai_has_economical_boom_personality = yes
+		has_character_flag = agenda_towards_deescalation
+	}
+	ai_wants_low_unity = no
+}
+
+pam_heresy_c3_eligible_trigger = {
+	always = no
+}
+
+pam_heresy_lollard_eligible_trigger = {
+	current_date >= 1340.1.1
+	pam_heresy_lollard_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_lollard_cooldown }
+}
+
+pam_heresy_hussite_eligible_trigger = {
+	current_date >= 1360.1.1
+	pam_heresy_hussite_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_hussite_cooldown }
+}
+
+pam_heresy_joachimite_eligible_trigger = {
+	current_date >= 1200.1.1
+	pam_heresy_joachimite_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_joachimite_cooldown }
+}
+
+pam_heresy_cathar_eligible_trigger = {
+	current_date >= 1140.1.1
+	pam_heresy_cathar_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_cathar_cooldown }
+}
+
+pam_heresy_waldensian_eligible_trigger = {
+	current_date >= 1160.1.1
+	pam_heresy_waldensian_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_waldensian_cooldown }
+}
+
+pam_heresy_bogomilist_eligible_trigger = {
+	current_date >= 950.1.1
+	pam_heresy_bogomilist_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_bogomilist_cooldown }
+}
+
+pam_heresy_paulician_eligible_trigger = {
+	current_date >= 870.1.1
+	pam_heresy_paulician_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_paulician_cooldown }
+}
+
+pam_heresy_iconoclast_eligible_trigger = {
+	current_date >= 900.1.1
+	pam_heresy_iconoclast_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_iconoclast_cooldown }
+}
+
+pam_heresy_adoptionist_eligible_trigger = {
+	current_date >= 870.1.1
+	current_date <= 999.12.31
+	NOT = { exists = global_var:pam_heresy_adoptionist_cooldown }
+}
+
+pam_heresy_messalian_eligible_trigger = {
+	current_date >= 870.1.1
+	pam_heresy_messalian_strict_window_ok_trigger = yes
+	NOT = { exists = global_var:pam_heresy_messalian_cooldown }
+}
+
+pam_heresy_capital_in_heresy_region_trigger = {
+	always = no
+}
+
+special_succession_tanistry_trigger = {
+	always = no
+}
+
+historical_succession_access_single_heir_succession_law_trigger = {
+	trigger_if = {
+		limit = { government_has_mechanic = administrative }
+		OR = {
+			tgp_japan_single_heir_succession_override_trigger = yes
+			tgp_korea_single_heir_succession_override_trigger = yes
+			AND = {
+				is_independent_ruler = yes
+				government_has_flag = government_is_steppe_admin
+			}
+		}
+	}
+	trigger_else = {
+		OR = {
+			is_roman_emperor_trigger = yes
+			AND = {
+				government_has_flag = government_is_japan_feudal
+				is_independent_ruler = yes
+			}
+		}
+	}
+}
+
+historical_succession_access_single_heir_dynasty_house_trigger = {
+	always = no
+}
+
+can_have_meritocratic_regency_succession_law_trigger = {
+	has_tgp_dlc_trigger = yes
+	is_independent_ruler = yes
+	highest_held_title_tier = tier_empire
+	government_has_mechanic = administrative
+	government_allows = merit
+	NOT = { government_allows = obedience }
+	OR = {
+		exists = ceremonial_liege_title
+	}
+}
+
+eligible_for_fp1_dynasty_legacies_trigger = {
+	has_fp1_dlc_trigger = yes
+	OR = {
+		game_rule_unrestricted_dynasty_legacies_trigger = yes
+		# Technically, we could hardscript this to North Germanics/Normans/Estonians, but eh.
+		culture = { has_innovation = innovation_longboats }
+		# Converts should also get a chance to get in on the fun.
+		religion = religion:badlands_religion
+	}
+}
+
+fp1_eligible_for_yearly_events_trigger = {
+	has_fp1_dlc_trigger = yes
+	OR = {
+		culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
+		religion = religion:badlands_religion
+	}
+}
+
+fp1_is_norse = {
+	OR = {
+		culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
+	}
+}
+
+is_vaguely_danish_bhakti_trigger = {
+	OR = {
+		culture = { has_name_list = name_list_danish }
+	}
+}
+
+fp1_va_eligible_for_scandinavian_troops_trigger = {
+	culture = {
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			title_province = { geographical_region = dlc_fp1_region_core_mainland_scandinavia }
+		}
+		culture = scope:attacker.culture
+		faith = scope:attacker.faith
+	}
+}
+
+fp1_valid_norse_faith_for_jomsvikings_trigger = {
+	religion = religion:badlands_religion
+	has_doctrine_parameter = unreformed
+}
+
+fp1_achievement_culture_norse_trigger = {
+	OR = {
+		culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
+	}
+}
+
+fp1_achievement_religious_norse_trigger = {
+	religion = religion:badlands_religion
+}
+
+fp1_ruler_eligible_for_jomsviking_coup = {
+	NOR = {
+		is_ai = no
+		any_vassal_or_below = { is_ai = no }
+		any_liege_or_above = { is_ai = no }
+	}
+	NOR = {
+		any_spouse = { is_ai = no }
+		any_close_or_extended_family_member = { is_ai = no }
+	}
+	is_at_war = no
+}
+
+culture_uses_barony_dynasty_names_trigger = {
+	OR = {
+		has_name_list = name_list_vietnamese
+		has_name_list = name_list_han
+		has_name_list = name_list_korean
+		has_name_list = name_list_balhae
+	}
+}
+
+culture_uses_barony_dynasty_names_only_branch_trigger = {
+	OR = {
+		# India
+		has_cultural_pillar = heritage_hornsent
+		# Khmer
+		has_name_list = name_list_khmer
+		# Mon
+		has_name_list = name_list_mon
+		# Cham
+		has_name_list = name_list_cham
+		# Tai
+		has_name_list = name_list_tai
+	}
+}
+
+culture_uses_japanese_dynasty_names_trigger = {
+	# Japan
+	OR = {
+		has_cultural_pillar = heritage_reedlander
+		has_name_list = name_list_yamato
+	}
+}
+
+hunt_animal_antelope_trigger = {
+	geographical_region = hunt_animal_antelope_region
+	OR = {
+		hunt_animal_temperate_terrain_trigger = yes
+		hunt_animal_tropical_terrain_trigger = yes
+		NOT = { terrain = jungle }
+	}
+	trigger_if = {
+		limit = { exists = duchy }
+		always = yes
+	}
+}
+
+hunt_animal_roe_trigger = {
+	OR = {
+		AND = {
+			geographical_region = world_europe
+			trigger_if = {
+				limit = {
+					always = no
+				}
+				always = no
+			}
+		}
+		geographical_region = world_asia_minor
+		geographical_region = world_india
+		geographical_region = world_burma
+		geographical_region = world_tibet
+		geographical_region = world_steppe_east
+		geographical_region = world_asia_china
+		geographical_region = world_asia_korea
+		geographical_region = world_asia_sakhalin_hokkaido
+		geographical_region = world_asia_north_east
+	}
+}
+
+hunt_animal_fox_trigger = {
+	hunt_animal_small_available_trigger = yes
+	trigger_if = {
+		limit = { exists = duchy }
+		always = yes
+	}
+}
+
+hunt_animal_big_available_trigger = {
+	OR = {
+		has_hunting_district_or_building = yes
+		AND = {
+			trigger_if = {
+				limit = { exists = county }
+				always = yes
+			}
+			trigger_if = {
+				limit = { exists = duchy }
+				always = yes
+			}
+		}
+	}
+}
+
+hunt_animal_small_available_trigger = {
+	OR = {
+		has_hunting_district_or_building = yes
+		AND = {
+			trigger_if = {
+				limit = { exists = county }
+				always = yes
+			}
+			trigger_if = {
+				limit = { exists = duchy }
+				always = yes
+			}
+		}
+	}
+}
+
+tgp_is_japanese_kampaku_trigger = {
+	always = no
+}
+
+can_keep_kampaku_acclamation_succession_law_trigger = {
+	has_tgp_dlc_trigger = yes
+	trigger_if = {
+		limit = {
+			has_realm_law = japanese_regency_succession_law
+		}
+		OR = {
+			can_have_kampaku_acclamation_succession_law_trigger = yes
+		}
+	}
+}
+
+tgp_japan_offensive_wars_ban_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+}
+
+can_have_japanese_regency_succession_law_trigger = {
+	always = no
+}
+
+can_have_japanese_appointment_succession_law_trigger = {
+	has_tgp_dlc_trigger = yes
+	government_has_flag = government_is_japan_administrative
+	is_independent_ruler = no
+}
+
+tgp_japan_single_heir_succession_override_trigger = {
+	always = no
+}
+
+tgp_blocked_action_against_tenno_trigger = {
+	always = no
+	$ACTOR$ = $ACTOR$
+	$TARGET$ = $TARGET$
+}
+
+tgp_blocked_ruler_against_ceremonial_action_trigger = {
+	always = no
+	$REGENT$ = $REGENT$
+	$TENNO$ = $TENNO$
+}
+
+japan_imperial_expansion_cb_allowed_against_character_trigger = {
+	NOT = { top_liege ?= scope:attacker.top_liege }
+	any_sub_realm_county = {
+		title_province = {
+			OR = {
+				geographical_region = world_asia_japan
+				geographical_region = world_asia_sakhalin_hokkaido
+			}
+		}
+	}
+}
+
+japan_imperial_reconquest_cb_allowed_against_character_trigger = {
+	always = no
+}
+
+should_learn_chinese_trigger = {
+	save_temporary_scope_as = child_learned_chinese
+	num_of_known_languages < language_soft_cap
+	exists = house
+	age >= 10
+	is_faith_dominant_gender = yes
+	probably_unintelligent_trigger = no
+	house.house_head ?= {
+		OR = {
+			government_is_japanese_trigger = yes
+			#This will account for korea and friends
+			government_allows = merit
+			culture = { culture_use_chinese_character_trigger = yes } # it's free content so don't block everything in gov type
+		}
+		OR = {
+			culture = {
+				OR = {
+					has_cultural_tradition = tradition_sinophilic
+				}
+			}
+		}
+	}
+}
+
+japan_government_japan_kingdom_restriction_trigger = {
+	trigger_if = {
+		limit = {
+			government_is_japanese_trigger = yes
+			OR = {
+				is_independent_ruler = no
+			}
+		}
+		custom_tooltip = {
+			text = japan_government_japan_kingdom_restriction_tt
+			has_global_variable = tenno_restored
+		}
+	}
+}
+
+can_change_single_heir_dynasty_house_succession_law_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	trigger_else = {
+		can_change_succession_laws_realm_flag_trigger = yes
+	}
+}
+
+task_conversion_valid_county_trigger = {
+	is_landless_type_title = no
+	save_temporary_scope_as = county_check
+	trigger_if = {
+		limit = {
+			OR = {
+				scope:councillor_liege = {
+					tgp_has_access_to_ministry_trigger = yes
+				}
+				faith = scope:councillor_liege.faith
+				scope:councillor.faith = scope:councillor_liege.faith
+			}
+		}
+		custom_tooltip = {
+			text = task_conversion.tt.county_rite_already_matches_liege
+			rite != scope:councillor_liege.rite
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = task_conversion.tt.county_rite_already_matches_chaplain
+			rite != scope:councillor.rite
+		}
+	}
+	trigger_if = {
+		limit = {
+			scope:councillor_liege = {
+				is_alive = yes
+				has_variable = hold_court_8120_religion_block
+			}
+		}
+		custom_tooltip = {
+			text = hold_court_8120_conversion_tt
+			faith != scope:councillor_liege.var:hold_court_8120_religion_block
+		}
+	}
+	custom_description = { # Vassal Contract forbids meddling by liege
+		text = "is_protected_via_contract_self_or_liege"
+		subject = holder
+		# don't "protect" same faith in edge cases
+		trigger_if = {
+			limit = {
+				scope:county_check.holder = { is_vassal_or_below_of = scope:councillor_liege }
+				scope:councillor_liege.faith != scope:county_check.holder.faith
+			}
+			holder = {
+				NOR = {
+					vassal_contract_has_flag = religiously_protected
+					any_liege_or_above = {
+						is_vassal_or_below_of = scope:councillor_liege
+						vassal_contract_has_flag = religiously_protected
+					}
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = {	
+			var:cannot_be_converted_by_value ?= scope:councillor_liege		
+		}
+		custom_tooltip = {
+			text = promised_to_not_convert_county	
+			NOT = {
+				var:cannot_be_converted_by_value ?= scope:councillor_liege	
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			scope:councillor_liege = { is_ai = yes }
+			OR = {
+				faith = scope:councillor_liege.faith
+				faith = scope:councillor.faith
+			}
+		}
+		NOT = {
+			rite = { has_variable = pam_rite_grace_period }
+		}
+	}
+	trigger_if = {
+		limit = { scope:councillor_liege = { is_ai = yes } }
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					faith = {
+						has_doctrine_parameter = unreformed
+					}
+				}
+			}
+			OR = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+				scope:councillor_liege = { ai_zeal >= 50 }
+				scope:county_check.faith = { has_doctrine_parameter = unreformed }
+				scope:county_check = { # Always convert holy sites
+					any_county_province = {
+						barony = {
+							is_holy_site_of = scope:councillor_liege.faith
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					faith = {
+						faith_hostility_level = {
+							target = scope:county_check.faith
+							value <= faith_fully_accepted_level
+						}
+					}
+				}
+			}
+			OR = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+				scope:councillor_liege = {
+					ai_zeal >= 100
+					ai_rationality <= -50
+				}
+				scope:county_check = { # Always convert holy sites
+					any_county_province = {
+						barony = {
+							is_holy_site_of = scope:councillor_liege.faith
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					faith = {
+						faith_hostility_level = {
+							target = scope:county_check.faith
+							value <= faith_astray_level
+						}
+					}
+				}
+			}
+			trigger_if = {
+				limit = {
+					scope:councillor_liege = {
+						has_tolerant_faith_or_culture_trigger = yes
+					}
+				}
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_convert_faith
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					scope:councillor_liege = { ai_zeal >= 100 }
+					scope:county_check = { popular_opinion <= -25 }
+					scope:county_check = { # Always convert holy sites
+						any_county_province = {
+							barony = {
+								is_holy_site_of = scope:councillor_liege.faith
+							}
+						}
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = {
+					scope:councillor_liege = {
+						rite = { rite_has_doctrine = doctrine_pluralism_fundamentalist }
+					}
+				}
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_convert_faith
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					scope:councillor_liege = { ai_zeal >= 0 }
+					scope:county_check = { popular_opinion <= -10 }
+					scope:county_check = { # Always convert holy sites
+						any_county_province = {
+							barony = {
+								is_holy_site_of = scope:councillor_liege.faith
+							}
+						}
+					}
+				}
+			}
+			trigger_else = {
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_convert_faith
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					scope:councillor_liege = { ai_zeal >= 25 }
+					scope:county_check = { popular_opinion <= -15 }
+					scope:county_check = { # Always convert holy sites
+						any_county_province = {
+							barony = {
+								is_holy_site_of = scope:councillor_liege.faith
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					OR = {
+						rite = { rite_has_tenet = tenet_tax_nonbelievers }
+						faith = { has_doctrine = special_doctrine_jizya }
+					}
+				}
+				scope:councillor_liege.faith = { faith_is_in_same_rf = { FAITH = scope:county_check.faith } }
+			}
+			OR = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+				scope:councillor_liege = { ai_zeal >= 50 }
+				scope:county_check.faith = { has_doctrine_parameter = unreformed }
+				scope:councillor_liege.faith = {
+					any_holy_site_barony = {
+						kingdom = scope:county_check.kingdom
+					}
+				}
+			}
+		}
+	}
+	trigger_if = {
+		# Give an exception for pre-existing conversions: these can take a while and it's not fair to lose years or decades of progress to a phase change.
+		limit = {
+			NOT = {
+				scope:county_check = { is_target_of_council_task = task_conversion }
+			}
+		}
+		NOT = {
+			scope:councillor_liege = {
+				custom_tooltip = {
+					text = task_conversion.tt.forbidden.due_to_struggle_phase
+					any_character_struggle = {
+						involvement = involved
+						is_struggle_parameter_active_secondary_county_trigger = {
+							PARAMETER = county_conversion_disabled_for_involved_faiths_within_region
+							COUNTY = scope:county_check
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+pam_secular_faith_christian_actor_trigger = {
+	always = no
+}
+
+pam_sf_carnal_art_indian_setting_trigger = {
+	OR = {
+		location = { geographical_region = world_india }
+	}
+}
+
+petition_head_of_faith_faith_qualifies_trigger = {
+	always = no
+}
+
+can_be_hashishiyah = {
+	is_adult = yes
+	NOR = { # Cannot be Temperate or already have a Substance Abuse trait.
+		has_trait = drunkard
+		has_trait = hashishiyah
+		has_trait = temperate
+	}
+	NAND = { # Cannot be Zealous if faith views hashish as sinful
+		rite = { trait_is_sin_rite = hashishiyah }
+		has_trait = zealous
+	}
+	OR = {
+		AND = {
+			OR = {
+				capital_province ?= {
+					save_temporary_scope_as = my_home_province
+				}
+				liege.capital_province ?= {
+					save_temporary_scope_as = my_home_province
+				}
+			}
+			scope:my_home_province = {
+				NOR = {
+					geographical_region = world_europe
+					geographical_region = world_asia
+				}
+			}
+		}
+	}
+}

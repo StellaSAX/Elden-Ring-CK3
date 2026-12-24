@@ -106,6 +106,19 @@ is_dragon = {
 	}
 }
 
+can_access_shadowrealm = {
+	OR = {
+		has_character_modifier = land_of_shadows_passage
+		NOT = { global_var:land_of_shadows_sealed ?= yes }
+		er_is_wilderness_ruler = yes
+		is_marika = yes
+	}
+}
+
+messmer_crusade_active = {
+	global_var:messmers_crusade_active ?= yes
+}
+
 can_receive_eternal_gift = {
 	culture = {
 		NOR = {
@@ -200,6 +213,7 @@ forbidden_from_gaming = {
 	OR = {
 		has_trait = death_nonpermanent
 		has_trait = crucified_erdtree
+		has_trait = imprisoned_evergaol
 	}
 }
 
@@ -284,6 +298,10 @@ is_morgott = {
 	this = character:morgott
 }
 
+is_messmer = {
+	this = character:messmer
+}
+
 holds_deathrune = {
 	$CHARACTER$ = {
 		any_character_artifact = {
@@ -298,37 +316,6 @@ cannot_catch_scarlet_rot = {
 		has_trait = scarlet_rot_malenia
 		has_trait = god
 	}
-}
-
-er_province_has_scarlet_rot_trigger = {
-	any_province_epidemic = {
-		epidemic_type = epidemic_type:scarlet_rot
-	}
-}
-
-er_scarlet_rot_caelid_gap_trigger = {
-	er_scarlet_rot_caelid_is_permanent_trigger = yes
-	has_holding = yes
-	er_province_has_scarlet_rot_trigger = no
-}
-
-er_scarlet_rot_caelid_county_needs_seed_trigger = {
-	title_province = { er_scarlet_rot_caelid_is_permanent_trigger = yes }
-	OR = {
-		title_province = { er_scarlet_rot_caelid_gap_trigger = yes }
-		AND = {
-			title_province = { has_holding = no }
-			NOT = {
-				any_county_province = { er_province_has_scarlet_rot_trigger = yes }
-			}
-		}
-	}
-}
-
-er_scarlet_rot_caelid_is_permanent_trigger = {
-	geographical_region = scarlet_rot_caelid
-	has_game_rule = yes_scarlet_rot_in_caelid
-	NOT = { has_global_variable = er_scarlet_rot_caelid_burned }
 }
 
 is_magic_studies_location = {
@@ -404,4 +391,35 @@ incantation_trait_trigger = {
 		has_trait = incantation_spiral
 		has_trait = incantation_two_fingers
 	}
+}
+
+er_province_has_scarlet_rot_trigger = {
+	any_province_epidemic = {
+		epidemic_type = epidemic_type:scarlet_rot
+	}
+}
+
+er_scarlet_rot_caelid_gap_trigger = {
+	er_scarlet_rot_caelid_is_permanent_trigger = yes
+	has_holding = yes
+	er_province_has_scarlet_rot_trigger = no
+}
+
+er_scarlet_rot_caelid_county_needs_seed_trigger = {
+	title_province = { er_scarlet_rot_caelid_is_permanent_trigger = yes }
+	OR = {
+		title_province = { er_scarlet_rot_caelid_gap_trigger = yes }
+		AND = {
+			title_province = { has_holding = no }
+			NOT = {
+				any_county_province = { er_province_has_scarlet_rot_trigger = yes }
+			}
+		}
+	}
+}
+
+er_scarlet_rot_caelid_is_permanent_trigger = {
+	geographical_region = scarlet_rot_caelid
+	has_game_rule = yes_scarlet_rot_in_caelid
+	NOT = { has_global_variable = er_scarlet_rot_caelid_burned }
 }

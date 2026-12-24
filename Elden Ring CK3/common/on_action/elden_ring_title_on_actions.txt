@@ -64,3 +64,31 @@
 		}
 	}
 }
+
+er_on_title_lost = {
+	effect = {
+		#Messmer losing his special kingdom title will end the crusade
+		if = {
+			limit = {
+				is_messmer = yes
+				messmer_crusade_active = yes
+				scope:title = title:k_messmer_army
+			}
+			destroy_title = title:k_messmer_army
+			remove_global_variable = messmers_crusade_active
+		}
+	}
+}
+
+er_on_title_destroyed = {
+	effect = {
+		#If messmers title is destroyed in another way it also ends the crusade
+		if = {
+			limit = {
+				messmer_crusade_active = yes
+				scope:landed_title = title:k_messmer_army
+			}
+			remove_global_variable = messmers_crusade_active
+		}
+	}
+}

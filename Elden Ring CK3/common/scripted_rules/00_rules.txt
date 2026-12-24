@@ -416,6 +416,8 @@ is_alliance_valid = {
 	# Elden Ring wilderness: nobody can be allied to the wilderness ruler
 	er_is_wilderness_ruler = no
 	scope:second = { er_is_wilderness_ruler = no }
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	er_can_contact_across_barrier_trigger = { TARGET = scope:second }
 	#NOT = { has_title = title:h_china }
 	OR = {
 		any_spouse = {
@@ -515,6 +517,8 @@ can_defensively_join_holy_war = {
 	exists = capital_province
 	gold >= ai_war_chest_defender_holy_war_gold_value
 	is_at_war = no
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	er_can_contact_across_barrier_trigger = { TARGET = scope:defender }
 	NOR = {
 		is_vassal_or_below_of = scope:defender
 		is_allied_to = scope:attacker
@@ -601,14 +605,7 @@ can_raid_across_water = { can_raid_across_water_trigger = yes }
 # Can this character traverse rivers using boats?
 # root: the owner of the army
 can_traverse_river = {
-	OR = {
-		culture = {
-			has_cultural_parameter = can_travel_along_rivers
-		}
-		has_character_modifier = land_of_shadows_passage
-		government_has_flag = government_enables_river_travel
-		#dynasty ?= { has_dynasty_modifier = fp1_legacy_of_piracy_modifier }
-	}
+	can_access_shadowrealm = yes
 }
 
 #Is this character hard blocked from backing a scheme?
@@ -1026,6 +1023,15 @@ can_be_activity_guest = {
 	# Elden Ring wilderness: the wilderness ruler neither attends nor hosts activities
 	er_is_wilderness_ruler = no
 	scope:host ?= { er_is_wilderness_ruler = no }
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	# (the guest has to make the journey, so it is the guest who needs the passage)
+	trigger_if = {
+		limit = {
+			exists = scope:host
+			can_access_shadowrealm = no
+		}
+		NOT = { er_barrier_separates_from_trigger = { TARGET = scope:host } }
+	}
 	is_available_allow_travelling = yes
 	# If travelling then it must be already to this activity after it has been created
 	trigger_if = {
@@ -1212,6 +1218,13 @@ is_hireable_ruler_trigger = {
 #
 can_hire_hireable_ruler_trigger = {
 	is_at_war = yes
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	scope:candidate ?= {
+		OR = {
+			can_access_shadowrealm = yes
+			NOT = { er_barrier_separates_from_trigger = { TARGET = root } }
+		}
+	}
 	any_character_war = {
 		is_war_leader = root
 	}
@@ -1226,6 +1239,11 @@ can_move_domicile = {
 	trigger_if = {
 		limit = { exists = county } #This will exclude sea provinces, impassable provinces, river provinces, etc
 		save_temporary_scope_as = province_temp
+		# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+		custom_tooltip = {
+			text = er_realm_barrier_tt
+			scope:owner = { er_can_reach_province_trigger = { PROVINCE = scope:province_temp } }
+		}
 		scope:owner.domicile ?= {
 			# Estate
 			trigger_if = {
@@ -1545,6 +1563,17 @@ can_raze_own_holding = {
 can_create_title = {
 	#always = yes
 	er_is_wilderness_ruler = no
+	
+	trigger_if = {
+		limit = {
+			is_messmer = yes
+			messmer_crusade_active = yes
+		}
+		custom_tooltip = {
+			text = messmer_no_high_tier_titles_tt
+			scope:title.tier <= tier_duchy
+		}
+	}
 }
 
 # Used to restrict a character from destroying titles, in addition to any title-specific limitation from the can_destroy block in the title definition.
@@ -1668,6 +1697,11 @@ can_build_external_trade_post = {
 		custom_tooltip = {
 			text = county_is_not_in_diplomatic_range_desc
 			in_diplomatic_range = scope:province.county.holder
+		}
+		# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+		custom_tooltip = {
+			text = er_realm_barrier_tt
+			er_can_reach_province_trigger = { PROVINCE = scope:province }
 		}
 		# You are not at your trade post limit
 		custom_tooltip = {

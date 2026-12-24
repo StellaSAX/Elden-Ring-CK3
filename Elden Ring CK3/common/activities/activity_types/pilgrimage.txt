@@ -39,6 +39,16 @@
 		is_available_adult = yes
 		rite = { NOT = { rite_has_parameter = forbidden_from_pilgrimage } }
 		faith = { any_holy_site_barony = { exists = this } }
+		# Elden Ring: at least one holy site must be on this side of the barrier
+		custom_tooltip = {
+			text = er_realm_barrier_no_holy_site_tt
+			faith = {
+				any_holy_site_barony = {
+					title_province = { save_temporary_scope_as = barrier_site_check }
+					root = { er_can_reach_province_trigger = { PROVINCE = scope:barrier_site_check } }
+				}
+			}
+		}
 		#Check if all of your holy sites are on cooldown
 		trigger_if = {
 			limit = {
@@ -214,6 +224,12 @@
 
 	#Filtering for Mecca will not work if put under Phase instead of the Activity setup
 	is_location_valid = {
+		# Elden Ring: no pilgrimages across the barrier without passage
+		custom_tooltip = {
+			text = er_realm_barrier_tt
+			save_temporary_scope_as = barrier_site_check
+			scope:host = { er_can_reach_province_trigger = { PROVINCE = scope:barrier_site_check } }
+		}
 		# Holy site cooldown should block province selection (map color/click) just like pin selection.
 		trigger_if = {
 			limit = {

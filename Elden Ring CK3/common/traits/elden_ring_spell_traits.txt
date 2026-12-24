@@ -5719,8 +5719,9 @@ moon_princess = {
 	health = 5
 	no_prowess_loss_from_age = yes
 	
-	enemy_hostile_scheme_phase_duration_add = 100
-	enemy_hostile_scheme_success_chance_growth_add = -5
+	enemy_hostile_scheme_phase_duration_add = 365
+	enemy_hostile_scheme_success_chance_growth_add = -10
+	enemy_personal_scheme_success_chance_add = -50
 	
 	flag = immune_to_disease
 	

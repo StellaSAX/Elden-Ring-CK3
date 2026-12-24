@@ -234,6 +234,11 @@ allows_declaring_war_against_target_trigger = {
 		NOT = { has_character_flag = sworn_peace }
 	}
 	is_incapable = no
+	# Elden Ring: no wars between the Lands Between and the Realm of Shadow without passage
+	custom_tooltip = {
+		text = er_realm_barrier_tt
+		er_can_contact_across_barrier_trigger = { TARGET = scope:defender_check }
+	}
 	trigger_if = {
 		limit = {
 			NOT = {

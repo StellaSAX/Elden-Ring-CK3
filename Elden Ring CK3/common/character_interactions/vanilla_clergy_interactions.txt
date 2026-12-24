@@ -43,6 +43,7 @@ influence_clerical_candidacy_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:recipient = {
 			is_adult = yes
 		}
@@ -697,6 +698,10 @@ support_clerical_candidacy_interaction = {
 			factor = 0
 		}
 	}
+
+	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
+	}
 }
 
 harm_clerical_candidacy_interaction = {
@@ -754,6 +759,7 @@ harm_clerical_candidacy_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		# When realms get really large, the AI needs a fixed pool of characters to promote
 		# Otherwise performance tanks significantly in the form of 'stutters' or smaller freezes
 		scope:secondary_recipient ?= {
@@ -2275,6 +2281,7 @@ sway_ruler_to_my_rite_interaction = {
 	cooldown_against_recipient = { years = 5 }
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
 		scope:puppet_or_actor = {
 			NOR = {
 				is_at_war_with = scope:recipient
@@ -3066,6 +3073,7 @@ appoint_cardinal_interaction = {
 	cooldown_against_recipient = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		trigger_if = {
 			limit = { scope:is_puppet_action ?= yes }
 			scope:puppet_or_actor = {
@@ -4088,6 +4096,7 @@ request_legitimacy_interaction = {
 	cooldown = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:puppet_or_actor = {
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
 			pam_antipope_clerical_request_trigger = { RECIPIENT = scope:recipient }
@@ -4861,6 +4870,7 @@ strengthen_claim_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:puppet_or_actor = {
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
 			pam_antipope_clerical_request_trigger = { RECIPIENT = scope:recipient }
@@ -5751,6 +5761,7 @@ ecclesiastic_grant_claim_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:puppet_or_actor = {
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
 			
@@ -6747,6 +6758,7 @@ ecclesiastic_transfer_land_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			trigger_if = {
 				limit = {
@@ -8457,6 +8469,7 @@ ecclesiastic_incite_holy_war_attacker_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:recipient = {
 			is_alive = yes
 		}
@@ -9620,6 +9633,7 @@ influence_papal_vote_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -10052,6 +10066,7 @@ increase_papabile_score_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -11750,6 +11765,10 @@ pam_evangelize_personal_tenet_interaction = {
 			}
 		}
 	}
+
+	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
+	}
 }
 
 pam_ai_evangelize_personal_tenet_interaction = {
@@ -12114,6 +12133,10 @@ pam_ai_evangelize_personal_tenet_interaction = {
 				pam_evangelize_personal_tenet_decline_effect = yes
 			}
 		}
+	}
+
+	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 	}
 }
 
@@ -16844,6 +16867,7 @@ ecclesiastical_bestow_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:puppet_or_actor = {
 			piety_level >= 2
 			trigger_if = {
@@ -17767,6 +17791,7 @@ request_unformed_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:puppet_or_actor = {
 			is_at_war = no
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes

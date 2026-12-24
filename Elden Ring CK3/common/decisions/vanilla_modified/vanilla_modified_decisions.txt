@@ -400,3 +400,2567 @@ create_cossack_kingdom_decision = {
 		hegemony = 0
 	}
 }
+
+###
+
+recruit_terrain_specialist_decision = {
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+	picture = {
+		trigger = {
+			government_has_flag = government_is_nomadic
+		}
+		reference = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_tribal_neutral.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_graphical_japanese_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_dominance.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_graphical_east_asia_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_graphical_india_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_projects_mandala_capital.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+	sort_order = 10
+	decision_group_type = courtier
+
+	is_shown = {
+		is_landless_adventurer = no
+		is_landless_merchant = no
+		is_herder = no
+		OR = {
+			culture ?= {
+				OR = {
+					has_cultural_parameter = can_recruit_mountain_specialist
+					has_cultural_parameter = can_recruit_open_specialist
+					has_cultural_parameter = can_recruit_dry_specialist
+					has_cultural_parameter = can_recruit_hill_specialist
+					has_cultural_parameter = can_recruit_jungle_specialist
+					has_cultural_parameter = can_recruit_forest_specialist
+					has_cultural_parameter = can_recruit_winter_specialist
+					root = {
+						has_trait = nomadic_philosophy
+					}
+				}
+			}
+		}
+		is_landless_adventurer = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = {
+				government_has_flag = government_is_nomadic
+			}
+			domicile ?= {
+				has_domicile_building_or_higher = character_warfare_yurt_03
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+	}
+
+	desc = {
+		random_valid = {
+			triggered_desc = {
+				trigger = { culture = { has_cultural_parameter = can_recruit_winter_specialist } }
+				desc = recruit_winter_specialist_decision_desc
+			}
+			triggered_desc = {
+				trigger = { culture = { has_cultural_parameter = can_recruit_forest_specialist } }
+				desc = recruit_forest_specialist_decision_desc
+			}
+			triggered_desc = {
+				trigger = { culture = { has_cultural_parameter = can_recruit_mountain_specialist } }
+				desc = recruit_mountain_specialist_decision_desc
+			}
+			triggered_desc = {
+				trigger = { culture = { has_cultural_parameter = can_recruit_dry_specialist } }
+				desc = recruit_dry_specialist_decision_desc
+			}
+			triggered_desc = {
+				trigger = { culture = { has_cultural_parameter = can_recruit_hill_specialist } }
+				desc = recruit_hill_specialist_decision_desc
+			}
+			triggered_desc = {
+				trigger = { culture = { has_cultural_parameter = can_recruit_jungle_specialist } }
+				desc = recruit_jungle_specialist_decision_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						culture = { has_cultural_parameter = can_recruit_open_specialist }
+						has_trait = nomadic_philosophy
+					}
+				}
+				desc = recruit_open_specialist_decision_desc
+			}
+			triggered_desc = {
+				trigger = {
+					NOR = {
+						culture = { has_cultural_parameter = can_recruit_winter_specialist }
+						culture = { has_cultural_parameter = can_recruit_forest_specialist }
+						culture = { has_cultural_parameter = can_recruit_mountain_specialist }
+						culture = { has_cultural_parameter = can_recruit_dry_specialist }
+						culture = { has_cultural_parameter = can_recruit_hill_specialist }
+						culture = { has_cultural_parameter = can_recruit_jungle_specialist }
+						culture = { has_cultural_parameter = can_recruit_open_specialist }
+						has_trait = nomadic_philosophy
+					}
+				}
+				desc = recruit_terrain_specialist_decision_desc
+			}
+		}
+	}
+
+	cost = {
+		gold = {
+			value = minor_gold_value
+		}
+		prestige = {
+			value = medium_prestige_value
+		}
+	}
+
+	cooldown = { years = 5 }
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CHOOSE_TERRAIN_SPECIALIST_DECISION_NEXT_STEP_BUTTON"
+		show_from_start = yes
+
+		item = { # Winter Soldier
+			value = recruit_winter_specialist_decision
+			is_valid = {
+				custom_tooltip = {
+					text = recruit_winter_specialist_decision_valid_tt
+					OR = {
+						culture = {
+							has_cultural_parameter = can_recruit_winter_specialist
+						}
+					}
+				}
+			}
+			current_description = recruit_winter_specialist_decision
+			localization = recruit_winter_specialist_decision
+			icon = "gfx/interface/icons/traits/winter_soldier.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						culture = {
+							has_cultural_parameter = can_recruit_winter_specialist
+						}
+					}
+					add = 100
+				}
+				if = {
+					limit = { has_trait = winter_soldier }
+					multiply = 0
+				}
+			}
+		} 
+		item = { # Forest Fighter
+			value = recruit_forest_specialist_decision
+			is_valid = {
+				custom_tooltip = {
+					text = recruit_forest_specialist_decision_valid_tt
+					OR = {
+						culture = {
+							has_cultural_parameter = can_recruit_forest_specialist
+						}
+					}
+				}
+			}
+			current_description = recruit_forest_specialist_decision
+			localization = recruit_forest_specialist_decision
+			icon = "gfx/interface/icons/traits/forest_fighter.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						culture = {
+							has_cultural_parameter = can_recruit_forest_specialist
+						}
+					}
+					add = 100
+				}
+				if = {
+					limit = { has_trait = forest_fighter }
+					multiply = 0
+				}
+			}
+		}
+		item = { # Rough Terrain Expert
+			value = recruit_mountain_specialist_decision
+			is_valid = {
+				custom_tooltip = {
+					text = recruit_mountain_specialist_decision_valid_tt
+					OR = {
+						culture = {
+							has_cultural_parameter = can_recruit_mountain_specialist
+						}
+					}
+				}
+			}
+			current_description = recruit_mountain_specialist_decision
+			localization = recruit_mountain_specialist_decision
+			icon = "gfx/interface/icons/traits/rough_terrain_expert.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						culture = {
+							has_cultural_parameter = can_recruit_mountain_specialist
+						}
+					}
+					add = 100
+				}
+				if = {
+					limit = { has_trait = rough_terrain_expert }
+					multiply = 0
+				}
+			}
+		}
+		item = { # Desert Warrior
+			value = recruit_dry_specialist_decision
+			is_valid = {
+				custom_tooltip = {
+					text = recruit_dry_specialist_decision_valid_tt
+					OR = {
+						culture = {
+							has_cultural_parameter = can_recruit_dry_specialist
+						}
+					}
+				}
+			}
+			current_description = recruit_dry_specialist_decision
+			localization = recruit_dry_specialist_decision
+			icon = "gfx/interface/icons/traits/desert_warrior.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						culture = {
+							has_cultural_parameter = can_recruit_dry_specialist
+						}
+					}
+					add = 100
+				}
+				if = {
+					limit = { has_trait = desert_warrior }
+					multiply = 0
+				}
+			}
+		}
+		item = { # Rough Terrain Expert 
+			value = recruit_hill_specialist_decision
+			is_valid = {
+				custom_tooltip = {
+					text = recruit_hill_specialist_decision_valid_tt
+					OR = {
+						culture = {
+							has_cultural_parameter = can_recruit_hill_specialist
+						}
+					}
+				}
+			}
+			current_description = recruit_hill_specialist_decision
+			localization = recruit_hill_specialist_decision
+			icon = "gfx/interface/icons/traits/rough_terrain_expert.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						culture = {
+							has_cultural_parameter = can_recruit_hill_specialist
+						}
+					}
+					add = 100
+				}
+				if = {
+					limit = { has_trait = rough_terrain_expert }
+					multiply = 0
+				}
+			}
+		}
+		item = { # Jungle Stalker
+			value = recruit_jungle_specialist_decision
+			is_valid = {
+				custom_tooltip = {
+					text = recruit_jungle_specialist_decision_valid_tt
+					OR = {
+						culture = {
+							has_cultural_parameter = can_recruit_jungle_specialist
+						}
+					}
+				}
+			}
+			current_description = recruit_jungle_specialist_decision
+			localization = recruit_jungle_specialist_decision
+			icon = "gfx/interface/icons/traits/jungle_stalker.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						culture = {
+							has_cultural_parameter = can_recruit_jungle_specialist
+						}
+					}
+					add = 100
+				}
+				if = {
+					limit = { has_trait = jungle_stalker }
+					multiply = 0
+				}
+			}
+		}
+		item = { # Open Terrain Expert
+			value = recruit_open_specialist_decision
+			is_valid = {
+				custom_tooltip = {
+					text = recruit_open_specialist_decision_valid_tt
+					OR = {
+						has_trait = nomadic_philosophy
+						culture = {
+							has_cultural_parameter = can_recruit_open_specialist
+						}
+					}
+				}
+			}
+			current_description = recruit_open_specialist_decision
+			localization = recruit_open_specialist_decision
+			icon = "gfx/interface/icons/traits/open_terrain_expert.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						culture = {
+							has_cultural_parameter = can_recruit_open_specialist
+						}
+					}
+					add = 100
+				}
+				if = {
+					limit = { has_trait = open_terrain_expert }
+					multiply = 0
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { always = no }
+		}
+		else = {
+			custom_tooltip = recruit_terrain_specialist_decision_tooltip
+		}
+		hidden_effect = {
+			if = {
+				limit = { scope:recruit_winter_specialist_decision = yes }
+				recruit_terrain_specialist_effect = {
+					SPECIALIST_TRAIT = winter_soldier
+					SPECIALIST_TEMPLATE_CHARACTER = winter_commander_character
+				}
+			}
+			else_if = {
+				limit = { scope:recruit_forest_specialist_decision = yes }
+				recruit_terrain_specialist_effect = {
+					SPECIALIST_TRAIT = forest_fighter
+					SPECIALIST_TEMPLATE_CHARACTER = forest_commander_character
+				}
+			}
+			else_if = {
+				limit = { scope:recruit_mountain_specialist_decision = yes }
+				recruit_terrain_specialist_effect = {
+					SPECIALIST_TRAIT = rough_terrain_expert
+					SPECIALIST_TEMPLATE_CHARACTER = mountain_commander_character
+				}
+			}
+			else_if = {
+				limit = { scope:recruit_dry_specialist_decision = yes }
+				recruit_terrain_specialist_effect = {
+					SPECIALIST_TRAIT = desert_warrior
+					SPECIALIST_TEMPLATE_CHARACTER = desert_commander_character
+				}
+			}
+			else_if = {
+				limit = { scope:recruit_hill_specialist_decision = yes }
+				recruit_terrain_specialist_effect = {
+					SPECIALIST_TRAIT = rough_terrain_expert
+					SPECIALIST_TEMPLATE_CHARACTER = hill_commander_character
+				}
+			}
+			else_if = {
+				limit = { scope:recruit_jungle_specialist_decision = yes }
+				recruit_terrain_specialist_effect = {
+					SPECIALIST_TRAIT = jungle_stalker
+					SPECIALIST_TEMPLATE_CHARACTER = jungle_commander_character
+				}
+			}
+			else_if = {
+				limit = { scope:recruit_open_specialist_decision = yes }
+				recruit_terrain_specialist_effect = {
+					SPECIALIST_TRAIT = open_terrain_expert
+					SPECIALIST_TEMPLATE_CHARACTER = open_commander_character
+				}
+			}
+		}
+	}
+	
+	ai_potential = {
+		OR = {
+			culture = {
+				OR = {
+					has_cultural_parameter = can_recruit_winter_specialist
+					has_cultural_parameter = can_recruit_forest_specialist
+					has_cultural_parameter = can_recruit_mountain_specialist
+					has_cultural_parameter = can_recruit_dry_specialist
+					has_cultural_parameter = can_recruit_hill_specialist
+					has_cultural_parameter = can_recruit_jungle_specialist
+					has_cultural_parameter = can_recruit_open_specialist
+					root = {
+						has_trait = nomadic_philosophy
+					}
+				}
+			}
+		}
+	}
+}
+
+embrace_hebrew_language_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	sort_order = 80
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+
+	cooldown = { years = 5 }
+
+	desc = embrace_hebrew_language_decision_desc
+	decision_group_type = major
+
+	is_shown = { always = no }
+
+	is_valid_showing_failures_only = {
+		is_capable_adult = yes
+		is_imprisoned = no
+		top_liege = this
+		highest_held_title_tier > 3 #Only Kings and Emperors
+	}
+
+	is_valid = {
+		OR = {
+			custom_tooltip = {
+				text = hof_exists_tt
+				faith = { exists = religious_head }
+			}
+		}
+		custom_description = {
+			text = at_least_10_jewish_counties_tt
+			any_sub_realm_county = {
+				count >= 10
+				faith.religion = root.faith.religion
+				culture = root.culture
+			}
+		}
+	}
+
+	effect = {
+		random_culture_global = {
+			limit = {
+				has_same_culture_language = root.culture
+			}
+			save_scope_as = target_other_culture
+		}
+		custom_tooltip = {
+			text = switch_to_israelite_language_tt
+			culture = {
+				set_culture_pillar = language_israelite
+			}
+		}
+		hidden_effect = {
+			save_scope_as = hebrew_language_adopter_scope
+			every_player = {
+				limit = {
+					culture = root.culture
+				}
+				trigger_event = religious_decision.0503
+			}
+		}
+	}
+
+	cost = {
+		prestige = {
+			value = massive_prestige_value
+		}
+	}
+
+	ai_potential = {
+	}
+
+	ai_will_do = {
+		base = 100
+
+		modifier = {
+			factor = 0
+			NOT = { has_trait = zealous }
+		}
+	}
+}
+
+renounce_clerical_vows_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_act_of_devotion.dds"
+	}
+	sort_order = 280
+	decision_group_type = religious
+	desc = renounce_clerical_vows_decision_desc
+	selection_tooltip = renounce_clerical_vows_decision_tooltip
+
+	is_shown = {
+		is_clergy = yes
+		has_trait = devoted
+		OR = {
+			rite = { rite_has_parameter = clergy_can_marry }
+		}
+	}
+
+	is_valid = {
+		has_trait = devoted
+	}
+
+	effect = {
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			humble = medium_stress_impact_gain
+			cynical = medium_stress_impact_loss
+		}
+		remove_trait = devoted
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	ai_potential = {
+		has_trait = devoted
+		NOR = {
+			has_trait = chaste
+			has_trait = celibate
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+initiate_consolamentum_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	decision_group_type = religious
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					religion = religion:order_religion
+				}
+				desc = initiate_consolamentum_decision
+			}
+			desc = initiate_consolamentum_decision_alternate
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					religion = religion:order_religion
+				}
+				desc = initiate_consolamentum_decision_desc
+			}
+			desc = initiate_consolamentum_decision_desc_alternate
+		}
+	}
+
+	selection_tooltip = initiate_consolamentum_decision_tooltip
+
+	is_shown = {
+		OR = {
+			rite = {
+				rite_has_parameter = consolamentum_active
+			}
+			has_personal_tenet_flag = consolamentum_active
+		}
+	}
+
+	is_valid = {
+		OR = {
+			age >= ritual_suicide_age
+			custom_description = {
+				text = decision_consolamentum_health
+				health <= 1
+			}
+			has_trait = incapable
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			add_piety_level = 1
+		}
+		if = {
+			limit = {
+				rite ?= { rite_has_parameter = tenet_sacrificial_ceremonies_blessed_passing }
+				exists = primary_heir
+			}
+			primary_heir = {
+				add_piety = medium_piety_gain
+			}
+		}
+		if = {
+			limit = {
+				has_personal_tenet_flag = tenet_sacrificial_ceremonies_blessed_passing_personal
+				exists = primary_heir
+			}
+			primary_heir = {
+				add_piety = monumental_piety_gain
+				add_character_modifier = {
+					modifier = pam_blessed_passing_modifier
+					years = 10
+				}
+			}
+		}
+		death = { death_reason = death_ritual_suicide }
+		show_as_tooltip = {
+			add_piety_level = 1
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	ai_potential = {
+		primary_heir ?= {
+			dynasty = root.dynasty
+		}
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 0
+
+		# 100% chance at 50 zeal
+		ai_value_modifier = {
+			ai_zeal = 2
+		}
+
+		modifier = {
+			add = 40
+			is_close_family_of = primary_heir
+		}
+	}
+}
+
+select_personal_deity_hinduism_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/hindu_religious.dds"
+	}
+	decision_group_type = religious
+	desc = select_personal_deity_hinduism_decision_desc
+	selection_tooltip = select_personal_deity_hinduism_decision_tooltip
+
+	is_shown = { always = no }
+
+	is_valid = {
+	}
+
+	is_valid_showing_failures_only = {
+		# Have to at _least_ not be in piety debt.
+		piety >= 0
+	}
+
+	cooldown = { years = 2 }
+
+	effect = {
+		custom_tooltip = select_personal_deity_hinduism_decision_tt
+		trigger_event = religious_decision.0101
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 96
+		duchy = 96
+		kingdom = 96
+		empire = 96
+		hegemony = 96
+	}
+
+	ai_potential = {
+		piety >= minor_piety_value
+		OR = {
+			religion = religion:crucible_religion
+			religion = religion:dragon_religion
+		}
+		NOR = {
+			has_character_modifier = bhakti_hinduism_ganga
+			has_character_modifier = bhakti_hinduism_saraswati
+			has_character_modifier = bhakti_hinduism_kali
+			has_character_modifier = bhakti_hinduism_kubera
+			has_character_modifier = bhakti_vaishnavism_lakishmi
+			has_character_modifier = bhakti_vaishnavism_jagganath
+			has_character_modifier = bhakti_vaishnavism_hayagriva
+			has_character_modifier = bhakti_shaivism_parvati
+			has_character_modifier = bhakti_shaivism_virabhadra
+			has_character_modifier = bhakti_shaivism_munishwarar
+			has_character_modifier = bhakti_shaivism_dakshinamoorthy
+			has_character_modifier = bhakti_smartism_ganesha
+			has_character_modifier = bhakti_smartism_vishnu
+			has_character_modifier = bhakti_smartism_shiva
+			has_character_modifier = bhakti_buddhism_amitabha
+			has_character_modifier = bhakti_buddhism_avalokiteshvara
+			has_character_modifier = bhakti_buddhism_bhaisajyaguru
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+select_personal_deity_germanic_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp1_decisons_hold_bolt.dds"
+	}
+	decision_group_type = religious
+	desc = select_personal_deity_germanic_decision_desc
+	selection_tooltip = select_personal_deity_germanic_decision_tooltip
+
+	is_shown = { always = no }
+
+	is_valid = {
+	}
+
+	is_valid_showing_failures_only = {
+		# Have to at _least_ not be in piety debt.
+		piety >= 0
+	}
+
+	cooldown = { years = 2 }
+
+	effect = {
+		# Show the possible options.
+		show_as_tooltip = {
+			random_list = {
+				desc = select_personal_deity_germanic_decision_tt
+				100 = {
+					show_chance = no
+					desc = select_personal_deity_germanic_decision.select_odin
+					add_character_modifier = bhakti_germanic_generic_odin
+				}
+				100 = {
+					trigger = { is_vaguely_danish_bhakti_trigger = no }
+					show_chance = no
+					desc = select_personal_deity_germanic_decision.select_ullr
+					add_character_modifier = bhakti_germanic_not_danish_ullr
+				}
+				100 = {
+					trigger = { is_vaguely_danish_bhakti_trigger = yes }
+					show_chance = no
+					desc = select_personal_deity_germanic_decision.select_tyr
+					add_character_modifier = bhakti_germanic_danish_tyr
+				}
+				100 = {
+					show_chance = no
+					desc = select_personal_deity_germanic_decision.select_thor
+					add_character_modifier = bhakti_germanic_generic_thor
+				}
+				100 = {
+					show_chance = no
+					desc = select_personal_deity_germanic_decision.select_freyr
+					add_character_modifier = bhakti_germanic_generic_freyr
+				}
+			}
+		}
+		# And the actual effect.
+		trigger_event = religious_decision.0102
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 96
+		duchy = 96
+		kingdom = 96
+		empire = 96
+		hegemony = 96
+	}
+
+	ai_potential = {
+		piety >= minor_piety_value
+		religion = religion:badlands_religion
+		NOR = {
+			has_character_modifier = bhakti_germanic_generic_odin
+			has_character_modifier = bhakti_germanic_not_danish_ullr
+			has_character_modifier = bhakti_germanic_danish_tyr
+			has_character_modifier = bhakti_germanic_generic_thor
+			has_character_modifier = bhakti_germanic_generic_freyr
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+meditate_in_seclusion_decision = {
+	picture = {
+		trigger = { religion = religion:reedlands_religion }
+		reference = "gfx/interface/illustrations/holding_types/tgp_shinto_temple.dds"
+	}
+	picture = {
+		trigger = { always = no }
+		reference = "gfx/interface/illustrations/holding_types/gdp_temple_synagogue.dds"
+	}
+	decision_group_type = religious
+	picture = {
+		trigger = { culture = { has_graphical_east_asia_culture_group_trigger = yes } }
+		reference = "gfx/interface/illustrations/holding_types/tgp_chinese_pagoda.dds"
+	}
+	picture = {
+		trigger = { culture = { has_graphical_india_culture_group_trigger = yes } }
+		reference = "gfx/interface/illustrations/holding_types/temple_india.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	desc = meditate_in_seclusion_decision_desc
+	selection_tooltip = meditate_in_seclusion_decision_tooltip
+
+	is_shown = {
+		OR = {
+			has_trait = calm
+			rite ?= {
+				rite_has_parameter = meditation_mechanics_active
+			}
+			has_personal_tenet_flag = meditation_mechanics_active
+			has_character_modifier = ep3_refreshed_and_relaxed
+			has_character_modifier = fp3_sufi_initiate_modifier #FP3 addition
+		}
+	}
+
+	is_valid = {
+
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		location = capital_province
+	}
+
+	effect = {
+		custom_tooltip = meditate_in_seclusion_tooltip
+		trigger_event = religious_decision.0201
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+	cooldown = { months = 36 }
+
+	ai_potential = {
+		is_at_war = no
+		stress >= 75
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+return_rome_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	decision_group_type = religious
+	desc = return_rome_decision_desc
+	selection_tooltip = return_rome_decision_tooltip
+
+	is_shown = { always = no }
+
+	effect = {
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		add_piety = major_piety_value
+		if = {
+			limit = {
+				faith.religious_head ?= {
+					this != root
+				}
+			}
+			faith.religious_head = {
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 20
+				}
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			cynical = medium_stress_impact_gain
+			ambitious = minor_stress_impact_gain
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	ai_potential = {
+		top_liege = this
+		faith = faith:faith_golden
+		always = no
+		is_at_war = no
+		ai_zeal > very_high_negative_ai_value
+	}
+
+	ai_will_do = {
+		base = 100
+		modifier = { # If you fought the pope to get rome, don't immediately hand it back
+			factor = 0
+			faith.religious_head = {
+				has_opinion_modifier = {
+					target = root
+					modifier = declared_war
+				}
+			}
+		}
+	}
+}
+
+convert_to_confucianism = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/tgp_debate.dds"
+	}
+	decision_group_type = religious
+	sort_order = 101
+
+	is_shown = { always = no }
+
+	is_valid_showing_failures_only = {
+		custom_description = {
+			text = "character_is_not_real_head"
+			faith.religious_head != root
+		}
+		custom_tooltip = {
+			text = is_antipope_blocked_tt
+			pam_is_antipope_trigger = no
+		}
+	}
+
+	cooldown = { years = 15 }
+
+	desc = convert_to_confucianism_desc
+
+	cost = {
+		piety = {
+			value = 50
+		}
+	}
+
+	effect = {
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			static_group_filter = {
+				group = confucianism_drawn
+				match = 0.05
+			}
+		}
+		modifier = {
+			add = -500
+			has_character_flag = recent_convert
+		}
+	}
+}
+
+convert_to_taoism = {
+	picture = {
+		reference = "gfx/interface/illustrations/holding_types/tgp_chinese_pagoda.dds"
+	}
+	decision_group_type = religious
+	sort_order = 101
+
+	cooldown = { years = 15 } #No cooldown needed as its not available if you take it
+
+	is_shown = { always = no }
+
+	is_valid_showing_failures_only = {
+		custom_description = {
+			text = "character_is_not_real_head"
+			faith.religious_head != root
+		}
+		custom_tooltip = {
+			text = is_antipope_blocked_tt
+			pam_is_antipope_trigger = no
+		}
+	}
+
+	desc = convert_to_taoism_desc
+
+	cost = {
+		piety = {
+			value = 50
+		}
+	}
+
+	effect = {
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = 0
+
+		modifier = {
+			add = -20
+			has_trait = zealous
+		}
+		modifier = {
+			add = 100
+			static_group_filter = {
+				group = taoism_drawn
+				match = 0.05
+			}
+		}
+		modifier = {
+			add = 10
+			has_trait = lifestyle_mystic
+		}
+		modifier = {
+			add = -500
+			has_character_flag = recent_convert
+		}
+	}
+}
+
+visit_genizah_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/holding_types/gdp_temple_synagogue.dds"
+	}
+	decision_group_type = religious
+	desc = visit_genizah_decision_desc
+	selection_tooltip = visit_genizah_decision_tooltip
+
+	is_shown = { always = no }
+
+	is_valid = { always = no }
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		location = capital_province
+	}
+
+	effect = {
+		if = {
+			limit = { government_allows = profit_trade_routes }
+			custom_tooltip = visit_genizah_tooltip_trade
+		}
+		else = {
+			custom_tooltip = visit_genizah_tooltip
+		}
+		trigger_event = religious_decision.0901
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+	cooldown = { years = 5 }
+
+	ai_potential = {
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+gdp_adopt_republic_government_decision = {
+	title = gdp_adopt_republic_government_decision
+	desc = gdp_adopt_republic_government_decision_desc
+	selection_tooltip = gdp_adopt_republic_government_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/event_story/gdp_republican.dds"
+	}
+
+	sort_order = 40
+	decision_group_type = realm
+
+	cost = {
+		prestige = {
+			value = monumental_prestige_value
+			if = {
+				limit = { primary_title.tier >= tier_kingdom }
+				multiply = 4
+			}
+			else_if = {
+				limit = { primary_title.tier = tier_duchy }
+				multiply = 2
+			}
+		}
+		gold = {
+			value = 200
+			if = {
+				limit = { primary_title.tier >= tier_kingdom }
+				multiply = 8
+			}
+			else_if = {
+				limit = { primary_title.tier = tier_duchy }
+				multiply = 4
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 240
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		gdp_basic_can_adopt_republic_government_trigger = yes
+	}
+
+	is_valid = {
+		save_temporary_scope_as = founding_ruler
+		prestige_level >= 3
+		capital_county = {
+			popular_opinion >= 20
+		}
+		sub_realm_size < 25 # Large realm should just become admin instead
+		capital_province = {
+			province_size_level >= 3
+			OR = {
+				has_holding_type = city_holding
+				has_holding_type = castle_holding
+				has_holding_type = temple_citadel_holding
+			}
+		}
+		OR = {
+			is_independent_ruler = yes
+			trigger_if = {
+				limit = {
+					has_variable = has_liege_permission_to_found_republic
+					var:has_liege_permission_to_found_republic = liege
+				}
+				custom_tooltip = {
+					text = liege_has_granted_city_charter_duration
+					has_variable = has_liege_permission_to_found_republic
+					var:has_liege_permission_to_found_republic = liege
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = liege_has_granted_city_charter
+					has_variable = has_liege_permission_to_found_republic
+					var:has_liege_permission_to_found_republic = liege
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_quick = {
+			adult = yes
+			at_war = no
+			imprisoned = no
+			incapable = no
+		}
+	}
+
+	effect = {
+		show_as_tooltip = { # Actual effect is applied in follow-up event
+			gdp_found_a_republic_effect = yes
+		}
+		trigger_event = republic_event.0001
+	}
+
+	ai_potential = {
+		# AI rulers will only attempt to become republics if their capital is in an acceptable location
+		capital_province ?= {
+			geographical_region = world_europe
+		}
+		# And is of a culture we would expect to form republics
+		culture ?= {
+			OR = {
+				# German cities
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+				has_cultural_pillar = heritage_astrologer
+				# Visby
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+				# Italian city states
+				has_cultural_tradition = tradition_republican_legacy
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+gdp_adopt_republican_ways_decision = {
+	title = gdp_adopt_republican_ways_decision
+	desc = gdp_adopt_republican_ways_decision_desc
+	selection_tooltip = gdp_adopt_republican_ways_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/event_story/gdp_republican.dds"
+	}
+
+	sort_order = 100
+	decision_group_type = major
+
+	cost = {
+		prestige = 500
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 60
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		government_has_flag = government_is_tribal
+		is_landed = yes
+		highest_held_title_tier < tier_kingdom
+	}
+
+	is_valid = {
+		save_temporary_scope_as = founding_ruler
+		custom_description = {
+			text = faith_is_reformed
+			subject = root
+			faith = { NOT = { has_doctrine_parameter = unreformed } }
+		}
+		prestige_level >= 2
+		capital_county = {
+			popular_opinion >= 20
+		}
+		highest_held_title_tier < tier_kingdom
+		capital_province.province_size_level >= 3
+		custom_description = { #You need to have 70% of all (non-regional/unique) tribal innovations!
+			text = has_all_tribal_innovations
+			subject = root.culture
+			culture = {
+				calc_true_if = {
+					amount >= 10
+					has_innovation = innovation_motte
+					has_innovation = innovation_catapult
+					has_innovation = innovation_barracks
+					has_innovation = innovation_mustering_grounds
+					has_innovation = innovation_bannus
+					has_innovation = innovation_quilted_armor
+					has_innovation = innovation_pattern_welding
+					has_innovation = innovation_gavelkind
+					has_innovation = innovation_crop_rotation
+					has_innovation = innovation_city_planning
+					has_innovation = innovation_casus_belli
+					has_innovation = innovation_plenary_assemblies
+					has_innovation = innovation_ledger
+					has_innovation = innovation_prosperity_01
+					has_innovation = innovation_currency_01
+				}
+			}
+		}
+		OR = {
+			is_independent_ruler = yes
+			trigger_if = {
+				limit = {
+					has_variable = has_liege_permission_to_found_republic
+					var:has_liege_permission_to_found_republic = liege
+				}
+				custom_tooltip = {
+					text = liege_has_granted_city_charter_duration
+					has_variable = has_liege_permission_to_found_republic
+					var:has_liege_permission_to_found_republic = liege
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = liege_has_granted_city_charter
+					has_variable = has_liege_permission_to_found_republic
+					var:has_liege_permission_to_found_republic = liege
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = permafrost_feudal_ban
+			NOT = { culture = { has_cultural_parameter = permafrost_cannot_become_feudal } }
+		}
+		is_available_quick = {
+			adult = yes
+			at_war = no
+			imprisoned = no
+			incapable = no
+		}
+	}
+
+	effect = {
+		show_as_tooltip = { # Actual effect is applied in follow-up event
+			custom_tooltip = {
+				text = gdp_tribal_capital_becomes_city_tt
+			}
+			custom_tooltip = {
+				text = gdp_other_tribal_holdings_become_castles_tt
+			}
+			if = {
+				limit = {
+					any_vassal_or_below = {
+						government_has_flag = government_is_tribal
+					}
+				}
+				custom_tooltip = {
+					text = gdp_tribal_vassals_will_feudalize_tt
+				}
+			}
+			if = {
+				limit = {
+					any_sub_realm_county = {
+						OR = {
+							has_county_modifier = mpo_siberian_permafrost_modifier
+							has_county_modifier = mpo_siberian_permafrost_modifier_bad
+						}
+					}
+				}
+				custom_tooltip = {
+					text = all_permafrost_will_clear
+				}
+			}
+			gdp_found_a_republic_effect = yes
+		}
+		trigger_event = republic_event.0002
+	}
+
+	ai_potential = {
+		is_independent_ruler = yes
+		NOT = { mpo_has_gok_mongol_empire_trigger = yes }
+		capital_province ?= {
+			is_coastal = yes
+			geographical_region = world_europe
+		}
+		culture ?= {
+			OR = {
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+				has_cultural_pillar = heritage_astrologer
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+				has_cultural_tradition = tradition_republican_legacy
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+gdp_restore_roman_republic_decision = {
+	title = gdp_restore_roman_republic_decision
+	desc = gdp_restore_roman_republic_decision_desc
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_roman_restoration.dds"
+	}
+
+	sort_order = 105
+	decision_group_type = major
+
+	cost = {
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		government_has_flag = government_is_republic
+		# Must have a culture that somehow descends from Rome
+		culture = {
+			OR = {
+				has_cultural_tradition = tradition_republican_legacy
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+				has_cultural_pillar = heritage_astrologer
+				any_parent_culture_or_above = {
+					this = culture:roman
+				}
+			}
+		}
+		# You may only restore it once
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_restored_roman_republic
+			}
+		}
+	}
+
+	is_valid = { always = no }
+
+	is_valid_showing_failures_only = {
+		is_landed = yes
+		is_capable_adult = yes
+		is_imprisoned = no
+		NOT = { always = yes }
+	}
+
+	effect = {
+		show_as_tooltip = { # Actual effect is applied in follow-up event
+			gdp_restore_the_roman_republic_effect = yes
+		}
+		if = {
+			limit = { always = yes }
+			custom_tooltip = restore_roman_republic_make_rome_capital_desc
+		}
+		trigger_event = republic_event.0100
+
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_restored_roman_republic
+			}
+			add_achievement_global_variable_effect = {
+				VARIABLE = ep5_06_senatus_populusque_romanus_achievement_unlocked
+				VALUE = yes
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 36
+		hegemony = 0
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+gdp_overthrow_government_decision = {
+	title = gdp_overthrow_government_decision 
+	desc = gdp_overthrow_government_decision_desc
+	selection_tooltip = gdp_overthrow_government_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fractious.dds"
+	}
+
+	sort_order = 85
+	decision_group_type = republic
+	is_invisible = no
+	
+	cooldown = { years = 15 }
+
+	cost = {
+		gold = {
+			value = major_gold_value
+		}
+		prestige = {
+			value = major_prestige_value
+		}
+	}
+
+	is_shown = {
+		# You are a republic
+		government_has_flag = government_is_republic
+		liege != root
+		has_gdp_dlc_trigger = yes
+	}
+
+	is_valid = {
+		is_landless_ruler = yes
+		custom_description = {
+			text = has_patrician_rating_threshold_desc
+			object = root
+			value = gdp_patrician_house_score_threshold_3_value
+			house ?= {
+				house_power_score >= gdp_patrician_house_score_threshold_3_value
+			}
+		}
+		prestige_level >= 3
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_quick = {
+			adult = yes
+			at_war = no
+			imprisoned = no
+			incapable = no
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+
+		item = { # Balanced
+			value = agent_focus_balance
+			current_description = overthrow_government_interaction.tt.agent_focus_balance
+			localization = gdp_overthrow_agent_focus_balance
+			icon = "gfx/interface/icons/schemes/icon_balanced_approach.dds"
+			ai_chance = { value = 10 }
+		}
+		item = { # Success
+			value = agent_focus_success
+			current_description = overthrow_government_interaction.tt.agent_focus_success
+			localization = gdp_overthrow_agent_focus_success
+			icon = "gfx/interface/icons/schemes/icon_scheme_success.dds"
+			ai_chance = { value = 10 }
+		}
+		item = { # Speed
+			value = agent_focus_speed
+			current_description = overthrow_government_interaction.tt.agent_focus_speed
+			localization = gdp_overthrow_agent_focus_speed
+			icon = "gfx/interface/icons/schemes/icon_scheme_speed.dds"
+			ai_chance = { value = 10 }
+		}
+		item = { # Secrecy
+			value = agent_focus_secrecy
+			current_description = overthrow_government_interaction.tt.agent_focus_secrecy
+			localization = gdp_overthrow_agent_focus_secrecy
+			icon = "gfx/interface/icons/schemes/icon_secrecy.dds"
+			ai_chance = { value = 10 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = overthrow_government_effect_tooltip
+		}
+		#Guelphs & Ghibellines
+		gg_potential_catalyst_tooltip_effect = {
+			ACTOR = root
+			RECIPIENT = liege
+			CATALYST = catalyst_gg_coup
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = start_overthrow_government_interaction
+			left_icon = root
+			right_icon = root.liege
+			# Success.
+			if = {
+				limit = { scope:agent_focus_success = yes }
+				begin_scheme_with_agents_effect = {
+					SCHEME_TYPE = overthrow_government
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = liege
+					# Success.
+					AGENT_1 = agent_conspirator
+					AGENT_2 = agent_conspirator
+					AGENT_3 = agent_demagogue
+					# Speed.
+					AGENT_4 = agent_financier
+					# Secrecy.
+					AGENT_5 = agent_commander
+				}
+			}
+			# Speed.
+			else_if = {
+				limit = { scope:agent_focus_speed = yes }
+				begin_scheme_with_agents_effect = {
+					SCHEME_TYPE = overthrow_government
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = liege
+					# Speed.
+					AGENT_1 = agent_financier
+					AGENT_2 = agent_financier
+					AGENT_3 = agent_financier
+					# Success.
+					AGENT_4 = agent_conspirator
+					# Secrecy.
+					AGENT_5 = agent_commander
+				}
+			}
+			# Secrecy.
+			else_if = {
+				limit = { scope:agent_focus_secrecy = yes }
+				begin_scheme_with_agents_effect = {
+					SCHEME_TYPE = overthrow_government
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = liege
+					# Secrecy.
+					AGENT_1 = agent_commander
+					AGENT_2 = agent_commander
+					AGENT_3 = agent_lookout
+					# Success.
+					AGENT_4 = agent_conspirator
+					# Speed.
+					AGENT_5 = agent_financier
+				}
+			}
+			# Balanced.
+			else = {
+				begin_scheme_with_agents_effect = {
+					SCHEME_TYPE = overthrow_government
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = liege
+					# Success.
+					AGENT_1 = agent_conspirator
+					AGENT_2 = agent_demagogue
+					# Speed.
+					AGENT_3 = agent_financier
+					AGENT_4 = agent_financier
+					# Secrecy.
+					AGENT_5 = agent_commander
+				}
+			}
+		}
+	}
+	
+	requires_approve = { always = no }
+	
+	ai_approval = {
+		value = 0
+		add = {
+			value = ai_compassion
+			desc = player_facing_ai_compassion
+		}
+		if = {
+			limit = {
+				house ?= { has_house_aspiration_parameter = republic_communal }
+			}
+			add = {
+				value = 10
+				desc = REPUBLIC_COMMUNAL_AMBITION_DESC
+			}
+		}
+		if = {
+			limit = {
+				house ?= { has_house_aspiration_parameter = republic_commerce }
+			}
+			add = {
+				value = -10
+				desc = REPUBLIC_COMMERCE_AMBITION_DESC
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 30
+		kingdom = 30
+		empire = 30
+		hegemony = 0
+	}
+
+	ai_potential = {
+	}
+
+	ai_will_do = {
+		base = 10
+		# Doge have more money
+		modifier = {
+			factor = 0.7
+			root.gold > root.liege.gold
+		}
+
+		## House Relation modifier ##
+		# Feuding
+		modifier = {
+			factor = 2
+			exists = root.liege.house
+			root.house ?= {
+				has_house_relation_with = root.liege.house
+				any_house_relation = {
+					any_relation_house = { root.liege.house ?= this }
+					has_house_relation_level = feud
+				}
+			}
+		}
+		# Rivalry
+		modifier = {
+			factor = 1.5
+			exists = root.liege.house
+			root.house ?= {
+				has_house_relation_with = root.liege.house
+				any_house_relation = {
+					any_relation_house = { root.liege.house ?= this }
+					has_house_relation_level = rivalry
+				}
+			}
+		}
+		# Quarreling
+		modifier = {
+			factor = 1.3
+			exists = root.liege.house
+			root.house ?= {
+				has_house_relation_with = root.liege.house
+				any_house_relation = {
+					any_relation_house = { root.liege.house ?= this }
+					has_house_relation_level = quarrel
+				}
+			}
+		}
+		# Cordial
+		modifier = {
+			factor = 0.5
+			exists = root.liege.house
+			root.house ?= {
+				has_house_relation_with = root.liege.house
+				any_house_relation = {
+					any_relation_house = { root.liege.house ?= this }
+					has_house_relation_level = cordial
+				}
+			}
+		}
+		# Friendly
+		modifier = {
+			factor = 0.3
+			exists = root.liege.house
+			root.house ?= {
+				has_house_relation_with = root.liege.house
+				any_house_relation = {
+					any_relation_house = { root.liege.house ?= this }
+					has_house_relation_level = friendly
+				}
+			}
+		}
+		# Faithful
+		modifier = {
+			factor = 0
+			exists = root.liege.house
+			root.house ?= {
+				has_house_relation_with = root.liege.house
+				any_house_relation = {
+					any_relation_house = { root.liege.house ?= this }
+					has_house_relation_level = amity
+				}
+			}
+		}
+		
+		## Target's inclination towards the Ambition ##
+		modifier = {
+			factor = 1.3
+			root.house = {
+				has_house_aspiration_parameter = republic_commerce 
+			}
+			root.liege = {
+				OR = {
+					has_trait = impatient
+					has_trait = wrathful
+					has_trait = arbitrary
+				}
+			}
+		}
+		modifier = {
+			factor = 1.3
+			root.house = {
+				has_house_aspiration_parameter = republic_aggrandizement
+			}
+			root.liege = {
+				OR = {
+					has_trait = humble
+					has_trait = zealous
+					has_trait = honest
+				}
+			} 
+		}
+		modifier = {
+			factor = 1.3
+			root.house = {
+				has_house_aspiration_parameter = republic_communal
+			}
+			root.liege = {
+				OR = {
+					has_trait = arrogant
+					has_trait = greedy
+					has_trait = cynical
+				}
+			}
+		}
+		modifier = {
+			factor = 1.3
+			root.house = {
+				has_house_aspiration_parameter = republic_signorial
+			}
+			root.liege = {
+				OR = {
+					has_trait = shy
+					has_trait = humble
+					has_trait = content
+				}
+			}
+		}
+		modifier = {
+			factor = 1.3
+			root.house = {
+				has_house_aspiration_parameter = republic_agitation
+			}
+			root.liege = {
+				OR = {
+					has_trait = craven
+					has_trait = calm
+					has_trait = content
+				}
+			}
+		}
+		
+		## The Government is unpopular ##
+		modifier = {
+			factor = 1.2
+			root.liege = {
+				capital_county = {
+					popular_opinion = { -50 0 }
+				}
+			}
+		}
+
+		modifier = {
+			factor = 2
+			root.liege = {
+				capital_county = {
+					popular_opinion < -50
+				}
+			}
+		}
+
+		modifier = {
+			factor = 0.5
+			root.liege = {
+				capital_county = {
+					popular_opinion = { 25 50 }
+				}
+			}
+		}
+
+		modifier = {
+			factor = 0.2
+			root.liege = {
+				capital_county = {
+					popular_opinion > 50
+				}
+			}
+		}
+		
+		## Control is low in the capital ##
+		modifier = {
+			factor = 1.2
+			root.liege = {
+				capital_county = {
+					county_control < county_control_relative_25
+				}
+			}
+		}
+
+		modifier = {
+			factor = 0.50
+			root.liege = {
+				capital_county = {
+					county_control >= county_control_relative_25
+					county_control <= county_control_baseline
+				}
+			}
+		}
+		modifier = {
+			factor = 0.2
+			root.liege = {
+				capital_county = {
+					county_control > county_control_relative_75
+				}
+			}
+		}
+
+		#The target is quite the GG meddler
+	}
+}
+
+gdp_venetian_supremacy_decision = {
+	title = gdp_venetian_supremacy_decision
+	desc = gdp_venetian_supremacy_decision_desc
+	selection_tooltip = gdp_venetian_supremacy_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/gdp_republic_trade_ships.dds"
+	}
+	sort_order = 82
+	decision_group_type = major
+
+	cost = {
+		treasury = 50
+	}
+
+	is_shown = { always = no }
+
+	is_valid = { always = no }
+
+	is_valid_showing_failures_only = {
+		is_available_quick = {
+			adult = yes
+			at_war = no
+			imprisoned = no
+			incapable = no
+		}
+	}
+
+	effect = {
+		# Add bonus to capital
+		capital_county ?= {
+			add_county_modifier = { modifier = gdp_venetian_supremacy_modifier }
+		}
+		# Add personal rewards
+		add_prestige = massive_prestige_gain
+		dynasty ?= { add_dynasty_prestige = major_dynasty_prestige_gain }
+		# Make the decision unavailable and trigger the "Venetian League" achievement
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_established_venetian_supremacy
+			}
+			add_achievement_global_variable_effect = {
+				VARIABLE = ep5_03_venetian_league_achievement_unlocked
+				VALUE = yes
+			}
+		}
+	}
+
+	ai_check_interval = 0
+
+	ai_potential = {}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+embrace_tengriism_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/mpo_temple_steppe.dds"
+	}
+	decision_group_type = nomad_minor
+	desc = embrace_tengriism_decision_desc
+	selection_tooltip = embrace_tengriism_decision_tooltip
+
+	is_shown = {
+		government_has_flag = government_is_nomadic
+		OR = {
+			culture ?= { has_cultural_pillar = heritage_badlands }
+			domicile.domicile_culture ?= { has_cultural_pillar = heritage_badlands }
+		}
+		trigger_if = {
+			limit = {
+				exists = domicile.domicile_faith
+			}
+			always = yes
+		}
+		is_playable_character = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_physically_able_adult = yes
+		is_at_war = no
+		custom_tooltip = {
+			text = not_of_a_steppe_faith_tt
+			NOT = {
+				religion = religion:spirits_religion
+			}
+		}
+	}
+
+	cost = {
+		piety = {
+			value = {
+				add = major_piety_value
+				if = { # Cost increases if you're reverting to pagan
+					limit = {
+						faith = {
+							NOT = {
+								has_doctrine_parameter = unreformed
+							}
+						}
+					}
+					multiply = 4
+				}
+			}
+		}
+	}
+
+	effect = {
+		root.domicile.domicile_culture = { save_scope_as = domicile_culture }
+		domicile = {
+		}
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				is_landless_type_title = no
+				culture = scope:domicile_culture
+			}
+		}
+		# Spouses convert
+		every_spouse = {
+			limit = {
+				is_courtier_of = root
+				NOT = { faith = root.faith }
+			}
+			add_to_list = spouses_and_family_to_convert
+		}
+		# Family at court also convert
+		every_close_or_extended_family_member = {
+			limit = {
+				is_courtier_of = root
+				NOT = { faith = root.faith }
+			}
+			add_to_list = spouses_and_family_to_convert
+		}
+		every_in_list = {
+			list = spouses_and_family_to_convert
+		}
+	}
+	
+	ai_check_interval = 0
+}
+
+enforce_traditions_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_tribal_suspicious.dds"
+	}
+	decision_group_type = nomad_minor
+	desc = enforce_traditions_decision_desc
+	selection_tooltip = enforce_traditions_decision_tooltip
+
+	is_shown = {
+		government_has_flag = government_is_nomadic
+		exists = domicile.domicile_culture
+		NOT = {
+			culture = domicile.domicile_culture
+		}
+		is_playable_character = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_physically_able_adult = yes
+		is_at_war = no
+		custom_tooltip = {
+			text = same_heritage_or_steppe_heritage_tt
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_badlands
+					has_same_culture_heritage = root.domicile.domicile_culture
+				}
+			}
+		}
+	}
+
+	cost = {
+		prestige = {
+			value = root.domicile.herd
+			divide = 10
+			min = 50
+			max = 800
+		}
+	}
+
+	effect = {
+		root.domicile.domicile_culture = { save_scope_as = domicile_culture }
+		domicile = {
+			set_domicile_culture = root.culture
+		}
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_gain
+		}
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				is_landless_type_title = no
+				culture = scope:domicile_culture
+			}
+			set_county_culture = root.culture
+		}
+		# Family at court also convert
+		every_close_or_extended_family_member = {
+			limit = {
+				is_courtier_of = root
+				culture = root.domicile.domicile_culture
+			}
+			add_to_list = spouses_and_family_to_convert
+		}
+		every_in_list = {
+			list = spouses_and_family_to_convert
+			set_culture = root.culture
+		}
+	}
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	ai_potential = {
+		government_has_flag = government_is_nomadic
+		NOT = { has_trait = humble }
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+admin_confirmation_decision = {
+	picture = {
+		trigger = {
+			government_allows = merit
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_kowtow.dds"
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 45
+		duchy = 45
+		kingdom = 45
+		empire = 45
+		hegemony = 0
+	}
+	sort_order = 1000
+	picture = {
+		trigger = {
+			NOR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_theocracy
+				top_liege ?= { government_has_flag = government_is_tribal }
+				top_liege ?= { government_has_flag = government_is_theocracy }
+			}
+			OR = {
+				culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
+				top_liege ?= {
+					OR = {
+						culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } }
+						is_roman_emperor_primary_title_trigger = yes
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/ep3_cerimonial_decision.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+	}
+	decision_group_type = admin
+
+	cost = {
+		prestige = standard_activity_base_cost
+	}
+
+	is_shown = {
+		is_governor = yes
+		liege ?= top_liege
+		top_liege ?= { tgp_is_ceremonial_regent_trigger = no } # Not 'actual' ruler
+		has_ep3_dlc_trigger = yes
+		is_playable_character = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = admin_confirmation_rank_tt
+			primary_title.tier >= main_administrative_tier # Governs a Province
+		}
+		custom_tooltip = {
+			text = admin_confirmation_liege_tt
+			top_liege != this
+			liege ?= top_liege
+		}
+		custom_tooltip = {
+			text = admin_confirmation_time_tt
+			primary_title ?= {
+				title_held_years >= 1
+			}
+		}
+		custom_tooltip = {
+			text = admin_confirmation_grace_valid_tt
+			has_none_of_variables = {
+				name = confirmation_grace
+				name = confirmation_cooldown_vassal
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		liege ?= { is_available_adult = yes }
+		is_at_war_with_liege = no
+		trigger_if = {
+			limit = {
+				is_ai = no
+				has_royal_court = yes
+			}
+			has_spawned_court_events = no # should only be used for human players
+		}
+		trigger_if = {
+			limit = { is_ai = yes }
+			NOT = {
+				liege = { has_variable = confirmation_cooldown }
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = confirmation_liege_scope
+			value = liege
+		}
+		custom_tooltip = admin_confirmation_decision_effects
+		show_as_tooltip = {
+			stress_and_fulfillment_impact = {
+				shy = medium_stress_impact_gain
+				humble = medium_stress_impact_gain
+			}
+			custom_description_no_bullet = {
+				text = admin_confirmation_decision_tt_if_accepted
+				subject = root
+			}
+			admin_confirmation_vassal_reward_guts_effect = yes
+		}
+		save_scope_as = confirmation_vassal
+		liege ?= { save_scope_as = confirmation_liege }
+		switch = {
+			trigger = has_trait
+			shy = { add_stress = medium_stress_impact_gain }
+			humble = { add_stress = medium_stress_impact_gain }
+		}
+		start_travel_plan = {
+			destination = liege.capital_province
+			on_start_on_action = admin_confirmation_start
+			on_travel_planner_cancel_on_action = admin_confirmation_travel_planner_exit
+			on_arrival_event = ep3_decisions_event.2090
+			on_arrival_destinations = all_but_last
+		}
+	}
+
+	ai_potential = {
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			prestige > standard_activity_base_cost
+		}
+		modifier = {
+			add = -50
+			has_relation_rival = liege
+		}
+		modifier = {
+			add = -25
+			opinion = {
+				target = liege
+				value < 0
+			}
+		}
+		modifier = { # Kings should be more weighted
+			add = 25
+			primary_title.tier >= tier_kingdom
+		}
+	}
+}
+
+renounce_governorship_decision = {
+	picture = {
+		trigger = {
+			government_allows = merit
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_retire.dds"
+	}
+	picture = {
+		trigger = {
+			government_is_japanese_trigger = yes
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_house_fief.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	sort_order = 85
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 0
+	}
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					tgp_is_any_minister = yes
+				}
+				desc = renounce_ministership_decision
+			}
+			desc = renounce_governorship_decision
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					government_allows = merit
+				}
+				desc = renounce_governorship_decision_desc_merit
+			}
+			triggered_desc = {
+				trigger = {
+					government_is_japanese_trigger = yes
+				}
+				desc = renounce_governorship_decision_desc_japan
+			}
+			desc = renounce_governorship_decision_desc
+		}
+	}
+	selection_tooltip = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					tgp_is_any_minister = yes
+				}
+				desc = renounce_ministership_decision_tooltip
+			}
+			desc = renounce_governorship_decision_tooltip
+		}
+	}
+	decision_group_type = admin
+
+	is_shown = {
+		is_playable_character = yes
+		OR = {
+			is_governor_or_admin_count = yes
+			tgp_is_any_minister = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war_with_liege = no
+		custom_tooltip = {
+			text = renounce_governorship_family_title_tt
+			any_held_title = { # To avoid accidentally game-overing yourself
+				is_noble_family_title = yes
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				tgp_is_any_minister = yes
+			}
+			custom_tooltip = renounce_ministership_decision_effect_tt
+		}
+		else = {
+			custom_tooltip = renounce_governorship_decision_effect_tt
+		}
+		show_as_tooltip = {
+			tgp_step_down_title_recipient_tooltip_effect = yes
+			if = {
+				limit = {
+					government_allows = merit
+				}
+				add_character_modifier = {
+					modifier = ep3_renounced_governorship_merit
+					years = 15
+				}
+				set_appointment_timeout = {
+					years = 3
+					desc = appointment_timeout_desc_retired_governor
+				}
+			}
+			else_if = {
+				limit = {
+					government_is_japanese_trigger = yes
+				}
+				add_gold = major_gold_value
+				change_influence = major_influence_value
+				add_character_modifier = {
+					modifier = renounced_governorship_japan
+					years = 15
+				}
+			}
+			else = {
+				add_gold = massive_gold_value
+				add_character_modifier = {
+					modifier = ep3_renounced_governorship
+					years = 15
+				}
+			}
+			if = {
+				limit = {
+					tgp_is_any_minister = yes
+				}
+				liege = { save_scope_as = councillor_liege } # Needed for the effect
+				fired_minister_position_effect = yes
+			}
+		}
+		trigger_event = ep3_decisions_event.4090
+		close_view = {
+			view = decisions
+			player = root
+		}
+	}
+
+	cost = {
+		influence = minor_influence_value
+	}
+
+	ai_potential = {
+		is_at_war = no
+		highest_held_title_tier >= main_administrative_tier
+		# Don't step down freely if you don't have any other house members holding a governorship or inherit any held governorship
+		OR = {
+			house ?= {
+				any_house_member = {
+					is_governor = yes
+					top_liege = root.top_liege
+				}
+			}
+			any_held_title = {
+				title_tier >= duchy
+				is_noble_family_title = no
+				current_heir.house = root.house
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 5
+			has_trait = lazy
+		}
+		modifier = {
+			add = 10
+			has_trait = humble
+		}
+		modifier = {
+			add = 15
+			has_trait = content
+		}
+		modifier = {
+			add = 50
+			OR = {
+				debt_level > 1
+				treasury_debt_level > 1
+			}
+		}
+		modifier = {
+			factor = 0
+			OR = {
+				has_trait = ambitious
+				has_trait = greedy
+				has_trait = arrogant
+			}
+		}
+		modifier = {
+			factor = 0 #In China you should step down only if you can pass more exams
+			has_character_flag = passed_metropolitan_exam
+		}
+	}
+}

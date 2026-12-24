@@ -30,6 +30,14 @@
 
 	# Core Triggers
 	allow = {
+		# Elden Ring: no schemes across the barrier without passage
+		trigger_if = {
+			limit = { exists = scope:target.holder }
+			custom_tooltip = {
+				text = er_realm_barrier_tt
+				er_can_contact_across_barrier_trigger = { TARGET = scope:target.holder }
+			}
+		}
 		is_adult = yes
 		is_imprisoned = no
 		er_is_wilderness_ruler = no

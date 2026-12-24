@@ -23,6 +23,11 @@
 	
 	# Core Triggers
 	allow = {
+		# Elden Ring: no schemes across the barrier without passage
+		custom_tooltip = {
+			text = er_realm_barrier_tt
+			er_can_contact_across_barrier_trigger = { TARGET = scope:target }
+		}
 		age >= 14
 		is_imprisoned = no
 		

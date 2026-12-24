@@ -3798,6 +3798,7 @@ excommunicate_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		NOR = {
 			scope:recipient = {
 				has_character_modifier = excommunication_recently_lifted
@@ -4408,6 +4409,7 @@ request_excommunication_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		# The local path still needs a valid territorial cleric.
 		trigger_if = {
 			limit = {
@@ -7256,6 +7258,7 @@ hof_ask_for_claim_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			pam_antipope_clerical_request_trigger = { RECIPIENT = scope:recipient }
 		}
@@ -11465,6 +11468,7 @@ incite_revolts_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		custom_description = {
 			text = at_least_one_county_with_neutral_negative_opinion
 			scope:recipient = {
@@ -12338,6 +12342,7 @@ offer_confederation_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		trigger_if = {
 			limit = {
 				scope:actor = { is_confederation_member = no }
@@ -14002,6 +14007,7 @@ mpo_make_blood_brother = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		mpo_can_be_blood_brothers_trigger = { CHARACTER_1 = scope:actor CHARACTER_2 = scope:recipient }
 		# Both characters must be available
 		scope:actor = {
@@ -14572,6 +14578,7 @@ mpo_offer_submission_or_ruin = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			mpo_offer_submission_or_ruin_valid_actor_trigger = yes
 		}
@@ -15837,6 +15844,7 @@ purchase_truce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		# Scope:actor must be an available (adult or child).
 		scope:puppet_or_actor = {
 			trigger_if = {
@@ -17630,6 +17638,7 @@ enforce_truce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:recipient = {
 			is_at_war = yes
 			trigger_if = {
@@ -18105,6 +18114,7 @@ bargain_fealty_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			custom_tooltip = {
 				text = bargain_fealty_interaction_valid_tt
@@ -18550,6 +18560,7 @@ demand_conversion_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
 		valid_demand_conversion_conditions_trigger = yes
 		trigger_if = {
 			limit = { scope:is_puppet_action ?= yes }
@@ -19776,6 +19787,7 @@ attempt_conversion_of_local_ruler_interaction = {
 	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		trigger_if = {
 			limit = { scope:is_puppet_action ?= yes }
 			scope:puppet_or_actor = {
@@ -24044,6 +24056,7 @@ mpo_ask_for_herd_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			is_imprisoned = no
 		}
@@ -24328,6 +24341,7 @@ mpo_demand_obedience_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			age >= 16
 			is_physically_able = yes
@@ -24610,6 +24624,7 @@ mpo_negotiate_obedience_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:actor = {
 			is_imprisoned = no
 			NOT = {
@@ -27929,6 +27944,7 @@ demand_payment_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:puppet_or_actor = {
 			is_physically_able_adult = yes
 			NOT = {
@@ -28106,6 +28122,7 @@ buy_claim_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		trigger_if = { # Can't request on titles you already have a claim on
 			limit = {
 				scope:target ?= {

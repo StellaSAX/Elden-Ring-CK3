@@ -139,9 +139,17 @@ er_wilderness_on_war_started = {
 	}
 }
 
+er_wilderness_empty_court_pulse = {
+	trigger = { er_is_wilderness_ruler = yes }
+	effect = { er_wilderness_empty_court_effect = yes }
+}
+
 #No schemes for the wilderness
 quarterly_playable_pulse = {
-	on_actions = { er_wilderness_quarterly_pulse }
+	on_actions = {
+		er_wilderness_quarterly_pulse
+		er_wilderness_empty_court_pulse
+	}
 }
 
 er_wilderness_quarterly_pulse = {

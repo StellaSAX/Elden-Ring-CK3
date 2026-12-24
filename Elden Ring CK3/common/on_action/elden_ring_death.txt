@@ -58,5 +58,14 @@
 				}
 			}
 		}
+		
+		#messmers crusade is ended if messmer dies and the crusade hasnt already ended through another method
+		if = {
+			limit = {
+				character:messmer ?= { is_alive = no }
+				messmer_crusade_active = yes
+			}
+			remove_global_variable = messmers_crusade_active
+		}
 	}
 }

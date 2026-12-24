@@ -270,6 +270,7 @@ contact_list_request_interaction = { # make a request, make_a_request
 		scope:actor != scope:recipient
 	}
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:recipient = {
 			is_adult = yes
 			is_imprisoned = no

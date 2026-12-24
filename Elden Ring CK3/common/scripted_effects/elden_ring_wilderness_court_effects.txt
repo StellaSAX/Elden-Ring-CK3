@@ -1,0 +1,293 @@
+﻿### Nobody travels to or settles at the court of the wilderness ruler
+# Vanilla effects with extra checks, plus er_wilderness_empty_court_effect.
+
+select_fallback_pool_duchy_in_kingdom_effect = {
+	random_in_de_jure_hierarchy = {
+		continue = { tier > tier_duchy }
+		limit = {
+			tier = tier_duchy
+			title_capital_county.holder ?= { er_is_wilderness_ruler = no }
+			title_capital_county.holder.capital_province = {
+				local_pool_is_full_trigger = no
+			}
+		}
+		title_capital_county.holder.capital_province = {
+			save_scope_as = destination
+		}
+	}
+}
+
+select_fallback_pool_to_move_to_effect = {
+	if = {
+		limit = {
+			NOT = { exists = location }
+		}
+		random_duchy = {
+			limit = {
+				title_capital_county.holder ?= { er_is_wilderness_ruler = no }
+				exists = title_capital_county
+				title_capital_county.culture = {
+					has_same_culture_heritage = scope:mover.culture
+				}
+			}
+			title_capital_county.holder.capital_province = { save_scope_as = destination }
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:destination }
+			}
+			random_duchy = {
+				limit = {
+					title_capital_county.holder ?= { er_is_wilderness_ruler = no }
+					exists = title_capital_county
+					title_capital_county.faith = scope:mover.faith
+				}
+				title_capital_county.holder.capital_province = { save_scope_as = destination }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:destination }
+			}
+			random_duchy = {
+				limit = {
+					title_capital_county.holder ?= { er_is_wilderness_ruler = no }
+					exists = title_capital_county.holder.capital_province
+				}
+				title_capital_county.holder.capital_province = { save_scope_as = destination }
+			}
+		}
+	}
+	else = {
+		random_list = {
+			25 = { # Somewhere else in the same de jure kingdom
+				scope:mover.location.kingdom ?= {
+					select_fallback_pool_duchy_in_kingdom_effect = yes
+				}
+			}
+			75 = { # Somewhere in a neighboring realm
+				trigger = {
+					exists = scope:mover.location.province_owner
+				}
+				scope:mover.location.province_owner = {
+					random_neighboring_and_across_water_top_liege_realm_owner = {
+						capital_county.kingdom ?= {
+							select_fallback_pool_duchy_in_kingdom_effect = yes
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					exists = scope:destination
+				}
+			}
+			scope:mover.location.kingdom ?= {
+				select_fallback_pool_duchy_in_kingdom_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:destination }
+				exists = scope:mover.host.capital_province
+				scope:mover.host = { er_is_wilderness_ruler = no }
+			}
+			scope:mover.host.capital_province = { save_scope_as = destination }
+		}
+		else_if = {
+			limit = {
+				NOT = { exists = scope:destination }
+			}
+			random_kingdom = {
+				limit = {
+					title_capital_county.holder ?= { er_is_wilderness_ruler = no }
+					exists = title_capital_county
+				}
+				title_capital_county.holder.capital_province = { save_scope_as = destination }
+			}
+		}
+	}
+}
+
+ep3_adventurer_ai_contract_find_next_employer_effect = {
+	save_scope_as = story
+	# Save previous employer for easy reference
+	var:previous_employer ?= { save_scope_as = previous_employer }
+	# Save current employer for easy reference
+	var:active_employer ?= { save_scope_as = current_employer }
+	# Find next employer in active de jure kingdom
+	var:active_kingdom = {
+		random_de_jure_county_holder = {
+			limit = {
+				save_temporary_scope_as = new_employer_temp
+				er_is_wilderness_ruler = no
+				NOR = {
+					scope:story = {
+						is_target_in_variable_list = {
+							name = recent_employers
+							target = scope:new_employer_temp
+						}
+					}
+					is_at_war_with = scope:story.story_owner
+					has_imprisonment_reason = scope:story.story_owner
+					has_execute_reason = scope:story.story_owner
+					has_banish_reason = scope:story.story_owner
+					any_liege_or_above = {
+						OR = {
+							has_imprisonment_reason = scope:story.story_owner
+							has_execute_reason = scope:story.story_owner
+							has_banish_reason = scope:story.story_owner
+							is_at_war_with = scope:story.story_owner
+						}
+					}
+				}
+			}
+			weight = {
+				base = 1
+				# Prefer higher ranked employers
+				modifier = { add = highest_held_title_tier }
+				# Prefer same culture employers
+				modifier = {
+					culture = { has_same_culture_heritage = scope:story.story_owner.culture }
+					factor = 1.5
+				}
+				# Prefer same faith employers
+				modifier = {
+					faith = scope:story.story_owner.faith
+					factor = 1.5
+				}
+				# Prefer same faith employers
+				modifier = {
+					religion = scope:story.story_owner.religion
+					factor = 1.5
+				}
+				# Prefer new employers
+				modifier = {
+					scope:previous_employer ?= scope:new_employer_temp
+					factor = 0.25
+				}
+				modifier = {
+					scope:current_employer ?= scope:new_employer_temp
+					factor = 0.25
+				}
+				# Mercenary
+				modifier = {
+					scope:story.story_owner = {
+						has_realm_law = camp_purpose_mercenaries
+						NOR = {
+							has_relation_rival = scope:new_employer_temp
+							scope:new_employer_temp = {
+								any_war_enemy = {
+									OR = {
+										is_consort_of = scope:story.story_owner
+										is_close_family_of = scope:story.story_owner
+										is_allied_to = scope:story.story_owner
+										has_relation_friend = scope:story.story_owner
+									}
+								}
+							}
+						}
+						can_create_task_contract = {
+							type_name = laamp_join_war_contract
+							employer = scope:new_employer_temp
+						}
+					}
+					factor = 2
+				}
+			}
+			# Save new employer
+			save_scope_as = new_employer
+		}
+	}
+	if = {
+		limit = { exists = scope:new_employer }
+		if = { # Save previous employer for checks and debugging
+			limit = { exists = scope:current_employer }
+			set_variable = {
+				name = previous_employer
+				value = scope:current_employer
+			}
+			add_to_variable_list = {
+				name = recent_employers
+				target = scope:current_employer
+				years = 2
+			}
+		}
+		set_variable = { # Save active employer
+			name = active_employer
+			value = scope:new_employer
+		}
+		set_variable = { # Reset remaining contracts counter
+			name = remaining_contract_counter
+			value = {
+				integer_range = {
+					min = ep3_adventurer_ai_contracts_per_employer_min_value
+					max = ep3_adventurer_ai_contracts_per_employer_max_value
+				}
+			}
+		}
+		change_variable = { # Change remaining employer counter
+			name = remaining_employer_counter
+			add = -1
+		}
+		story_owner = { # Travel to or create contract
+			if = { # Travel
+				limit = { location != scope:new_employer.capital_province }
+				save_scope_value_as = { # Approx provisions for journey
+					name = lammp_travel_provisions
+					value = {
+						value = "location.squared_distance(scope:new_employer.capital_province)"
+						divide = 300
+					}
+				}
+				domicile = { # the AI doesn't have to know how to use provisions efficiently, so just add a couple so that they don't suicide
+					if = {
+						limit = { provisions < scope:lammp_travel_provisions }
+						change_provisions = scope:lammp_travel_provisions
+					}
+				}
+				start_travel_plan = {
+					destination = scope:new_employer.capital_province
+					travel_with_domicile = yes
+					return_trip = no
+					on_arrival_on_action = on_adventurer_ai_new_employer_arrival
+					on_arrival_destinations = last
+				}
+			}
+			else = {
+				trigger_event = { on_action = on_adventurer_ai_new_employer_arrival }
+			}
+		}
+	}
+	else = { # Find a new kingdom if noone would hire you
+		set_variable = {
+			name = remaining_contract_counter
+			value = 0
+		}
+		set_variable = {
+			name = remaining_employer_counter
+			value = 0
+		}
+	}
+	story_owner = {
+		domicile = { # the AI doesn't have to know how to use provisions efficiently, so just add a couple so that they don't suicide
+			if = {
+				limit = { provisions < max_provisions }
+				change_provisions = max_provisions
+			}
+		}
+	}
+}
+
+er_wilderness_empty_court_effect = {
+	every_courtier_or_guest = {
+		limit = {
+			er_needs_wilderness_rehome = yes
+			is_imprisoned = no
+			is_travelling = no
+		}
+		er_wilderness_rehome_character_effect = yes
+	}
+}
