@@ -1110,7 +1110,7 @@ marimell = {
 
 godwald = {
 	name = "Godwald"
-	#dna = godwald_dna
+	dna = godwald_dna
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
@@ -1137,6 +1137,13 @@ godwald = {
 	disallow_random_traits = yes
 	
 	father = godwyn
+	
+	portrait_override = {
+		portrait_modifier_overrides={
+			custom_beards=male_empty
+			custom_hair=male_hair_fp2_iberian_muslim_03
+		}
+	}
 	
 	4258.4.17 = {
 		birth = yes
