@@ -211,6 +211,160 @@ character_view_bg = {
 			}
 		}
 	}
+	
+	#Manus Metyr
+	texture = {
+		reference = "character_view/eldl_manus_metyr.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_R67G219B103
+			}
+		}
+	}
+	
+	#Castle Ensis
+	texture = {
+		reference = "character_view/eldl_castle_ensis.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_ensis_bit
+			}
+		}
+	}
+	
+	#Farum Azula
+	texture = {
+		reference = "character_view/eldl_farum_capital.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_R113G94B59 #technically this is the area where you fight maliketh but idk how to do placidusax's arena as a county yet so this will do for now
+			}
+		}
+	}
+	
+	#Carian Study Hall
+	texture = {
+		reference = "character_view/eldl_carian_study_hall.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_carian_study_hall
+			}
+		}
+	}
+	
+	#Colosseums
+	texture = {
+		reference = "character_view/eldl_colosseum_hall.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				OR = {
+					this = title:c_limgrave_colosseum
+					this = title:c_caelid_colosseum
+					this = title:c_royal_colosseum
+				}
+			}
+		}
+	}
+	
+	#Mohgwyn Palace
+	texture = {
+		reference = "character_view/eldl_mohgwyn_palace.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_R159G235B118
+			}
+		}
+	}
+	
+	#Jagged Peak Top
+	texture = {
+		reference = "character_view/eldl_bayle_arena.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_R242G91B126
+			}
+		}
+	}
+	
+	#Castle Sol
+	texture = {
+		reference = "character_view/eldl_castle_sol.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_castle_sol
+			}
+		}
+	}
+	
+	#Redmane Castle
+	texture = {
+		reference = "character_view/eldl_redmane_castle.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_castellans_rock
+			}
+		}
+	}
+	
+	#Bestial Sanctum
+	texture = {
+		reference = "character_view/eldl_bestial_sanctum.dds"
+		trigger = {
+			is_alive = yes
+			is_imprisoned = no
+			is_travelling = no
+			
+			exists = capital_province
+			capital_county ?= {
+				this = title:c_bestial_sanctum
+			}
+		}
+	}
 
 	texture = {
 		reference = "character_view/eldl_altus_ruins.dds"

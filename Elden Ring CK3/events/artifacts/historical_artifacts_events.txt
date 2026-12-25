@@ -69,5 +69,14 @@ er_historical_artifacts.0001 = {
 				er_malenia_helmet_effect = { OWNER = this }
 			}
 		}
+		
+		if = {
+			limit = {
+				current_date > 7685.3.10
+			}
+			character:commander_oneil ?= {
+				er_ugn_broken_effect = { OWNER = this }
+			}
+		}
 	}
 }

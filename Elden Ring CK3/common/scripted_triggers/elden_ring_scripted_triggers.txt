@@ -315,6 +315,7 @@ cannot_catch_scarlet_rot = {
 		#has_trait = scarlet_rot_child
 		has_trait = scarlet_rot_malenia
 		has_trait = god
+		any_equipped_character_artifact = { has_variable = gold_needle_broken }
 	}
 }
 

@@ -4814,7 +4814,26 @@ e_land_shadows = {
 
 		d_ensis = {
 			color = { 77 56 142 }
-			capital = c_R203G43B252
+			capital = c_ensis_bit
+			c_ensis_bit = {
+				color = { 105 160 186 }
+				b_R240G111B69 = {
+					color = { 23 40 171 }
+					province = 153
+				}
+
+				b_R196G156B241 = {
+					color = { 203 43 252 }
+					province = 2088
+				}
+
+				b_gravesite_new_28 = {
+					color = { 117 86 181 }
+					province = 3235
+				}
+
+			}
+			
 			c_big_arch = {
 				color = { 2 108 180 }
 				b_R144G117B212 = {
@@ -5021,25 +5040,6 @@ e_land_shadows = {
 				b_gravesite_new_3 = {
 					color = { 187 157 196 }
 					province = 3190
-				}
-
-			}
-
-			c_ensis_bit = {
-				color = { 105 160 186 }
-				b_R240G111B69 = {
-					color = { 23 40 171 }
-					province = 153
-				}
-
-				b_R196G156B241 = {
-					color = { 203 43 252 }
-					province = 2088
-				}
-
-				b_gravesite_new_28 = {
-					color = { 117 86 181 }
-					province = 3235
 				}
 
 			}
@@ -6595,14 +6595,18 @@ h_lands_between = {
 					}
 
 				}
-
-				c_R227G32B223 = {
-					color = { 227 32 223 }
+				
+				c_limgrave_tunnels = {
+					color = { 93 120 83 }
 					b_R189G157B119 = {
 						color = { 249 96 123 }
 						province = 413
 					}
 
+				}
+
+				c_R227G32B223 = {
+					color = { 227 32 223 }
 					b_R12G235B189 = {
 						color = { 227 32 223 }
 						province = 2085
@@ -8995,6 +8999,10 @@ h_lands_between = {
 						province = 1692
 					}
 
+				}
+				
+				c_gael_tunnel = {
+					color = { 152 105 34 }
 					b_R241G148B79 = {
 						color = { 104 58 114 }
 						province = 194
@@ -10271,6 +10279,10 @@ h_lands_between = {
 						province = 178
 					}
 
+				}
+				
+				c_academy_crystal_cave = {
+					color = { 63 41 137 }
 					b_R148G34B69 = {
 						color = { 215 30 231 }
 						province = 923
@@ -15223,11 +15235,6 @@ h_lands_between = {
 						province = 2241
 					}
 
-					b_R66G83B161 = {
-						color = { 116 161 150 }
-						province = 2443
-					}
-
 					b_R124G248B167 = {
 						color = { 205 77 20 }
 						province = 775
@@ -15241,6 +15248,15 @@ h_lands_between = {
 					b_altus_new_11 = {
 						color = { 139 81 157 }
 						province = 3157
+					}
+
+				}
+				
+				c_altus_tunnel = {
+					color = { 170 163 72 }
+					b_R66G83B161 = {
+						color = { 116 161 150 }
+						province = 2443
 					}
 
 				}
