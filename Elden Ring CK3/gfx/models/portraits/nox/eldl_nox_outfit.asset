@@ -1,0 +1,180 @@
+﻿# Elden Lords - Nox race (Dec 2026)
+pdxmesh = {
+	name = "eldl_nox_headgear_mesh"
+	file = "nox_headgear.mesh"
+
+	meshsettings = {
+		name = "nox_headgearShape"
+		index = 0
+		texture_diffuse = "nox_headgear_diffuse.dds"
+		texture_normal = "nox_headgear_normal.dds"
+		texture_specular = "nox_headgear_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_headgear_entity"
+	pdxmesh = "eldl_nox_headgear_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_mesh"
+	file = "nox_clothes.mesh"
+
+	meshsettings = {
+		name = "nox_clothesShape"
+		index = 0
+		texture_diffuse = "nox_clothes_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_entity"
+	pdxmesh = "eldl_nox_clothes_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_female_mesh"
+	file = "nox_clothes_female.mesh"
+
+	meshsettings = {
+		name = "nox_clothes_femaleShape"
+		index = 0
+		texture_diffuse = "nox_clothes_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_female_entity"
+	pdxmesh = "eldl_nox_clothes_female_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_silver_mesh"
+	file = "nox_clothes.mesh"
+
+	meshsettings = {
+		name = "nox_clothesShape"
+		index = 0
+		texture_diffuse = "nox_clothes_silver_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_silver_entity"
+	pdxmesh = "eldl_nox_clothes_silver_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_female_silver_mesh"
+	file = "nox_clothes_female.mesh"
+
+	meshsettings = {
+		name = "nox_clothes_femaleShape"
+		index = 0
+		texture_diffuse = "nox_clothes_silver_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_female_silver_entity"
+	pdxmesh = "eldl_nox_clothes_female_silver_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_night_mesh"
+	file = "nox_clothes.mesh"
+
+	meshsettings = {
+		name = "nox_clothesShape"
+		index = 0
+		texture_diffuse = "nox_clothes_night_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_night_entity"
+	pdxmesh = "eldl_nox_clothes_night_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_female_night_mesh"
+	file = "nox_clothes_female.mesh"
+
+	meshsettings = {
+		name = "nox_clothes_femaleShape"
+		index = 0
+		texture_diffuse = "nox_clothes_night_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_female_night_entity"
+	pdxmesh = "eldl_nox_clothes_female_night_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_ash_mesh"
+	file = "nox_clothes.mesh"
+
+	meshsettings = {
+		name = "nox_clothesShape"
+		index = 0
+		texture_diffuse = "nox_clothes_ash_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_ash_entity"
+	pdxmesh = "eldl_nox_clothes_ash_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_nox_clothes_female_ash_mesh"
+	file = "nox_clothes_female.mesh"
+
+	meshsettings = {
+		name = "nox_clothes_femaleShape"
+		index = 0
+		texture_diffuse = "nox_clothes_ash_diffuse.dds"
+		texture_normal = "nox_clothes_normal.dds"
+		texture_specular = "nox_clothes_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_nox_clothes_female_ash_entity"
+	pdxmesh = "eldl_nox_clothes_female_ash_mesh"
+}

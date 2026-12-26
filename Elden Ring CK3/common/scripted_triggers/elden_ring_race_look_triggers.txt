@@ -1,0 +1,56 @@
+﻿#eldl_looks_nox_trigger = {
+#	OR = {
+#		has_trait = eldl_nox_race
+#		AND = {
+#			exists = culture
+#			culture = { has_cultural_pillar = heritage_nightfolk }
+#		}
+#	}
+#}
+
+eldl_looks_demihuman_trigger = {
+	OR = {
+		has_trait = eldl_demihuman_race
+		AND = {
+			exists = culture
+			culture = culture:cul_demihuman
+		}
+	}
+}
+
+eldl_looks_albinauric_trigger = {
+	exists = culture
+	culture = { has_cultural_pillar = heritage_albinauric_secondgen }
+}
+
+eldl_albinauric_is_white_trigger = {
+	OR = {
+		has_character_flag = eldl_albinauric_white
+		AND = {
+			NOT = { has_character_flag = eldl_albinauric_variant_set }
+			location ?= {
+				OR = {
+					geographical_region = region_snowfields
+					geographical_region = region_gianttops
+					geographical_region = world_haligtree
+				}
+			}
+		}
+	}
+}
+
+eldl_albinauric_is_red_trigger = {
+	OR = {
+		has_character_flag = eldl_albinauric_red
+		AND = {
+			NOT = { has_character_flag = eldl_albinauric_variant_set }
+			location ?= {
+				OR = {
+					geographical_region = region_gelmir
+					geographical_region = world_caelid
+					geographical_region = region_jagged_peak
+				}
+			}
+		}
+	}
+}

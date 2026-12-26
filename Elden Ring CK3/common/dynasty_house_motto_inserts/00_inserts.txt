@@ -125,12 +125,6 @@
 				limit = { has_trait = ambitious }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
-			}
 		}
 	}
 	conquest = {
@@ -143,12 +137,6 @@
 				limit = { has_trait = ambitious }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
-			}
 		}
 	}
 	wisdom = {
@@ -160,12 +148,6 @@
 			if = {
 				limit = { has_trait = patient }
 				multiply = 3
-			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 1.25
 			}
 		}
 	}
@@ -265,12 +247,6 @@
 				limit = { has_trait = deceitful }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	pleasure = {
@@ -282,12 +258,6 @@
 			if = {
 				limit = { has_trait = lustful }
 				multiply = 3
-			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
 			}
 		}
 	}
@@ -416,12 +386,6 @@
 				limit = { has_trait = zealous }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	trust = {
@@ -446,12 +410,6 @@
 				limit = { has_trait = zealous }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	devotion = {
@@ -464,12 +422,6 @@
 				limit = { has_trait = zealous }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	forgiveness = {
@@ -481,12 +433,6 @@
 			if = {
 				limit = { has_trait = forgiving }
 				multiply = 3
-			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
 			}
 		}
 	}
@@ -503,12 +449,6 @@
 			if = {
 				limit = { has_trait = calm }
 				multiply = 3
-			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
 			}
 		}
 	}
@@ -533,12 +473,6 @@
 			if = {
 				limit = { has_trait = humble }
 				multiply = 3
-			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
 			}
 		}
 	}
@@ -635,12 +569,6 @@
 				limit = { has_trait = diligent }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	fortune = {
@@ -689,12 +617,6 @@
 				limit = { has_trait = stubborn }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
-			}
 		}
 	}
 	bravery = {
@@ -706,12 +628,6 @@
 			if = {
 				limit = { has_trait = brave }
 				multiply = 3
-			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
 			}
 		}
 	}
@@ -768,12 +684,6 @@
 				limit = { has_trait = arrogant }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
-			}
 		}
 	}
 	respect = {
@@ -798,17 +708,12 @@
 				limit = { has_trait = arrogant }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0.1
-			}
 		}
 	}
 	enlightenment = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 2500
@@ -816,7 +721,8 @@
 	}
 	compassion = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -824,7 +730,8 @@
 	}
 	inspiration = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -832,7 +739,8 @@
 	}
 	harmony = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -841,7 +749,8 @@
 
 	filial_piety = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -850,7 +759,8 @@
 
 	balance = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -859,7 +769,8 @@
 
 	purity = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -868,7 +779,8 @@
 
 	emptiness = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -877,7 +789,8 @@
 
 	destiny = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -886,7 +799,8 @@
 
 	discipline = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -895,7 +809,8 @@
 
 	merit = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -904,7 +819,8 @@
 
 	rebirth = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -913,7 +829,8 @@
 
 	grace = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -922,7 +839,8 @@
 
 	mandate = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -931,7 +849,8 @@
 
 	sincerity = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -940,7 +859,8 @@
 
 	justice = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -949,7 +869,8 @@
 
 	order = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -958,7 +879,8 @@
 
 	law = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -967,7 +889,8 @@
 
 	insight = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1019,14 +942,6 @@ adjective_immaterial = {
 				limit = { has_trait = ambitious }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	valorous = {
@@ -1039,14 +954,6 @@ adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	strong = {
@@ -1059,14 +966,6 @@ adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	courageous = {
@@ -1079,14 +978,6 @@ adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	mighty = {
@@ -1099,14 +990,6 @@ adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	cunning = {
@@ -1119,14 +1002,6 @@ adjective_immaterial = {
 				limit = { has_trait = patient }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	bold = {
@@ -1139,14 +1014,6 @@ adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	victorious = {
@@ -1159,14 +1026,6 @@ adjective_immaterial = {
 				limit = { has_trait = ambitious }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	wise = {
@@ -1309,14 +1168,6 @@ adjective_immaterial = {
 				limit = { learning = 20 }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 1.25
-			# }
 		}
 	}
 	loving = {
@@ -1336,14 +1187,6 @@ adjective_immaterial = {
 				limit = { has_trait = trusting }
 				multiply = 2
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	loyal = {
@@ -1404,14 +1247,6 @@ adjective_immaterial = {
 				limit = { has_trait = humble }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	brave = {
@@ -1424,22 +1259,14 @@ adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	calm = {
-		# trigger = {
-			# faith = {
-				# religion = { is_in_family = rf_eastern }
-			# }
-		# }
+		trigger = {
+			faith = {
+				religion = { is_in_family = rf_crucible }
+			}
+		}
 		weight = {
 			value = 1250
 			if = {
@@ -1450,7 +1277,8 @@ adjective_immaterial = {
 	}
 	harmonious = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1459,7 +1287,8 @@ adjective_immaterial = {
 
 	filial = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#broadly_chinese_religion_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1468,7 +1297,8 @@ adjective_immaterial = {
 
 	disciplined = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1477,7 +1307,8 @@ adjective_immaterial = {
 
 	pure = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1486,7 +1317,8 @@ adjective_immaterial = {
 
 	graceful = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1495,7 +1327,8 @@ adjective_immaterial = {
 
 	enlightened = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1504,7 +1337,8 @@ adjective_immaterial = {
 
 	balanced = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1513,7 +1347,8 @@ adjective_immaterial = {
 
 	sincere = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1522,7 +1357,8 @@ adjective_immaterial = {
 
 	meritorious = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#broadly_chinese_religion_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1531,7 +1367,8 @@ adjective_immaterial = {
 
 	steadfast = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1540,7 +1377,8 @@ adjective_immaterial = {
 
 	tranquil = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -1591,14 +1429,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = ambitious }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_valorous = {
@@ -1611,14 +1441,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_strong = {
@@ -1631,14 +1453,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_courageous = {
@@ -1651,14 +1465,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_mighty = {
@@ -1671,14 +1477,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_cunning = {
@@ -1691,14 +1489,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = patient }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_bold = {
@@ -1711,14 +1501,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_victorious = {
@@ -1731,14 +1513,6 @@ the_adjective_immaterial = {
 				limit = { has_trait = ambitious }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_wise = {
@@ -1881,14 +1655,6 @@ the_adjective_immaterial = {
 				limit = { learning = 20 }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 1.25
-			# }
 		}
 	}
 	the_loving = {
@@ -1980,22 +1746,14 @@ the_adjective_immaterial = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	the_calm = {
-		# trigger = {
-			# faith = {
-				# religion = { is_in_family = rf_eastern }
-			# }
-		# }
+		trigger = {
+			faith = {
+				religion = { is_in_family = rf_crucible }
+			}
+		}
 		weight = {
 			value = 1250
 			if = {
@@ -2006,7 +1764,8 @@ the_adjective_immaterial = {
 	}
 	the_harmonious = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2015,7 +1774,8 @@ the_adjective_immaterial = {
 
 	the_filial = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#broadly_chinese_religion_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2024,7 +1784,8 @@ the_adjective_immaterial = {
 
 	the_disciplined = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2033,7 +1794,8 @@ the_adjective_immaterial = {
 
 	the_pure = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2042,7 +1804,8 @@ the_adjective_immaterial = {
 
 	the_graceful = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2051,7 +1814,8 @@ the_adjective_immaterial = {
 
 	the_enlightened = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2060,7 +1824,8 @@ the_adjective_immaterial = {
 
 	the_balanced = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2069,7 +1834,8 @@ the_adjective_immaterial = {
 
 	the_sincere = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2078,7 +1844,8 @@ the_adjective_immaterial = {
 
 	the_meritorious = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#broadly_chinese_religion_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2087,7 +1854,8 @@ the_adjective_immaterial = {
 
 	the_steadfast = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2096,7 +1864,8 @@ the_adjective_immaterial = {
 
 	the_tranquil = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2172,14 +1941,6 @@ adjective_immaterial_a_or_an = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	a_courageous = {
@@ -2192,14 +1953,6 @@ adjective_immaterial_a_or_an = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	a_mighty = {
@@ -2212,14 +1965,6 @@ adjective_immaterial_a_or_an = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	a_cunning = {
@@ -2232,14 +1977,6 @@ adjective_immaterial_a_or_an = {
 				limit = { has_trait = patient }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	a_bold = {
@@ -2252,14 +1989,6 @@ adjective_immaterial_a_or_an = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	a_victorious = {
@@ -2272,14 +2001,6 @@ adjective_immaterial_a_or_an = {
 				limit = { has_trait = ambitious }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	a_wise = {
@@ -2352,13 +2073,6 @@ adjective_immaterial_a_or_an = {
 		weight = {
 			value = 1000
 			if = {
-				limit = { has_trait = diligent }
-				multiply = 3
-			}
-		}
-		weight = {
-			value = 1000
-			if = {
 				limit = { has_trait = stubborn }
 				multiply = 3
 			}
@@ -2422,14 +2136,6 @@ adjective_immaterial_a_or_an = {
 				limit = { learning = 20 }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 1.25
-			# }
 		}
 	}
 	a_loving = {
@@ -2521,22 +2227,14 @@ adjective_immaterial_a_or_an = {
 				limit = { has_trait = brave }
 				multiply = 3
 			}
-			# if = {
-				# limit = {
-					# faith = {
-						# religion = { is_in_family = rf_eastern }
-					# }
-				# }
-				# multiply = 0.1
-			# }
 		}
 	}
 	a_calm = {
-		# trigger = {
-			# faith = {
-				# religion = { is_in_family = rf_eastern }
-			# }
-		# }
+		trigger = {
+			faith = {
+				religion = { is_in_family = rf_crucible }
+			}
+		}
 		weight = {
 			value = 1250
 			if = {
@@ -2548,7 +2246,8 @@ adjective_immaterial_a_or_an = {
 	
 	a_harmonious = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2557,7 +2256,8 @@ adjective_immaterial_a_or_an = {
 
 	a_filial = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#broadly_chinese_religion_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2566,7 +2266,8 @@ adjective_immaterial_a_or_an = {
 
 	a_disciplined = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2575,7 +2276,8 @@ adjective_immaterial_a_or_an = {
 
 	a_pure = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2584,7 +2286,8 @@ adjective_immaterial_a_or_an = {
 
 	a_graceful = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2593,7 +2296,8 @@ adjective_immaterial_a_or_an = {
 
 	an_enlightened = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2602,7 +2306,8 @@ adjective_immaterial_a_or_an = {
 
 	a_balanced = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2611,7 +2316,8 @@ adjective_immaterial_a_or_an = {
 
 	a_sincere = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2620,7 +2326,8 @@ adjective_immaterial_a_or_an = {
 
 	a_meritorious = {
 		trigger = {
-			broadly_chinese_religion_trigger = yes
+			#broadly_chinese_religion_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2629,7 +2336,8 @@ adjective_immaterial_a_or_an = {
 
 	a_steadfast = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2638,7 +2346,8 @@ adjective_immaterial_a_or_an = {
 
 	a_tranquil = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2710,7 +2419,8 @@ noble_act = {
 	}
 	harmonize = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2719,7 +2429,8 @@ noble_act = {
 
 	meditate = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2728,7 +2439,8 @@ noble_act = {
 
 	revere = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2737,7 +2449,8 @@ noble_act = {
 
 	endure = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2746,7 +2459,8 @@ noble_act = {
 
 	cleanse = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2755,7 +2469,8 @@ noble_act = {
 
 	enlighten = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2764,7 +2479,8 @@ noble_act = {
 
 	pacify = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2773,7 +2489,8 @@ noble_act = {
 
 	restore = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2782,7 +2499,8 @@ noble_act = {
 
 	transcend = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -2808,12 +2526,6 @@ weapon = {
 				limit = { government_has_flag = government_is_tribal }
 				multiply = 5
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	spear = {
@@ -2824,12 +2536,6 @@ weapon = {
 	hammer = {
 		weight = {
 			value = 3000
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	bow = {
@@ -2838,8 +2544,7 @@ weapon = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -2852,12 +2557,6 @@ weapon = {
 			if = {
 				limit = { NOT = { government_has_flag = government_is_tribal } }
 				multiply = 3
-			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
 			}
 		}
 	}
@@ -2880,12 +2579,6 @@ the_weapon = {
 				limit = { government_has_flag = government_is_tribal }
 				multiply = 5
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	the_spear = {
@@ -2896,12 +2589,6 @@ the_weapon = {
 	the_hammer = {
 		weight = {
 			value = 3000
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	the_bow = {
@@ -2910,8 +2597,7 @@ the_weapon = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -2925,19 +2611,13 @@ the_weapon = {
 				limit = { NOT = { government_has_flag = government_is_tribal } }
 				multiply = 3
 			}
-			if = {
-				limit = {
-					religion_is_broadly_asian_trigger = yes
-				}
-				multiply = 0
-			}
 		}
 	}
 	the_pen = {
 		trigger = {
 			OR = {
 				learning = 8
-				has_trait = scholar
+				has_trait = erudite
 			}
 		}
 		weight = {
@@ -2962,14 +2642,7 @@ creature = {
 	unicorn = {
 		trigger = {
 			NOR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_central_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_akan }
-				culture = { has_cultural_pillar = heritage_yoruba }
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
@@ -2989,28 +2662,18 @@ creature = {
 	tiger = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
 	elephant = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
-				culture = { has_cultural_pillar = heritage_sahelian }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
 	hound = {
-		# trigger = {
-			# faith = {
-				# NOT = {
-					# religion_tag = islam_religion
-				# }
-			# }
-		# }
 	}
 	horse = {
 		weight = {
@@ -3018,8 +2681,7 @@ creature = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -3027,42 +2689,16 @@ creature = {
 		}
 	}
 	leopard = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	gazelle = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	hippopotamus = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	reindeer = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_balto_finnic }
-				culture = { has_cultural_pillar = heritage_ugro_permian }
-			}
-		}
+		trigger = { always = no }
 		weight = {
 			value = 1000
 			if = {
@@ -3102,31 +2738,18 @@ the_creature = {
 	the_tiger = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
 	the_elephant = {
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_dravidian }
-				culture = { has_cultural_pillar = heritage_indo_aryan }
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_central_african }
+				culture = { has_cultural_pillar = heritage_hornsent }
 			}
 		}
 	}
 	the_hound = {
-		# trigger = {
-			# faith = {
-				# NOT = {
-					# religion_tag = islam_religion
-				# }
-			# }
-		# }
 	}
 	the_horse = {
 		weight = {
@@ -3134,8 +2757,7 @@ the_creature = {
 			if = {
 				limit = {
 					OR = {
-						culture = { has_cultural_pillar = heritage_mongolic }
-						culture = { has_cultural_pillar = heritage_turkic }
+						culture = { has_cultural_pillar = heritage_badlands }
 					}
 				}
 				multiply = 5
@@ -3143,50 +2765,18 @@ the_creature = {
 		}
 	}
 	the_leopard = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	the_gazelle = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	the_hippopotamus = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_west_african }
-				culture = { has_cultural_pillar = heritage_sahelian }
-				culture = { has_cultural_pillar = heritage_senegambian }
-				culture = { has_cultural_pillar = heritage_central_african }
-			}
-		}
+		trigger = { always = no }
 	}
 	the_reindeer = {
-		trigger = {
-			OR = {
-				culture = { has_cultural_pillar = heritage_balto_finnic }
-				culture = { has_cultural_pillar = heritage_ugro_permian }
-			}
-		}
+		trigger = { always = no }
 		weight = {
 			value = 1000
-			if = {
-				limit = {
-					has_culture = culture:sami
-				}
-				multiply = 5
-			}
 		}
 	}
 }
@@ -3257,7 +2847,8 @@ negative_noun = {
 	
 	shame = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3266,7 +2857,8 @@ negative_noun = {
 
 	attachment = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3275,7 +2867,8 @@ negative_noun = {
 
 	delusion = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3284,7 +2877,8 @@ negative_noun = {
 
 	ignorance = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3293,7 +2887,8 @@ negative_noun = {
 
 	defilement = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3302,7 +2897,8 @@ negative_noun = {
 
 	dishonor = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3311,7 +2907,8 @@ negative_noun = {
 
 	decay = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3320,7 +2917,8 @@ negative_noun = {
 
 	hubris = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3329,7 +2927,8 @@ negative_noun = {
 
 	confusion = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3338,7 +2937,8 @@ negative_noun = {
 
 	regret = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3347,7 +2947,8 @@ negative_noun = {
 
 	chaos = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3399,7 +3000,8 @@ negative_adjective = {
 	
 	ashamed = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3408,7 +3010,8 @@ negative_adjective = {
 
 	attached = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3417,7 +3020,8 @@ negative_adjective = {
 
 	deluded = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3426,7 +3030,8 @@ negative_adjective = {
 
 	ignorant = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3435,7 +3040,8 @@ negative_adjective = {
 
 	defiled = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3444,7 +3050,8 @@ negative_adjective = {
 
 	dishonored = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3453,7 +3060,8 @@ negative_adjective = {
 
 	decaying = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3462,7 +3070,8 @@ negative_adjective = {
 
 	hubristic = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3471,7 +3080,8 @@ negative_adjective = {
 
 	confused = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000
@@ -3480,7 +3090,8 @@ negative_adjective = {
 
 	regretful = {
 		trigger = {
-			religion_is_broadly_asian_trigger = yes
+			#religion_is_broadly_asian_trigger = yes
+			always = no
 		}
 		weight = {
 			value = 1000

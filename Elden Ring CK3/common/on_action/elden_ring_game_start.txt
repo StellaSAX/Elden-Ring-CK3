@@ -10,7 +10,8 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						this = title:c_R51G46B174
 						this = title:c_R89G115B164
@@ -35,6 +36,7 @@ er_start_generate_rulers = {
 					}
 					tier = tier_county
 					exists = title_province
+					er_is_starting_wilderness_county = no # Elden Ring wilderness
 				}
 				save_scope_as = county
 				elden_ring_generate_local_ruler = {
@@ -50,12 +52,14 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						
 					}
 					tier = tier_county
 					exists = title_province
+					er_is_starting_wilderness_county = no # Elden Ring wilderness
 				}
 				save_scope_as = county
 				elden_ring_generate_local_ruler = {
@@ -71,12 +75,14 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						
 					}
 					tier = tier_county
 					exists = title_province
+					er_is_starting_wilderness_county = no # Elden Ring wilderness
 				}
 				save_scope_as = county
 				elden_ring_generate_local_ruler = {
@@ -92,12 +98,14 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
 						this = title:c_manor_area_two
 					}
 					tier = tier_county
 					exists = title_province
+					er_is_starting_wilderness_county = no # Elden Ring wilderness
 				}
 				save_scope_as = county
 				elden_ring_generate_local_ruler = {
@@ -113,11 +121,10 @@ er_start_generate_rulers = {
 			every_in_de_jure_hierarchy = {
 				limit = {
 					NOR = {
-						this = holder.capital_county
+						#this = holder.capital_county
+						holder.capital_county ?= this
 						# Add here counties which have a historical ruler or we want to exempt
-						this = title:c_outskirt_stairway
 						this = title:c_R89G92B215
-						this = title:c_R117G59B54
 						this = title:c_R54G222B142
 						this = title:c_R88G80B204
 						this = title:c_R214G25B245
@@ -125,6 +132,7 @@ er_start_generate_rulers = {
 					}
 					tier = tier_county
 					exists = title_province
+					er_is_starting_wilderness_county = no # Elden Ring wilderness
 				}
 				save_scope_as = county
 				elden_ring_generate_local_ruler = {
@@ -158,6 +166,26 @@ er_start_generate_rulers = {
 		#		}
 		#	}
 		#}
+		
+		if = {
+			limit = { game_start_date >= 8301 }
+			character:edgar ?= {
+				start_tributary_interaction_effect = {
+					SUZERAIN = character:godrick
+					TRIBUTARY = this
+				}
+			}
+		}
+		
+		if = {
+			limit = { game_start_date >= 8301 }
+			character:godrick_haight ?= {
+				start_tributary_interaction_effect = {
+					SUZERAIN = character:godrick
+					TRIBUTARY = this
+				}
+			}
+		}
 	}
 }
 
@@ -177,6 +205,26 @@ er_on_game_start = {
 		}
 		
 		if = {
+			limit = {
+				current_date > 1710.1.1
+			}
+			set_global_variable = {
+				name = land_of_shadows_sealed
+				value = yes
+			}
+		}
+		
+		if = {
+			limit = {
+				current_date > 1710.2.29
+			}
+			set_global_variable = {
+				name = messmers_crusade_active
+				value = yes
+			}
+		}
+		
+		if = {
 			limit = { game_start_date >= 8301 }
 			character:samuel = {
 				trigger_event = {
@@ -190,7 +238,6 @@ er_on_game_start = {
 			limit = { game_start_date >= 8301 }
 			character:miquella = {
 				set_immortal_age = 13
-				set_visual_age = 13
 			}
 		}
 		
@@ -199,7 +246,6 @@ er_on_game_start = {
 			character:trina = {
 				#these currently dont work since trina isnt functionally immortal, ill keep them here in case we figure out trina's situation further -Lester
 				set_immortal_age = 13
-				set_visual_age = 13
 			}
 		}
 		
@@ -213,6 +259,21 @@ er_on_game_start = {
 				remove_claim = title:k_golden_order
 			}
 		}
+		
+		#Custom contracts
+		if = {
+			limit = { current_date > 1710.4.10 }
+			title:k_messmer_army.holder ?= {
+				title:d_ensis.holder ?= {
+					vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 1 }
+					vassal_contract_set_obligation_level = { type = feudal_government_levies level = 3 }
+					vassal_contract_set_obligation_level = { type = council_rights level = 1 }
+					vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+					vassal_contract_set_obligation_level = { type = special_contract level = 2 }
+					set_subject_contract_modification_blocked = yes
+				}
+			}
+		}
 	}
 }
 
@@ -221,7 +282,7 @@ on_game_start_after_lobby = {
 		on_action_put_regents_in_charge
 		on_action_make_everyone_immortal_at_start
 		on_action_give_splendor_and_remove_points
-		on_action_add_scarlet_rot_caelid
+		on_action_scarlet_rot_caelid
 		
 	}
 }
@@ -297,17 +358,11 @@ on_action_make_everyone_immortal_at_start = {
 			limit = {
 				game_start_date > 810.1.1
 				global_var:rune_of_death_bound = yes
-				NOR = {
-					has_cultural_pillar = heritage_albinauric
-					has_cultural_pillar = heritage_ancient_dragon
-					has_cultural_pillar = heritage_misbegotten
-					has_cultural_pillar = heritage_demihuman
-					has_cultural_pillar = heritage_giant
-					has_cultural_pillar = heritage_beastman
-					has_cultural_pillar = heritage_ancestral_follower
-				}
 			}
 			every_living_character = {
+				limit = {
+					can_receive_eternal_gift = yes
+				}
 				add_character_modifier = gift_from_the_eternal
 			}
 		}
@@ -335,18 +390,8 @@ on_action_give_splendor_and_remove_points = {
 	}
 } 
 
-on_action_add_scarlet_rot_caelid = {
+on_action_scarlet_rot_caelid = {
 	effect = {
-		if = {
-			limit = {
-				has_game_rule = yes_scarlet_rot_in_caelid
-			}
-			province:1525 = {
-				create_epidemic_outbreak = {
-					type = scarlet_rot
-					intensity = apocalyptic
-				}
-			}
-		}
+		er_scarlet_rot_caelid_maintenance_effect = yes
 	}
 }

@@ -1,4 +1,22 @@
 ﻿namespace = er_magic
+
+scripted_trigger er_magic_teacher_would_leave_trigger = {
+	NOT = { # Don't poach player courtiers
+		liege ?= { is_ai = no }
+	}
+	trigger_if = { # Rulers cannot be added as courtiers
+		limit = { is_ruler = yes }
+		liege ?= root
+	}
+	OR = {
+		has_relation_friend = root
+		opinion = {
+			target = root
+			value >= 60
+		}
+	}
+}
+
 # CONCLUSION EVENT
 er_magic.0009 = {
 	type = activity_event
@@ -7,13 +25,13 @@ er_magic.0009 = {
 		desc = er_magic.0009.desc
 		triggered_desc = {
 			trigger = {
-				scope:teacher_1 = { adult_education_teacher_would_leave_trigger = yes }
+				scope:teacher_1 = { er_magic_teacher_would_leave_trigger = yes }
 			}
 			desc = er_magic.0009.desc_teacher_1
 		}
 		triggered_desc = {
 			trigger = {
-				scope:teacher_2 = { adult_education_teacher_would_leave_trigger = yes }
+				scope:teacher_2 = { er_magic_teacher_would_leave_trigger = yes }
 			}
 			desc = er_magic.0009.desc_teacher_2
 		}
@@ -28,7 +46,7 @@ er_magic.0009 = {
 		character = scope:teacher_1
 		triggered_animation = {
 			trigger = { 
-				scope:teacher_1 = { adult_education_teacher_would_leave_trigger = yes }
+				scope:teacher_1 = { er_magic_teacher_would_leave_trigger = yes }
 			}
 			animation = admiration
 		}
@@ -38,7 +56,7 @@ er_magic.0009 = {
 		character = scope:teacher_2
 		triggered_animation = {
 			trigger = { 
-				scope:teacher_2 = { adult_education_teacher_would_leave_trigger = yes }
+				scope:teacher_2 = { er_magic_teacher_would_leave_trigger = yes }
 			}
 			animation = ecstasy
 		}
@@ -79,8 +97,8 @@ er_magic.0009 = {
 	option = {
 		trigger = {
 			NOR = {
-				scope:teacher_1 ?= { adult_education_teacher_would_leave_trigger = yes }
-				scope:teacher_2 ?= { adult_education_teacher_would_leave_trigger = yes }
+				scope:teacher_1 ?= { er_magic_teacher_would_leave_trigger = yes }
+				scope:teacher_2 ?= { er_magic_teacher_would_leave_trigger = yes }
 			}
 		}
 		name = bp2_adult_education.0009.a
@@ -91,7 +109,7 @@ er_magic.0009 = {
 
 	option = {
 		trigger = {
-			scope:teacher_1 ?= { adult_education_teacher_would_leave_trigger = yes }
+			scope:teacher_1 ?= { er_magic_teacher_would_leave_trigger = yes }
 		}
 		name = bp2_adult_education.0009.b
 		hidden_effect = { 
@@ -111,7 +129,7 @@ er_magic.0009 = {
 
 	option = {
 		trigger = {
-			scope:teacher_2 ?= { adult_education_teacher_would_leave_trigger = yes }
+			scope:teacher_2 ?= { er_magic_teacher_would_leave_trigger = yes }
 		}
 		name = bp2_adult_education.0009.c
 		hidden_effect = { 
@@ -132,8 +150,8 @@ er_magic.0009 = {
 	option = {
 		trigger = {
 			OR = {
-				scope:teacher_1 ?= { adult_education_teacher_would_leave_trigger = yes }
-				scope:teacher_2 ?= { adult_education_teacher_would_leave_trigger = yes }
+				scope:teacher_1 ?= { er_magic_teacher_would_leave_trigger = yes }
+				scope:teacher_2 ?= { er_magic_teacher_would_leave_trigger = yes }
 			}
 		}
 		name = bp2_adult_education.0009.d

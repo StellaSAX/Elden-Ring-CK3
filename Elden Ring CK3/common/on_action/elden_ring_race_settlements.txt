@@ -1,0 +1,45 @@
+﻿on_game_start = {
+	on_actions = { eldl_race_settlements_game_start }
+}
+
+eldl_race_settlements_game_start = {
+	effect = {
+		every_county = {
+			limit = {
+				OR = {
+					this = title:c_limgrave_beach_west
+					this = title:c_R22G139B35
+					this = title:c_R114G116B204
+					this = title:c_fallingstar_crater
+					this = title:c_charchar
+					this = title:c_R91G34B176
+					this = title:c_R89G159B43
+					this = title:c_R84G41B234
+					this = title:c_R150G39B233
+					this = title:c_manor_lavalake	# Audience Pathway (Volcano Manor): red Albinaurics
+				}
+				NOT = { exists = holder }
+				exists = title_province
+				er_is_starting_wilderness_county = no # Elden Ring wilderness
+			}
+			save_scope_as = county
+			elden_ring_generate_local_ruler = {
+				CULTURE = scope:county.title_province.culture
+				RITE = scope:county.title_province.rite
+				FEMALE_CHANCE = 50
+				USURPED = no
+				BECOME_INDEPENDENT = yes
+			}
+			clear_saved_scope = county
+			clear_saved_scope = ruler
+		}
+		if = {
+			limit = {
+				NOT = { exists = title:c_R85G79B69.holder }
+				exists = title:d_nokron.holder
+			}
+			title:d_nokron.holder = { get_title = title:c_R85G79B69 }
+		}
+		eldl_nox_duchy_setup_effect = { DUCHY = d_uhl_ruins CAPITAL = c_R202G183B81 }
+	}
+}

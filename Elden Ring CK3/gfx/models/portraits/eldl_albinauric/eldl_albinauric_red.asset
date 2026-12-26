@@ -1,0 +1,28 @@
+﻿# Elden Lords - Albinauric race (Dec 2026)
+pdxmesh = {
+	name = "eldl_albinauric_statue_red_mesh"
+	file = "eldl_albinauric_statue_red.mesh"
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 0 texture_diffuse = "eldl_albinauric_red_skin_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_skin_decal_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 1 texture_diffuse = "eldl_albinauric_red_skin_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_skin_decal_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 2 texture_diffuse = "eldl_albinauric_red_head_diffuse.dds" texture_normal = "eldl_albinauric_head_normal.dds" texture_specular = "eldl_albinauric_head_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 3 texture_diffuse = "eldl_albinauric_eyes_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_eyes_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 4 texture_diffuse = "eldl_albinauric_red_horn_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_skin_decal_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_statue_red_entity"
+	pdxmesh = "eldl_albinauric_statue_red_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_statue_male_red_mesh"
+	file = "eldl_albinauric_statue_male_red.mesh"
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 0 texture_diffuse = "eldl_albinauric_red_skin_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_skin_decal_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 1 texture_diffuse = "eldl_albinauric_red_skin_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_skin_decal_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 2 texture_diffuse = "eldl_albinauric_red_head_diffuse.dds" texture_normal = "eldl_albinauric_head_normal.dds" texture_specular = "eldl_albinauric_head_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 3 texture_diffuse = "eldl_albinauric_eyes_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_eyes_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+	meshsettings = { name = "eldl_albinaurique_statueShape" index = 4 texture_diffuse = "eldl_albinauric_red_horn_diffuse.dds" texture_normal = "eldl_albinauric_eyes_normal.dds" texture_specular = "eldl_albinauric_skin_decal_properties.dds" shader = "portrait_attachment" shader_file = "gfx/FX/jomini/portrait.shader" }
+}
+entity = {
+	name = "eldl_albinauric_statue_male_red_entity"
+	pdxmesh = "eldl_albinauric_statue_male_red_mesh"
+}

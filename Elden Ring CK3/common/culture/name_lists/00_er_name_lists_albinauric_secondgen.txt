@@ -1,0 +1,57 @@
+﻿name_list_albinauric_secondgen = {
+
+	dynasty_names = {
+		"Lanedall" "Bitterspring" "Goldleaf" "Ashlance" "Turimbar" "Meldas" "Peridor" "Lanrander" "Nalipel" "Goldstrake" "Goldcrest" "Graceward" "Leyndor" "Auric" "Sanctis" "Highgold" "Sunward" "Luminar" "Evergold" "Dawncrest" "Veneris" "Crownmere" "Solgard"
+	}
+
+	male_names = {
+		10 = { # common
+			Angare Amaires Amour Astadain Anone Aessius Aurellan Aldric Arcturus Albrecht Anshelm Aldemar
+			Bedec Bralenon Braviance Beresin Bras Beren
+			Crinenet Ciant Colain Caelsin Cuson Caedmon Cedran Caldus Corvin
+			Dollius
+			Edrick Everard
+			Grilfin Gahan Gias Godric Galdren Godemar
+			Hendron Hewen Haldrin
+			Kaidus
+			Lester Lusodone Larincan Lunus Luceran Leovald
+			Mares Mallis Manan Mosius Melew Manus
+			Olance Orippe Othmar Ormund
+			Palgrin
+			Ralan Ryonsien Roderic Reynard
+			Senohes Seraphel
+			Tasawi Theron Theodren
+			Velin Varros Valerian
+		}
+	}
+
+	female_names = {
+		10 = { # common
+			Angela Aisa Alla Aurelia Aveline Ariadne Althea Adelheid
+			Comacia Careia Celestine Caelina Celestria
+			Daine Diona
+			Eviane Evnegiana Elinora Elysande Elspeth Evelyne
+			Gwallis Gwyneira Genevra
+			Isiane Isolde
+			Keno
+			Leasanenna Lalain Liora Lucienne Lysandra
+			Mennia Mirrus Morgessin Madis Marcia Morgana Meliora Mirabel
+			Oriana
+			Perra
+			Rosamund
+			Saires Seraphine
+			Tauria Teutana Theodora
+			Valemena Verica Valeria
+		}
+	}
+	
+	# Chance of male children being named after their paternal or maternal grandfather, or their father. Sum must not exceed 100.
+	pat_grf_name_chance = 15
+	mat_grf_name_chance = 5
+	father_name_chance = 5
+
+	# Chance of female children being named after their paternal or maternal grandmother, or their mother. Sum must not exceed 100.
+	pat_grm_name_chance = 10
+	mat_grm_name_chance = 15
+	mother_name_chance = 5
+}

@@ -1,0 +1,11 @@
+﻿### Elden Ring – Wilderness holding building
+# The only "building" of a wilderness holding. No map model, no levies, no garrison, never buildable.
+er_wilderness_01 = {
+	construction_time = 1
+	levy = 0
+	max_garrison = 0
+
+	can_construct_potential = {
+		always = no
+	}
+}

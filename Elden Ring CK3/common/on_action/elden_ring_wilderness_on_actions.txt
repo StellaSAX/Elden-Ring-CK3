@@ -1,0 +1,189 @@
+﻿on_game_start = {
+	on_actions = { er_wilderness_game_start }
+}
+
+er_wilderness_game_start = {
+	effect = {
+		er_wilderness_setup_effect = yes
+	}
+}
+
+#Wilderness takes back a county if said county is lost in any means other than colonization
+on_title_gain = {
+	on_actions = { er_wilderness_on_title_gain }
+}
+
+er_wilderness_on_title_gain = {
+	trigger = {
+		exists = scope:previous_holder
+		scope:previous_holder = { er_is_wilderness_ruler = yes }
+		er_is_wilderness_ruler = no
+		OR = {
+			scope:title.tier = tier_county
+			scope:title.tier = tier_barony
+		}
+	}
+	effect = {
+		scope:title = { save_scope_as = er_lost_title }
+		scope:previous_holder = {
+			trigger_event = {
+				id = er_wilderness.0001
+				days = 1
+			}
+		}
+	}
+}
+
+on_character_created = {
+	on_actions = {
+		er_wilderness_regional_identity_on_created
+		er_wilderness_on_character_created
+	}
+}
+
+#Created characters get a regional based culture and a random rite
+er_wilderness_regional_identity_on_created = {
+	trigger = { er_needs_wilderness_regional_identity = yes }
+	effect = { er_wilderness_regional_identity_effect = yes }
+}
+
+er_wilderness_on_character_created = {
+	trigger = {
+		NOT = { scope:creation_reason ?= flag:script }
+		NOT = { scope:creation_reason ?= flag:ruler_designer }
+		er_needs_wilderness_rehome = yes
+	}
+	effect = {
+		er_wilderness_rehome_character_effect = yes
+	}
+}
+
+#If a wandering character wanders in the wilderness, he wanders out because what is bro doing there otherwise
+three_year_pool_pulse = {
+	on_actions = { er_wilderness_pool_pulse }
+}
+
+er_wilderness_pool_pulse = {
+	trigger = {
+		er_needs_wilderness_rehome = yes
+	}
+	effect = {
+		er_wilderness_rehome_character_effect = yes
+	}
+}
+
+#A guest arrived to marvel the court of the tree king, then he was whisked away
+on_guest_arrived_from_pool = {
+	on_actions = { er_wilderness_guest_arrived }
+}
+
+er_wilderness_guest_arrived = {
+	trigger = {
+		scope:host ?= { er_is_wilderness_ruler = yes }
+	}
+	effect = {
+		er_wilderness_rehome_character_effect = yes
+	}
+}
+
+#The wilderness faith is illegal to anyone but the wilderness ruler
+on_faith_conversion = {
+	on_actions = { er_wilderness_on_faith_conversion }
+}
+
+er_wilderness_on_faith_conversion = {
+	trigger = {
+		faith = faith:faith_er_wilderness
+		er_is_wilderness_ruler = no
+	}
+	effect = {
+		er_wilderness_undo_faith_conversion_effect = yes
+	}
+}
+
+#Create duplicate wilderness ruler in case old one dies for any reason
+on_death = {
+	on_actions = { er_wilderness_on_death }
+}
+
+er_wilderness_on_death = {
+	trigger = {
+		er_is_wilderness_ruler = yes
+		any_county = { has_county_modifier = er_untamed_wilds }
+	}
+	effect = {
+		er_wilderness_succession_effect = yes
+	}
+}
+
+#If someone somehow declared war on the wilderness, they will find out that there is no-one there to fight and everyone will go home
+on_war_started = {
+	on_actions = { er_wilderness_on_war_started }
+}
+
+er_wilderness_on_war_started = {
+	trigger = {
+		OR = {
+			scope:defender ?= { er_is_wilderness_ruler = yes }
+			scope:attacker ?= { er_is_wilderness_ruler = yes }
+		}
+	}
+	effect = {
+		scope:war = { save_scope_as = er_war }
+		global_var:er_wilderness_ruler ?= {
+			trigger_event = {
+				id = er_wilderness.0003
+				days = 1
+			}
+		}
+	}
+}
+
+er_wilderness_empty_court_pulse = {
+	trigger = { er_is_wilderness_ruler = yes }
+	effect = { er_wilderness_empty_court_effect = yes }
+}
+
+#No schemes for the wilderness
+quarterly_playable_pulse = {
+	on_actions = {
+		er_wilderness_quarterly_pulse
+		er_wilderness_empty_court_pulse
+	}
+}
+
+er_wilderness_quarterly_pulse = {
+	trigger = {
+		er_is_wilderness_ruler = yes
+	}
+	effect = {
+		er_wilderness_clear_schemes_effect = yes
+		er_wilderness_clear_stories_effect = yes
+		er_wilderness_release_tributaries_effect = yes
+	}
+}
+
+yearly_global_pulse = {
+	on_actions = { er_wilderness_yearly_maintenance }
+}
+
+er_wilderness_yearly_maintenance = {
+	effect = {
+		er_wilderness_maintenance_effect = yes
+	}
+}
+
+#AI rulers have a yearly pulse for colonization chance
+yearly_playable_pulse = {
+	on_actions = { er_wilderness_ai_colonize_pulse }
+}
+
+er_wilderness_ai_colonize_pulse = {
+	trigger = { er_ai_may_consider_colonizing_trigger = yes }
+	effect = {
+		random = {
+			chance = er_ai_colonize_chance
+			er_ai_colonize_effect = yes
+		}
+	}
+}

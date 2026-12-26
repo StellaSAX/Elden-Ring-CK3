@@ -903,9 +903,9 @@ get_cultural_magic_effect = {
 			}
 			modifier = {
 				add = -50
-				has_trait = incantation_lightning
+				has_trait = incantation_dragon_cult
 			}
-			add_trait = incantation_lightning
+			add_trait = incantation_dragon_cult
 		}
 		1 = {#carian
 			modifier = {
@@ -998,7 +998,7 @@ get_cultural_magic_effect = {
 		1 = {
 			modifier = {
 				add = 50
-				culture ?= { has_cultural_parameter = incantation_blackflame }
+				culture ?= { has_cultural_parameter = incantation_blackflame_more_common }
 			}
 			modifier = {
 				add = -50
@@ -1031,7 +1031,7 @@ get_cultural_magic_effect = {
 		1 = {
 			modifier = {
 				add = 50
-				culture ?= { has_cultural_parameter = incantation_erdtree }
+				culture ?= { has_cultural_parameter = incantation_erdtree_more_common }
 			}
 			modifier = {
 				add = -50
@@ -1053,7 +1053,7 @@ get_cultural_magic_effect = {
 		1 = {
 			modifier = {
 				add = 50
-				culture ?= { has_cultural_parameter = incantation_spiral }
+				culture ?= { has_cultural_parameter = incantation_spiral_more_common }
 			}
 			modifier = {
 				add = -50
@@ -1653,20 +1653,6 @@ get_magic_xp_effect = {
 			limit = { has_trait = frenzy_affinity }
 			add_trait_xp = {
 				trait = incantation_frenzy
-				value = 20
-			}
-		}
-	}
-	if = {
-		limit = { has_trait = incantation_lightning }
-		add_trait_xp = {
-			trait = incantation_lightning
-			value = 10
-		}
-		if = {
-			limit = { has_trait = lightning_affinity }
-			add_trait_xp = {
-				trait = incantation_lightning
 				value = 20
 			}
 		}

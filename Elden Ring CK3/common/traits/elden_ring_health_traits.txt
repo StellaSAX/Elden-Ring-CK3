@@ -43,13 +43,14 @@ scarlet_rot = {
 	learning_mult = -0.1
 	martial_mult = -0.1
 	prowess_mult = -0.5
-	health = -7
-	elderly_health = -2
-	fertility = -0.2
+	health = -6
+	elderly_health = -10
+	fertility = -0.5
 
 	category = health
+	flag = lowers_health
 
-	attraction_opinion = -10
+	attraction_opinion = -20
 	
 	ruler_designer_cost = -20
 
@@ -59,19 +60,7 @@ scarlet_rot = {
 	flag = epidemic_disease
 	flag = blocks_getting_non_epidemic_disease
 
-	# desc = {
-		# first_valid = {
-			# triggered_desc = {
-				# trigger = {
-					# NOT = { exists = this }
-				# }
-				# desc = scarlet_rot_desc
-			# }
-			# desc = scarlet_rot_character_desc
-		# }
-	# }
-
-	ai_energy = -50
+	ai_energy = -80
 }
 
 scarlet_rot_child = {
@@ -122,6 +111,7 @@ crucified_erdtree = {
 	prowess_mult = -10
 	
 	flag = can_not_marry
+	flag = immune_to_disease
 	
 	ai_energy = -100
 }
@@ -129,7 +119,7 @@ crucified_erdtree = {
 ranni_doll_body = {
 	category = health
 	icon = "ranni_doll_body.dds"
-	#shown_in_ruler_designer = no
+	shown_in_ruler_designer = no
 	
 	ruler_designer_cost = 100
 	
@@ -137,6 +127,7 @@ ranni_doll_body = {
 	no_prowess_loss_from_age = yes
 	character_travel_speed = 1000
 	character_travel_safety = 1000
+	stress_gain_mult = -0.5
 	
 	opposites = {
 		incapable
@@ -151,6 +142,7 @@ ranni_doll_body = {
 	}
 	
 	flag = immortal_incapability
+	flag = immune_to_disease
 }
 
 mute = {
@@ -168,7 +160,7 @@ mute = {
 	ai_sociability = high_negative_ai_value
 }
 
-puppet = {
+mindless_puppet = {
 	category = health
 	icon = "puppet.dds"
 	shown_in_ruler_designer = no
@@ -190,6 +182,7 @@ death_nonpermanent = {
 	claim_inheritance_blocker = all
 	
 	flag = can_not_marry
+	flag = immune_to_disease
 	
 	ai_energy = -100
 }

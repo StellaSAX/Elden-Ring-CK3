@@ -438,10 +438,10 @@
 			}
 		}
 		if = {
-			limit = { has_trait = scholar }
+			limit = { has_trait = erudite }
 			add = {
 				value = 50
-				desc = scholar
+				desc = erudite
 			}
 		}
 		if = {
@@ -1078,7 +1078,7 @@
 					#Resolve how how successful we were so we can bake that into the total reward
 					resolve_magic_education_success_reward_effect = yes 
 					#Conclusion event
-					trigger_event = elden_ring_magic_education.0009			
+					trigger_event = er_magic.0009			
 				}
 			}
 		}

@@ -1,7 +1,7 @@
 ﻿cul_badlands = {
 	color = { 0.69 0.52 0.3 }
 	ethos = ethos_stoic
-	heritage = heritage_lands_between
+	heritage = heritage_badlands
 	language = language_badlands
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
@@ -30,9 +30,10 @@
 
 cul_highlander = {
 	color = { 0.69 0.52 0.3 }
+	parents = { cul_badlands cul_altus }
 	ethos = ethos_bellicose
-	heritage = heritage_lands_between
-	language = language_highlands
+	heritage = heritage_badlands
+	language = language_lands_between
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
 	traditions = {

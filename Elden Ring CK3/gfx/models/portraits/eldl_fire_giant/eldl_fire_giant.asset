@@ -1,0 +1,47 @@
+﻿# Elden Lords - Fire Giant (Dec 2026): the one and only Fire Giant, shown only for the character with the trait eldl_fire_giant.
+pdxmesh = {
+	name = "eldl_fire_giant_mesh"
+	file = "eldl_fire_giant.mesh"
+
+	meshsettings = {
+		name = "eldl_geant_corpsShape"
+		index = 0
+		texture_diffuse = "fire_giant_body_diffuse.dds"
+		texture_normal = "fire_giant_body_normal.dds"
+		texture_specular = "fire_giant_body_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_geant_teteShape"
+		index = 0
+		texture_diffuse = "fire_giant_head_diffuse.dds"
+		texture_normal = "fire_giant_head_normal.dds"
+		texture_specular = "fire_giant_head_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_geant_ornementsShape"
+		index = 0
+		texture_diffuse = "fire_giant_ornaments_diffuse.dds"
+		texture_normal = "fire_giant_ornaments_normal.dds"
+		texture_specular = "fire_giant_ornaments_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_geant_poilsShape"
+		index = 0
+		texture_diffuse = "fire_giant_hair_diffuse.dds"
+		texture_normal = "fire_giant_hair_normal.dds"
+		texture_specular = "fire_giant_hair_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_fire_giant_entity"
+	pdxmesh = "eldl_fire_giant_mesh"
+}

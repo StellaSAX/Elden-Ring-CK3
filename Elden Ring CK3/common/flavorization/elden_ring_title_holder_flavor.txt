@@ -39,7 +39,7 @@ crusader_m = {
 	gender = male
 	tier = kingdom
 	priority = 50
-	faiths = { faith_messmer }
+	rites = { messmer_rite }
 	titles = { k_messmer_army }
 }
 
@@ -48,7 +48,7 @@ crusader_f = {
 	gender = female
 	tier = kingdom
 	priority = 50
-	faiths = { faith_messmer }
+	rites = { messmer_rite }
 	titles = { k_messmer_army }
 }
 
@@ -59,14 +59,11 @@ stormlord = {
 	tier = kingdom
 	priority = 282
 	titles = { k_stormveil }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	faiths = { faith_crucible faith_spiral }
+	rites = { crucible_rite }
 }
 
 stormlady = {
@@ -76,14 +73,11 @@ stormlady = {
 	tier = kingdom
 	priority = 282
 	titles = { k_stormveil }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	faiths = { faith_crucible faith_spiral }
+	rites = { crucible_rite }
 }
 
 stormlord_e = {
@@ -93,14 +87,11 @@ stormlord_e = {
 	tier = empire
 	priority = 282
 	titles = { e_limgrave }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	faiths = { faith_crucible faith_spiral }
+	rites = { crucible_rite }
 }
 
 stormlady_e = {
@@ -110,14 +101,11 @@ stormlady_e = {
 	tier = empire
 	priority = 282
 	titles = { e_limgrave }
-	flavourization_rules = { 
+	flavourization_rules = {
+		top_liege = no
 		only_independent = yes
 	}
-	OR = {
-		culture = culture:cul_stormhill
-		culture = { any_parent_culture_or_above = { this = culture:cul_stormhill } }
-	}
-	faiths = { faith_crucible faith_spiral }
+	rites = { crucible_rite }
 }
 
 protector_m = {
@@ -144,8 +132,8 @@ headmaster = {
 	special = holder
 	tier = kingdom
 	priority = 100
-	titles = { k_rayalucaria d_raya_lucaria }
-	religions = { cosmos_religion moon_religion }
+	titles = { e_liurnia k_rayalucaria d_raya_lucaria }
+	rites = { academy_rite primeval_rite gravity_rite }
 }
 
 headmistress = {
@@ -154,8 +142,8 @@ headmistress = {
 	special = holder
 	tier = kingdom
 	priority = 100
-	titles = { k_rayalucaria d_raya_lucaria }
-	religions = { cosmos_religion moon_religion }
+	titles = { e_liurnia k_rayalucaria d_raya_lucaria }
+	rites = { academy_rite primeval_rite gravity_rite }
 }
 
 mothlord = {
@@ -198,4 +186,22 @@ goldenorder_f = {
 	tier = kingdom
 	priority = 282
 	titles = { k_golden_order }
+}
+
+wilderness_m = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 282
+	titles = { d_er_untamed_wilds }
+}
+
+wilderness_f = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 282
+	titles = { d_er_untamed_wilds }
 }

@@ -1,0 +1,72 @@
+﻿# Elden Lords - Albinauric race (Dec 2026)
+pdxmesh = {
+	name = "eldl_albinauric_male_skin_body_mesh"
+	file = "eldl_albinauric_male_skin_body.mesh"
+	meshsettings = {
+		name = "male_bodyShape"
+		index = 0
+		texture_diffuse = "eldl_albinauric_skin_decal_diffuse.dds"
+		texture_normal = "eldl_albinauric_eyes_normal.dds"
+		texture_specular = "eldl_albinauric_skin_decal_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_albinauric_male_skin_body_entity"
+	pdxmesh = "eldl_albinauric_male_skin_body_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_male_skin_neck_mesh"
+	file = "eldl_albinauric_male_skin_neck.mesh"
+	meshsettings = {
+		name = "male_headShape"
+		index = 0
+		texture_diffuse = "eldl_albinauric_skin_decal_diffuse.dds"
+		texture_normal = "eldl_albinauric_eyes_normal.dds"
+		texture_specular = "eldl_albinauric_skin_decal_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_albinauric_male_skin_neck_entity"
+	pdxmesh = "eldl_albinauric_male_skin_neck_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_female_skin_body_mesh"
+	file = "eldl_albinauric_female_skin_body.mesh"
+	meshsettings = {
+		name = "female_bodyShape"
+		index = 0
+		texture_diffuse = "eldl_albinauric_skin_decal_diffuse.dds"
+		texture_normal = "eldl_albinauric_eyes_normal.dds"
+		texture_specular = "eldl_albinauric_skin_decal_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_albinauric_female_skin_body_entity"
+	pdxmesh = "eldl_albinauric_female_skin_body_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_albinauric_female_skin_neck_mesh"
+	file = "eldl_albinauric_female_skin_neck.mesh"
+	meshsettings = {
+		name = "female_headShape"
+		index = 0
+		texture_diffuse = "eldl_albinauric_skin_decal_diffuse.dds"
+		texture_normal = "eldl_albinauric_eyes_normal.dds"
+		texture_specular = "eldl_albinauric_skin_decal_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_albinauric_female_skin_neck_entity"
+	pdxmesh = "eldl_albinauric_female_skin_neck_mesh"
+}

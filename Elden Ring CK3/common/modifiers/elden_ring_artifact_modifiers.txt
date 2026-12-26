@@ -24,7 +24,7 @@ artifact_monthly_dyn_prestige_add_9_modifier = { monthly_dynasty_prestige = 0.2 
 artifact_dynasty_opinion_9_modifier = { dynasty_opinion = 20 }
 artifact_happy_powerful_vassal_tax_contribution_mult_9_modifier = { happy_powerful_vassal_tax_contribution_mult = 0.1 }
 artifact_men_at_arms_maintenance_9_modifier = { men_at_arms_maintenance = -0.1 }
-artifact_domain_tax_same_faith_mult_5_modifier = { domain_tax_same_faith_mult = 0.05 }
+artifact_domain_tax_same_faith_mult_5_modifier = { courtly_tax_contribution_mult = 0.05 }
 artifact_legitimacy_gain_mult_10_modifier = { legitimacy_gain_mult = 0.5 }
 artifact_scared_vassal_tax_1_modifier = { cowed_vassal_tax_contribution_mult = 0.06 }
 artifact_scared_vassal_levy_1_modifier = { cowed_vassal_levy_contribution_mult = 0.06 }
@@ -55,48 +55,49 @@ artifact_upgrade_learning_modifier = {
 	learning = 1
 	monthly_learning_lifestyle_xp_gain_mult = 0.05
 }
+
 #For the weapons by https://steamcommunity.com/id/pegasus2137
-WP_A_0203_modifier = {
+banished_knight_greatsword_modifier = {
 	prowess_no_portrait = 5
 	monthly_prestige = 0.05
-	 character_travel_safety = 10
+	character_travel_safety = 10
 }
-WP_A_0207_modifier = {
+lordsworn_straight_sword_modifier = {
 	prowess_no_portrait = 5
 	monthly_dynasty_prestige_mult = 0.1
 	monthly_prestige = 0.15
 	liege_opinion = 10
 	accolade_glory_gain_mult = 0.2
 }
-WP_A_0211_modifier = {
+noble_slender_sword_modifier = {
 	prowess_no_portrait = 5
 	monthly_dynasty_prestige_mult = 0.05
 	monthly_prestige = 0.2
 	vassal_opinion = 5
 	courtier_and_guest_opinion = 10
 }
-WP_A_0215_modifier = {
+ornamental_straight_sword_modifier = {
 	prowess_no_portrait = 5
 	monthly_dynasty_prestige_mult = 0.05
 	monthly_prestige = 0.2
 	general_opinion = 5
 	courtier_and_guest_opinion = 5
 }
-WP_A_0227_modifier = {
+carian_knight_sword_modifier = {
 	prowess_no_portrait = 5
 	monthly_prestige = 0.20
 	monthly_dynasty_prestige_mult = 0.1
 	learning_per_piety_level = 1
 	liege_opinion = 10
 }
-WP_A_0229_modifier = {
+miquellan_knight_sword_modifier = {
 	prowess_no_portrait = 5
 	monthly_dynasty_prestige_mult = 0.15
 	monthly_prestige = 0.2
 	accolade_glory_gain_mult = 0.25
 	same_faith_opinion = 10
 }
-WP_A_0230_modifier = {
+sword_of_st_trina_modifier = {
 	prowess_no_portrait = 5
 	monthly_dynasty_prestige_mult = 0.05
 	monthly_prestige = 0.1
@@ -104,13 +105,13 @@ WP_A_0230_modifier = {
 	attraction_opinion = 5
 	stress_gain_mult = -0.1
 }
-WP_A_0251_modifier = {
+rogier_rapier_modifier = {
 	prowess_no_portrait = 5
 	monthly_dynasty_prestige_mult = 0.05
 	monthly_prestige = 0.1
 	attraction_opinion = 10
 }
-WP_A_0607_modifier = {
+lordsworn_greatsword_modifier = {
 	prowess_no_portrait = 10
 	monthly_dynasty_prestige_mult = 0.1
 	monthly_prestige = 0.15
@@ -118,7 +119,7 @@ WP_A_0607_modifier = {
 	accolade_glory_gain_mult = 0.2
 	dread_baseline_add = 5
 }
-WP_A_0609_modifier = {
+knight_greatsword_modifier = {
 	prowess_no_portrait = 10
 	monthly_dynasty_prestige_mult = 0.1
 	monthly_prestige = 0.25
@@ -126,7 +127,7 @@ WP_A_0609_modifier = {
 	accolade_glory_gain_mult = 0.2
 	liege_opinion = 10
 }
-WP_A_0617_modifier = {
+grafted_blade_greatsword_modifier = {
 	prowess_no_portrait = 15
 	monthly_dynasty_prestige_mult = 0.1
 	monthly_prestige = 0.2
@@ -134,7 +135,7 @@ WP_A_0617_modifier = {
 	spouse_opinion = 10
 	monthly_learning_lifestyle_xp_gain_mult = 0.1
 }
-WP_A_0626_modifier = {
+dark_moon_greatsword_modifier = {
 	prowess_no_portrait = 15
 	monthly_dynasty_prestige_mult = 0.1
 	monthly_dynasty_prestige = 0.1
@@ -145,7 +146,6 @@ WP_A_0626_modifier = {
 	stress_gain_mult = 0.15
 }
 
-
-
-
-
+artifact_intrigue_3_modifier = { intrigue = 3 }
+artifact_monthly_lifestyle_xp_4_modifier = { monthly_lifestyle_xp_gain_mult = 0.4 }
+artifact_domain_tax_same_faith_mult_4_modifier = { courtly_tax_contribution_mult = 0.04 }

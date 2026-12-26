@@ -1,0 +1,178 @@
+﻿# Which troops the AI prefers, by Elden Ring culture (vanilla values, vanilla heritages swapped)
+
+culture_ai_weight_skirmishers = {
+	value = -10
+	
+	if = { # Cultures that favour them
+		limit = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_demihuman
+					has_cultural_pillar = heritage_misbegotten
+					has_cultural_pillar = heritage_badlands
+					has_cultural_pillar = heritage_reedlander
+				}
+			}
+		}
+		add = 20
+	}
+	
+	if = { # Cultures with a special MaA of that type should avoid the base version of the unit
+		limit = {
+			culture = {
+				culture_has_skirmisher_maa = yes
+			}
+		}
+		add = -500
+	}
+}
+
+culture_ai_weight_archers = {
+	value = 0
+	
+	if = { # Cultures that favour them
+		limit = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_ancestral_follower
+					has_cultural_pillar = heritage_nightfolk
+					has_cultural_pillar = heritage_albinauric_secondgen
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_haligtree }
+				}
+			}
+		}
+		add = 40
+	}
+	
+	if = { # Cultures with a special MaA of that type should avoid the base version of the unit
+		limit = {
+			culture = {
+				culture_has_archer_maa = yes
+			}
+		}
+		add = -500
+	}
+}
+
+culture_ai_weight_heavy_infantry = {
+	value = 0
+	
+	if = { # Cultures that favour them
+		limit = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_giant
+					has_cultural_pillar = heritage_beastman
+					has_cultural_pillar = heritage_hornsent
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
+				}
+			}
+		}
+		add = 40
+	}
+	
+	if = { # Cultures with a special MaA of that type should avoid the base version of the unit
+		limit = {
+			OR = {
+				culture = {
+					culture_has_heavy_infantry_maa = yes
+				}
+
+				# Zhanmadao (China)
+				vassal_contract_has_flag = celestial_province_military
+				vassal_contract_has_flag = celestial_province_protectorate
+			}
+		}
+		add = -500
+	}
+}
+
+culture_ai_weight_pikemen = {
+	value = 0
+	
+	if = { # Cultures that favour them
+		limit = {
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+				}
+			}
+		}
+		add = 40
+	}
+	
+	if = { # Cultures with a special MaA of that type should avoid the base version of the unit
+		limit = {
+			culture = {
+				culture_has_pikemen_maa = yes
+			}
+		}
+		add = -500
+	}
+}
+
+culture_ai_weight_light_cavalry = {
+	value = 20
+	
+	if = { # Cultures that favour them
+		limit = {
+			mpo_can_recruit_nomad_maa_trigger = no
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_nomad
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+				}
+			}
+		}
+		add = 40
+	}
+	
+	if = { # Cultures with a special MaA of that type should avoid the base version of the unit
+		limit = {
+			culture = {
+				culture_has_light_cavalry_maa = yes
+			}
+		}
+		add = -500
+	}
+	
+}
+
+culture_ai_weight_heavy_cavalry = {
+	value = 0
+	
+	if = { # Cultures that favour them
+		limit = {
+			mpo_can_recruit_nomad_maa_trigger = no
+			culture = {
+				OR = {
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+					culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+					has_cultural_pillar = heritage_draconian
+				}
+			}
+		}
+		add = 40
+	}
+	
+	if = { # Cultures with a special MaA of that type should avoid the base version of the unit
+		limit = {
+			culture = {
+				culture_has_heavy_cavalry_maa = yes
+			}
+		}
+		add = -500
+	}
+}
+
+culture_ai_weight_camels = {
+	value = 20
+	
+}
+
+culture_ai_weight_elephants = {
+	value = 0
+	
+}

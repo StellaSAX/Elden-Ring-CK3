@@ -287,6 +287,7 @@ zorayas = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 }
@@ -562,7 +563,6 @@ gostoc = {
 		}
 		employer = godrick
 		give_council_position = councillor_steward
-		
 	}
 }
 
@@ -603,6 +603,7 @@ jerren = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -775,6 +776,14 @@ jolan = {
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
 		}
 	}
+	1364.4.12 = {
+		employer = ymir
+		give_council_position = councillor_marshal
+		appoint_court_position = {
+			recipient = character:ymir
+			court_position = bodyguard_court_position
+		}
+	}
 }
 
 loretta = {
@@ -818,6 +827,7 @@ loretta = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -865,6 +875,7 @@ tanith = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -905,6 +916,7 @@ maliketh = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = shadowbound_beast
 	}
@@ -988,6 +1000,7 @@ boc = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 }
@@ -1064,6 +1077,10 @@ iji = {
 			modifier = gift_from_the_eternal
 		}
 	}
+	7205.3.10 = {
+		employer = ranni
+		give_council_position = councillor_chancellor
+	}
 }
 
 seluvis = {
@@ -1108,6 +1125,10 @@ seluvis = {
 		effect = {
 			add_trait_xp = { trait = sorcery_glintstone value=60 }
 		}
+	}
+	8300.1.1 = {
+		employer = ranni
+		give_council_position = councillor_spymaster
 	}
 }
 
@@ -1344,7 +1365,7 @@ azur = {
 	trait = lifestyle_mystic
 	trait = glintstone_affinity
 	trait = shrewd
-	trait = scholar
+	trait = erudite
 	
 	disallow_random_traits = yes
 	
@@ -1455,10 +1476,15 @@ blaidd = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
 		}
+	}
+	8300.1.1 = {
+		employer = ranni
+		give_council_position = councillor_marshal
 	}
 }
 
@@ -1606,6 +1632,7 @@ adan = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1805,6 +1832,7 @@ engvall = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1855,6 +1883,7 @@ oleg = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -2052,6 +2081,7 @@ floh = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -2236,7 +2266,7 @@ commander_niall = {
 }
 
 commander_oneil = {
-	name = "O'Neil"
+	name = "Oneil"
 	#dna = oneil_dna
 	sexuality = heterosexual
 	dynasty = dynn_theim
@@ -2439,6 +2469,7 @@ esgar = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -2475,7 +2506,7 @@ therolina = {
 	trait = shy
 	trait = education_learning_2
 	trait = mute
-	trait = puppet
+	trait = mindless_puppet
 	
 	disallow_random_traits = yes
 	
@@ -2487,6 +2518,9 @@ therolina = {
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
 		}
+	}
+	8184.5.11 = {
+		employer = seluvis
 	}
 }
 
@@ -2524,6 +2558,9 @@ ghiza = {
 			modifier = gift_from_the_eternal
 		}
 	}
+	7426.9.16 = {
+		employer = rykard
+	}
 }
 
 lhutel = {
@@ -2556,13 +2593,14 @@ lhutel = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
 		}
 	}
 	7211.2.10 = {
-		give_nickname = nick_the_headless
+		give_nickname = nick_er_the_headless
 	}
 	7211.2.11 = {
 		death = {
@@ -2613,6 +2651,10 @@ moongrum = {
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
 		}
 	}
+	1152.7.21 = {
+		employer = rennala
+		give_council_position = councillor_marshal
+	}
 }
 
 nameless_white_mask = {
@@ -2655,19 +2697,22 @@ nameless_white_mask = {
 			add_trait_xp = { trait = incantation_blood value=20 }
 		}
 	}
+	8300.1.1 = {
+		employer = mohg
+	}
 }
 
 garris = {
 	name = "Garris"
-	#dna = garris_dna
+	dna = garris_dna
 	sexuality = heterosexual
 	dynasty = dynn_wilit
 	
 	diplomacy = 8
 	martial = 16
 	stewardship = 12
-	intrigue = 18
-	learning = 31
+	intrigue = 16
+	learning = 24
 	prowess = 18
 	health = 10
 	
@@ -2678,7 +2723,7 @@ garris = {
 	trait = ambitious
 	trait = patient
 	trait = education_learning_4
-	trait = scholar
+	trait = erudite
 	trait = death_affinity
 	
 	disallow_random_traits = yes
@@ -2696,6 +2741,9 @@ garris = {
 		add_trait = sorcery_death
 		effect = {
 			add_trait_xp = { trait = sorcery_death value=70 }
+		}
+		add_character_modifier = {
+			modifier = garris_serenity
 		}
 	}
 }
@@ -2789,9 +2837,9 @@ miriam = {
 	diplomacy = 14
 	martial = 18
 	stewardship = 13
-	intrigue = 28
-	learning = 37
-	prowess = 15
+	intrigue = 21
+	learning = 31
+	prowess = 16
 	health = 10
 	
 	rite = moons_rite
@@ -2914,6 +2962,10 @@ tanith_knight = {
 		effect = {
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
 		}
+	}
+	8000.1.1 = {
+		employer = rykard
+		give_council_position = councillor_marshal
 	}
 }
 
@@ -3237,6 +3289,10 @@ gaius = {
 			add_trait_xp = { trait = sorcery_gravity value=100 }
 		}
 	}
+	1763.1.1 = {
+		employer = messmer
+		give_council_position = councillor_marshal
+	}
 }
 
 ymir = {
@@ -3374,7 +3430,7 @@ devonia = {
 }
 
 dancer_of_ranah = {
-	name = "Dancer of Ranah"
+	name = "Dancer_of_Ranah"
 	female = yes
 	#dna = dancer_of_ranah_dna
 	sexuality = heterosexual
@@ -3486,6 +3542,7 @@ dryleaf_dane = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -3593,6 +3650,9 @@ kood = {
 			add_trait_xp = { trait = incantation_messmers_flame value=80 }
 		}
 	}
+	1810.4.10 = {
+		employer = messmer
+	}
 }
 
 queelign = {
@@ -3636,6 +3696,9 @@ queelign = {
 			add_trait_xp = { trait = lifestyle_blademaster value=50 }
 			add_trait_xp = { trait = incantation_messmers_flame value=40 }
 		}
+	}
+	1810.4.10 = {
+		employer = messmer
 	}
 }
 
@@ -3684,6 +3747,9 @@ salza = {
 			add_trait_xp = { trait = incantation_messmers_flame value=80 }
 		}
 	}
+	1810.4.10 = {
+		employer = messmer
+	}
 }
 
 wego = {
@@ -3731,6 +3797,9 @@ wego = {
 			add_trait_xp = { trait = lifestyle_mystic value=100 }
 			add_trait_xp = { trait = incantation_messmers_flame value=80 }
 		}
+	}
+	1810.4.10 = {
+		employer = messmer
 	}
 }
 
@@ -3844,7 +3913,7 @@ jori = {
 	trait = education_learning_5
 	trait = intellect_good_2
 	trait = spiral_affinity
-	trait = scholar
+	trait = erudite
 	
 	disallow_random_traits = yes
 	
@@ -3934,6 +4003,7 @@ logur = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -3972,6 +4042,7 @@ madding_hand = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -4003,7 +4074,7 @@ midra = {
 	trait = intellect_good_3
 	trait = weak
 	trait = lifestyle_mystic
-	trait = scholar
+	trait = erudite
 	
 	disallow_random_traits = yes
 	
@@ -4064,6 +4135,10 @@ moonrithyll = {
 			add_trait_xp = { trait = sorcery_carian value=80 }
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
 		}
+	}
+	1712.4.10 = {
+		employer = rellana
+		give_council_position = councillor_marshal
 	}
 }
 
@@ -4191,7 +4266,7 @@ rakshasa = {
 }
 
 red_bear = {
-	name = "Red Bear"
+	name = "Red_Bear"
 	#dna = red_bear_dna
 	sexuality = asexual
 	dynasty = dynn_akaguma
@@ -4304,6 +4379,7 @@ romina = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -4381,7 +4457,7 @@ ansbach = {
 	trait = humble
 	trait = education_learning_5
 	trait = lifestyle_blademaster
-	trait = scholar
+	trait = erudite
 	
 	disallow_random_traits = yes
 	

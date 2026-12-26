@@ -3,6 +3,7 @@
 # scope:army_owner is who owns the army to command
 can_command_troops = {
 	can_be_commander_basic_trigger = { ARMY_OWNER = scope:army_owner }
+	er_is_wilderness_ruler = no
 }
 
 # Determines who can command troops; will still show up in the list, with a breakdown explaining why they can't command
@@ -10,6 +11,7 @@ can_command_troops = {
 # scope:army_owner is who owns the army to command
 can_command_troops_now = {
 	can_be_commander_now_trigger = { ARMY_OWNER = scope:army_owner }
+	er_is_wilderness_ruler = no
 }
 
 # Determines if a barony should be handed to a GHW beneficiary, or instead have a baron generated. If true, goes to a beneficiary
@@ -23,6 +25,7 @@ ghw_give_barony_to_beneficiary = {
 # Root is the rite editor
 can_edit_rite = {
 	can_edit_rite_trigger = yes
+	er_is_wilderness_ruler = no
 }
 
 # Determines if a rite can be created, on top of the piety requirement, and the doctrine requirements
@@ -30,6 +33,7 @@ can_edit_rite = {
 # Root is the rite creator
 can_create_rite = {
 	can_create_rite_trigger = yes
+	er_is_wilderness_ruler = no
 }
 
 # Determines if a character can convert faith via the convert faith UI, on top of the piety requirement
@@ -38,9 +42,17 @@ can_create_rite = {
 faith_conversion = {
 	is_adult = yes
 	faith.religious_head != root
+	# Elden Ring wilderness: nobody can convert to the wilderness faith
 	custom_tooltip = {
-		text = is_antipope_tt
-		pam_is_antipope_trigger = no
+		text = er_wilderness_faith_conversion_blocked_tt
+		NOT = { scope:new_faith = faith:faith_er_wilderness }
+	}
+	trigger_if = {
+		limit = { pam_is_antipope_trigger = yes }
+		custom_tooltip = {
+			text = is_antipope_blocked_tt
+			always = no
+		}
 	}
 	is_in_ongoing_great_holy_war = no
 	scope:new_faith.main_rite= {
@@ -94,9 +106,17 @@ faith_conversion = {
 rite_conversion = {
 	is_adult = yes
 	faith.religious_head != root
+	# Elden Ring wilderness: nobody can convert to the wilderness rite
 	custom_tooltip = {
-		text = is_antipope_tt
-		pam_is_antipope_trigger = no
+		text = er_wilderness_faith_conversion_blocked_tt
+		NOT = { scope:new_rite = rite:er_wilderness_rite }
+	}
+	trigger_if = {
+		limit = { pam_is_antipope_trigger = yes }
+		custom_tooltip = {
+			text = is_antipope_blocked_tt
+			always = no
+		}
 	}
 	is_in_ongoing_great_holy_war = no
 	scope:new_rite = {
@@ -125,6 +145,16 @@ rite_conversion = {
 	}
 }
 
+# Determines if a character can change faith at all, like a Head of Faith cannot
+# Checked for every faith change: converting, creating a faith, and script effects such as set_character_faith
+# Root is the character whose faith would change
+can_change_faith = {
+	custom_tooltip = {
+		text = can_change_faith_holds_church_seat_tt
+		is_proto_hof_trigger = no
+	}
+}
+
 # Determines if the mother of a character should spread the house to a bastard.
 # Requirements: One of both parents should exists. One of both parents should have a house.
 # Root is the bastard
@@ -149,14 +179,28 @@ can_be_knight = {
 # Is a character allowed to be a player
 # (they might get changed once a player takes control, such as becoming a landless adventurer)
 is_character_allowed_to_be_player = {
+	# Elden Ring wilderness: the wilderness ruler can never be played
+	custom_description = {
+		text = "GAME_OVER_CANNOT_PLAY_WILDERNESS"
+		er_is_wilderness_ruler = no
+	}
 	trigger_if = {
 		limit = {
 			scope:will_override_government = no
 		}
 
-		custom_description = {
-			text = "GAME_OVER_CANNOT_PLAY_REPUBLIC"
-			NOT = { government_has_flag = government_is_republic }
+		trigger_if = {
+			limit = {
+				NOT = { has_dlc_feature = playable_republics }
+			}
+			custom_description = {
+				text = "GAME_OVER_CANNOT_PLAY_REPUBLIC"
+				NOT = { government_has_flag = government_is_republic }
+			}
+			custom_description = {
+				text = "GAME_OVER_CANNOT_PLAY_MERCHANT"
+				NOT = { government_has_flag = government_is_merchant }
+			}
 		}
 
 		custom_description = {
@@ -201,19 +245,22 @@ is_character_allowed_to_be_player = {
 		# We cannot become landless adventurers
 		trigger_if = {
 			limit = {
-				NOT = { has_dlc_feature = roads_to_power }
+				NOT = { has_dlc_feature = landless_adventurer }
 			}
 			custom_description = {
 				text = "GAME_OVER_CANNOT_PLAY_ADVENTURER"
 				NOT = { government_has_flag = government_is_landless_adventurer }
 			}
+		}
+
+		trigger_if = {
+			limit = {
+				NOT = { has_dlc_feature = roads_to_power }
+			}
 			custom_description = {
 				text = "GAME_OVER_CANNOT_PLAY_BARON"
 				NOT = { highest_held_title_tier = tier_barony }
 			}
-
-			# This is a generic "catch all", we should have caught it before this
-			is_playable_character = yes
 		}
 
 		# This character is not playable
@@ -233,15 +280,15 @@ is_character_allowed_to_be_player = {
 		# We can become landless adventurers
 		trigger_else = {
 			# This is a generic "catch all", we should have caught it before this
-			OR = {
-				AND = {
-					is_ruler = no # We're not a ruler, but we can become a landless adventurer
+			trigger_if = {
+				limit = { is_playable_character = no }
+				is_ruler = no # We're not a ruler, but we can become a landless adventurer
+				custom_tooltip = {
+					text = is_valid_for_laampdom_tt
 					is_valid_for_laampdom = yes
+					NOT = { has_character_flag = declined_become_laamp }
 				}
-				is_playable_character = yes # General catch-all, we can continue playing
 			}
-			NOT = { has_character_flag = declined_become_laamp }
-			
 		}
 	}
 }
@@ -266,6 +313,16 @@ passes_faction_hard_block = {
 	custom_description = {
 		text = "FACTION_CANT_JOIN_IF_TARGET"
 		root != scope:target
+	}
+
+	# Elden Ring wilderness: no factions against the wilderness realm, and the wilderness ruler joins none
+	custom_description = {
+		text = "er_wilderness_no_factions"
+		er_is_wilderness_ruler = no
+		trigger_if = {
+			limit = { exists = scope:target }
+			scope:target = { er_is_wilderness_ruler = no }
+		}
 	}
 
 	custom_description = {
@@ -356,9 +413,12 @@ is_dangerous_faction = {
 # Root = First character of alliance reason
 # scope:second = Second character of alliance reason
 is_alliance_valid = {
-	NOT = {
-		has_title = title:h_china
-	}
+	# Elden Ring wilderness: nobody can be allied to the wilderness ruler
+	er_is_wilderness_ruler = no
+	scope:second = { er_is_wilderness_ruler = no }
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	er_can_contact_across_barrier_trigger = { TARGET = scope:second }
+	#NOT = { has_title = title:h_china }
 	OR = {
 		any_spouse = {
 			this = scope:second
@@ -388,10 +448,7 @@ is_alliance_valid = {
 		}
 		#childhood friendship with hostage event, where they swear to be friends forever
 		AND = {
-			OR = {
-				has_relation_friend = scope:second
-				has_relation_best_friend = scope:second
-			}
+			has_relation_friend = scope:second
 			OR = {
 				any_memory = {
 					memory_type = hostage_oath_of_friendship
@@ -416,7 +473,6 @@ can_designate_heir = {
 	can_designate_heir_trigger = yes
 }
 
-
 # Does the character care about having a council position? Used for powerful vassals that have no council position for whether they should get the opinion penalty
 cares_about_powerful_vassal_council_position = {
 	can_be_councillor_basics_trigger = yes
@@ -425,8 +481,8 @@ cares_about_powerful_vassal_council_position = {
 }
 
 # Does the character approve of succession law changes? Used for the succession law change GUI to designate oppose vs. approve for powerful vassals
-approves_of_succession_law_change = {
-	opposes_succession_law_change_trigger = no
+approves_of_law_change = {
+	opposes_law_change_trigger = no
 }
 
 # Does the character get a second chance when rolling a natural death
@@ -461,6 +517,8 @@ can_defensively_join_holy_war = {
 	exists = capital_province
 	gold >= ai_war_chest_defender_holy_war_gold_value
 	is_at_war = no
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	er_can_contact_across_barrier_trigger = { TARGET = scope:defender }
 	NOR = {
 		is_vassal_or_below_of = scope:defender
 		is_allied_to = scope:attacker
@@ -470,7 +528,7 @@ can_defensively_join_holy_war = {
 		has_relation_rival = scope:defender
 	}
 	OR = {
-		primary_title.tier >= tier_duchy # Of significant size
+		highest_held_title_tier >= tier_duchy # Of significant size
 		current_military_strength >= scope:defender.current_military_strength # Avoid having too many small counts join in
 	}
 	OR = {
@@ -521,12 +579,15 @@ can_fire_councillor = {
 can_raid = {
 	#Scripted trigger used so that we can call on the same conditions in script.
 	can_raid_trigger = yes
+	
+	er_is_wilderness_ruler = no
 }
 
 # Can this character start a new raid right now? (can_raid will always get checked first)
 # root: the potential raider
 can_start_raid = {
 	is_at_war = no
+	er_is_wilderness_ruler = no
 }
 
 # Can this character start bartering right now? (can_barter will always get checked first)
@@ -544,23 +605,16 @@ can_raid_across_water = { can_raid_across_water_trigger = yes }
 # Can this character traverse rivers using boats?
 # root: the owner of the army
 can_traverse_river = {
-	OR = {
-		culture = {
-			OR = {
-				has_innovation = innovation_longboats
-				has_innovation = innovation_african_canoes
-				has_cultural_parameter = can_travel_along_rivers
-			}
-		}
-		government_has_flag = government_enables_river_travel
-		dynasty ?= { has_dynasty_modifier = fp1_legacy_of_piracy_modifier }
-	}
+	can_access_shadowrealm = yes
 }
 
 #Is this character hard blocked from backing a scheme?
 #Scope it to potential backer
 is_hard_blocked_from_schemes = {
-	is_incapable = yes
+	OR = {
+		is_incapable = yes
+		er_is_wilderness_ruler = yes # Elden Ring wilderness: can't back schemes
+	}
 }
 
 # Will AI for this character try to arrange matrilineal marriages?
@@ -841,8 +895,8 @@ ai_wants_grand_wedding_promise = {
 	# Only do Grand Weddings for rulers of your tier or above
 	exists = scope:recipient.primary_title
 	OR = {
-		scope:recipient.primary_title.tier >= primary_title.tier
-		scope:recipient.primary_title.tier >= tier_kingdom
+		scope:recipient.highest_held_title_tier >= primary_title.tier
+		scope:recipient.highest_held_title_tier >= tier_kingdom
 	}
 }
 
@@ -876,6 +930,9 @@ can_potentially_call_ally = {
 # root: Character
 # scope:culture: The culture they want to hybridize with
 can_hybridize_culture = {
+	# Elden Ring wilderness: the wilderness culture can't be hybridized with
+	NOT = { scope:culture = culture:cul_er_wilderness }
+	NOT = { culture = culture:cul_er_wilderness }
 	can_hybridize_culture_trigger = {
 		CULTURE = scope:culture
 		CHARACTER = root
@@ -892,6 +949,7 @@ can_diverge_culture = {
 			culture = root.culture
 		}
 	}
+	er_is_wilderness_ruler = no
 }
 
 # Is this character allowed to add a tradition to their culture?
@@ -903,11 +961,13 @@ can_add_tradition = {
 			NOT = { has_variable = tradition_cooldown }
 		}
 	}
+	er_is_wilderness_ruler = no
 }
 
 # Is this character allowed to replace a pillar of their culture?
 # root: Character
 can_replace_pillar = {
+	er_is_wilderness_ruler = no
 }
 
 # Can we rename a character?
@@ -931,7 +991,7 @@ can_name_after_birth = {
 # scope:checking_native_language = are we scoring our own language?
 can_adopt_court_language = {
 	in_diplomatic_range = scope:target
-	NOT = { has_title = title:k_papal_state } # The Papacy always keeps Latin, so never let the AI shop around
+	NOT = { has_title = title:k_golden_order }
 }
 
 
@@ -952,12 +1012,26 @@ ai_should_repair_artifact = {
 			}
 		}
 	}
+	
+	er_is_wilderness_ruler = no
 }
 
 # Can this character be a guest at any activity at all held by the host, checked in the UI and in the invite to activity special interaction type
 # root = character
 # scope:host = the activity host
 can_be_activity_guest = {
+	# Elden Ring wilderness: the wilderness ruler neither attends nor hosts activities
+	er_is_wilderness_ruler = no
+	scope:host ?= { er_is_wilderness_ruler = no }
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	# (the guest has to make the journey, so it is the guest who needs the passage)
+	trigger_if = {
+		limit = {
+			exists = scope:host
+			can_access_shadowrealm = no
+		}
+		NOT = { er_barrier_separates_from_trigger = { TARGET = scope:host } }
+	}
 	is_available_allow_travelling = yes
 	# If travelling then it must be already to this activity after it has been created
 	trigger_if = {
@@ -1022,8 +1096,9 @@ is_diarch_valid = { is_diarch_valid_trigger = yes }
 # Used in code when people become landed or receive incapacitating traits
 # root - the liege who is tested for diarchy
 should_have_diarchy = {
+	er_is_wilderness_ruler = no # Elden Ring wilderness: the (incapable) wilderness ruler never gets a regent
 	basic_eligible_for_diarchy_trigger = yes
-	regency_for_personal_reasons_trigger = yes
+	entrenched_regency_for_personal_reasons_trigger = yes
 }
 
 # Does target character fulfil the basic requirements to be an Acclaimed Knight
@@ -1055,6 +1130,7 @@ is_hostage_valid = {
 # root = the character creating a legend
 can_create_legend = {
 	age >= 12
+	er_is_wilderness_ruler = no
 }
 
 # root = the character promoting a legend
@@ -1082,6 +1158,7 @@ can_promote_legend = {
 			}
 		}
 	}
+	er_is_wilderness_ruler = no
 }
 
 # If the ai character wants to create their own legend as well as just supporting another one
@@ -1114,6 +1191,9 @@ is_dominant_family = {
 # Code also checks if the character is available by looking at what
 # wars they are involved in, where root only will be available if they
 # are not in a war already.
+# When counting hired rulers, Code differentiates between mercenaries and
+# other rulers (e.g. allies) depending on whether the character has the
+# 'joined_as_mercenary' variable set to the employer.
 #
 # Supported scopes:
 #	root ( character )
@@ -1138,6 +1218,13 @@ is_hireable_ruler_trigger = {
 #
 can_hire_hireable_ruler_trigger = {
 	is_at_war = yes
+	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+	scope:candidate ?= {
+		OR = {
+			can_access_shadowrealm = yes
+			NOT = { er_barrier_separates_from_trigger = { TARGET = root } }
+		}
+	}
 	any_character_war = {
 		is_war_leader = root
 	}
@@ -1152,6 +1239,11 @@ can_move_domicile = {
 	trigger_if = {
 		limit = { exists = county } #This will exclude sea provinces, impassable provinces, river provinces, etc
 		save_temporary_scope_as = province_temp
+		# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+		custom_tooltip = {
+			text = er_realm_barrier_tt
+			scope:owner = { er_can_reach_province_trigger = { PROVINCE = scope:province_temp } }
+		}
 		scope:owner.domicile ?= {
 			# Estate
 			trigger_if = {
@@ -1187,6 +1279,7 @@ can_move_domicile = {
 					scope:owner.domicile.domicile_location != scope:province_temp
 				}
 			}
+			# Camp
 			trigger_if = {
 				limit = { is_domicile_type = camp }
 				# Cannot move domicile to places you've been exiled from.
@@ -1200,6 +1293,75 @@ can_move_domicile = {
 					}
 				}
 				scope:owner = { is_available = yes }
+			}
+			# Company or Republic
+			trigger_if = {
+				limit = {
+					is_domicile_type = merchant_company
+				}
+				trigger_if = {
+					limit = {
+						scope:owner = {
+							government_has_flag = government_is_republic
+						}
+					}
+					trigger_if = {
+						limit = {
+							scope:owner = { is_independent_ruler = no }
+							scope:owner.liege = {
+								gdp_is_assembly_head_trigger = yes
+							}
+						}
+						custom_tooltip = {
+							text = can_move_domicile_estate_republic_tt
+							root = scope:owner.liege.capital_province
+						}
+					}
+					trigger_else_if = {
+						limit = {
+							scope:owner = {
+								gdp_is_assembly_head_trigger = yes
+							}
+						}
+						custom_tooltip = {
+							text = can_move_domicile_estate_republic_tt
+							root = scope:owner.capital_county.title_province
+						}
+					}
+					trigger_else = {
+						custom_tooltip = {
+							text = can_move_domicile_estate_republic_tt
+							always = no
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						scope:owner = { government_has_flag = government_is_merchant }
+					}
+					custom_tooltip = {
+						text = can_move_domicile_company_market_capital_tt
+						scope:province_temp = { gdp_is_market_capital_province_trigger = yes }
+					}
+					custom_tooltip = {
+						text = can_move_domicile_company_range_tt
+						scope:province_temp = {
+							squared_distance = {
+								target = scope:owner.domicile.domicile_location
+								value <= scope:owner.merchant_company_move_range_value
+							}
+						}
+					}
+				}
+				# Cannot move estate to its current location
+				custom_tooltip = {
+					text = can_move_domicile_consortery_same_location_tt
+					scope:owner.domicile.domicile_location != scope:province_temp
+				}
+				scope:owner = {
+					has_raised_armies = no
+					is_available = yes
+				}
 			}
 		}
 	}
@@ -1232,7 +1394,10 @@ is_kurultai_succession_chaotic = {
 		has_chaotic_succession_trigger_action = yes
 	}
 	trigger_else = {
-		always = no
+		custom_tooltip = {
+			text = kurultai_succession_is_stable_tooltip
+			always = no
+		}
 	}
 }
 
@@ -1275,7 +1440,7 @@ ai_wants_to_migrate = {
 				has_realm_law = nomadic_authority_4
 				has_realm_law = nomadic_authority_5
 			}
-			primary_title.tier < tier_kingdom
+			highest_held_title_tier < tier_kingdom
 		}
 		always = yes
 	}
@@ -1314,6 +1479,7 @@ can_raze = {
 		}
 		top_liege = { government_has_flag = can_raze_holdings }
 	}
+	er_is_wilderness_ruler = no
 }
 
 # Used when checking if a character can raze a holding in a province they own
@@ -1333,7 +1499,9 @@ can_raze_own_holding = {
 			}
 			custom_tooltip = {
 				text = can_raze_own_holding_meritocratic_khanate_tt
-				county.title_province = { has_holding_type = castle_holding }
+				county.title_province = {
+					holding_is_feudalized = yes
+				}
 				NOT = { this = county.title_province }
 			}
 		}
@@ -1361,7 +1529,19 @@ can_raze_own_holding = {
 		}
 		trigger_if = { # The AI only razes holdings that border a castle holding
 			limit = { government_has_flag = government_is_steppe_admin }
+			top_liege = {
+				any_held_title = {
+					has_variable = newly_reformed_steppe_admin
+				}
+			}
 			scope:province.county = {
+				culture = {
+					this != ROOT.culture
+					cultural_acceptance = {
+						target = ROOT.culture
+						value <= 20
+					}
+				}
 				any_neighboring_county = {
 					title_province = {
 						has_holding_type = castle_holding
@@ -1381,7 +1561,19 @@ can_raze_own_holding = {
 #	scope:title ( title )
 #		the title to create or not
 can_create_title = {
-	always = yes
+	#always = yes
+	er_is_wilderness_ruler = no
+	
+	trigger_if = {
+		limit = {
+			is_messmer = yes
+			messmer_crusade_active = yes
+		}
+		custom_tooltip = {
+			text = messmer_no_high_tier_titles_tt
+			scope:title.tier <= tier_duchy
+		}
+	}
 }
 
 # Used to restrict a character from destroying titles, in addition to any title-specific limitation from the can_destroy block in the title definition.
@@ -1393,7 +1585,8 @@ can_create_title = {
 #	scope:title ( title )
 #		the title to destroy or not
 can_destroy_title = {
-	always = yes
+	#always = yes
+	er_is_wilderness_ruler = no
 }
 
 # check if the AI ruler in scope should evaluate creating the target title. Available scope:
@@ -1402,16 +1595,26 @@ can_destroy_title = {
 ai_should_create_title = {
 	# emperors should not create kingdoms / empires
 	nand = {
-		root.primary_title.tier = tier_empire
+		root.highest_held_title_tier = tier_empire
 		scope:title.tier >= tier_kingdom
 		scope:title.tier <= tier_empire
 	}
 
 	# hegemons should not create empires / hegemonies
 	nand = {
-		root.primary_title.tier = tier_hegemony
+		root.highest_held_title_tier = tier_hegemony
 		scope:title.tier >= tier_empire
 	}
+
+	# Republics may not create higher tier titles (they have a special law to gain higher tier titles instead)
+	trigger_if = {
+		limit = {
+			government_has_flag = government_is_republic
+		}
+		highest_held_title_tier > scope:title.tier
+	}
+	
+	er_is_wilderness_ruler = no
 }
 
 # Check if an AI ruler should increase the size of their Title MaA (or otherwise try and increase Personal MaA).
@@ -1450,6 +1653,8 @@ ai_should_hire_title_maa = {
 			}
 		}
 	}
+	
+	er_is_wilderness_ruler = no
 }
 
 can_build_in_tributaries = {
@@ -1458,21 +1663,6 @@ can_build_in_tributaries = {
 		AND = {
 			house ?= { has_house_head_parameter = can_build_in_tributaries }
 			is_house_head = yes
-		}
-		top_participant_group:dynastic_cycle ?= {
-			has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-		}
-		AND = {
-			has_title = title:e_minister_of_works
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
-		}
-		AND = {
-			has_title = title:e_minister_of_rites
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
 		}
 	}
 }
@@ -1484,27 +1674,72 @@ can_build_in_liege_tributaries = {
 			house ?= { has_house_head_parameter = can_build_in_tributaries }
 			is_house_head = yes
 		}
-		top_participant_group:dynastic_cycle ?= {
-			has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-		}
-		AND = {
-			has_title = title:e_minister_of_works
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
-		}
-		AND = {
-			has_title = title:e_minister_of_rites
-			top_liege.top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_can_build_in_tributaries
-			}
-		}
 	}
 }
 
 can_build_in_same_realm = {
-	OR = {
-		has_title = title:e_minister_of_works
-		has_title = title:e_minister_of_war
+	OR = { always = no }
+}
+
+# Should a character be able to construct a trade post in a holding they do not control themselves?
+#
+# Scopes:
+#	root: the character trying to build a trade post
+#   province: the province where the trade post would be built
+#
+can_build_external_trade_post = {
+	# Does your government allow you to build trade posts at all?
+	trigger_if = {
+		limit = {
+			government_has_flag = government_has_trade_posts
+		}
+		# Diplomatic range is checked against the county holder
+		custom_tooltip = {
+			text = county_is_not_in_diplomatic_range_desc
+			in_diplomatic_range = scope:province.county.holder
+		}
+		# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
+		custom_tooltip = {
+			text = er_realm_barrier_tt
+			er_can_reach_province_trigger = { PROVINCE = scope:province }
+		}
+		# You are not at your trade post limit
+		custom_tooltip = {
+			text = trade_post_limit_reached_desc
+			trade_post_count < trade_post_limit
+		}
 	}
+	# We explicitly block everyone else - we do this to simplify the tooltip and not show irrelevant information
+	trigger_else = {
+		custom_tooltip = {
+			text = government_does_not_allow_trade_posts_desc
+			always = no
+		}
+	}
+}
+
+# Should a character be allowed to become or stay a trader?
+#
+can_be_trader = {
+	gdp_can_be_trader_trigger = yes
+	er_is_wilderness_ruler = no
+}
+
+# Should this character be able to hire mercenaries?
+#
+can_hire_mercenaries = {
+	er_is_wilderness_ruler = no
+}
+
+# Should this character be able to hire holy orders?
+#
+can_hire_holy_orders = {
+	er_is_wilderness_ruler = no
+}
+
+# Elden Ring wilderness: nobody may hold a court position for the wilderness ruler.
+# Rule is checked from code by every court position's valid_character (see _court_positions.info).
+# root = the candidate; scope:liege = the employer (the ?= keeps it harmless if that scope is not provided).
+is_eligible_for_court_positions = {
+	NOT = { scope:liege ?= { er_is_wilderness_ruler = yes } }
 }

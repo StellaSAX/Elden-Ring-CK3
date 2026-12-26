@@ -228,9 +228,9 @@ teach_child_about_magic = {
 								}
 								modifier = {
 									add = -50
-									scope:child = { has_trait = incantation_lightning }
+									scope:child = { has_trait = incantation_dragon_cult }
 								}
-								scope:child = { add_trait = incantation_lightning }
+								scope:child = { add_trait = incantation_dragon_cult }
 							}
 							1 = {#carian
 								modifier = {
@@ -312,18 +312,7 @@ teach_child_about_magic = {
 							1 = {
 								modifier = {
 									add = 50
-									culture ?= { has_cultural_parameter = sorcery_impenetrable_thorn_more_common }
-								}
-								modifier = {
-									add = -50
-									scope:child = { has_trait = sorcery_impenetrable_thorn }
-								}
-								scope:child = { add_trait = sorcery_impenetrable_thorn }
-							}
-							1 = {
-								modifier = {
-									add = 50
-									culture ?= { has_cultural_parameter = incantation_blackflame }
+									culture ?= { has_cultural_parameter = incantation_blackflame_more_common }
 								}
 								modifier = {
 									add = -50
@@ -356,7 +345,7 @@ teach_child_about_magic = {
 							1 = {
 								modifier = {
 									add = 50
-									culture ?= { has_cultural_parameter = incantation_erdtree }
+									culture ?= { has_cultural_parameter = incantation_erdtree_more_common }
 								}
 								modifier = {
 									add = -50
@@ -378,7 +367,7 @@ teach_child_about_magic = {
 							1 = {
 								modifier = {
 									add = 50
-									culture ?= { has_cultural_parameter = incantation_spiral }
+									culture ?= { has_cultural_parameter = incantation_spiral_more_common }
 								}
 								modifier = {
 									add = -50
@@ -739,9 +728,6 @@ teach_child_about_magic = {
 							}
 							1 = {
 								add_trait = incantation_frenzy
-							}
-							1 = {
-								add_trait = incantation_lightning
 							}
 							1 = {
 								add_trait = incantation_messmers_flame

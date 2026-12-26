@@ -25,211 +25,195 @@ global_culture.0001 = {
 	
 	immediate = {
 		# Save scopes for player notification events.
-		# culture:visigothic = { save_scope_as = visigothic }
-		# culture:castilian = {
-			# # 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
-			# reset_culture_creation_date = yes
-			# get_all_innovations_from = culture:visigothic
+		culture:visigothic = { save_scope_as = visigothic }
+		culture:castilian = {
+			# 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
+			reset_culture_creation_date = yes
+			get_all_innovations_from = culture:visigothic
 
-			# # Save scope for player notification events.
-			# save_scope_as = castilian
-		# }
-		# culture:galician = {
-			# # 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
-			# reset_culture_creation_date = yes
-			# get_all_innovations_from = culture:visigothic
+			# Save scope for player notification events.
+			save_scope_as = castilian
+		}
+		culture:galician = {
+			# 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
+			reset_culture_creation_date = yes
+			get_all_innovations_from = culture:visigothic
 
-			# # Save scope for player notification events.
-			# save_scope_as = galician
-		# }
-		# culture:aragonese = {
-			# # 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
-			# reset_culture_creation_date = yes
-			# get_all_innovations_from = culture:visigothic
+			# Save scope for player notification events.
+			save_scope_as = galician
+		}
+		culture:aragonese = {
+			# 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
+			reset_culture_creation_date = yes
+			get_all_innovations_from = culture:visigothic
 
-			# # Save scope for player notification events.
-			# save_scope_as = aragonese
-		# }
-		# culture:asturleonese = {
-			# # 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
-			# reset_culture_creation_date = yes
-			# get_all_innovations_from = culture:visigothic
+			# Save scope for player notification events.
+			save_scope_as = aragonese
+		}
+		culture:asturleonese = {
+			# 'Diverge' this culture by copying innovations. Leave traditions as defined in the database.
+			reset_culture_creation_date = yes
+			get_all_innovations_from = culture:visigothic
 
-			# # Save scope for player notification events.
-			# save_scope_as = asturleonese
-		# }
-		# culture:catalan = {
-			# # 'Hybridize' this culture by copying innovations. Leave traditions as defined in the database.
-			# reset_culture_creation_date = yes
-			# get_all_innovations_from = culture:visigothic
-			# get_all_innovations_from = culture:occitan
+			# Save scope for player notification events.
+			save_scope_as = asturleonese
+		}
+		culture:catalan = {
+			# 'Hybridize' this culture by copying innovations. Leave traditions as defined in the database.
+			reset_culture_creation_date = yes
+			get_all_innovations_from = culture:visigothic
+			get_all_innovations_from = culture:occitan
 
-			# # Save scope for player notification events.
-			# save_scope_as = catalan
-		# }
-		# culture:andalusian = {
-			# # 'Hybridize' this culture by copying innovations. Leave traditions as defined in the database.
-			# reset_culture_creation_date = yes
-			# get_all_innovations_from = culture:visigothic
-			# get_all_innovations_from = culture:bedouin
+			# Save scope for player notification events.
+			save_scope_as = catalan
+		}
+		culture:andalusian = {
+			# 'Hybridize' this culture by copying innovations. Leave traditions as defined in the database.
+			reset_culture_creation_date = yes
+			get_all_innovations_from = culture:visigothic
+			get_all_innovations_from = culture:bedouin
 
-			# # Save scope for player notification events.
-			# save_scope_as = andalusian
-		# }
+			# Save scope for player notification events.
+			save_scope_as = andalusian
+		}
 
-		# # All visigothic countie in Iberia will convert to the appropraite culture.
-		# culture:visigothic = {
-			# every_culture_county = {
-				# limit = {
-					# title_province = {
-						# OR = {					
-							# geographical_region = world_europe_west_iberia
-							# geographical_region = custom_occitan
-						# }		
-					# }
-				# }
-				# add_to_list = visigothic_counties
-			# }
-		# }
+		# All visigothic countie in Iberia will convert to the appropraite culture.
+		culture:visigothic = {
+			every_culture_county = {
+				limit = {
+					title_province = {
+						OR = {					
+							geographical_region = world_europe_west_iberia
+							geographical_region = custom_occitan
+						}		
+					}
+				}
+				add_to_list = visigothic_counties
+			}
+		}
 
 		# Convert the visigothic counties to the new culture.
-		# every_in_list = {
-			# list = visigothic_counties
-			# limit = {
-				# # Same-culture players get an event informing them of their county's conversion *before* it happens (for their provinces only).
-				# NOT = {
-					# holder = {
-						# OR = {
-							# AND = {
-								# is_ai = no
-								# culture = culture:visigothic
-							# }
-							# any_liege_or_above = {
-								# is_ai = no
-								# culture = culture:visigothic
-							# }
-						# }
-					# }
-				# }
-			# }
+		every_in_list = {
+			list = visigothic_counties
+			limit = {
+				# Same-culture players get an event informing them of their county's conversion *before* it happens (for their provinces only).
+				NOT = {
+					holder = {
+						OR = {
+							AND = {
+								is_ai = no
+								culture = culture:visigothic
+							}
+							any_liege_or_above = {
+								is_ai = no
+								culture = culture:visigothic
+							}
+						}
+					}
+				}
+			}
 
-			# # Muslim-ruled counties become Andalusian.
-			# if = {
-				# limit = {
-					# religion = religion:islam_religion
-				# }
-				# set_county_culture = culture:andalusian
-
-				# # If their holder is based in Hispania (and not, say, Arabia or Maghreb), they flip along with their counties (even if not Visigothic!).
-				# holder = {
-					# if = {
-						# limit = {
-							# religion = religion:islam_religion
-							# capital_province = {
-								# geographical_region = world_europe_west_iberia
-							# }
-						# }
-						# set_culture = culture:andalusian
-					# }
-				# }
-			# }
-			# else = { # Convert non-muslim counties/rulers to the appropriate culture.
+			# Muslim-ruled counties become Andalusian.
+			if = {
+				limit = { always = no }
+			}
+			else = { # Convert non-muslim counties/rulers to the appropriate culture.
 				
-				# # All visigothic counties/rulers in Catalonia become Catalan
-				# convert_county_and_holder_if_in_region_effect = {
-					# OLD_CULTURE = culture:visigothic
-					# NEW_CULTURE = culture:catalan
-					# REGION = custom_catalan
-				# }
+				# All visigothic counties/rulers in Catalonia become Catalan
+				convert_county_and_holder_if_in_region_effect = {
+					OLD_CULTURE = culture:visigothic
+					NEW_CULTURE = culture:catalan
+					REGION = custom_catalan
+				}
 
-				# # Any visigothic counties/rulers in southern France become Occitan
-				# convert_county_and_holder_if_in_region_effect = {
-					# OLD_CULTURE = culture:visigothic
-					# NEW_CULTURE = culture:occitan
-					# REGION = custom_occitan
-				# }
+				# Any visigothic counties/rulers in southern France become Occitan
+				convert_county_and_holder_if_in_region_effect = {
+					OLD_CULTURE = culture:visigothic
+					NEW_CULTURE = culture:occitan
+					REGION = custom_occitan
+				}
 
-				# # All visigothic counties/rulers in Asturia/Leon become Asturleonese
-				# convert_county_and_holder_if_in_region_effect = {
-					# OLD_CULTURE = culture:visigothic
-					# NEW_CULTURE = culture:asturleonese
-					# REGION = custom_asturleonese
-				# }
+				# All visigothic counties/rulers in Asturia/Leon become Asturleonese
+				convert_county_and_holder_if_in_region_effect = {
+					OLD_CULTURE = culture:visigothic
+					NEW_CULTURE = culture:asturleonese
+					REGION = custom_asturleonese
+				}
 
-				# # All visigothic counties/rulers in Aragon become Aragonese
-				# convert_county_and_holder_if_in_region_effect = {
-					# OLD_CULTURE = culture:visigothic
-					# NEW_CULTURE = culture:aragonese
-					# REGION = custom_aragonese
-				# }
+				# All visigothic counties/rulers in Aragon become Aragonese
+				convert_county_and_holder_if_in_region_effect = {
+					OLD_CULTURE = culture:visigothic
+					NEW_CULTURE = culture:aragonese
+					REGION = custom_aragonese
+				}
 
-				# # All visigothic counties/rulers in Navarra become Basque
-				# convert_county_and_holder_if_in_region_effect = {
-					# OLD_CULTURE = culture:visigothic
-					# NEW_CULTURE = culture:basque
-					# REGION = custom_navarra
-				# }
+				# All visigothic counties/rulers in Navarra become Basque
+				convert_county_and_holder_if_in_region_effect = {
+					OLD_CULTURE = culture:visigothic
+					NEW_CULTURE = culture:basque
+					REGION = custom_navarra
+				}
 
-				# # All visigothic counties/rulers in Galicia/Portugal become Galician
-				# convert_county_and_holder_if_in_region_effect = {
-					# OLD_CULTURE = culture:visigothic
-					# NEW_CULTURE = culture:galician
-					# REGION = custom_portuguese
-				# }
-				# # The visigoths of Tangiers are no longer present in the first place (they left in 600!)
+				# All visigothic counties/rulers in Galicia/Portugal become Galician
+				convert_county_and_holder_if_in_region_effect = {
+					OLD_CULTURE = culture:visigothic
+					NEW_CULTURE = culture:galician
+					REGION = custom_portuguese
+				}
+				# The visigoths of Tangiers are no longer present in the first place (they left in 600!)
 
-				# # Finally, all remaining visigothic counties/rulers in Iberia become Castilian
-				# convert_county_and_holder_if_in_region_effect = {
-					# OLD_CULTURE = culture:visigothic
-					# NEW_CULTURE = culture:castilian
-					# REGION = world_europe_west_iberia
-				# }
+				# Finally, all remaining visigothic counties/rulers in Iberia become Castilian
+				convert_county_and_holder_if_in_region_effect = {
+					OLD_CULTURE = culture:visigothic
+					NEW_CULTURE = culture:castilian
+					REGION = world_europe_west_iberia
+				}
 
-			# }
-		# }
+			}
+		}
 
 		# Send the appropraite notification event to each player.
-		# every_player = {
-			# if = {
-				# limit = {
-					# # culture = culture:visigothic
-					# any_sub_realm_county = {
-						# culture = culture:visigothic
-						# title_province = {
-							# OR = {
-								# geographical_region = world_europe_west_iberia
-								# geographical_region = custom_occitan
-							# }
-						# }
-					# }
-				# }
-				# if = {
-					# limit = {
-						# NOT = {
-							# any_liege_or_above = {
-								# is_ai = no
-							# }
-						# }
-					# }
-					# trigger_event = global_culture.0002
-				# }
-			# }
-			# else = {
-				# if = {
-					# limit = {
-						# is_ai = no
-						# save_temporary_scope_as = player
-						# any_in_list = {
-							# list = visigothic_counties
-							# holder = {
-								# is_within_diplo_range = { CHARACTER = scope:player }
-							# }
-						# }
-					# }
-					# trigger_event = global_culture.0005
-				# }
-			# }
-		# }
+		every_player = {
+			if = {
+				limit = {
+					culture = culture:visigothic
+					any_sub_realm_county = {
+						culture = culture:visigothic
+						title_province = {
+							OR = {
+								geographical_region = world_europe_west_iberia
+								geographical_region = custom_occitan
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							any_liege_or_above = {
+								is_ai = no
+							}
+						}
+					}
+					trigger_event = global_culture.0002
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						is_ai = no
+						save_temporary_scope_as = player
+						any_in_list = {
+							list = visigothic_counties
+							holder = {
+								is_within_diplo_range = { CHARACTER = scope:player }
+							}
+						}
+					}
+					trigger_event = global_culture.0005
+				}
+			}
+		}
 	}
 }
 
@@ -243,65 +227,62 @@ global_culture.0002 = {
 
 	immediate = {
 		# Determine what the player's target culture is (based off of religion and capital region)
-		# if = {
-			# limit = {
-				# religion = religion:islam_religion
-			# }
-			# culture:andalusian = { save_scope_as = my_new_culture }
-		# }
-		# else_if = {
-			# limit = {
-				# capital_province = {
-					# geographical_region = custom_catalan
-				# }
-			# }
-			# culture:catalan = { save_scope_as = my_new_culture }
-		# }
-		# else_if = {
-			# limit = {
-				# capital_province = {
-					# geographical_region = custom_occitan
-				# }
-			# }
-			# culture:occitan = { save_scope_as = my_new_culture }
-		# }
-		# else_if = {
-			# limit = {
-				# capital_province = {
-					# geographical_region = custom_aragonese
-				# }
-			# }
-			# culture:aragonese = { save_scope_as = my_new_culture }
-		# }
-		# else_if = {
-			# limit = {
-				# capital_province = {
-					# geographical_region = custom_asturleonese
-				# }
-			# }
-			# culture:asturleonese = { save_scope_as = my_new_culture }
-		# }
-		# else_if = {
-			# limit = {
-				# capital_province = {
-					# geographical_region = custom_navarra
-				# }
-			# }
-			# culture:basque = { save_scope_as = my_new_culture }
-		# }
-		# else_if = {
-			# limit = {
-				# capital_province = {
-					# geographical_region = custom_portuguese
-				# }
-			# }
-			# culture:galician = { save_scope_as = my_new_culture }
-		# }
-		# else = {
-			# culture:castilian = { save_scope_as = my_new_culture }
-		# }
+		if = {
+			limit = { always = no }
+		}
+		else_if = {
+			limit = {
+				capital_province = {
+					geographical_region = custom_catalan
+				}
+			}
+			culture:catalan = { save_scope_as = my_new_culture }
+		}
+		else_if = {
+			limit = {
+				capital_province = {
+					geographical_region = custom_occitan
+				}
+			}
+			culture:occitan = { save_scope_as = my_new_culture }
+		}
+		else_if = {
+			limit = {
+				capital_province = {
+					geographical_region = custom_aragonese
+				}
+			}
+			culture:aragonese = { save_scope_as = my_new_culture }
+		}
+		else_if = {
+			limit = {
+				capital_province = {
+					geographical_region = custom_asturleonese
+				}
+			}
+			culture:asturleonese = { save_scope_as = my_new_culture }
+		}
+		else_if = {
+			limit = {
+				capital_province = {
+					geographical_region = custom_navarra
+				}
+			}
+			culture:basque = { save_scope_as = my_new_culture }
+		}
+		else_if = {
+			limit = {
+				capital_province = {
+					geographical_region = custom_portuguese
+				}
+			}
+			culture:galician = { save_scope_as = my_new_culture }
+		}
+		else = {
+			culture:castilian = { save_scope_as = my_new_culture }
+		}
 
-		# culture = { save_scope_as = old_culture }
+		culture = { save_scope_as = old_culture }
 	}
 
 	# Option 1 (Almost always the only option): Accept the culture conversion.
@@ -379,50 +360,49 @@ global_culture.0005 = {
 #########################################################################
 
 global_culture.0011 = {
+	orphan = yes
 	scope = none
 	hidden = yes
 	
 	immediate = {
 		# Split the Norse culture into Swedish, Danish, and Norwegian
-		# culture:norse = { save_scope_as = norse } # Save scope for player notification events.
-		# culture:swedish = {
-			# # 'Diverge' this culture by copying innovations/traditions.
-			# reset_culture_creation_date = yes
-			# get_all_innovations_from = scope:norse
-			# copy_all_traditions_from = scope:norse
-			# if = {
-				# limit = { has_cultural_tradition = tradition_malleable_invaders }
-				# remove_culture_tradition = tradition_malleable_invaders
-			# }
-
-			# # Save scope for player notification events.
-			# save_scope_as = swedish 
-		# }
+		culture:norse = { save_scope_as = norse } # Save scope for player notification events.
+		culture:swedish = {
+			diverge_culture_from_norse_effect = { UNIQUE_TRADITION = tradition_zealous_people }
+			save_scope_as = swedish
+		}
 		culture:norwegian = {
-			# 'Diverge' this culture by copying innovations/traditions.
-			reset_culture_creation_date = yes
-			get_all_innovations_from = scope:norse
-			copy_all_traditions_from = scope:norse
-			if = {
-				limit = { has_cultural_tradition = tradition_malleable_invaders }
-				remove_culture_tradition = tradition_malleable_invaders
-			}
-
-			# Save scope for player notification events.
+			diverge_culture_from_norse_effect = { UNIQUE_TRADITION = tradition_maritime_mercantilism }
 			save_scope_as = norwegian
 		}
 		culture:danish = {
-			# 'Diverge' this culture by copying innovations/traditions.
-			reset_culture_creation_date = yes
-			get_all_innovations_from = scope:norse
-			copy_all_traditions_from = scope:norse
-			if = {
-				limit = { has_cultural_tradition = tradition_malleable_invaders }
-				remove_culture_tradition = tradition_malleable_invaders
-			}
-
-			# Save scope for player notification events.
+			diverge_culture_from_norse_effect = { UNIQUE_TRADITION = tradition_eye_for_an_eye }
 			save_scope_as = danish
+		}
+		culture:geatish = {
+			diverge_culture_from_norse_effect = { UNIQUE_TRADITION = tradition_staunch_traditionalists }
+			save_scope_as = geatish
+		}
+		culture:icelandic = {
+			diverge_culture_from_norse_effect = { UNIQUE_TRADITION = tradition_storytellers }
+			save_scope_as = icelandic
+		}
+
+		# Pre-convert by kingdom title before geography runs
+		convert_kingdom_de_jure_counties_effect = {
+			TITLE = k_norway
+			OLD_CULTURE = culture:norse
+			NEW_CULTURE = culture:norwegian
+		}
+		convert_kingdom_de_jure_counties_effect = {
+			TITLE = k_sweden
+			OLD_CULTURE = culture:norse
+			NEW_CULTURE = culture:swedish
+		}
+		convert_kingdom_de_jure_counties_effect = {
+			TITLE = k_denmark
+			OLD_CULTURE = culture:norse
+			NEW_CULTURE = culture:danish
 		}
 
 		# Compile a list of all norse counties in Scandanavia to convert to the appropriate culture.
@@ -505,6 +485,16 @@ global_culture.0011 = {
 				}
 				trigger_event = global_culture.0015
 			}
+			else_if = {		#Notify players converted to Geatish or Icelandic by kingdom-title pre-conversion
+				limit = {
+					is_ai = no
+					OR = {
+						culture = culture:geatish
+						culture = culture:icelandic
+					}
+				}
+				trigger_event = global_culture.0015
+			}
 			else = {
 				if = {
 					limit = {
@@ -533,14 +523,14 @@ global_culture.0012 = {
 	left_portrait = root
 
 	immediate = {
-		# Determine what the player's target culture is (based off of religion and capital region)
+		# Determine what the player's target culture is (based off of capital region/de jure)
 		if = {
 			limit = {
 				capital_province = {
 					geographical_region = custom_danish
 				}
 			}
-			# culture:danish = { save_scope_as = my_new_culture }
+			culture:danish = { save_scope_as = my_new_culture }
 		}
 		else_if = {
 			limit = {
@@ -548,7 +538,7 @@ global_culture.0012 = {
 					geographical_region = custom_norwegian
 				}
 			}
-			# culture:norwegian = { save_scope_as = my_new_culture }
+			culture:norwegian = { save_scope_as = my_new_culture }
 		}
 		else_if = {
 			limit = {
@@ -556,7 +546,7 @@ global_culture.0012 = {
 					geographical_region = custom_fennoscandia
 				}
 			}
-			# culture:swedish = { save_scope_as = my_new_culture }
+			culture:swedish = { save_scope_as = my_new_culture }
 		}
 
 		culture = { save_scope_as = old_culture }
@@ -579,7 +569,7 @@ global_culture.0012 = {
 		else_if = { # Some of my realm is in Scandinavia but I am not
 			limit = {
 				any_sub_realm_county = {
-					# culture = culture:norse
+					culture = culture:norse
 					title_province = {
 						geographical_region = custom_fennoscandia
 					}
@@ -590,41 +580,41 @@ global_culture.0012 = {
 				if = {
 					limit = {
 						title_province = { geographical_region = custom_danish }
-						# culture = culture:norse
+						culture = culture:norse
 					}
 					set_county_culture = culture:danish
 					if = {
 						limit = {
 							holder = { capital_county = prev }
 						}
-						# holder = { set_culture = culture:danish }
+						holder = { set_culture = culture:danish }
 					}
 				}
 				else_if = {
 					limit = {
 						title_province = { geographical_region = custom_norwegian }
-						# culture = culture:norse
+						culture = culture:norse
 					}
-					# set_county_culture = culture:norwegian
+					set_county_culture = culture:norwegian
 					if = {
 						limit = {
 							holder = { capital_county = prev }
 						}
-						# holder = { set_culture = culture:norwegian }
+						holder = { set_culture = culture:norwegian }
 					}
 				}
-				# else_if = {
-					# limit = {
-						# culture = culture:norse
-					# }
-					# set_county_culture = culture:swedish
-					# if = {
-						# limit = {
-							# holder = { capital_county = prev }
-						# }
-						# holder = { set_culture = culture:swedish }
-					# }
-				# }
+				else_if = {
+					limit = {
+						culture = culture:norse
+					}
+					set_county_culture = culture:swedish
+					if = {
+						limit = {
+							holder = { capital_county = prev }
+						}
+						holder = { set_culture = culture:swedish }
+					}
+				}
 			}
 		}
 	}
@@ -634,41 +624,11 @@ global_culture.0012 = {
 		name = global_culture.0012.b
 
 		trigger = {
-			custom_description = {
-				text = controls_enough_culture_counties
-				any_in_list = {
-					list = norse_counties
-					percent >= 0.8
-
-					OR = {
-						holder = root
-						holder = {
-							any_liege_or_above = {
-								this = root
-							}
-						}
-					}
-				}
-			}
+			highest_held_title_tier >= tier_empire
 		}
 
 		show_as_unavailable = {
-			custom_description = {
-				text = controls_enough_culture_counties	
-				any_in_list = {
-					list = norse_counties
-					percent < 0.8
-
-					OR = {
-						holder = root
-						holder = {
-							any_liege_or_above = {
-								this = root
-							}
-						}
-					}
-				}
-			}
+			highest_held_title_tier < tier_empire
 		}
 
 		custom_tooltip = global_culture.custom.keep_culture
@@ -723,6 +683,7 @@ global_culture.0015 = {
 #########################################################################
 
 global_culture.0031 = {
+	orphan = yes
 	scope = none
 	hidden = yes
 	
@@ -940,6 +901,7 @@ global_culture.0035 = {
 #########################################################################
 
 global_culture.3002 = {
+	orphan = yes
 	type = character_event
 	title = global_culture.3002.t
 	desc = global_culture.3002.desc
@@ -961,6 +923,7 @@ global_culture.3002 = {
 }
 
 global_culture.3003 = {
+	orphan = yes
 	type = character_event
 	title = global_culture.3003.t
 	desc = global_culture.3003.desc
@@ -982,6 +945,7 @@ global_culture.3003 = {
 }
 
 global_culture.3005 = {
+	orphan = yes
 	type = character_event
 	title = global_culture.3005.t
 	desc = global_culture.3005.desc
@@ -1021,89 +985,72 @@ scripted_trigger global_culture_3011_valid_for_sicilian_culture_trigger = {
 	}
 	culture != holder.culture
 	culture = {
-		NOR = {
-			this = culture:sicilian
-			any_parent_culture_or_above = {
-				this = culture:sicilian
-			}
-		}
 		OR = {
-			has_cultural_pillar = heritage_latin
-			has_cultural_pillar = heritage_berber
-			has_cultural_pillar = heritage_byzantine
-			has_cultural_pillar = heritage_frankish
-			has_cultural_pillar = heritage_arabic
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+			has_cultural_pillar = heritage_astrologer
+			has_cultural_pillar = heritage_nomad
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
 		}
 	}
 }
 
-# global_culture.3011 = {
-	# type = character_event
-	# title = global_culture.3011.t
-	# desc = global_culture.3011.desc
-	# theme = culture_change
-	# left_portrait = root
+global_culture.3011 = {
+	type = character_event
+	title = global_culture.3011.t
+	desc = global_culture.3011.desc
+	theme = culture_change
+	left_portrait = root
 	
-	# trigger = {
-		# culture = {
-			# NOT = { this = culture:sicilian }
-			# OR = {
-				# has_cultural_pillar = heritage_latin
-				# has_cultural_pillar = heritage_berber
-				# has_cultural_pillar = heritage_byzantine
-				# has_cultural_pillar = heritage_frankish
-				# has_cultural_pillar = heritage_arabic
-			# }
-		# }
-		# any_held_title = {
-			# global_culture_3011_valid_for_sicilian_culture_trigger = yes
-		# }		
-	# }
+	trigger = {
+		culture = {
+			OR = {
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+				has_cultural_pillar = heritage_astrologer
+				has_cultural_pillar = heritage_nomad
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+			}
+		}
+		any_held_title = {
+			global_culture_3011_valid_for_sicilian_culture_trigger = yes
+		}
+	}
 
-	# weight_multiplier = {
-		# base = 1
-		# modifier = {
-			# add = 2
-			# culture = culture:norman
-		# }
-	# }
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 2
+			culture = culture:norman
+		}
+	}
 
-	# immediate = {
-		# random_held_title = {
-			# limit = {
-				# global_culture_3011_valid_for_sicilian_culture_trigger = yes
-			# }
-			# weight = { # Try to approximate organic spread
-				# base = 1
-				# modifier = {
-					# add = 4
-					# any_neighboring_county = {
-						# culture = culture:sicilian
-					# }
-				# }
-			# }
-			# save_scope_as = county_to_change
-			# culture = {
-				# save_scope_as = old_culture
-			# }
-			# set_variable = {
-				# name = had_sicilian_county_conversion
-				# value = yes
-			# }
-		# }
-		# culture:sicilian = {
-			# save_scope_as = sicilian # For loc
-		# }
-		# debug_log = "Converted a province to Sicilian from global_culture.3011"
-	# }
+	immediate = {
+		random_held_title = {
+			limit = {
+				global_culture_3011_valid_for_sicilian_culture_trigger = yes
+			}
+			weight = { # Try to approximate organic spread
+				base = 1
+			}
+			save_scope_as = county_to_change
+			culture = {
+				save_scope_as = old_culture
+			}
+			set_variable = {
+				name = had_sicilian_county_conversion
+				value = yes
+			}
+		}
+		debug_log = "Converted a province to Sicilian from global_culture.3011"
+	}
 
-	# option = {
-		# name = global_culture.3011.a
-		# scope:county_to_change = {
-			# set_county_culture = culture:sicilian
-		# }
-	# }
-# }
+	option = {
+		name = global_culture.3011.a
+		scope:county_to_change = {
+		}
+	}
+}
 
 
 ################################
@@ -1112,31 +1059,7 @@ scripted_trigger global_culture_3011_valid_for_sicilian_culture_trigger = {
 # Updated for 1.5 by Henrik Lohmander
 ################################
 scripted_trigger global_culture_3012_valid_for_sicilian_culture_trigger = {
-	tier = tier_county
-	exists = holder
-	title_province = {
-		geographical_region = special_sicilian_culture_region
-	}
-	NOT = { exists = var:had_sicilian_county_conversion }
-	culture != holder.culture # No conversion for counties who match their holder's culture
-	culture = {
-		NOR = {
-			this = culture:sicilian
-			any_parent_culture_or_above = {
-				this = culture:sicilian
-			}
-		}
-		OR = {
-			has_cultural_pillar = heritage_latin
-			has_cultural_pillar = heritage_berber
-			has_cultural_pillar = heritage_byzantine
-			has_cultural_pillar = heritage_frankish
-			has_cultural_pillar = heritage_arabic
-		}
-	}
-	any_neighboring_county = {
-		culture = culture:sicilian
-	}
+	always = no
 }
 
 global_culture.3012 = {
@@ -1146,12 +1069,7 @@ global_culture.3012 = {
 	theme = culture_change
 	left_portrait = root
 	
-	trigger = {
-		# culture = culture:sicilian
-		any_held_title = {
-			global_culture_3012_valid_for_sicilian_culture_trigger = yes
-		}
-	}
+	trigger = { always = no }
 
 	immediate = {
 		random_held_title = {
@@ -1165,16 +1083,12 @@ global_culture.3012 = {
 				value = yes
 			}
 		}
-		culture:sicilian = {
-			save_scope_as = sicilian # For loc
-		}
 		debug_log = "Converted a province to Sicilian from global_culture.3012"
 	}
 
 	option = {
 		name = global_culture.3012.a
 		scope:county_to_change = {
-			set_county_culture = culture:sicilian
 		}
 	}
 }
@@ -1190,20 +1104,7 @@ global_culture.3012 = {
 # by Joe Parkin (based on Petter Vilburg)
 ################################
 scripted_trigger global_culture_4011_valid_for_goryeo_culture_trigger = {
-	tier = tier_county
-	exists = holder
-	title_province = { geographical_region = world_asia_korea }
-	NOT = { exists = var:had_goryeo_county_conversion }
-	# culture = {
-		# NOR = {
-			# this = culture:goryeo
-			# any_parent_culture_or_above = { this = culture:goryeo }
-		# }
-		# OR = {
-			# has_cultural_pillar = heritage_buyeo
-			# has_cultural_pillar = heritage_korean
-		# }
-	# }
+	always = no
 }
 
 global_culture.4011 = {
@@ -1217,17 +1118,7 @@ global_culture.4011 = {
 		animation = war_over_tie
 	}
 	
-	trigger = {
-		# culture = {
-			# NOT = { this = culture:goryeo }
-			# OR = {
-				# has_cultural_pillar = heritage_buyeo
-				# has_cultural_pillar = heritage_korean
-			# }
-		# }
-		any_held_county = { global_culture_4011_valid_for_goryeo_culture_trigger = yes }
-		exists = global_var:flag_united_the_husamguk	
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -1242,10 +1133,6 @@ global_culture.4011 = {
 			limit = { global_culture_4011_valid_for_goryeo_culture_trigger = yes }
 			weight = { # Try to approximate organic spread
 				base = 1
-				# modifier = {
-					# add = 4
-					# any_neighboring_county = { culture = culture:goryeo }
-				# }
 				modifier = {
 					add = 4
 					kingdom = holder.top_liege.capital_county.kingdom
@@ -1258,13 +1145,12 @@ global_culture.4011 = {
 				value = yes
 			}
 		}
-		# culture:goryeo = { save_scope_as = goryeo } # For loc
 		debug_log = "Converted a province to Goryeo from global_culture.4011"
 	}
 
 	option = {
 		name = global_culture.3011.a
-		# scope:county_to_change = { set_county_culture = culture:goryeo }
+		scope:county_to_change = {  }
 	}
 }
 
@@ -1274,21 +1160,7 @@ global_culture.4011 = {
 # Updated for 1.5 by Henrik Lohmander
 ################################
 scripted_trigger global_culture_4012_valid_for_goryeo_culture_trigger = {
-	tier = tier_county
-	exists = holder
-	title_province = { geographical_region = world_asia_korea }
-	NOT = { exists = var:had_goryeo_county_conversion }
-	# culture = {
-		# NOR = {
-			# this = culture:goryeo
-			# any_parent_culture_or_above = { this = culture:goryeo }
-		# }
-		# OR = {
-			# has_cultural_pillar = heritage_buyeo
-			# has_cultural_pillar = heritage_korean
-		# }
-	# }
-	# any_neighboring_county = { culture = culture:goryeo }
+	always = no
 }
 
 global_culture.4012 = {
@@ -1302,21 +1174,13 @@ global_culture.4012 = {
 		animation = war_over_tie
 	}
 	
-	trigger = {
-		# culture = culture:goryeo
-		any_held_title = { global_culture_4012_valid_for_goryeo_culture_trigger = yes }
-		exists = global_var:flag_united_the_husamguk
-	}
+	trigger = { always = no }
 
 	immediate = {
 		random_held_title = {
 			limit = { global_culture_4012_valid_for_goryeo_culture_trigger = yes }
 			weight = { # Try to approximate organic spread
 				base = 1
-				# modifier = {
-					# add = 4
-					# any_neighboring_county = { culture = culture:goryeo }
-				# }
 				modifier = {
 					add = 4
 					kingdom = holder.top_liege.capital_county.kingdom
@@ -1329,12 +1193,11 @@ global_culture.4012 = {
 				value = yes
 			}
 		}
-		# culture:goryeo = { save_scope_as = goryeo } # For loc
 		debug_log = "Converted a province to Goryeo from global_culture.4012"
 	}
 
 	option = {
 		name = global_culture.3012.a
-		# scope:county_to_change = { set_county_culture = culture:goryeo }
+		scope:county_to_change = {  }
 	}
 }

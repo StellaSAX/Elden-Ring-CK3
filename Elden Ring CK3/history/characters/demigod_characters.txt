@@ -5,12 +5,12 @@
 	sexuality = bisexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 32
-	martial = 28
-	stewardship = 30
-	intrigue = 27
-	learning = 38
-	prowess = 35
+	diplomacy = 22
+	martial = 18
+	stewardship = 20
+	intrigue = 17
+	learning = 28
+	prowess = 25
 	health = 10
 	
 	rite = shaman_rite
@@ -44,6 +44,7 @@
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 	707.1.1 = {
@@ -81,11 +82,11 @@ radagon = {
 	sexuality = bisexual
 	dynasty = dynn_golden_order
 	
-	diplomacy = 24
-	martial = 36
-	stewardship = 18
-	intrigue = 17
-	learning = 34
+	diplomacy = 17
+	martial = 26
+	stewardship = 13
+	intrigue = 16
+	learning = 28
 	prowess = 52
 	health = 10
 	
@@ -142,12 +143,12 @@ hoarah_loux = {
 	sexuality = heterosexual
 	dynasty = dynn_loux
 	
-	diplomacy = 26
-	martial = 44
-	stewardship = 16
-	intrigue = 12
-	learning = 11
-	prowess = 59
+	diplomacy = 19
+	martial = 37
+	stewardship = 14
+	intrigue = 13
+	learning = 12
+	prowess = 63
 	health = 20
 	
 	rite = badlander_rite
@@ -174,6 +175,7 @@ hoarah_loux = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 	733.5.10 = {
@@ -197,11 +199,11 @@ messmer = {
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 14
-	martial = 33
-	stewardship = 16
-	intrigue = 19
-	learning = 18
+	diplomacy = 12
+	martial = 28
+	stewardship = 15
+	intrigue = 18
+	learning = 17
 	prowess = 51
 	health = 10
 	
@@ -235,11 +237,13 @@ messmer = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 	}
 	1710.2.29 = {
 		rite = messmer_rite
+		add_trait = disinherited
 	}
 	1810.1.1 = {
 		culture = cul_shadowlander
@@ -260,11 +264,11 @@ melina = {
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 25
-	martial = 14
+	diplomacy = 18
+	martial = 15
 	stewardship = 12
-	intrigue = 24
-	learning = 32
+	intrigue = 25
+	learning = 27
 	prowess = 22
 	health = 10
 	
@@ -299,6 +303,7 @@ melina = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 	}
@@ -310,11 +315,11 @@ godwyn = {
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 38
-	martial = 34
-	stewardship = 25
-	intrigue = 18
-	learning = 24
+	diplomacy = 25
+	martial = 18
+	stewardship = 17
+	intrigue = 16
+	learning = 21
 	prowess = 48
 	health = 10
 	
@@ -350,6 +355,7 @@ godwyn = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 	}
@@ -374,11 +380,11 @@ morgott = {
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 20
-	martial = 37
-	stewardship = 16
-	intrigue = 15
-	learning = 28
+	diplomacy = 17
+	martial = 25
+	stewardship = 14
+	intrigue = 12
+	learning = 19
 	prowess = 49
 	health = 10
 	
@@ -416,6 +422,7 @@ morgott = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 	}
@@ -438,10 +445,10 @@ mohg = {
 	dynasty = dynn_erdtree
 	
 	diplomacy = 16
-	martial = 34
+	martial = 21
 	stewardship = 13
-	intrigue = 38
-	learning = 29
+	intrigue = 29
+	learning = 25
 	prowess = 53
 	health = 10
 	
@@ -477,6 +484,7 @@ mohg = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 	}
@@ -503,10 +511,10 @@ radahn = {
 	dynasty = dynn_caria
 	
 	diplomacy = 19
-	martial = 41
-	stewardship = 20
-	intrigue = 12
-	learning = 16
+	martial = 36
+	stewardship = 18
+	intrigue = 15
+	learning = 17
 	prowess = 65
 	health = 10
 	
@@ -540,6 +548,7 @@ radahn = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 	1572.1.1 = {
@@ -586,10 +595,10 @@ rykard = {
 	dynasty = dynn_caria
 	
 	diplomacy = 18
-	martial = 34
-	stewardship = 23
-	intrigue = 40
-	learning = 33
+	martial = 20
+	stewardship = 19
+	intrigue = 21
+	learning = 15
 	prowess = 46
 	health = 10
 	
@@ -626,6 +635,7 @@ rykard = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 	1782.1.1 = {
@@ -663,6 +673,7 @@ rykard = {
 	7241.1.1 = {
 		give_nickname = nick_lordlady_of_blasphemy
 		add_trait = god_serpent
+		add_trait = disinherited
 	}
 }
 
@@ -673,11 +684,11 @@ ranni = {
 	sexuality = bisexual
 	dynasty = dynn_caria
 	
-	diplomacy = 24
-	martial = 15
-	stewardship = 19
-	intrigue = 48
-	learning = 42
+	diplomacy = 17
+	martial = 11
+	stewardship = 13
+	intrigue = 18
+	learning = 24
 	prowess = 12
 	health = 10
 	
@@ -715,6 +726,7 @@ ranni = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 	1782.1.1 = {
@@ -798,11 +810,11 @@ miquella = {
 	sexuality = bisexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 42
+	diplomacy = 31
 	martial = 12
-	stewardship = 30
-	intrigue = 35
-	learning = 44
+	stewardship = 20
+	intrigue = 25
+	learning = 39
 	prowess = 11
 	health = 10
 	
@@ -839,6 +851,7 @@ miquella = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 		trait = eternal_youth
@@ -886,11 +899,11 @@ trina = {
 	sexuality = bisexual
 	dynasty = dynn_slumber
 	
-	diplomacy = 33
+	diplomacy = 14
 	martial = 8
-	stewardship = 14
-	intrigue = 27
-	learning = 40
+	stewardship = 12
+	intrigue = 26
+	learning = 41
 	prowess = 5
 	health = 10
 	
@@ -927,6 +940,7 @@ trina = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 	}
@@ -942,9 +956,9 @@ malenia = {
 	sexuality = bisexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 17
-	martial = 38
-	stewardship = 15
+	diplomacy = 16
+	martial = 35
+	stewardship = 13
 	intrigue = 18
 	learning = 20
 	prowess = 70
@@ -970,21 +984,11 @@ malenia = {
 	mother = marika
 	father = radagon
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp2_iberian_christian_02
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-			custom_clothes=f_clothes_sec_ep2_indian_war_nob_01_hi
-			custom_cloaks=f_cloaks_sec_ep2_western_travel_01
-		}
-	}
-	
 	2020.8.23 = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_4
 		trait = scarlet_rot_malenia
@@ -1106,7 +1110,7 @@ marimell = {
 
 godwald = {
 	name = "Godwald"
-	#dna = godwald_dna
+	dna = godwald_dna
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
@@ -1133,6 +1137,13 @@ godwald = {
 	disallow_random_traits = yes
 	
 	father = godwyn
+	
+	portrait_override = {
+		portrait_modifier_overrides={
+			custom_beards=male_empty
+			custom_hair=male_hair_fp2_iberian_muslim_03
+		}
+	}
 	
 	4258.4.17 = {
 		birth = yes
@@ -1244,15 +1255,15 @@ godmyr = {
 
 godefroy = {
 	name = "Godefroy"
-	#dna = godefroy_dna
+	dna = godefroy_dna
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 15
-	martial = 27
-	stewardship = 12
-	intrigue = 15
-	learning = 12
+	diplomacy = 14
+	martial = 19
+	stewardship = 11
+	intrigue = 14
+	learning = 13
 	prowess = 38
 	health = 10
 	
@@ -1273,10 +1284,18 @@ godefroy = {
 	
 	father = godwald
 	
+	portrait_override = {
+		portrait_modifier_overrides={
+			custom_beards=male_beard_mena_04
+			custom_hair=male_hair_fp1_08
+		}
+	}
+	
 	5977.10.2 = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_2
 	}
@@ -1341,11 +1360,11 @@ godrick = {
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 12
-	martial = 22
-	stewardship = 11
-	intrigue = 19
-	learning = 14
+	diplomacy = 11
+	martial = 17
+	stewardship = 12
+	intrigue = 15
+	learning = 10
 	prowess = 30
 	health = 10
 	
@@ -1379,6 +1398,7 @@ godrick = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = demigod_tier_1
 	}

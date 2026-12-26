@@ -22,15 +22,6 @@ bog_poison_max_combat_roll = {
 	decimals = 0
 }
 
-bog_poison_development_growth = {
-	decimals = 1
-}
-
-bog_poison_development_growth_factor = {
-	decimals = 0
-	percent = yes
-}
-
 bog_poison_construction_gold_cost = {
 	decimals = 0
 	color = bad
@@ -129,15 +120,6 @@ scarlet_swamp_min_combat_roll = {
 
 scarlet_swamp_max_combat_roll = {
 	decimals = 0
-}
-
-scarlet_swamp_development_growth = {
-	decimals = 1
-}
-
-scarlet_swamp_development_growth_factor = {
-	decimals = 0
-	percent = yes
 }
 
 scarlet_swamp_construction_gold_cost = {
@@ -240,15 +222,6 @@ lava_lake_max_combat_roll = {
 	decimals = 0
 }
 
-lava_lake_development_growth = {
-	decimals = 1
-}
-
-lava_lake_development_growth_factor = {
-	decimals = 0
-	percent = yes
-}
-
 lava_lake_construction_gold_cost = {
 	decimals = 0
 	color = bad
@@ -347,15 +320,6 @@ abyssal_woods_min_combat_roll = {
 
 abyssal_woods_max_combat_roll = {
 	decimals = 0
-}
-
-abyssal_woods_development_growth = {
-	decimals = 1
-}
-
-abyssal_woods_development_growth_factor = {
-	decimals = 0
-	percent = yes
 }
 
 abyssal_woods_construction_gold_cost = {
@@ -459,10 +423,12 @@ narrow_path_max_combat_roll = {
 }
 
 narrow_path_development_growth = {
+	prefix = MOD_PROSPERITY_PREFIX
 	decimals = 1
 }
 
 narrow_path_development_growth_factor = {
+	prefix = MOD_PROSPERITY_PREFIX
 	decimals = 0
 	percent = yes
 }

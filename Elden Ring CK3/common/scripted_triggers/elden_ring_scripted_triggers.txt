@@ -6,7 +6,7 @@
 		has_trait = mausoleum_knight
 		has_trait = sorcerous_knight
 		has_trait = bloodhound_knight
-		has_trait = rot_knight
+		has_trait = cleanrot_knight
 		has_trait = frenzied_knight
 		has_trait = cuckoo_knight
 		has_trait = drake_knight
@@ -57,6 +57,16 @@ is_demigod = {
 	}
 }
 
+is_god_or_demigod = {
+	OR = {
+		has_trait = god
+		has_trait = demigod_tier_4
+		has_trait = demigod_tier_3
+		has_trait = demigod_tier_2
+		has_trait = demigod_tier_1
+	}
+}
+
 has_special_body = {
 	OR = {
 		has_trait = god_serpent
@@ -66,11 +76,67 @@ has_special_body = {
 	}
 }
 
+can_be_injured = {
+	OR = {
+		has_trait = god
+		has_trait = demigod_tier_4
+		has_trait = demigod_tier_3
+		has_trait = demigod_tier_2
+		has_trait = demigod_tier_1
+		has_trait = god_serpent
+		has_trait = bodiless
+		has_trait = shadowbound_beast
+		has_trait = ranni_doll_body
+		has_trait = crucified_erdtree
+		has_trait = imprisoned_evergaol
+		has_trait = death_nonpermanent
+	}
+}
+
 is_tarnished = {
 	OR = {
 		has_trait = tarnished
 		has_trait = graceless_tarnished
 	}
+}
+
+is_dragon = {
+	culture = {
+		has_cultural_pillar = heritage_ancient_dragon
+	}
+}
+
+can_access_shadowrealm = {
+	OR = {
+		has_character_modifier = land_of_shadows_passage
+		NOT = { global_var:land_of_shadows_sealed ?= yes }
+		er_is_wilderness_ruler = yes
+		is_marika = yes
+	}
+}
+
+messmer_crusade_active = {
+	global_var:messmers_crusade_active ?= yes
+}
+
+can_receive_eternal_gift = {
+	culture = {
+		NOR = {
+			has_cultural_pillar = heritage_albinauric
+			has_cultural_pillar = heritage_albinauric_secondgen
+			has_cultural_pillar = heritage_ancient_dragon
+			has_cultural_pillar = heritage_misbegotten
+			has_cultural_pillar = heritage_demihuman
+			has_cultural_pillar = heritage_giant
+			has_cultural_pillar = heritage_beastman
+			has_cultural_pillar = heritage_ancestral_follower
+			has_cultural_pillar = heritage_er_wilderness
+		}
+	}
+}
+
+has_eternal_gift = {
+	has_character_modifier = gift_from_the_eternal
 }
 
 is_grace_tarnished = {
@@ -83,6 +149,8 @@ cannot_seduce = {
 		has_trait = crucified_erdtree
 		has_trait = imprisoned_evergaol
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
+		has_trait = no_marry
 	}
 }
 
@@ -90,7 +158,7 @@ cannot_be_seduced = {
 	OR = {
 		has_trait = god_serpent
 		has_trait = crucified_erdtree
-		has_trait = puppet
+		has_trait = mindless_puppet
 		has_trait = no_marry
 		has_trait = god
 		has_trait = demigod_tier_4
@@ -99,6 +167,7 @@ cannot_be_seduced = {
 		has_trait = demigod_tier_1
 		has_trait = imprisoned_evergaol
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
 	}
 }
 
@@ -115,6 +184,7 @@ cannot_be_murdered = {
 		has_trait = bodiless
 		has_trait = ranni_doll_body
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
 	}
 }
 
@@ -131,6 +201,7 @@ cannot_be_imprisoned = {
 		has_trait = bodiless
 		has_trait = ranni_doll_body
 		has_trait = death_nonpermanent
+		has_trait = eldl_fire_giant
 	}
 }
 
@@ -138,9 +209,18 @@ is_dead_temporarily = {
 	has_trait = death_nonpermanent
 }
 
+forbidden_from_gaming = {
+	OR = {
+		has_trait = death_nonpermanent
+		has_trait = crucified_erdtree
+		has_trait = imprisoned_evergaol
+	}
+}
+
 cannot_convert_culture = {
 	OR = {
 		culture = culture:cul_albinauric
+		culture = culture:cul_albinauric_secondgen
 		culture = culture:cul_ancient_dragon
 		culture = culture:cul_drake
 		culture = culture:cul_beastman
@@ -148,12 +228,16 @@ cannot_convert_culture = {
 		culture = culture:cul_misbegotten
 		culture = culture:cul_bloodfiend
 		culture = { any_parent_culture_or_above = { this = culture:cul_albinauric } }
+		culture = { any_parent_culture_or_above = { this = culture:cul_albinauric_secondgen } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_ancient_dragon } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_drake } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_beastman } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_demihuman } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_misbegotten } }
 		culture = { any_parent_culture_or_above = { this = culture:cul_bloodfiend } }
+		
+		culture = culture:cul_fire_giant
+		culture = { any_parent_culture_or_above = { this = culture:cul_fire_giant } }
 	}
 }
 
@@ -214,11 +298,24 @@ is_morgott = {
 	this = character:morgott
 }
 
+is_messmer = {
+	this = character:messmer
+}
+
 holds_deathrune = {
 	$CHARACTER$ = {
 		any_character_artifact = {
 			has_variable = runeofdeath
 		}
+	}
+}
+
+cannot_catch_scarlet_rot = {
+	OR = {
+		#has_trait = scarlet_rot_child
+		has_trait = scarlet_rot_malenia
+		has_trait = god
+		any_equipped_character_artifact = { has_variable = gold_needle_broken }
 	}
 }
 
@@ -250,7 +347,6 @@ has_magic_education_trait_trigger = {
 		has_trait = incantation_erdtree
 		has_trait = incantation_flame
 		has_trait = incantation_frenzy
-		has_trait = incantation_lightning
 		has_trait = incantation_messmers_flame
 		has_trait = incantation_miquella
 		has_trait = incantation_order
@@ -289,7 +385,6 @@ incantation_trait_trigger = {
 		has_trait = incantation_erdtree
 		has_trait = incantation_flame
 		has_trait = incantation_frenzy
-		has_trait = incantation_lightning
 		has_trait = incantation_messmers_flame
 		has_trait = incantation_miquella
 		has_trait = incantation_order
@@ -297,4 +392,35 @@ incantation_trait_trigger = {
 		has_trait = incantation_spiral
 		has_trait = incantation_two_fingers
 	}
+}
+
+er_province_has_scarlet_rot_trigger = {
+	any_province_epidemic = {
+		epidemic_type = epidemic_type:scarlet_rot
+	}
+}
+
+er_scarlet_rot_caelid_gap_trigger = {
+	er_scarlet_rot_caelid_is_permanent_trigger = yes
+	has_holding = yes
+	er_province_has_scarlet_rot_trigger = no
+}
+
+er_scarlet_rot_caelid_county_needs_seed_trigger = {
+	title_province = { er_scarlet_rot_caelid_is_permanent_trigger = yes }
+	OR = {
+		title_province = { er_scarlet_rot_caelid_gap_trigger = yes }
+		AND = {
+			title_province = { has_holding = no }
+			NOT = {
+				any_county_province = { er_province_has_scarlet_rot_trigger = yes }
+			}
+		}
+	}
+}
+
+er_scarlet_rot_caelid_is_permanent_trigger = {
+	geographical_region = scarlet_rot_caelid
+	has_game_rule = yes_scarlet_rot_in_caelid
+	NOT = { has_global_variable = er_scarlet_rot_caelid_burned }
 }

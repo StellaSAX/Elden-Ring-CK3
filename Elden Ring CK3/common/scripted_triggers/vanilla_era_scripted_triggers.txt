@@ -1,0 +1,37 @@
+﻿# Vanilla scripted triggers with the medieval eras swapped for the mod's eras
+# early medieval = eight millenium late, high = ninth early, late = ninth late, tribal = eight early
+
+### From 00_artifact_triggers.txt
+
+### From 04_ep2_tournament_triggers.txt
+
+chariot_race_trigger = {
+	involved_activity.activity_host.culture = {
+		OR = {
+			AND = {
+				has_cultural_tradition = tradition_ep3_roman_ceremonies
+				NOT = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
+			}
+			this = culture:roman
+		}
+	}
+}
+
+### From 01_fp1_scripted_triggers.txt
+
+fp1_can_raise_stele_trigger = {
+	OR = {
+		culture = { has_cultural_parameter = has_access_to_runestones }
+		has_character_modifier = embraced_local_traditions_modifier
+	}
+	culture = {
+		NOT = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+	}
+}
+
+fp1_can_raise_stele_title_scope_trigger = {
+	culture = {
+		has_cultural_pillar = heritage_north_germanic
+		NOT = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+	}
+}

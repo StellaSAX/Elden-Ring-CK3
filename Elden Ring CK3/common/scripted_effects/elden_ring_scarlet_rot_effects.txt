@@ -1,0 +1,40 @@
+﻿er_scarlet_rot_caelid_maintenance_effect = {
+	if = {
+		limit = {
+			has_game_rule = yes_scarlet_rot_in_caelid
+			NOT = { has_global_variable = er_scarlet_rot_caelid_burned }
+		}
+		every_county_in_region = {
+			region = scarlet_rot_caelid
+			er_scarlet_rot_caelid_maintenance_county_effect = yes
+		}
+	}
+}
+
+er_scarlet_rot_caelid_maintenance_county_effect = {
+	if = {
+		limit = {
+			er_scarlet_rot_caelid_county_needs_seed_trigger = yes
+		}
+		if = {
+			limit = {
+				title_province = { er_scarlet_rot_caelid_gap_trigger = yes }
+			}
+			title_province = {
+				create_epidemic_outbreak = {
+					type = scarlet_rot
+					intensity = apocalyptic
+				}
+			}
+		}
+		else = {
+			random_county_province = {
+				limit = { er_scarlet_rot_caelid_gap_trigger = yes }
+				create_epidemic_outbreak = {
+					type = scarlet_rot
+					intensity = apocalyptic
+				}
+			}
+		}
+	}
+}

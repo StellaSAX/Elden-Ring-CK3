@@ -1,0 +1,93 @@
+﻿# Treasure hunt / adventurer inspiration destinations for the mod's own regions
+
+# Picks a county in REGION and saves its capital province as scope:location
+# Prefers settled counties, falls back to wilderness. Never the county the adventurer is already in
+er_treasure_hunt_pick_location_effect = {
+	random_county_in_region = {
+		region = $REGION$
+		limit = {
+			er_is_wilderness_county = no
+			NOT = { any_county_province = { this = scope:adventurer.location } }
+		}
+		alternative_limit = {
+			NOT = { any_county_province = { this = scope:adventurer.location } }
+		}
+		title_province = { save_scope_as = location }
+	}
+}
+
+# Overrides the vanilla effect in 00_ep1_inspiration_effects.txt, which only knows real world regions
+get_adventure_inspiration_start_location = {
+	$ADVENTURER$ = { save_scope_as = adventurer }
+	scope:adventurer = {
+		# Treasure hunt reward: the hunt already has a destination, so use that
+		if = {
+			limit = { exists = scope:task_contract_destination }
+			scope:task_contract_destination = { save_scope_as = location }
+		}
+		else_if = {
+			limit = { exists = var:adventure_destination }
+			switch = {
+				trigger = var:adventure_destination
+				flag:er_limgrave = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_limgrave }
+				}
+				flag:er_liurnia = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_liurnia }
+				}
+				flag:er_caelid = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_caelid }
+				}
+				flag:er_leyndell = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_leyndell }
+				}
+				flag:er_mountaintops = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_mountaintops }
+				}
+				flag:er_haligtree = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_haligtree }
+				}
+				flag:er_deeproot = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_deeproot }
+				}
+				flag:er_siofra = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_siofra }
+				}
+				flag:er_ainsel = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_ainsel }
+				}
+				flag:er_farum_azula = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_farum_azula }
+				}
+				flag:er_gravesite = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_gravesite }
+				}
+				flag:er_scadu_altus = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_scadu_altus }
+				}
+				flag:er_rauh = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_rauh }
+				}
+				flag:er_hinterlands = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_hinterlands }
+				}
+				flag:er_jagged_peak = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_jagged_peak }
+				}
+				flag:er_cerulean_coast = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_cerulean_coast }
+				}
+				flag:er_charo_grave = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_charo_grave }
+				}
+				flag:er_abyssal_woods = {
+					er_treasure_hunt_pick_location_effect = { REGION = region_abyssal_woods }
+				}
+				# Vanilla destination flags have no place in the mod, so go anywhere in the Lands Between
+				fallback = {
+					er_treasure_hunt_pick_location_effect = { REGION = world_lands_between }
+				}
+			}
+		}
+	}
+}

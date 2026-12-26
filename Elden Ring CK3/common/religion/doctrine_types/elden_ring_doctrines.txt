@@ -6,15 +6,15 @@ doctrine_grafting_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_grafting_crime }
+			limit = { rite_has_doctrine = doctrine_grafting_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_grafting_accepted }
+			limit = { rite_has_doctrine = doctrine_grafting_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_grafting_virtuous }
+			limit = { rite_has_doctrine = doctrine_grafting_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -30,11 +30,11 @@ doctrine_grafting_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_grafting_shunned }
+			limit = { rite_has_doctrine = doctrine_grafting_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_grafting_virtuous }
+			limit = { rite_has_doctrine = doctrine_grafting_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -49,11 +49,11 @@ doctrine_grafting_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_grafting_accepted }
+			limit = { rite_has_doctrine = doctrine_grafting_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_grafting_crime }
+			limit = { rite_has_doctrine = doctrine_grafting_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -68,15 +68,15 @@ doctrine_grafting_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_grafting_virtuous }
+			limit = { rite_has_doctrine = doctrine_grafting_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_grafting_shunned }
+			limit = { rite_has_doctrine = doctrine_grafting_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_grafting_crime }
+			limit = { rite_has_doctrine = doctrine_grafting_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -96,15 +96,15 @@ doctrine_omen_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_omen_crime }
+			limit = { rite_has_doctrine = doctrine_omen_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_omen_accepted }
+			limit = { rite_has_doctrine = doctrine_omen_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_omen_virtuous }
+			limit = { rite_has_doctrine = doctrine_omen_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -112,7 +112,7 @@ doctrine_omen_crime = {
 		omen_illegal = yes
 	}
 	traits = {
-		sins = { omen_horn_trait }
+		sins = { omen_horned }
 	}
 }
 doctrine_omen_shunned = {
@@ -122,11 +122,11 @@ doctrine_omen_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_omen_shunned }
+			limit = { rite_has_doctrine = doctrine_omen_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_omen_virtuous }
+			limit = { rite_has_doctrine = doctrine_omen_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -141,11 +141,11 @@ doctrine_omen_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_omen_accepted }
+			limit = { rite_has_doctrine = doctrine_omen_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_omen_crime }
+			limit = { rite_has_doctrine = doctrine_omen_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -160,20 +160,20 @@ doctrine_omen_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_omen_virtuous }
+			limit = { rite_has_doctrine = doctrine_omen_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_omen_shunned }
+			limit = { rite_has_doctrine = doctrine_omen_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_omen_crime }
+			limit = { rite_has_doctrine = doctrine_omen_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
 	traits = {
-		virtues = { omen_horn_trait }
+		virtues = { omen_horned }
 	}
 	parameters = {
 		omen_accepted = yes
@@ -190,15 +190,15 @@ doctrine_order_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_order_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_order_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_order_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_order_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_order_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_order_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -216,11 +216,11 @@ doctrine_order_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_order_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_order_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_order_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_order_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -235,11 +235,11 @@ doctrine_order_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_order_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_order_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_order_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_order_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -254,15 +254,15 @@ doctrine_order_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_order_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_order_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_order_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_order_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_order_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_order_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -282,15 +282,15 @@ doctrine_erdtree_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -308,11 +308,11 @@ doctrine_erdtree_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -327,11 +327,11 @@ doctrine_erdtree_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -346,15 +346,15 @@ doctrine_erdtree_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_erdtree_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_erdtree_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -374,15 +374,15 @@ doctrine_fire_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_fire_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_fire_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_fire_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -400,11 +400,11 @@ doctrine_fire_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_fire_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_fire_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -419,11 +419,11 @@ doctrine_fire_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_fire_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_fire_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -438,15 +438,15 @@ doctrine_fire_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_fire_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_fire_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_fire_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_fire_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -466,15 +466,15 @@ doctrine_ice_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_ice_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_ice_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_ice_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -493,11 +493,11 @@ doctrine_ice_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_ice_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_ice_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -512,11 +512,11 @@ doctrine_ice_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_ice_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_ice_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -531,15 +531,15 @@ doctrine_ice_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_ice_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_ice_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_ice_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_ice_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -559,15 +559,15 @@ doctrine_glintstone_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -586,11 +586,11 @@ doctrine_glintstone_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -605,11 +605,11 @@ doctrine_glintstone_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -624,15 +624,15 @@ doctrine_glintstone_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_glintstone_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_glintstone_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -652,15 +652,15 @@ doctrine_carian_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_carian_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_carian_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_carian_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -679,11 +679,11 @@ doctrine_carian_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_carian_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_carian_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -698,11 +698,11 @@ doctrine_carian_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_carian_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_carian_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -717,15 +717,15 @@ doctrine_carian_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_carian_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_carian_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_carian_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_carian_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -745,15 +745,15 @@ doctrine_night_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_night_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_night_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_night_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_night_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_night_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_night_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -772,11 +772,11 @@ doctrine_night_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_night_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_night_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_night_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_night_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -791,11 +791,11 @@ doctrine_night_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_night_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_night_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_night_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_night_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -810,15 +810,15 @@ doctrine_night_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_night_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_night_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_night_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_night_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_night_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_night_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -838,15 +838,15 @@ doctrine_claymen_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -865,11 +865,11 @@ doctrine_claymen_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -884,11 +884,11 @@ doctrine_claymen_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -903,15 +903,15 @@ doctrine_claymen_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_claymen_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_claymen_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -931,15 +931,15 @@ doctrine_gravity_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -958,11 +958,11 @@ doctrine_gravity_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -977,11 +977,11 @@ doctrine_gravity_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -996,15 +996,15 @@ doctrine_gravity_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_gravity_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_gravity_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1024,15 +1024,15 @@ doctrine_magma_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_magma_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_magma_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_magma_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1051,11 +1051,11 @@ doctrine_magma_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_magma_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_magma_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1070,11 +1070,11 @@ doctrine_magma_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_magma_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_magma_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1089,15 +1089,15 @@ doctrine_magma_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_magma_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_magma_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_magma_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_magma_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1117,15 +1117,15 @@ doctrine_lightning_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1144,11 +1144,11 @@ doctrine_lightning_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1163,11 +1163,11 @@ doctrine_lightning_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1182,15 +1182,15 @@ doctrine_lightning_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_lightning_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_lightning_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1210,15 +1210,15 @@ doctrine_dragon_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1237,11 +1237,11 @@ doctrine_dragon_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1256,11 +1256,11 @@ doctrine_dragon_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1275,15 +1275,15 @@ doctrine_dragon_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_dragon_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_dragon_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1303,15 +1303,15 @@ doctrine_bestial_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1330,11 +1330,11 @@ doctrine_bestial_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1349,11 +1349,11 @@ doctrine_bestial_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1368,15 +1368,15 @@ doctrine_bestial_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_bestial_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_bestial_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1396,15 +1396,15 @@ doctrine_spiral_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1423,11 +1423,11 @@ doctrine_spiral_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1442,11 +1442,11 @@ doctrine_spiral_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1461,15 +1461,15 @@ doctrine_spiral_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_spiral_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_spiral_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1489,15 +1489,15 @@ doctrine_blood_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_blood_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blood_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blood_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1516,11 +1516,11 @@ doctrine_blood_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_blood_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blood_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1535,11 +1535,11 @@ doctrine_blood_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_blood_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blood_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1554,15 +1554,15 @@ doctrine_blood_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_blood_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blood_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blood_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_blood_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1582,15 +1582,15 @@ doctrine_death_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_death_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_death_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_death_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_death_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_death_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_death_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1609,11 +1609,11 @@ doctrine_death_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_death_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_death_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_death_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_death_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1628,11 +1628,11 @@ doctrine_death_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_death_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_death_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_death_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_death_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1647,15 +1647,15 @@ doctrine_death_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_death_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_death_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_death_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_death_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_death_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_death_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1675,15 +1675,15 @@ doctrine_blackflame_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1702,11 +1702,11 @@ doctrine_blackflame_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1721,11 +1721,11 @@ doctrine_blackflame_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1740,15 +1740,15 @@ doctrine_blackflame_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_blackflame_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_blackflame_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1768,15 +1768,15 @@ doctrine_rot_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_rot_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_rot_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_rot_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1795,11 +1795,11 @@ doctrine_rot_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_rot_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_rot_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1814,11 +1814,11 @@ doctrine_rot_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_rot_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_rot_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1833,15 +1833,15 @@ doctrine_rot_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_rot_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_rot_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_rot_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_rot_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1861,15 +1861,15 @@ doctrine_sleep_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1888,11 +1888,11 @@ doctrine_sleep_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1907,11 +1907,11 @@ doctrine_sleep_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -1926,15 +1926,15 @@ doctrine_sleep_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_sleep_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_sleep_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1954,15 +1954,15 @@ doctrine_frenzy_affinity_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -1981,11 +1981,11 @@ doctrine_frenzy_affinity_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -2000,11 +2000,11 @@ doctrine_frenzy_affinity_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_low
 		if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_accepted }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -2019,15 +2019,15 @@ doctrine_frenzy_affinity_virtuous = {
 	piety_cost = {
 		value = faith_tenet_cost_massive
 		if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_virtuous }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_shunned }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = doctrine_frenzy_affinity_crime }
+			limit = { rite_has_doctrine = doctrine_frenzy_affinity_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -2086,7 +2086,6 @@ special_doctrine_is_golden_faith = {
 		
 		parameter_opinion_override = {
 			golden_syncretic_actor = 30
-			enemy_of_order_religion = -30
 		}
 	}
 }

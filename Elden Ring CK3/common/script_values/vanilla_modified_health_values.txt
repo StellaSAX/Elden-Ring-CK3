@@ -1,0 +1,73 @@
+﻿# Target weight, read by code. Code adds obese_modifier/malnourished_modifier at +50/-50 current weight
+character_weight_target_value = {
+	add = character_weight_base_value
+	save_temporary_value_as = character_weight_base
+
+	#To even the numbers out some if you have "good" and/or active traits
+	if = {
+		limit = { #You weigh too little
+			scope:character_weight_base < base_weight_minus
+		}
+		if = {
+			limit = { has_trait = lifestyle_hunter }
+			add = 2
+			if = {
+				limit = {
+					hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 50 }
+				}
+				add = 2
+			}				
+			if = {
+				limit = {
+					hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 100 }
+				}
+				add = 2
+			}
+		}
+		if = {
+			limit = {
+				has_lifestyle = martial_lifestyle
+			}
+			add = 10
+		}
+	}
+	else_if = { #You weigh too much
+		limit = {
+			scope:character_weight_base > base_weight_plus
+		}
+		if = {
+			limit = { has_trait = lifestyle_hunter }
+			if = {
+				limit = {
+					hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 50 }
+				}
+				add = -2
+			}
+			if = {
+				limit = {
+					hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 100 }
+				}
+				add = -2
+			}
+			else = {
+				add = -2
+			}
+		}
+		if = {
+			limit = {
+				has_lifestyle = martial_lifestyle
+			}
+			add = -10
+		}
+	}
+
+	if = {
+		limit = {
+			OR = {
+				has_special_body = yes
+				is_god_or_demigod = yes
+			}
+		}
+		multiply = 0
+	}
+}

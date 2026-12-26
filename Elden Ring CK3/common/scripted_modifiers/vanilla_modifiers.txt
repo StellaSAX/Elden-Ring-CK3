@@ -1,0 +1,6782 @@
+﻿# Vanilla modifiers without the real-world checks, with Elden Ring equivalents where they fit
+# Each entry overrides the one of the same name in the vanilla files
+
+religion_demand_conversion_default_modifier = {
+	opinion_modifier = {
+		opinion_target = scope:puppet_or_actor
+		who = scope:recipient
+		multiplier = {
+			value = 1
+			if = {
+				limit = {
+					scope:puppet_or_actor ?= {
+						has_government = landless_adventurer_government
+					}
+				}
+				add = -0.5
+			}
+		}
+	}
+
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_LEARNING
+		add = {
+			value = scope:puppet_or_actor.learning
+			subtract = scope:recipient.learning
+			if = {
+				limit = {
+					scope:puppet_or_actor.learning > scope:recipient.learning
+					scope:puppet_or_actor ?= {
+						has_government = landless_adventurer_government
+						has_perk = defender_of_the_faith_perk
+					}
+				}
+				multiply = 2
+			}
+		}
+	}
+
+	# Doubles a learning advantage only
+	modifier = {
+		desc = PAM_ACTS_CONVERSION_LEARNING_REASON
+		add = {
+			value = scope:puppet_or_actor.learning
+			subtract = scope:recipient.learning
+			min = 0
+		}
+		scope:puppet_or_actor ?= { rite = { rite_has_parameter = tenet_acts_of_apostles_conversion_learning } }
+	}
+
+	modifier = {
+		desc = SCHEME_WEAK_HOOK_USED
+		add = 50
+		scope:hook ?= yes
+	}
+	#Ecclesiastical Domicile Modifiers 
+	modifier = {
+		desc = ESTATE_INCREASE_CONVERSION_ACCEPTANCE
+		add = ecclesiastical_domicile_increase_conversion_acceptance_1
+		OR = {
+			scope:recipient.liege.domicile ?= { has_domicile_parameter = estate_increase_conversion_acceptance_1 }
+			scope:puppet_or_actor.domicile ?= { has_domicile_parameter = estate_increase_conversion_acceptance_1 }
+		}
+	}
+	modifier = {
+		desc = ESTATE_INCREASE_CONVERSION_ACCEPTANCE
+		add = ecclesiastical_domicile_increase_conversion_acceptance_2
+		OR = {
+			scope:recipient.liege.domicile ?= { has_domicile_parameter = estate_increase_conversion_acceptance_2 }
+			scope:puppet_or_actor.domicile ?= { has_domicile_parameter = estate_increase_conversion_acceptance_2 }
+		}
+	}
+	modifier = {
+		desc = ESTATE_INCREASE_CONVERSION_ACCEPTANCE
+		add = ecclesiastical_domicile_increase_conversion_acceptance_3
+		OR = {
+			scope:recipient.liege.domicile ?= { has_domicile_parameter = estate_increase_conversion_acceptance_3 }
+			scope:puppet_or_actor.domicile ?= { has_domicile_parameter = estate_increase_conversion_acceptance_3 }
+		}
+	}
+	ecclesiastical_domicile_cathedral_awe_modifier = yes
+	modifier = {
+		add = 10
+		desc = pam_patron_saint_paul_reason
+		scope:puppet_or_actor = { has_character_modifier = pam_patron_saint_paul }
+	}
+	modifier = {
+		desc = RELIGIOUS_HEAD_INTERACTION_SAVIOR
+		add = 30
+		scope:puppet_or_actor ?= {
+			has_trait = savior
+		}
+	}
+	modifier = {
+		desc = I_HAVE_HERALD_TRAIT
+		add = 75
+		scope:puppet_or_actor ?= {
+			has_trait = herald
+		}
+	}
+	modifier = {
+		desc = RELIGIOUS_HEAD_INTERACTION_DIVINE_BLOOD
+		add = 15
+		scope:puppet_or_actor ?= {
+			has_trait = divine_blood
+		}
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_IS_STUBBORN
+		add = -15
+		scope:recipient = {
+			has_trait = stubborn
+		}
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_IS_FICKLE
+		add = 10
+		scope:recipient = {
+			has_trait = fickle
+		}
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_IS_ZEALOUS
+		add = -100
+		scope:recipient = {
+			has_trait = zealous
+		}
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_IS_NOT_CYNICAL
+		add = -50
+		scope:puppet_or_actor ?= {
+			NAND = {
+				has_government = landless_adventurer_government
+				has_perk = defender_of_the_faith_perk
+			}
+		}
+		scope:recipient = {
+			NOR = {
+				has_trait = zealous
+				has_trait = cynical
+			}
+		}
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_IS_HERESIARCH
+		add = -100
+		scope:recipient = {
+			has_trait = heresiarch
+		}
+	}
+
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_FERVOR
+		scope:puppet_or_actor.faith.fervor != scope:recipient.faith.fervor
+		add = {
+			value = scope:puppet_or_actor.faith.fervor
+			subtract = scope:recipient.faith.fervor
+			if = {
+				limit = {
+					scope:puppet_or_actor ?= {
+						has_government = landless_adventurer_government
+					}
+				}
+				multiply = 0.5
+			}
+		}
+	}
+
+	# modifier = {
+	# 	desc = ASK_FOR_CONVERSION_TAQIYA
+	# 	trigger = {
+	# 		scope:recipient = {
+	# 			target_is_liege_or_above = scope:actor
+	# 		}
+	# 		scope:recipient.faith = {
+	# 			religion = religion:islam_religion
+	# 			has_doctrine_parameter = sanctioned_false_conversion
+	# 		}
+	# 	}
+	# 	add = -20
+	# }
+
+	# modifier = {
+	# 	desc = ASK_FOR_CONVERSION_SANCTIONED_FALSE_CONVERSION
+	# 	trigger = {
+	# 		scope:recipient = {
+	# 			target_is_liege_or_above = scope:actor
+	# 		}
+	# 		scope:recipient.faith = {
+	# 			NOT = { religion = religion:islam_religion }
+	# 			has_doctrine_parameter = sanctioned_false_conversion
+	# 		}
+	# 	}
+	# 	add = -20
+	# }
+
+	modifier = {
+		desc = ASK_FOR_CONVERSION_ADAPTIVENESS
+		trigger = {
+			scope:recipient = {
+				target_is_liege_or_above = scope:puppet_or_actor
+			}
+			scope:recipient.rite = {
+				rite_has_parameter = tenet_adaptive_conversion_resistance
+			}
+		}
+		add = -20
+	}
+
+	modifier = {
+		desc = ASK_FOR_CONVERSION_LITERALISM
+		trigger = {
+			scope:recipient = {
+				target_is_liege_or_above = scope:puppet_or_actor
+			}
+			scope:recipient.rite = {
+				rite_has_parameter = tenet_literalism_conversion_resistance
+			}
+		}
+		add = -20
+	}
+
+	modifier = {
+		desc = ASK_FOR_CONVERSION_LITERALISM_SCHOLAR
+		add = 20
+		scope:puppet_or_actor ?= {
+			has_personal_tenet_flag = tenet_literalism_scholar_conversion
+			has_trait = lifestyle_scholar
+		}
+	}
+
+	# Same-religion targets only
+	modifier = {
+		desc = ASK_FOR_CONVERSION_MONOPHYSITE_CONVICTION
+		add = 20
+		scope:puppet_or_actor ?= {
+			has_personal_tenet_flag = tenet_monophysitism_conversion_conviction
+		}
+		scope:recipient ?= {
+			NOT = { faith = scope:puppet_or_actor.faith }
+			faith.religion = scope:puppet_or_actor.faith.religion
+		}
+	}
+
+	modifier = {
+		desc = ASK_FOR_CONVERSION_DECLINING_IS_A_CRIME
+		trigger = {
+			scope:recipient = {
+				target_is_liege_or_above = scope:puppet_or_actor
+			}
+			scope:puppet_or_actor ?= {
+				refusing_conversion_is_crime_trigger = {
+					CHARACTER = scope:recipient
+				}
+			}
+		}
+		add = 50
+	}
+
+	modifier = {
+		add = intimidated_halved_reason_value
+		scope:puppet_or_actor ?= {
+			is_landless_adventurer = no
+		}
+		scope:recipient = {
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = cowed_halved_reason_value
+		scope:puppet_or_actor ?= {
+			is_landless_adventurer = no
+		}
+		scope:recipient = {
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+
+	modifier = {
+		add = 50
+		scope:recipient = {
+			dynasty ?= { has_dynasty_perk = fp1_adventure_legacy_3 }
+		}
+		desc = FP1_ADVENTURE_LEGACY_3_REASON
+	}
+
+	modifier = {
+		add = 20
+		scope:puppet_or_actor ?= {
+			dynasty ?= { has_dynasty_modifier = fp3_rekindler_of_iran_modifier }
+		}
+		desc = fp3_rekindler_of_iran_modifier_reason
+	}
+
+	modifier = { # Cultural Tradition, harder to convert
+		add = -50
+		scope:recipient = {
+			culture = {
+				has_cultural_parameter = harder_to_convert_character_faith
+			}
+		}
+		desc = CULTURE_HARD_TO_CONVERT_REASON
+	}
+	modifier = {
+		add = {
+			value = scope:recipient.piety_level
+			multiply = -10
+		}
+		scope:recipient = {
+			piety_level > 1
+		}
+		desc = ASK_FOR_CONVERSION_RECIPIENT_IS_PIOUS
+	}
+
+	modifier = {
+		add = -150
+		scope:recipient = {
+			government_allows = state_faith
+			top_liege = {
+				government_allows = state_faith
+				exists = primary_title.state_rite
+			}
+			rite = top_liege.primary_title.state_rite
+		}
+		desc = EP3_STATE_FAITH_CONVERSION
+	}
+	modifier = {
+		add = 100
+		scope:recipient = {
+			government_allows = state_faith
+			top_liege = {
+				government_allows = state_faith
+				exists = primary_title.state_rite
+			}
+			rite != top_liege.primary_title.state_rite
+		}
+		desc = EP3_STATE_FAITH_CONVERSION_NEG
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_CORONATION_BONUS
+		add = 25
+		scope:puppet_or_actor ?= {
+			has_character_flag = conversion_acceptance_bonus
+		}
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_CORONATION_BONUS
+		add = 10
+		scope:puppet_or_actor ?= {
+			has_character_flag = conversion_acceptance_bonus_low
+		}
+	}
+	modifier = {
+		add = 25
+		exists = scope:influence_send_option
+		scope:influence_send_option = yes
+		desc = INFLUENCE_INTERACTION_ACCEPTANCE_SEND_OPTION
+	}
+	modifier = {
+		desc = ASK_FOR_CONVERSION_RECIPIENT_WILL_NOT_ACCEPT
+		add = -1500
+		scope:recipient = {
+			has_character_flag = ai_will_not_convert
+		}
+	}
+
+	modifier = {
+		scope:puppet_or_actor ?= { government_has_flag = government_is_mandala }
+		add = 25
+		desc = ASK_FOR_CONVERSION_ACTOR_IS_MANDALA
+	}
+
+	modifier = {
+		scope:puppet_or_actor ?= { has_realm_law_flag = vassals_more_inclined_to_convert }
+		add = 25
+		desc = ASK_FOR_CONVERSION_ACTOR_HAS_REVERENCE_DECREE
+	}
+
+	modifier = {
+		add = spiritual_fulfillment_easier_conversion_value
+		desc = SPIRITUAL_FULFILLMENT_CONVERSION_REASON
+		scope:puppet_or_actor ?= {
+			has_fulfillment_parameter = sp_easier_conversion
+		}
+	}
+	modifier = {
+		add = spiritual_fulfillment_harder_conversion_value
+		desc = SPIRITUAL_FULFILLMENT_HARDER_CONVERSION_REASON
+		scope:puppet_or_actor ?= {
+			has_fulfillment_parameter = sp_harder_conversion
+		}
+	}
+}
+
+religion_demand_conversion_christian_situation_modifier = {
+}
+
+seek_indulgences_acceptance_modifier = {
+	opinion_modifier = {
+		opinion_target = scope:actor
+		who = scope:recipient
+		multiplier = 1
+	}
+
+	modifier = {
+		add = {
+			value = scope:recipient.ai_greed
+			multiply = 0.5
+		}
+		scope:recipient = {
+			OR = {
+				ai_greed > 0
+				ai_greed < 0
+			}
+		}
+		desc = AI_GREED_REASON
+	}
+
+	modifier = {
+		add = {
+			value = scope:recipient.ai_vengefulness
+			multiply = -0.5
+		}
+		scope:recipient = {
+			OR = {
+				ai_vengefulness > 0
+				ai_vengefulness < 0
+			}
+		}
+		desc = AI_FORGIVENESS_REASON
+	}
+
+	modifier = {
+		add = 50
+		scope:recipient.rite = {
+			rite_has_parameter = increases_seek_indulgences_acceptance
+		}
+		desc = CONFESSION_IS_CORE
+	}
+	modifier = {
+		add = -100
+		scope:recipient.rite = {
+			has_tenet_status = { tenet = tenet_confession status = prohibited }
+		}
+		desc = CONFESSION_IS_FORBIDDEN
+	}
+	modifier = {
+		add = 20
+		scope:recipient.rite = {
+			has_tenet_status = { tenet = tenet_vows_of_poverty status = prohibited }
+		}
+		desc = VOWS_OF_POVERTY_IS_FORBIDDEN
+	}
+	modifier = {
+		add = -25
+		scope:recipient.rite = {
+			has_tenet_status = { tenet = tenet_vows_of_poverty status = permitted }
+		}
+		desc = VOWS_OF_POVERTY_IS_PERMITTED
+	}
+	modifier = {
+		add = 20
+		scope:recipient.rite = {
+			has_tenet_status = { tenet = tenet_communal_possessions status = prohibited }
+		}
+		desc = COMMUNAL_POSSESSIONS_IS_FORBIDDEN
+	}
+	modifier = {
+		add = -25
+		scope:recipient.rite = {
+			has_tenet_status = { tenet = tenet_communal_possessions status = permitted }
+		}
+		desc = COMMUNAL_POSSESSIONS_IS_PERMITTED
+	}
+
+	modifier = { # Same language
+		add = 5
+		desc = speaks_same_language_interaction_reason
+		trigger = {
+			scope:actor = {
+				knows_language_of_culture = scope:recipient.culture
+			}
+		}
+	}
+
+
+	evaluate_action_increasing_house_unity = {
+		VALUE = 50
+	}
+
+	evaluate_action_decreasing_house_unity = {
+		VALUE = -100
+	}
+
+	secular_to_ecclesiastical_pam_factors_acceptance_modifier = yes
+}
+
+theocratic_related_puppet_acceptance_factors_modifier = {
+	# Religious superior's opinion of the actor matters!
+	opinion_modifier = {
+		opinion_target = scope:actor
+		who = scope:recipient
+		multiplier = 1
+		desc = AI_OPINION_REASON
+	}
+	# Actor is from the recipient's house
+	modifier = { 
+		add = 30
+		exists = scope:actor.house
+		scope:recipient = {
+			OR = {
+				is_close_family_of = scope:actor
+				is_extended_family_of = scope:actor
+			}
+		}
+		desc = YOU_ARE_MY_HOUSE_MEMBER
+	}
+	#Close family member
+	modifier = {
+		scope:recipient = { is_close_family_of = scope:actor }
+		add = 50
+		desc = is_close_family_reason
+	}
+	modifier = {
+		exists = scope:actor.house
+		NOT = { house ?= scope:actor.house }
+		scope:recipient.dynasty ?= scope:actor.dynasty
+		add = 15
+		desc = AI_SAME_DYNASTY_REASON
+	}
+	#You are house head
+	modifier = {
+		exists = scope:actor.house
+		scope:recipient.house.house_head ?= scope:actor
+		add = 50
+		desc = AI_YOU_ARE_THE_HOUSE_HEAD
+	}
+	modifier = {
+		exists = scope:actor.house
+		NOT = { house.house_head ?= scope:actor }
+		scope:recipient.dynasty.dynast ?= scope:actor
+		add = 25
+		desc = AI_YOU_ARE_THE_DYNAST
+	}
+	#Very pious traits
+	modifier = {
+		scope:actor = {
+			OR = {
+				has_trait = saint
+				has_trait = herald
+				has_trait = saoshyant_descendant
+				has_trait = saoshyant
+				has_trait = paragon
+				has_trait = savior
+				has_trait = crusader_king
+			}
+		}
+		add = 100
+		desc = VERY_PIOUS_TRAITS_REASON
+	}
+	#Pious traits
+	modifier = {
+		scope:actor = {
+			OR = {
+				has_trait = zealous
+				has_trait = theologian
+				has_trait = divine_blood
+				has_trait = consecrated_blood
+				has_trait = sayyid
+				has_trait = order_member
+				has_trait = faith_warrior
+				has_trait = devoted
+			}
+		}
+		add = 20
+		desc = PIOUS_TRAITS_REASON
+	}
+	# I have virtuous traits
+	#Sinful traits accounted for in morally_dubious and wicked triggers
+	modifier = {
+		add = {
+			add = 10
+			multiply = scope:actor.num_virtuous_traits
+		}
+		scope:actor.num_virtuous_traits > 0
+		scope:recipient = {
+			OR = {
+				ai_zeal > 0
+				ai_honor > 0
+				ai_compassion > 0
+			}
+		}
+		desc = I_AM_VIRTUOUS
+	}
+	# Modifier based on Piety Level of the actor
+	modifier = {
+		add = {
+			add = 20
+			multiply = {
+				value = scope:actor.piety_level
+				subtract = 2
+			}
+		}
+		scope:actor.piety_level > 2
+		scope:recipient = {
+			ai_zeal >= low_negative_ai_value
+		}
+		desc = I_AM_PIOUS
+	}
+	# More likely to accept if you have an alliance
+	modifier = {
+		add = 40
+		scope:actor = { is_allied_to = scope:recipient }
+		desc = AI_HAS_ALLIANCE
+	}
+	# Positive relations: friend, lover, etc.
+	modifier = {
+		add = 30
+		scope:recipient = {
+			OR = {
+				has_relation_friend = scope:actor
+				has_relation_lover = scope:actor
+				has_relation_soulmate = scope:actor
+			}
+		}
+		desc = PUPPET_RECIPIENT_FRIEND_REASON
+	}
+	# BFFs
+	modifier = { 
+		add = 30
+		scope:recipient = {
+			has_relation_best_friend = scope:actor
+		}
+		desc = WE_ARE_BEST_FRIENDS
+	}
+	# Fear: intimidated by the actor
+	modifier = {
+		add = 25
+		scope:recipient = {
+			has_dread_level_towards = {
+				target = scope:actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	# Fear: cowed by the actor
+	modifier = {
+		add = 50
+		scope:recipient = {
+			has_dread_level_towards = {
+				target = scope:actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+	#Moral judgement of you
+	modifier = {
+		add = {
+			value = -25
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							has_trait = zealous
+							has_trait = just
+						}
+					}
+				}
+				multiply = 2
+			}
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							has_trait = cynical
+							has_trait = arbitrary
+						}
+					}
+				}
+				multiply = 0.5
+			}
+		}
+		scope:actor = { character_considered_morally_dubious_trigger = { RITE = scope:recipient.rite  }}
+		scope:recipient = {
+			OR = {
+				ai_zeal > 0
+				ai_honor > 0
+				ai_compassion > 0
+			}
+		}
+		desc = YOU_ARE_MORALLY_DUBIOUS
+	}
+	modifier = {
+		add = {
+			value = -75
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							has_trait = zealous
+							has_trait = just
+						}
+					}
+				}
+				multiply = 2
+			}
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							has_trait = cynical
+							has_trait = arbitrary
+						}
+					}
+				}
+				multiply = 0.5
+			}
+		}
+		scope:actor = { character_considered_wicked_trigger = { RITE = scope:recipient.rite } }
+		scope:recipient = {
+			OR = {
+				ai_zeal > 0
+				ai_honor > 0
+				ai_compassion > 0
+			}
+		}
+		desc = YOU_ARE_WICKED
+	}
+	#Rivals
+	modifier = {
+		add = -200
+		scope:actor = {
+			has_relation_rival = scope:recipient
+		}
+		desc = IS_YOUR_RIVAL
+	}
+
+	# Nemesis
+	modifier = {
+		add = -400
+		scope:recipient = {
+			has_relation_nemesis = scope:actor
+		}
+		desc = offer_vassalization_interaction_aibehavior_nemesis_tt
+	}
+	#You are a tyrant
+	modifier = {
+		add = {
+			value = scope:actor.tyranny
+			multiply = -2
+		}
+		scope:actor = {
+			tyranny >= 1
+		}
+		desc = YOU_ARE_TYRANIICAL
+	}
+	#Your zeal
+	modifier = {
+		add = {
+			value = scope:actor.ai_zeal
+			divide = 4
+		}
+		scope:actor = {
+			ai_zeal >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_zeal > low_negative_ai_value
+		}
+		desc = INTERACTION_AI_ZEAL
+	}
+	#Church authority
+	modifier = {
+		scope:actor = {
+			has_realm_law_flag = puppet_acceptance_1
+			OR = {
+				scope:recipient = { is_clergy = no }
+				any_subordinate = {
+					this = scope:recipient
+				}
+			}
+		}
+		add = 20
+		desc = CHURCH_AUTHORITY_1_REASON
+	}
+	modifier = {
+		scope:actor = {
+			has_realm_law_flag = puppet_acceptance_2
+			OR = {
+				scope:recipient = { is_clergy = no }
+				any_subordinate = {
+					this = scope:recipient
+				}
+			}
+		}
+		add = 30
+		desc = CHURCH_AUTHORITY_2_REASON
+	}
+	modifier = {
+		scope:actor = {
+			has_realm_law_flag = puppet_acceptance_3
+			OR = {
+				scope:recipient = { is_clergy = no }
+				any_subordinate = {
+					this = scope:recipient
+				}
+			}
+		}
+		add = 50
+		desc = CHURCH_AUTHORITY_3_REASON
+	}
+	modifier = { # Head of Faith is more convincing
+		add = 30
+		scope:actor = {
+			this = scope:recipient.faith.religious_head
+		}
+		desc = HEAD_OF_FAITH_REASON
+	}
+	#RITE RELATIONS
+	modifier = { # Head of Rite is more convincing
+		add = 20
+		scope:actor.rite = scope:recipient.rite
+		scope:actor.rite.head_of_rite ?= scope:actor
+		desc = HEAD_OF_RITE_REASON
+	}
+	modifier = {
+		scope:actor = {
+			NOT = { rite = scope:recipient.rite }
+		}
+		add = -30
+		desc = DIFFERENT_RITE_REASON
+	}
+	modifier = {
+		scope:actor = {
+			NOT = { rite = scope:recipient.rite }
+		}
+		scope:recipient = {
+			rite_fulfillment_score = {
+				target = scope:actor.rite
+				value >= 75
+			}
+		}
+		add = 20
+		desc = PERSONAL_APPROVAL_OF_RITE_REASON
+	}
+	modifier = {
+		scope:actor = {
+			NOT = { rite = scope:recipient.rite }
+		}
+		scope:recipient = {
+			rite_fulfillment_score = {
+				target = scope:actor.rite
+				value < 25
+			}
+		}
+		add = -25
+		desc = PERSONAL_DISAPPROVAL_OF_RITE_REASON
+	}
+	#Your rite is heretical
+	modifier = {
+		scope:actor = {
+			NOT = { rite = scope:recipient.rite }
+		}
+		any_tenet = {
+			scope:actor.rite = {
+				has_tenet_status = {
+					tenet = prev
+					status = core
+				}
+			}
+			scope:recipient.rite = {
+				has_tenet_status = {
+					tenet = prev
+					status = prohibited
+				}
+			}
+		}
+		add = -100
+		desc = RITE_CORE_TENET_PROHIBITED
+	}
+	modifier = {
+		scope:actor = {
+			NOT = { rite = scope:recipient.rite }
+		}
+		any_tenet = {
+			scope:actor.rite = {
+				has_tenet_status = {
+					tenet = prev
+					status = permitted
+				}
+			}
+			scope:recipient.rite = {
+				has_tenet_status = {
+					tenet = prev
+					status = prohibited
+				}
+			}
+		}
+		add = -40
+		desc = RITE_TENET_PROHIBITED
+	}
+	modifier = {
+		scope:actor = {
+			any_secret = {
+				type = secret_forbidden_personal_tenet
+				is_known_by = scope:recipient
+			}
+		}
+		add = -60
+		desc = EXPOSED_HERETICAL_PERSONAL_TENET
+	}
+
+	#Was your puppet before
+	modifier = {
+		scope:recipient = {
+			has_variable_list = puppeteers
+			any_in_list = {
+				variable = puppeteers
+				this = scope:actor
+			}
+		}
+		add = 100
+		desc = FORMER_PUPPET_REASON
+	}
+	
+	#Uncrowned
+	modifier = {
+		scope:actor = {
+			has_realm_law = uncrowned
+		}
+		add = -30
+		desc = YOU_ARE_UNCROWNED_REASON
+	}
+	#You have high relevant skills
+	modifier = {
+		scope:actor.intrigue >= high_skill_rating
+		add = {
+			value = scope:actor.intrigue
+			multiply = 1.5
+		}
+		desc = ACTOR_INTRIGUE_REASON
+	}
+	modifier = {
+		scope:actor.diplomacy >= high_skill_rating
+		add = {
+			value = scope:actor.diplomacy
+		}
+		desc = ACTOR_DIPLOMACY_REASON
+	}
+	modifier = {
+		scope:actor.learning >= high_skill_rating
+		scope:recipient = {
+			is_clergy = yes
+		}
+		add = {
+			value = scope:actor.learning
+			divide = 2
+		}
+		desc = ACTOR_LEARNING_REASON
+	}
+	#They have better skills than you
+	modifier = {
+		scope:recipient.intrigue > scope:actor.intrigue
+		add = {
+			value = scope:recipient.intrigue
+			subtract = scope:actor.intrigue
+			multiply = -1.5
+		}
+		desc = RECIPIENT_SUPERIOR_INTRIGUE_REASON
+	}
+	modifier = {
+		scope:recipient.diplomacy > scope:actor.diplomacy
+		add = {
+			value = scope:recipient.diplomacy
+			subtract = scope:actor.diplomacy
+			multiply = -1
+		}
+		desc = RECIPIENT_SUPERIOR_DIPLOMACY_REASON
+	}
+	modifier = {
+		scope:recipient.learning > scope:actor.learning
+		scope:actor = {
+			is_clergy = yes
+		}
+		add = {
+			value = scope:recipient.learning
+			subtract = scope:actor.learning
+			multiply = -0.5
+			max = -1
+		}
+		desc = RECIPIENT_SUPERIOR_LEARNING_REASON
+	}
+	
+	#title tier
+	modifier = {
+		scope:recipient = {
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+		}
+		add = {
+			value = scope:recipient.highest_held_title_tier
+			subtract = 1
+			multiply = -20
+		}
+		desc = RECIPIENT_LANDED_REASON
+	}
+	# Title tier: kingdom-rank clerics resist (patriarchs, etc.)
+	modifier = {
+		add = -20
+		scope:recipient = {
+			highest_held_title_tier = tier_kingdom
+		}
+		desc = tributary_interaction_aibehavior_recipient_tier_tt
+	}
+
+	# Title tier: empire-rank clerics resist even more
+	modifier = {
+		add = -30
+		scope:recipient = {
+			highest_held_title_tier >= tier_empire
+		}
+		desc = tributary_interaction_aibehavior_recipient_tier_tt
+	}
+
+	modifier = {
+		add = -20
+		scope:recipient.rite.head_of_rite = scope:recipient
+		scope:recipient.faith.religious_head != scope:recipient
+		desc = HEAD_OF_RITE_REASON
+	}
+
+	# Bolder clerics are harder to subordinate
+	modifier = {
+		scope:recipient = { NOT = { ai_boldness = 0 } }
+		add = {
+			value = scope:recipient.ai_boldness
+			multiply = -1
+			divide = 2
+		}
+		desc = TRIBUTARY_BOLDNESS_REASON
+	}
+
+	# Paranoid: distrustful of any secret pact
+	modifier = {
+		add = -50
+		scope:recipient = { has_trait = paranoid }
+		desc = INTERACTION_PARANOID
+	}
+	#Stubborn not going to want to be controlled
+	modifier = {
+		add = -50
+		scope:recipient = { has_trait = stubborn }
+		desc = INTERACTION_STUBBORN
+	}
+
+	# Larger realm: more independent, harder to puppet
+	modifier = {
+		add = -20
+		scope:recipient = {
+			sub_realm_size >= major_realm_size
+			sub_realm_size < massive_realm_size
+		}
+		desc = PUPPET_LARGE_REALM_REASON
+	}
+
+	modifier = {
+		add = -40
+		scope:recipient = {
+			sub_realm_size >= massive_realm_size
+		}
+		desc = PUPPET_MASSIVE_REALM_REASON
+	}
+	#Personality matches
+	modifier = {
+		scope:actor = {
+			ai_honor <= low_negative_ai_value
+		}
+		scope:recipient = {
+			ai_honor <= low_negative_ai_value
+		}
+		add = {
+			value = scope:actor.ai_honor
+			multiply = -0.25
+		}
+		desc = BOTH_DISHONORABLE_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_honor >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_honor >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_honor
+			multiply = 0.25
+		}
+		desc = BOTH_HONORABLE_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_compassion >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_compassion >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_compassion
+			multiply = 0.25
+		}
+		desc = BOTH_KIND_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_compassion <= low_negative_ai_value
+		}
+		scope:recipient = {
+			ai_compassion <= low_negative_ai_value
+		}
+		add = {
+			value = scope:actor.ai_compassion
+			multiply = -0.25
+		}
+		desc = BOTH_CRUEL_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_greed >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_greed >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_greed
+			multiply = 0.25
+		}
+		desc = BOTH_GREEDY_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_greed <= low_negative_ai_value
+		}
+		scope:recipient = {
+			ai_greed <= low_negative_ai_value
+		}
+		add = {
+			value = scope:actor.ai_greed
+			multiply = -0.25
+		}
+		desc = BOTH_GENEROUS_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_rationality >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_rationality >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_rationality
+			multiply = 0.25
+		}
+		desc = BOTH_RATIONAL_REASON
+	}
+
+	#Personality differences
+	modifier = {
+		scope:actor = {
+			ai_honor <= low_negative_ai_value
+		}
+		scope:recipient = {
+			ai_honor >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_honor
+			multiply = 0.25
+		}
+		desc = DISLIKES_DISHONOR_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_honor >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_honor <= low_negative_ai_value
+		}
+		add = {
+			value = scope:actor.ai_honor
+			multiply = -0.25
+		}
+		desc = DISLIKES_HONOR_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_compassion <= low_negative_ai_value
+		}
+		scope:recipient = {
+			ai_compassion >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_compassion
+			multiply = 0.25
+		}
+		desc = DISLIKES_CRUELTY_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_compassion >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_compassion <= low_negative_ai_value
+		}
+		add = {
+			value = scope:actor.ai_compassion
+			multiply = -0.25
+		}
+		desc = DISLIKES_COMPASSION_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_greed >= low_positive_ai_value
+		}
+		scope:recipient = {
+			ai_greed <= low_negative_ai_value
+		}
+		add = {
+			value = scope:actor.ai_greed
+			multiply = -0.25
+		}
+		desc = DISLIKES_GREED_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_greed <= low_negative_ai_value
+		}
+		scope:recipient = {
+			ai_greed >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_greed
+			multiply = 0.25
+		}
+		desc = DISLIKES_GENEROSITY_REASON
+	}
+	modifier = {
+		scope:actor = {
+			ai_rationality <= low_negative_ai_value
+		}
+		scope:recipient = {
+			ai_rationality >= low_positive_ai_value
+		}
+		add = {
+			value = scope:actor.ai_rationality
+			multiply = 0.25
+		}
+		desc = DISLIKES_IRRATIONALITY_REASON
+	}
+	#Low energy
+	modifier = {
+		scope:recipient = {
+			ai_energy <= very_low_negative_ai_value
+		}
+		add = {
+			value = scope:recipient.ai_energy
+			multiply = -0.25
+		}
+		desc = APATHY_REASON
+	}
+
+	# Different culture
+	modifier = {
+		add = 10
+		scope:recipient = {
+			has_same_culture_as = scope:actor
+		}
+		desc = SAME_CULTURE_REASON
+	}
+	modifier = {
+		add = -20
+		NOT = {
+			scope:actor = {
+				culture = scope:recipient.culture
+			}
+		}
+		scope:actor = {
+			NOR = {
+				culture = {
+					any_parent_culture_or_above = {
+						this = scope:recipient.culture
+					}
+				}
+				scope:recipient.culture = {
+					any_parent_culture_or_above = {
+						this = scope:actor.culture
+					}
+				}
+				culture = {
+					has_same_culture_heritage = scope:recipient.culture
+				}
+				culture = {
+					has_same_culture_language = scope:recipient.culture
+				}
+			}
+		}
+		desc = DIFFERENT_CULTURE_REASON
+	}
+	#Trusting
+	modifier = {
+		add = 50
+		scope:recipient = {
+			has_trait = trusting
+		}
+		desc = IS_TRUSTING
+	}
+	#Incompetence factors
+	modifier = {
+		add = 30
+		scope:recipient = {
+			OR = {
+				has_trait = lunatic
+				has_trait = possessed
+				has_trait = drunkard
+				has_trait = hashishiyah
+				has_trait = withering_mind
+				has_trait = incapable
+				has_trait = ergotism
+				has_trait = bubonic_plague
+			}
+		}
+		desc = MIND_ADDLED_REASON
+	}
+	modifier = {
+		add = 40
+		scope:recipient = {
+			OR = {
+				has_trait = lunatic
+				has_trait = possessed
+				health < poor_health
+			}
+		}
+		desc = IS_TOO_UNWELL_TO_RESIST_REASON
+	}
+	modifier = {
+		add = 75
+		scope:recipient = {
+			OR = {
+				probably_unintelligent_trigger = yes
+				AND = {
+					age >= 16
+					#All skills terrible
+					NOR = {
+						diplomacy > low_skill_rating
+						martial > low_skill_rating
+						stewardship > low_skill_rating
+						intrigue > low_skill_rating
+						learning > low_skill_rating
+					}
+				}
+				sum_of_all_skills_value <= 10
+			}
+		}
+		desc = IS_AN_IDIOT_REASON
+	}
+	#Youth
+	modifier = {
+		add = 35
+		scope:recipient = {
+			age <= 18
+			age >= 11
+		}
+		desc = IS_YOUNG_REASON
+	}
+	modifier = {
+		add = 75
+		scope:recipient = {
+			age < 11
+		}
+		desc = IS_A_CHILD_REASON
+	}
+	#Loyal
+	modifier = {
+		add = 100
+		scope:actor = {
+			OR = {
+				scope:recipient.liege ?= this
+				scope:recipient.house.house_head ?= scope:actor
+				scope:recipient.superior ?= this
+			}
+		}
+		scope:recipient = {
+			has_trait = loyal
+		}
+		desc = IS_LOYAL
+	}
+	#You are sneaky
+	modifier = {
+		add = 20
+		scope:actor = {
+			OR = {
+				has_trait = deceitful
+				has_trait = arbitrary
+				has_trait = education_intrigue_5
+				has_trait = schemer
+				has_trait = overseer
+				has_trait = sadistic
+			}
+		}
+		desc = SNEAKY_TRAIT_REASON
+	}
+	#You are imprisoning them
+	modifier = {
+		add = 100
+		scope:recipient = {
+			is_imprisoned_by = scope:actor
+		}
+		desc = IMPRISONED_BY_YOU_REASON
+	}
+	#Mild AI acceptance bonus because they can't use interaction options as intelligently as players
+	modifier = {
+		add = 25
+		scope:actor = { is_ai = yes }
+	}
+	modifier = {
+		add = -100
+		scope:recipient = {
+			has_trait = conqueror
+		}
+		desc = RECIPIENT_CONQUEROR_REASON
+	}
+	modifier = {
+		scope:recipient = {
+			has_trait = greatest_of_khans
+		}
+		add = -250
+		desc = RECIPIENT_GOK_REASON
+	}
+	#PHASE EFFECTS
+	#CLERICS GET BIG BONUS
+	#Concord, Conversion
+
+	#CLERICS GET SMALL BONUS
+	#Reform
+	#CLERICS GET SMALL MALUS
+	#Fragile Unity, Saeculum Obscurum
+	#CLERICS GET LARGE MALUS
+	#Investiture Crisis
+	#SECULARS GET BIG BONUS
+	#Saeculum Obscurum
+
+	#SECULARS GET SMALL BONUS
+	#Investiture Crisis
+
+	#SECULARS GET SMALL MALUS
+	#Reform, Concord
+	modifier = {
+		add = -30
+		scope:actor = {
+			is_ghibelline_trigger = yes
+		}
+		scope:recipient = {
+			is_clergy = yes
+			is_ruler = yes
+			is_ghibelline_trigger = no
+		}
+		desc = GHIBELLINE_CLERICAL_PUPPET_REASON
+	}
+	#Capital is far from yours
+	modifier = {
+		add = -20
+		scope:recipient = {
+			is_ruler = yes
+			exists = capital_province
+			exists = scope:actor.capital_province
+			"capital_province.squared_distance(scope:actor.capital_province)" >= squared_distance_large
+			"capital_province.squared_distance(scope:actor.capital_province)" < squared_distance_huge
+		}
+		desc = DISTANCE_FROM_YOU_REASON
+	}
+	modifier = {
+		add = -50
+		scope:recipient = {
+			is_ruler = yes
+			exists = capital_province
+			exists = scope:actor.capital_province
+			"capital_province.squared_distance(scope:actor.capital_province)" >= squared_distance_huge
+			"capital_province.squared_distance(scope:actor.capital_province)" < squared_distance_massive
+		}
+		desc = DISTANCE_FROM_YOU_REASON
+	}
+	modifier = {
+		add = -100
+		scope:recipient = {
+			is_ruler = yes
+			exists = capital_province
+			exists = scope:actor.capital_province
+			"capital_province.squared_distance(scope:actor.capital_province)" >= squared_distance_massive
+		}
+		desc = DISTANCE_FROM_YOU_REASON
+	}
+	modifier = {
+		add = -25
+		scope:actor = {
+			is_faith_dominant_gender = no
+		}
+		desc = YOUR_GENDER_REASON
+	}
+
+	#INTERACTION OPTIONS
+	# Weak hook: extra persuasion
+	modifier = {
+		scope:hook ?= yes
+		scope:actor = {
+			NOT = { has_strong_hook = scope:recipient }
+		}
+		add = 50
+		desc = SCHEME_WEAK_HOOK_USED
+	}
+	modifier = {
+		add = 150
+		scope:hook ?= yes
+		scope:actor = {
+			has_strong_hook = scope:recipient
+		}
+		desc = HAS_STRONG_HOOK_RECIPIENT_REASON
+	}
+	modifier = {
+		scope:skill_support ?= yes
+		add = {
+			value = 30
+			if = {
+				limit = {
+					scope:actor = {
+						sum_of_all_skills_value >= 55
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						sum_of_all_skills_value >= 60
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						sum_of_all_skills_value >= 65
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						sum_of_all_skills_value >= 70
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						sum_of_all_skills_value >= 75
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						sum_of_all_skills_value >= 80
+					}
+				}
+				add = 20
+			}
+		}
+		desc = SKILL_SUPPORT_REASON
+	}
+	modifier = {
+		scope:dread_support ?= yes
+		add = {
+			value = 30
+			if = {
+				limit = {
+					scope:actor.dread >= high_dread
+				}
+				add = 20
+			}
+			if = {
+				limit = {
+					scope:actor.dread >= 100
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = torturer
+						has_trait = overseer
+						tyranny >= medium_tyranny
+						has_trait = viking
+						has_trait = despoiler_of_byzantium
+						has_trait = conqueror
+						has_trait = greatest_of_khans
+					}
+				}
+				add = 25
+			}
+		}
+		desc = DREAD_SUPPORT_REASON
+	}
+	modifier = {
+		scope:piety_support ?= yes
+		add = {
+			value = 30
+			if = {
+				limit = {
+					scope:actor.piety_level >= 4
+				}
+				add = 20
+			}
+			if = {
+				limit = {
+					scope:actor.piety_level >= 5
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					spiritual_fulfillment >= spiritual_fulfillment_3
+				}
+				add = 25
+			}
+		}
+		add = 50
+		desc = PIETY_SUPPORT_REASON
+	}
+	modifier = {
+		scope:friendly_support ?= yes
+		add = {
+			value = 30
+			if = {
+				limit = {
+					scope:recipient = {
+						opinion = {
+							target = scope:actor
+							value >= 90
+						}
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:recipient = {
+						opinion = {
+							target = scope:actor
+							value >= 100
+						}
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = humble
+						has_trait = compassionate
+						has_trait = forgiving
+						has_trait = generous
+						has_trait = trusting
+						has_trait = just
+						has_trait = gregarious
+						has_trait = honest
+					}
+				}
+				add = 20
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = family_first
+						has_trait = gallant
+						has_trait = loyal
+						has_trait = knight_errant
+						has_relation_best_friend = scope:recipient
+					}
+				}
+				add = 30
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = callous
+						has_trait = disloyal
+						has_trait = sadistic
+						has_trait = greedy
+						has_trait = arbitrary
+					}
+				}
+				multiply = 0.75
+			}
+			if = {
+				limit = {
+					OR = {
+						has_trait = murderer
+						has_trait = denounced
+						has_trait = despoiler_of_byzantium
+						has_trait = torturer
+						custom_tooltip = {
+							text = recipient_considers_you_criminal_tt
+							any_character_trait = {
+								save_temporary_scope_as = trait_temp
+								trait_is_criminal_in_rite_trigger = { TRAIT = scope:trait_temp RITE = scope:recipient.rite GENDER_CHARACTER = scope:actor }
+							}
+						}
+					}
+				}
+				multiply = 0.5
+			}
+		}
+		desc = FRIENDLY_SUPPORT_REASON
+	}
+	modifier = {
+		scope:lunacy_support ?= yes
+		add = {
+			value = 30
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							has_trait = lunatic
+							has_trait = possessed
+							has_trait = withering_mind
+							has_trait = ergotism
+							has_trait = bubonic_plague
+						}
+					}
+				}
+				add = 30
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						intrigue >= high_skill_rating
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						intrigue >= very_high_skill_rating
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						intrigue >= extremely_high_skill_rating
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						intrigue >= monumentally_high_skill_rating
+					}
+				}
+				add = 10
+			}
+		}
+		desc = LUNACY_SUPPORT_REASON
+	}
+}
+
+elector_voting_pattern_traits_feudal_elective_modifier = {
+	##########################	Elector voting patterns (traits)	##########################
+	#Personality Traits compatibility
+	#Sins vs Virtues
+	#Crime traits
+	#Attraction
+	#Special cases (ex. deformities, disfigured for Byzantines)
+
+	#Trait compatibility between elector and candidate
+	compatibility_modifier = {
+		who = root
+		compatibility_target = scope:candidate
+		min = -50
+		max = 50
+		trigger = {
+			root != scope:candidate
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_sinful
+		this != scope:candidate #Do not judge yourself.
+		NOR = {
+			has_trait = cynical
+			has_same_sinful_trait = scope:candidate
+		}
+		ai_zeal > 0
+		scope:candidate = { num_sinful_traits >= 1 }
+		add = {
+			subtract = 5
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_sinful_traits >= 2 }
+				}
+				subtract = 5
+			}
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_sinful_traits >= 3 }
+				}
+				subtract = 5
+			}
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_sinful_traits >= 4 }
+				}
+				subtract = 5
+			}
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_sinful_traits >= 5 }
+				}
+				subtract = 5
+			}
+			if = { #Princely elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = princely_elective_succession_law }
+				}
+				multiply = 2
+			}
+			multiply = ai_zeal #...Multiply by Elector Zeal.
+			multiply = 0.1 #Reduce overall to avoid extreme numbers.
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_virtuous
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			has_trait = cynical
+		}
+		ai_zeal > 0
+		scope:candidate = { num_virtuous_traits >= 1 }
+		add = {
+			add = 5
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_virtuous_traits >= 2 }
+				}
+				add = 5
+			}
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_virtuous_traits >= 3 }
+				}
+				add = 5
+			}
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_virtuous_traits >= 4 }
+				}
+				add = 5
+			}
+			if = { #Check specific number...
+				limit = {
+					scope:candidate = { num_virtuous_traits >= 5 }
+				}
+				add = 5
+			}
+			if = { #Princely elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = princely_elective_succession_law }
+				}
+				multiply = 2
+			}
+			multiply = ai_zeal #...Multiply by Elector Zeal.
+			multiply = 0.05 #Reduce overall to avoid extreme numbers.
+		}
+	}
+	#Excommunication
+	modifier = {
+		desc = tooltip_feudal_elector_vote_excommunication
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_parameter = excommunication_active }
+		faith = scope:candidate.faith
+		trigger_if = {
+			limit = { exists = root.faith.religious_head }
+			root.faith.religious_head ?= scope:candidate.faith.religious_head
+		}
+		trigger_else = {
+			exists = root.rite.head_of_rite
+			root.rite.head_of_rite ?= scope:candidate.rite.head_of_rite
+		}
+		OR = {
+			NOT = { has_trait = excommunicated }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = excommunicated }
+		add = {
+			subtract = 25
+			if = { #Religious gradients.
+				limit = { ai_zeal > 0 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+			if = { #Princely Elective doubles.
+				limit = {
+					scope:title = { has_title_law = princely_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	#Illegitimate children (excepting the children of consorts, which filter separately)
+	modifier = {
+		desc = tooltip_feudal_elector_vote_out_of_wedlock
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_bastardry_none }
+		}
+		OR = {
+			NOR = {
+				has_trait = bastard
+				has_trait = legitimized_bastard
+				has_trait = wild_oat
+			}
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			OR = {
+				has_trait = bastard
+				has_trait = legitimized_bastard
+				has_trait = wild_oat
+			}
+		}
+		add = {
+			subtract = 15
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_bastardry_legitimization }
+				}
+				subtract = 10
+			}
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_bastardry_all }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Children of Consorts
+	modifier = {
+		desc = tooltip_feudal_elector_vote_out_of_wedlock
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			allowed_concubines = yes
+			rite = { rite_has_doctrine = doctrine_bastardry_none } #Unlikely to be fussed about such kids
+		}
+		OR = {
+			NOT = { has_trait = child_of_concubine }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = child_of_concubine }
+		add = {
+			subtract = 15
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_bastardry_legitimization }
+				}
+				subtract = 10
+			}
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_bastardry_all }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Sodomy Crime
+	modifier = {
+		desc = tooltip_feudal_elector_vote_sodomite
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_homosexuality_accepted }
+		}
+		ai_zeal > 0
+		OR = {
+			NOT = { has_trait = sodomite }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = sodomite }
+		add = {
+			subtract = 15
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_homosexuality_shunned }
+				}
+				subtract = 10
+			}
+			else_if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_homosexuality_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Kinslayer Crime
+	modifier = {
+		desc = tooltip_feudal_elector_vote_kinslayer
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_kinslaying_accepted }
+		}
+		OR = {
+			NOT = { has_trait = kinslayer }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = kinslayer }
+		add = {
+			value = 0
+			if = { #Check specific trait, multiply depending on religious doctrine.
+				limit = {
+					scope:candidate = { has_trait = kinslayer_1 }
+				}
+				subtract = 10
+				if = {
+					limit = {
+						rite = { rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime }
+					}
+					multiply = 2
+				}
+			}
+			else_if = {
+				limit = {
+					scope:candidate = { has_trait = kinslayer_2 }
+				}
+				subtract = 15
+				if = {
+					limit = {
+						rite = {
+							OR = {
+								rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+								rite_has_doctrine = doctrine_kinslaying_extended_family_crime
+							}
+						}
+					}
+					multiply = 2
+				}
+			}
+			else_if = {
+				limit = {
+					scope:candidate = { has_trait = kinslayer_3 }
+				}
+				subtract = 20
+				if = {
+					limit = {
+						rite = {
+							OR = {
+								rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+								rite_has_doctrine = doctrine_kinslaying_extended_family_crime
+								rite_has_doctrine = doctrine_kinslaying_close_kin_crime
+							}
+						}
+					}
+					multiply = 2
+				}
+			}
+			#And further add malus depending on Elector's relation to the Kinslaying candidate.
+			if = {
+				limit = {
+					exists = scope:candidate.dynasty
+					dynasty != scope:candidate.dynasty
+				}
+				subtract = 10
+			}
+			else_if = {
+				limit = {
+					exists = scope:candidate.dynasty
+					dynasty = scope:candidate.dynasty
+					NOT = { is_close_family_of = scope:candidate }
+				}
+				subtract = 20
+			}
+			else_if = {
+				limit = {
+					exists = scope:candidate.dynasty
+					dynasty = scope:candidate.dynasty
+					is_close_family_of = scope:candidate
+				}
+				subtract = 30
+			}
+			if = { #Boost for Scandinavian Elective.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 1.5
+			}
+		}
+	}
+
+	#Deviancy
+	modifier = {
+		desc = tooltip_feudal_elector_vote_deviant
+		NOT = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_parameter = deviancy_accepted }
+		}
+		OR = {
+			NOT = { has_trait = deviant }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = deviant }
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_parameter = deviancy_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_parameter = deviancy_illegal }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Cannibalism
+	modifier = {
+		desc = tooltip_feudal_elector_vote_cannibal
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_parameter = cannibalism_legal }
+		}
+		OR = {
+			NOT = { has_trait = cannibal }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = cannibal }
+		add = {
+			subtract = 30
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Incest
+	modifier = {
+		desc = tooltip_feudal_elector_vote_incestuous
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_consanguinity_unrestricted }
+		}
+		OR = {
+			NOT = { has_trait = incestuous }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = incestuous }
+		add = {
+			subtract = 25
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Adultery - males
+	modifier = {
+		desc = tooltip_feudal_elector_vote_adulterous_man
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_adultery_men_accepted }
+		}
+		OR = {
+			NOT = { has_trait = adulterer }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = adulterer
+			is_female = no
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Adultery - females
+	modifier = {
+		desc = tooltip_feudal_elector_vote_adulterous_woman
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_adultery_women_accepted }
+		}
+		OR = {
+			NOT = { has_trait = adulterer }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = adulterer
+			is_female = yes
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Fornication - males
+	modifier = {
+		desc = tooltip_feudal_elector_vote_fornicating_man
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_doctrine = doctrine_adultery_men_accepted }
+		OR = {
+			NOT = { has_trait = fornicator }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = fornicator
+			is_female = no
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Fornication - females
+	modifier = {
+		desc = tooltip_feudal_elector_vote_fornicating_woman
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_doctrine = doctrine_adultery_women_accepted }
+		OR = {
+			NOT = { has_trait = fornicator }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = fornicator
+			is_female = yes
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Attraction
+	modifier = {
+		desc = tooltip_feudal_elector_vote_attractive
+		this != scope:candidate #Do not judge yourself, you dirty AI.
+		is_adult = yes
+		scope:candidate = {
+			is_adult = yes
+			attraction >= 25
+		}
+		add = {
+			value = 1
+			multiply = scope:candidate.attraction
+			multiply = 0.1
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_ugly
+		this != scope:candidate #Do not judge yourself.
+		is_adult = yes
+		scope:candidate = {
+			is_adult = yes
+			attraction <= -25
+		}
+		add = {
+			value = 0.1
+			multiply = scope:candidate.attraction
+		}
+	}
+
+	#Special cases (ex. deformities, disfigured for Byzantines)
+	modifier = {
+		add = -35
+		desc = tooltip_feudal_elector_vote_incapable
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = { has_trait = incapable }
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_incapable_warrior
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = incapable }
+		add = {
+			subtract = 50
+			if = { #Scandinavian elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = {
+		add = -15
+		desc = tooltip_feudal_elector_vote_infirm
+		this != scope:candidate #Do not judge yourself.
+		this_is_diplomatic_society_trigger = no
+		scope:candidate = { has_trait = infirm }
+	}
+	modifier = {
+		add = -30
+		desc = tooltip_feudal_elector_vote_infirm_diplomat
+		this != scope:candidate #Do not judge yourself.
+		this_is_diplomatic_society_trigger = yes
+		scope:candidate = { has_trait = infirm }
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_disfigured
+		this_is_martial_society_trigger = no
+		NOT = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+		scope:candidate = { has_trait = disfigured }
+		add = -15
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_disfigured_byzantine
+		culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
+		scope:candidate = { has_trait = disfigured }
+		add = -100
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_disfigured_warrior
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = disfigured }
+		add = {
+			subtract = 5
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 45
+			}
+			if = { #Scandinavian elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = {
+		add = -10
+		desc = tooltip_feudal_elector_vote_maimed
+		this_is_martial_society_trigger = no
+		scope:candidate = { has_trait = maimed }
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_maimed_warrior
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = maimed }
+		add = {
+			subtract = 15
+			if = { #Scandinavian elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_born_in_the_purple
+		this != scope:candidate #Do not judge yourself.
+		culture = { has_cultural_parameter = children_can_be_born_in_the_purple }
+		scope:candidate = { has_trait = born_in_the_purple }
+		add = 50
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_genius_diplomat
+		this != scope:candidate #Do not judge yourself.
+		OR = {
+			this_is_diplomatic_society_trigger = yes
+			this_is_spiritual_society_trigger = yes
+		}
+		scope:candidate = {
+			OR = {
+				has_trait = intellect_good
+				has_trait = shrewd
+			}
+		}
+		add = {
+			value = 10
+			if = {
+				limit = { scope:candidate = { has_trait = intellect_good_1 } }
+				add = 5
+			}
+			else_if = {
+				limit = { scope:candidate = { has_trait = intellect_good_2 } }
+				add = 10
+			}
+			else_if = {
+				limit = { scope:candidate = { has_trait = intellect_good_3 } }
+				add = 15
+			}
+			if = {
+				limit = { scope:candidate = { has_trait = shrewd } }
+				add = 10
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_genius
+		this != scope:candidate #Do not judge yourself.
+		NOR = {
+			this_is_diplomatic_society_trigger = yes
+			this_is_spiritual_society_trigger = yes
+		}
+		scope:candidate = {
+			OR = {
+				has_trait = intellect_good
+				has_trait = shrewd
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = { scope:candidate = { has_trait = intellect_good_1 } }
+				add = 5
+			}
+			else_if = {
+				limit = { scope:candidate = { has_trait = intellect_good_2 } }
+				add = 10
+			}
+			else_if = {
+				limit = { scope:candidate = { has_trait = intellect_good_3 } }
+				add = 15
+			}
+			if = {
+				limit = { scope:candidate = { has_trait = shrewd } }
+				add = 10
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_strong
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = {
+			OR = {
+				has_trait = physique_good
+				has_trait = strong
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = {
+					scope:candidate = { has_trait = physique_good_1 }
+				}
+				add = 5
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						OR = {
+							has_trait = strong
+							has_trait = physique_good_2
+						}
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:candidate = { has_trait = physique_good_3 }
+				}
+				add = 15
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_strong_warrior
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = {
+			OR = {
+				has_trait = physique_good
+				has_trait = strong
+			}
+		}
+		add = {
+			value = 10
+			if = {
+				limit = {
+					scope:candidate = { has_trait = physique_good_1 }
+				}
+				add = 5
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						OR = {
+							has_trait = strong
+							has_trait = physique_good_2
+						}
+					}
+				}
+				add = 10
+			}
+			if = {
+				limit = {
+					scope:candidate = { has_trait = physique_good_3 }
+				}
+				add = 15
+			}
+			if = { #Scandinavian elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_imbecile
+		this != scope:candidate #Do not judge yourself.
+		this_is_diplomatic_society_trigger = no
+		scope:candidate = {
+			OR = {
+				has_trait = intellect_bad
+				has_trait = dull
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = {
+					scope:candidate = { has_trait = intellect_bad_1 }
+				}
+				subtract = 5
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						OR = {
+							has_trait = intellect_bad_2
+							has_trait = dull
+						}
+					}
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					scope:candidate = { has_trait = intellect_bad_3 }
+				}
+				subtract = 15
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_imbecile_diplomat
+		this != scope:candidate #Do not judge yourself.
+		this_is_diplomatic_society_trigger = yes
+		scope:candidate = {
+			OR = {
+				has_trait = intellect_bad
+				has_trait = dull
+			}
+		}
+		add = {
+			subtract = 10
+			if = {
+				limit = {
+					scope:candidate = { has_trait = intellect_bad_1 }
+				}
+				subtract = 5
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						OR = {
+							has_trait = intellect_bad_2
+							has_trait = dull
+						}
+					}
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					scope:candidate = { has_trait = intellect_bad_3 }
+				}
+				subtract = 15
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_clubfooted
+		this != scope:candidate #Do not judge yourself.
+		scope:candidate = { has_trait = clubfooted }
+		add = {
+			subtract = 5
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 10
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_dwarf
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = { has_trait = dwarf }
+		add = {
+			subtract = 15
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 20
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_dwarf_warrior
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = dwarf }
+		add = {
+			subtract = 30
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 30
+			}
+			if = { #Scandinavian elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_hunchback
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = {has_trait = hunchbacked }
+		add = {
+			subtract = 15
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 30
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_hunchback_warrior
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = hunchbacked }
+		add = {
+			subtract = 30
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 30
+			}
+			if = { #Scandinavian elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_inbred
+		this != scope:candidate #Do not judge yourself.
+		scope:candidate = {
+			OR = {
+				has_trait = inbred
+				has_trait = spindly
+				has_trait = scaly
+				has_trait = albino
+				has_trait = wheezing
+				has_trait = bleeder
+			}
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 60
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_lisping
+		this != scope:candidate #Do not judge yourself.
+		scope:candidate = { has_trait = lisping }
+		add = {
+			subtract = 5
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 10
+			}
+		}
+	}
+	modifier = {
+		add = -5
+		desc = tooltip_feudal_elector_vote_stuttering
+		this != scope:candidate #Do not judge yourself.
+		scope:candidate = { has_trait = stuttering }
+	}
+	modifier = { #Shunned for being Evil
+		add = -25
+		desc = tooltip_feudal_elector_vote_evil_negative
+		this != scope:candidate #Do not judge yourself.
+		OR = {
+			has_trait = arbitrary #No need for consistency
+			NOT = { has_personality_malicious_trigger = yes }
+		}
+		scope:candidate = { has_personality_malicious_trigger = yes }
+	}
+	modifier = { #Shunned for being a lunatic
+		add = -15
+		desc = tooltip_feudal_elector_vote_lunatic_negative
+		this != scope:candidate #Do not judge yourself.
+		OR = {
+			has_trait = arbitrary #No need for consistency
+			NOR = {
+				has_trait = lunatic
+				has_trait = possessed
+			}
+		}
+		scope:candidate = { has_trait = lunatic }
+	}
+	modifier = { #Shunned for being possessed
+		add = -15
+		desc = tooltip_feudal_elector_vote_possessed_negative
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_parameter = spirit_possession_active }
+		}
+		OR = {
+			has_trait = arbitrary #No need for consistency
+			NOR = {
+				has_trait = lunatic
+				has_trait = possessed
+			}
+		}
+		scope:candidate = { has_trait = possessed }
+	}
+	modifier = { #Praised for being possessed
+		add = 35
+		desc = tooltip_feudal_elector_vote_possessed_positive
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_parameter = spirit_possession_active }
+		ai_zeal > 10
+		scope:candidate = { has_trait = possessed }
+	}
+	modifier = { #Praised for being Pilgrim
+		add = 10
+		desc = tooltip_feudal_elector_vote_pilgrim_positive
+		this != scope:candidate #Do not judge yourself.
+		faith = scope:candidate.faith
+		ai_zeal > 10
+		scope:candidate = { has_trait = pilgrim }
+	}
+	modifier = { #Praised for being Crusader
+		add = 10
+		desc = tooltip_feudal_elector_vote_crusader_positive
+		this != scope:candidate #Do not judge yourself.
+		faith = scope:candidate.faith
+		ai_zeal > 10
+		scope:candidate = { has_trait = faith_warrior }
+	}
+	modifier = { #Shunned for being Crusader
+		add = -15
+		desc = tooltip_feudal_elector_vote_crusader_negative
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			faith = scope:candidate.faith
+		}
+		faith = {
+			faith_hostility_level = {
+				target = scope:candidate.faith
+				value >= faith_hostile_level
+			}
+		}
+		ai_zeal > 10
+		scope:candidate = { has_trait = faith_warrior }
+	}
+	modifier = { #Praised for being a saoshyant_descendant
+		add = 10
+		desc = tooltip_feudal_elector_vote_saoshyant_descendant_positive
+		this != scope:candidate #Do not judge yourself.
+		faith = { religion_tag = giant_religion }
+		scope:candidate = { has_trait = saoshyant_descendant }
+	}
+	modifier = { #Praised for being Adventurer
+		add = 10
+		desc = tooltip_feudal_elector_vote_adventurer_positive
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = adventurer }
+	}
+	modifier = { #Shunned for being Adventurer
+		add = -10
+		desc = tooltip_feudal_elector_vote_adventurer_negative
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = { has_trait = adventurer }
+	}
+	modifier = { #Praised for being Berserker
+		add = 5
+		desc = tooltip_feudal_elector_vote_berserker_positive
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = berserker }
+	}
+	modifier = { #Shunned for being Berserker
+		add = -20
+		desc = tooltip_feudal_elector_vote_berserker_negative
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = { has_trait = berserker }
+	}
+	modifier = { #Shunned for being blind
+		desc = tooltip_feudal_elector_vote_blinded_negative
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = { has_trait = blind }
+		add = {
+			subtract = 10
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 140
+			}
+		}
+	}
+	modifier = { #Shunned for being blind
+		desc = tooltip_feudal_elector_vote_blinded_negative_warrior
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = blind }
+		add = {
+			subtract = 20
+			if = {
+				limit = { culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance } }
+				subtract = 130
+			}
+			if = { #Scandinavian elective more unforgiving.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_eunuch_negative
+		add = -25
+		this != scope:candidate
+		this_is_martial_society_trigger = no
+		NOR = {
+			culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
+		}
+		scope:candidate = { is_eunuch_trigger = yes }
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_eunuch_negative_warrior
+		add = -50
+		this != scope:candidate
+		this_is_martial_society_trigger = yes
+		NOR = {
+			culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
+		}
+		scope:candidate = { is_eunuch_trigger = yes }
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_eunuch_negative_byzantine
+		add = -150
+		this != scope:candidate
+		OR = {
+			culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
+		}
+		scope:candidate = { is_eunuch_trigger = yes }
+	}
+	modifier = { #Praised for being Giant
+		add = 10
+		desc = tooltip_feudal_elector_vote_giant_positive
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = yes
+		scope:candidate = { has_trait = giant }
+	}
+	modifier = { #Shunned for being Giant
+		add = -10
+		desc = tooltip_feudal_elector_vote_giant_negative
+		this != scope:candidate #Do not judge yourself.
+		this_is_martial_society_trigger = no
+		scope:candidate = { has_trait = giant }
+	}
+	modifier = { #Shunned for being unproved courtier in the shadow of the ruler.
+		add = -10
+		desc = tooltip_feudal_elector_vote_spoiled_courtier
+		scope:candidate = { this = scope:holder_candidate }
+		this != scope:candidate #Do not judge yourself.
+		scope:candidate = {
+			NOR = {
+				is_ruler = yes
+				has_council_position = councillor_marshal
+				has_council_position = councillor_chancellor
+				has_council_position = councillor_steward
+				has_council_position = councillor_spymaster
+				has_council_position = councillor_court_chaplain
+			}
+			OR = {
+				has_trait = deviant
+				has_trait = lazy
+				has_trait = lifestyle_reveler
+				has_trait = seducer
+				has_trait = drunkard
+				has_trait = shy
+			}
+		}
+	}
+}
+
+elector_voting_pattern_theocratic_elective_modifier = {
+	modifier = {
+		desc = ghibelline_ecclesiastical_succession_desc
+		is_guelph_trigger = yes
+		scope:candidate = {
+			is_ghibelline_trigger = yes
+		}
+		add = {
+			value = gdp_ghibelline_ecclesiastical_succession_penalty_value
+			multiply = -1
+		}
+	}
+	modifier = {
+		desc = ghibelline_family_ecclesiastical_succession_desc
+		is_guelph_trigger = yes
+		scope:candidate = {
+			is_ghibelline_trigger = no
+			is_family_of_ghibelline_leader_trigger = yes
+		}
+		add = {
+			value = gdp_ghibelline_family_ecclesiastical_succession_penalty_value
+			multiply = -1
+		}
+	}
+	modifier = { # Piety level
+		desc = tooltip_feudal_elector_vote_piety_positive
+		add = {
+			value = scope:candidate.piety_level
+			multiply = 10
+			max = 25
+		}
+		has_trait = zealous
+	}
+	modifier = { # Sinful electors prefer sinful candidates
+		desc = tooltip_pam_elector_vote_fellow_sinner
+		this != scope:candidate
+		num_sinful_traits >= 1
+		scope:candidate = { num_sinful_traits >= 1 }
+		add = {
+			value = 15
+			add = {
+				value = scope:candidate.num_sinful_traits
+				multiply = 10
+			}
+		}
+	}
+	modifier = { # Cynical electors prefer low-zeal candidates
+		desc = tooltip_pam_elector_vote_cynical_low_zeal
+		has_trait = cynical
+		this != scope:candidate
+		add = {
+			value = 0
+			subtract = scope:candidate.ai_zeal
+		}
+	}
+	modifier = { # Sinful electors fear a zealous pope
+		desc = tooltip_pam_elector_vote_sinner_fears_zealot
+		this != scope:candidate
+		NOT = { has_trait = cynical } # Cynical electors already judge by zeal above
+		num_sinful_traits >= 2
+		scope:candidate = { ai_zeal > 0 }
+		add = {
+			value = scope:candidate.ai_zeal
+			multiply = -0.5
+		}
+	}
+	modifier = { # Backed by a powerful secular patron
+		desc = tooltip_pam_elector_vote_powerful_patron
+		this != scope:candidate
+		exists = scope:candidate.puppeteer
+		OR = {
+			has_trait = greedy
+			has_trait = craven
+			has_trait = ambitious
+			top_liege ?= scope:candidate.puppeteer.top_liege
+		}
+		add = {
+			value = scope:candidate.puppeteer.highest_held_title_tier
+			multiply = 15
+		}
+	}
+	modifier = { # Learned administrator of the Church
+		desc = tooltip_pam_elector_vote_learned_candidate
+		this != scope:candidate
+		learning >= very_high_skill_rating
+		OR = {
+			has_trait = erudite
+			has_trait = theologian
+		}
+		scope:candidate = { learning >= high_skill_rating }
+		add = {
+			value = scope:candidate.learning
+			divide = 2
+			max = 15
+		}
+	}
+	modifier = { # Religious Scholar
+		desc = tooltip_pam_elector_vote_scholar_xp
+		this != scope:candidate
+		scope:candidate = { has_trait = lifestyle_scholar }
+		add = {
+			value = 3
+			if = {
+				limit = {
+					scope:candidate = {
+						has_trait_xp = {
+							trait = lifestyle_scholar
+							value >= 25
+						}
+					}
+				}
+				add = 3
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						has_trait_xp = {
+							trait = lifestyle_scholar
+							value >= 50
+						}
+					}
+				}
+				add = 3
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						has_trait_xp = {
+							trait = lifestyle_scholar
+							value >= 75
+						}
+					}
+				}
+				add = 3
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						has_trait_xp = {
+							trait = lifestyle_scholar
+							value >= 100
+						}
+					}
+				}
+				add = 3
+			}
+		}
+	}
+	modifier = { # Papabile age - electors prefer candidates unlikely to reign for decades
+		desc = tooltip_pam_elector_vote_papabile_age
+		this != scope:candidate
+		scope:candidate = {
+			age < 40
+		}
+		add = -20
+	}
+	modifier = { # Shared personality traits
+		desc = tooltip_pam_elector_vote_traits_in_common
+		this != scope:candidate
+		number_of_personality_traits_in_common = {
+			target = scope:candidate
+			value >= 1
+		}
+		add = {
+			value = 15
+			if = {
+				limit = {
+					number_of_personality_traits_in_common = {
+						target = scope:candidate
+						value >= 2
+					}
+				}
+				add = 15
+			}
+			if = {
+				limit = {
+					number_of_personality_traits_in_common = {
+						target = scope:candidate
+						value >= 3
+					}
+				}
+				add = 15
+			}
+		}
+	}
+	modifier = { # Decision
+		desc = tooltip_pam_elector_vote_promulgated_piety
+		add = {
+			value = scope:candidate.var:pam_propagate_word_of_my_piety
+		}
+		scope:candidate = {
+			exists = var:pam_propagate_word_of_my_piety
+		}
+	}
+	modifier = { # Character interaction increase_papabile_score_interaction
+		desc = tooltip_pam_papabile_score
+		add = {
+			value = var:pam_papabile_leaning_value
+			multiply = 2
+			max = 100
+		}
+		exists = var:pam_papabile_leaning_target
+		exists = var:pam_papabile_leaning_value
+		var:pam_papabile_leaning_target = scope:candidate
+	}
+	modifier = { # Rival
+		desc = tooltip_feudal_elector_vote_opinion_negative
+		this != scope:candidate
+		has_relation_rival = scope:candidate
+		add = -100
+	}
+	modifier = { # Friend/Lover
+		desc = tooltip_feudal_elector_vote_opinion_positive
+		this != scope:candidate
+		OR = {
+			has_relation_friend = scope:candidate
+			has_relation_lover = scope:candidate
+		}
+		add = 100
+	}
+	modifier = { # Raw opinion of the candidate (negative)
+		desc = tooltip_feudal_elector_vote_opinion_negative
+		this != scope:candidate
+		NOT = { has_relation_rival = scope:candidate } # Rivalry is its own penalty above
+		save_temporary_opinion_value_as = {
+			name = opinion_of_candidate
+			target = scope:candidate
+		}
+		scope:opinion_of_candidate <= low_negative_opinion
+		add = {
+			subtract = 20
+			if = {
+				limit = { scope:opinion_of_candidate <= medium_negative_opinion }
+				subtract = 20
+			}
+			if = {
+				limit = { scope:opinion_of_candidate <= high_negative_opinion }
+				subtract = 20
+			}
+			if = {
+				limit = { scope:opinion_of_candidate <= very_high_negative_opinion }
+				subtract = 20
+			}
+		}
+	}
+	modifier = { # Raw opinion of the candidate (positive)
+		desc = tooltip_feudal_elector_vote_opinion_positive
+		this != scope:candidate
+		NOR = {
+			has_relation_friend = scope:candidate # Friendship is its own bonus above
+			has_relation_lover = scope:candidate
+		}
+		save_temporary_opinion_value_as = {
+			name = opinion_of_candidate
+			target = scope:candidate
+		}
+		scope:opinion_of_candidate >= low_positive_opinion
+		add = {
+			value = 20
+			if = {
+				limit = { scope:opinion_of_candidate >= medium_positive_opinion }
+				add = 20
+			}
+			if = {
+				limit = { scope:opinion_of_candidate >= high_positive_opinion }
+				add = 20
+			}
+			if = {
+				limit = { scope:opinion_of_candidate >= very_high_positive_opinion }
+				add = 20
+			}
+		}
+	}
+	modifier = { # Do not support non-main rites unless you are of the same non-main rite
+		desc = tooltip_pam_elector_vote_different_rite
+		add = -75
+		scope:holder.rite != scope:candidate.rite
+		rite != scope:candidate.rite
+	}
+	# A cardinal is himself one of the three kinds of papabile, so they vote for that one
+	modifier = { # The elector would himself be raised as The Powerful
+		desc = tooltip_pam_elector_vote_kindred_powerful
+		this != scope:candidate # Backing yourself is the self-voting pattern's business
+		scope:candidate = {
+			is_candidate_from_set = {
+				title = scope:title
+				source = theocratic_elective_powerful
+			}
+		}
+		pam_papal_powerful_priority_value >= pam_papal_populist_priority_value
+		pam_papal_powerful_priority_value >= pam_papal_pious_priority_value
+		add = 150
+	}
+	modifier = { # The elector would himself be raised as The Populist
+		desc = tooltip_pam_elector_vote_kindred_populist
+		this != scope:candidate
+		scope:candidate = {
+			is_candidate_from_set = {
+				title = scope:title
+				source = theocratic_elective_populist
+			}
+		}
+		pam_papal_populist_priority_value > pam_papal_powerful_priority_value
+		pam_papal_populist_priority_value >= pam_papal_pious_priority_value
+		add = 150
+	}
+	modifier = { # The elector would himself be raised as The Pious
+		desc = tooltip_pam_elector_vote_kindred_pious
+		this != scope:candidate
+		scope:candidate = {
+			is_candidate_from_set = {
+				title = scope:title
+				source = theocratic_elective_pious
+			}
+		}
+		pam_papal_pious_priority_value > pam_papal_powerful_priority_value
+		pam_papal_pious_priority_value > pam_papal_populist_priority_value
+		add = 150
+	}
+	modifier = { # influence_papal_vote_interaction
+		desc = tooltip_pam_forced_papal_vote
+		add = 1000
+		exists = var:pam_forced_papal_vote_target
+		var:pam_forced_papal_vote_target = scope:candidate
+	}
+	
+	#Excommunication
+	modifier = {
+		desc = tooltip_feudal_elector_vote_excommunication
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_parameter = excommunication_active }
+		faith = scope:candidate.faith
+		trigger_if = {
+			limit = { exists = root.faith.religious_head }
+			root.faith.religious_head ?= scope:candidate.faith.religious_head
+		}
+		trigger_else = {
+			exists = root.rite.head_of_rite
+			root.rite.head_of_rite ?= scope:candidate.rite.head_of_rite
+		}
+		OR = {
+			NOT = { has_trait = excommunicated }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = excommunicated }
+		add = {
+			subtract = 25
+			if = { #Religious gradients.
+				limit = { ai_zeal > 0 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+			if = { #Princely Elective doubles.
+				limit = {
+					scope:title = { has_title_law = princely_elective_succession_law }
+				}
+				multiply = 2
+			}
+		}
+	}
+	#Illegitimate children (excepting the children of consorts, which filter separately)
+	modifier = {
+		desc = tooltip_feudal_elector_vote_out_of_wedlock
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_bastardry_none }
+		}
+		OR = {
+			NOR = {
+				has_trait = bastard
+				has_trait = legitimized_bastard
+				has_trait = wild_oat
+			}
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			OR = {
+				has_trait = bastard
+				has_trait = legitimized_bastard
+				has_trait = wild_oat
+			}
+		}
+		add = {
+			subtract = 15
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_bastardry_legitimization }
+				}
+				subtract = 10
+			}
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_bastardry_all }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Sodomy Crime
+	modifier = {
+		desc = tooltip_feudal_elector_vote_sodomite
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_homosexuality_accepted }
+		}
+		ai_zeal > 0
+		OR = {
+			NOT = { has_trait = sodomite }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = sodomite }
+		add = {
+			subtract = 15
+			if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_homosexuality_shunned }
+				}
+				subtract = 10
+			}
+			else_if = { #Religious gradients.
+				limit = {
+					rite = { rite_has_doctrine = doctrine_homosexuality_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Kinslayer Crime
+	modifier = {
+		desc = tooltip_feudal_elector_vote_kinslayer
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_kinslaying_accepted }
+		}
+		OR = {
+			NOT = { has_trait = kinslayer }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = kinslayer }
+		add = {
+			value = 0
+			if = { #Check specific trait, multiply depending on religious doctrine.
+				limit = {
+					scope:candidate = { has_trait = kinslayer_1 }
+				}
+				subtract = 10
+				if = {
+					limit = {
+						rite = { rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime }
+					}
+					multiply = 2
+				}
+			}
+			else_if = {
+				limit = {
+					scope:candidate = { has_trait = kinslayer_2 }
+				}
+				subtract = 15
+				if = {
+					limit = {
+						rite = {
+							OR = {
+								rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+								rite_has_doctrine = doctrine_kinslaying_extended_family_crime
+							}
+						}
+					}
+					multiply = 2
+				}
+			}
+			else_if = {
+				limit = {
+					scope:candidate = { has_trait = kinslayer_3 }
+				}
+				subtract = 20
+				if = {
+					limit = {
+						rite = {
+							OR = {
+								rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+								rite_has_doctrine = doctrine_kinslaying_extended_family_crime
+								rite_has_doctrine = doctrine_kinslaying_close_kin_crime
+							}
+						}
+					}
+					multiply = 2
+				}
+			}
+			#And further add malus depending on Elector's relation to the Kinslaying candidate.
+			if = {
+				limit = {
+					exists = scope:candidate.dynasty
+					dynasty != scope:candidate.dynasty
+				}
+				subtract = 10
+			}
+			else_if = {
+				limit = {
+					exists = scope:candidate.dynasty
+					dynasty = scope:candidate.dynasty
+					NOT = { is_close_family_of = scope:candidate }
+				}
+				subtract = 20
+			}
+			else_if = {
+				limit = {
+					exists = scope:candidate.dynasty
+					dynasty = scope:candidate.dynasty
+					is_close_family_of = scope:candidate
+				}
+				subtract = 30
+			}
+			if = { #Boost for Scandinavian Elective.
+				limit = {
+					scope:title = { has_title_law = scandinavian_elective_succession_law }
+				}
+				multiply = 1.5
+			}
+		}
+	}
+
+	#Deviancy
+	modifier = {
+		desc = tooltip_feudal_elector_vote_deviant
+		NOT = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_parameter = deviancy_accepted }
+		}
+		OR = {
+			NOT = { has_trait = deviant }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = deviant }
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_parameter = deviancy_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_parameter = deviancy_illegal }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Cannibalism
+	modifier = {
+		desc = tooltip_feudal_elector_vote_cannibal
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_parameter = cannibalism_legal }
+		}
+		OR = {
+			NOT = { has_trait = cannibal }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = cannibal }
+		add = {
+			subtract = 30
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Incest
+	modifier = {
+		desc = tooltip_feudal_elector_vote_incestuous
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_consanguinity_unrestricted }
+		}
+		OR = {
+			NOT = { has_trait = incestuous }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = { has_trait = incestuous }
+		add = {
+			subtract = 25
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Adultery - males
+	modifier = {
+		desc = tooltip_feudal_elector_vote_adulterous_man
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_adultery_men_accepted }
+		}
+		OR = {
+			NOT = { has_trait = adulterer }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = adulterer
+			is_female = no
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Adultery - females
+	modifier = {
+		desc = tooltip_feudal_elector_vote_adulterous_woman
+		NOR = {
+			this = scope:candidate	#Do not judge yourself.
+			rite = { rite_has_doctrine = doctrine_adultery_women_accepted }
+		}
+		OR = {
+			NOT = { has_trait = adulterer }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = adulterer
+			is_female = yes
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = { ai_zeal > 10 }
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Fornication - males
+	modifier = {
+		desc = tooltip_feudal_elector_vote_fornicating_man
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_doctrine = doctrine_adultery_men_accepted }
+		OR = {
+			NOT = { has_trait = fornicator }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = fornicator
+			is_female = no
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_men_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	#Fornication - females
+	modifier = {
+		desc = tooltip_feudal_elector_vote_fornicating_woman
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_doctrine = doctrine_adultery_women_accepted }
+		OR = {
+			NOT = { has_trait = fornicator }
+			has_trait = arbitrary #No need for consistency
+		}
+		scope:candidate = {
+			has_trait = fornicator
+			is_female = yes
+		}
+		add = {
+			subtract = 15
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_shunned }
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					rite = { rite_has_doctrine = doctrine_adultery_women_crime }
+				}
+				subtract = 15
+			}
+			if = { #Religious gradients.
+				limit = {
+					ai_zeal > 10
+				}
+				subtract = {
+					value = ai_zeal
+					multiply = 0.5
+				}
+			}
+		}
+	}
+	modifier = {
+		desc = tooltip_feudal_elector_vote_imbecile
+		this != scope:candidate #Do not judge yourself.
+		this_is_diplomatic_society_trigger = no
+		scope:candidate = {
+			OR = {
+				has_trait = intellect_bad
+				has_trait = dull
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = {
+					scope:candidate = { has_trait = intellect_bad_1 }
+				}
+				subtract = 5
+			}
+			if = {
+				limit = {
+					scope:candidate = {
+						OR = {
+							has_trait = intellect_bad_2
+							has_trait = dull
+						}
+					}
+				}
+				subtract = 10
+			}
+			if = {
+				limit = {
+					scope:candidate = { has_trait = intellect_bad_3 }
+				}
+				subtract = 15
+			}
+		}
+	}
+	modifier = { #Praised for being possessed
+		add = 35
+		desc = tooltip_feudal_elector_vote_possessed_positive
+		this != scope:candidate #Do not judge yourself.
+		rite = { rite_has_parameter = spirit_possession_active }
+		ai_zeal > 10
+		scope:candidate = { has_trait = possessed }
+	}
+	modifier = { #Praised for being Pilgrim
+		add = 10
+		desc = tooltip_feudal_elector_vote_pilgrim_positive
+		this != scope:candidate #Do not judge yourself.
+		faith = scope:candidate.faith
+		ai_zeal > 10
+		scope:candidate = { has_trait = pilgrim }
+	}
+	modifier = { #Praised for being Crusader
+		add = 10
+		desc = tooltip_feudal_elector_vote_crusader_positive
+		this != scope:candidate #Do not judge yourself.
+		faith = scope:candidate.faith
+		ai_zeal > 10
+		scope:candidate = { has_trait = faith_warrior }
+	}
+}
+
+is_gg_leader_modifier = {
+	modifier = {
+		scope:owner = { is_guelph_leader_trigger = yes }
+		NOT = {
+			scope:target = { is_ghibelline_leader_trigger = yes }
+		}
+		add = 20
+		desc = SCHEME_YOU_ARE_GUELPH_LEADER
+	}
+	modifier = {
+		add = 20
+		desc = SCHEME_YOU_ARE_GHIBELLINE_LEADER
+		scope:owner = { is_ghibelline_leader_trigger = yes }
+		scope:target = {
+			NOR = {
+				is_guelph_leader_trigger = yes
+			}
+		}
+	}
+}
+
+is_gg_leader_mid_modifier = {
+	modifier = {
+		scope:owner = { is_guelph_leader_trigger = yes }
+		NOT = {
+			scope:target = { is_ghibelline_leader_trigger = yes }
+		}
+		add = 10
+		desc = SCHEME_YOU_ARE_GUELPH_LEADER
+	}
+	modifier = {
+		add = 10
+		desc = SCHEME_YOU_ARE_GHIBELLINE_LEADER
+		scope:owner = { is_ghibelline_leader_trigger = yes }
+		scope:target = {
+			NOR = {
+				is_guelph_leader_trigger = yes
+			}
+		}
+	}
+}
+
+target_is_gg_leader_modifier = {
+	modifier = {
+		scope:target = { is_guelph_leader_trigger = yes }
+		add = -50
+		desc = SCHEME_TARGET_IS_GUELPH_LEADER
+	}
+	modifier = {
+		scope:target = { is_ghibelline_leader_trigger = yes }
+		add = -50
+		desc = SCHEME_TARGET_IS_GHIBELLINE_LEADER
+	}
+}
+
+target_is_kaiser_modifier = {
+}
+
+target_is_pope_modifier = {
+}
+
+target_is_pope_and_you_are_ghibelline_modifier = {
+}
+
+hostile_scheme_base_chance_modifier = {
+	first_valid = {
+		modifier = {
+			add = -40
+			exists = scope:target.primary_title
+			scope:target.primary_title.tier = tier_hegemony
+			desc = "SCHEME_TARGET_IS_A_HEGEMONY"
+		}
+		modifier = {
+			add = -30
+			exists = scope:target.primary_title
+			scope:target.primary_title.tier = tier_empire
+			desc = "SCHEME_TARGET_IS_AN_EMPEROR"
+		}
+		modifier = {
+			add = -20
+			exists = scope:target.primary_title
+			scope:target.primary_title.tier = tier_kingdom
+			desc = "SCHEME_TARGET_IS_A_KING"
+		}
+	}
+
+	# Scheme restarted
+	modifier = {
+		add = scope:scheme.var:scheme_reset_to_zero_value
+		scope:scheme ?= { has_variable = scheme_reset_to_zero_value }
+		desc = "SCHEME_RESTARTED"
+	}
+
+	modifier = { # Minor Lifestyle Perk protection for Courtiers
+		add = {
+			value = 0
+			subtract = prepared_for_anything_perk_secondary_percentage
+		}
+		scope:target = {
+			is_alive = yes
+			is_ruler = no
+			court_owner ?= {
+				has_perk = prepared_for_anything_perk
+			}
+			court_owner != scope:owner
+			NOT = { has_perk = prepared_for_anything_perk }
+		}
+		desc = "SCHEME_PREPARED_FOR_ANYTHING_LIEGE_PERK_MODIFIER"
+	}
+
+	modifier = { # Bonus for murdering Pool characters, as you can't have agents against them
+		add = 25
+		scope:target = {
+			is_pool_character = yes
+			NOT = { intrigue >= very_high_skill_rating }
+		}
+		desc = "SCHEME_TARGET_TRAVELLING_UNSAFE_ROADS"
+	}
+
+	modifier = { # ...unless they're sneaky as all heck
+		add = -10
+		scope:target = {
+			is_pool_character = yes
+			intrigue >= very_high_skill_rating
+		}
+		desc = "SCHEME_TARGET_TRAVELLING_INCOGNITO"
+	}
+
+	modifier = { # FP3 legacy track bonus for murdering dynasty members
+		add = 10
+		scope:target = {
+			exists = dynasty
+			exists = scope:owner.dynasty
+			dynasty = scope:owner.dynasty
+			dynasty = { has_dynasty_perk = fp3_khvarenah_legacy_2 }
+		}
+		desc = "KHVARENAH_LEGACY_DESC"
+	}
+
+	first_valid = { # Essentially the Base
+		modifier = {
+			add = 75
+			scope:owner = {
+				exists = scope:target.cp:councillor_spymaster
+				scope:target.cp:councillor_spymaster = this
+			}
+			desc = "SCHEME_I_AM_SPYMASTER"
+		}
+		modifier = {
+			add = 75
+			scope:target = {
+				is_landed_or_landless_administrative_or_theocratic = no
+			}
+			scope:owner = {
+				exists = scope:target.holder.liege.cp:councillor_spymaster
+				scope:target.liege.cp:councillor_spymaster = this
+			}
+			desc = "SCHEME_I_AM_SPYMASTER_OF_LIEGE"
+		}
+		modifier = {
+			add = 75
+			scope:target = {
+				is_landed_or_landless_administrative_or_theocratic = no
+			}
+			scope:owner = {
+				exists = scope:target.host.cp:councillor_spymaster
+				scope:target.host.cp:councillor_spymaster = this
+			}
+			desc = "SCHEME_I_AM_SPYMASTER_OF_HOST"
+		}
+		modifier = {
+			add = 75
+			scope:owner = {
+				has_relation_guardian = scope:target
+			}
+			desc = "SCHEME_I_AM_GUARDIAN"
+		}
+		modifier = {
+			add = 50
+			scope:owner = { is_diarch_of_target = scope:target }
+			desc = "SCHEME_I_AM_DIARCH"
+		}
+		modifier = {
+			add = 25
+			scope:target = {
+				is_ruler = no
+			}
+			exists = scope:target.liege
+			scope:target.liege = scope:owner
+			desc = "SCHEME_TARGET_IN_MY_COURT"
+		}
+		modifier = {
+			add = 15
+			scope:owner = {
+				is_councillor_of = scope:target
+			}
+			desc = "SCHEME_I_AM_COUNCILLOR"
+		}
+		modifier = {
+			add = 15
+			scope:owner = {
+				has_relation_lover = scope:target
+			}
+			desc = "SCHEME_TARGET_IS_LOVER"
+		}
+		modifier = {
+			add = 10
+			scope:owner = {
+				is_spouse_of = scope:target
+			}
+			desc = "SCHEME_TARGET_IS_SPOUSE"
+		}
+		modifier = {
+			add = 5
+			scope:owner = {
+				is_consort_of = scope:target
+			}
+			desc = "SCHEME_TARGET_IS_CONCUBINE"
+		}
+		modifier = {
+			add = 5
+			scope:owner = {
+				is_close_family_of = scope:target
+			}
+			desc = "SCHEME_TARGET_IS_CLOSE_FAMILY"
+		}
+	}
+
+	#Characters who has the disloyal trait are predisposed to scheme
+	modifier = {
+		add = 10
+		scope:owner = {
+			has_trait = disloyal
+		}
+		desc = "HAS_DISLOYAL_TRAIT"
+	}
+	modifier = {
+		add = -10
+		scope:owner = {
+			has_trait = loyal
+		}
+		desc = "HAS_LOYAL_TRAIT"
+	}
+
+	modifier = { # Vengeful Bonus
+		add = vengeful_scheme_success_chance_modifier
+		scope:owner = {
+			has_trait = vengeful
+			has_relation_rival = scope:target
+		}
+		desc = "SCHEME_VENGEFUL_RIVAL"
+	}
+
+	modifier = { # Culture Bonus
+		add = 15
+		scope:owner = {
+			culture = {
+				has_cultural_parameter = hostile_action_vs_rival_bonuses
+			}
+			has_relation_rival = scope:target
+		}
+		desc = "SCHEME_EYE_FOR_AN_EYE"
+	}
+
+	modifier = { # Culture Bonus
+		add = -50
+		scope:owner = {
+			culture = {
+				has_cultural_parameter = hostile_scheme_success_chance_vs_spouse_penalty
+			}
+			is_spouse_of = scope:target
+		}
+		desc = "SCHEME_WEDDING_CEREMONIES"
+	}
+
+	modifier = {
+		add = -35
+		always = scope:exposed
+		desc = "SCHEME_IS_EXPOSED"
+	}
+
+	# Difficulty
+	modifier = {
+		add = -25
+		has_game_rule = easy_difficulty
+		scope:owner = {
+			is_ai = yes
+		}
+		scope:target = {
+			is_ai = no
+		}
+		desc = "SCHEME_SUCCESS_DIFFICULTY_EASY"
+	}
+
+	modifier = {
+		add = -75
+		has_game_rule = very_easy_difficulty
+		scope:owner = {
+			is_ai = yes
+		}
+		scope:target = {
+			is_ai = no
+		}
+		desc = "SCHEME_SUCCESS_DIFFICULTY_VERY_EASY"
+	}
+
+	# Struggle
+	## court_events.3060
+	modifier = {
+		add = 25
+		scope:owner = { has_character_modifier = spies_behind_every_corner_modifier }
+		desc = scheme.owner.spies_behind_every_corner_modifier.value_desc
+	}
+	modifier = {
+		add = 25
+		scope:target = { has_character_modifier = spies_behind_every_corner_modifier }
+		desc = scheme.target.spies_behind_every_corner_modifier.value_desc
+	}
+	## tgp_japan_yearly_events.1071
+	modifier = {
+		add = 10 
+		scope:owner = { 
+			is_alive = yes
+			has_variable = tgp_1071_bonus
+			var:tgp_1071_bonus = scope:target
+		}
+		desc = scheme.target.japan_1071.value_desc
+	}
+
+	# house_head_request_interaction
+	modifier = {
+		add = hostile_scheme_variable_list_value
+		scope:owner = {
+			is_alive = yes
+			has_variable_list = supporting_hostile_schemes
+		}
+		desc = HOUSE_HEAD_SCHEME_SUPPORT_DESC
+	}
+	modifier = {
+		add = -10
+		scope:owner = { has_character_modifier = hostile_schemes_distracted_modifier }
+		desc = hostile_schemes_distracted_modifier
+	}
+
+	# House Relations
+	modifier = {
+		add = house_relation_hostile_scheme_bonus_value
+		scope:owner.house ?= {
+			NOT = { scope:target.house ?= this }
+			any_house_relation = {
+				has_house_relation_parameter = hostile_scheme_bonus
+				any_relation_house = {
+					scope:target.house ?= this
+				}
+			}
+		}
+		desc = house_relation_hostile_scheme_bonus_desc
+	}
+	modifier = {
+		add = 15
+		scope:owner.var:spouse_hostile_scheme_bonus ?= scope:target
+		desc = coronation_spouse_despised_modifier
+	}
+	# Tailor
+	modifier = {
+		add = 10
+		scope:owner = {
+			has_character_modifier = tournament_tailor_mixup_scheme_modifier
+			exists = var:tailor_mixup_house
+			exists = scope:target.house
+			var:tailor_mixup_house = scope:target.house
+		}
+		desc = "tournament_tailor_mixup_scheme_modifier_value"
+	}
+}
+
+hostile_scheme_title_base_chance_modifier = {
+	modifier = {
+		add = -20
+		scope:target ?= {
+			tier = tier_kingdom
+		}
+		desc = "SCHEME_TARGET_IS_A_KINGDOM"
+	}
+	modifier = {
+		add = -30
+		scope:target ?= {
+			tier = tier_empire
+		}
+		desc = "SCHEME_TARGET_IS_AN_EMPIRE"
+	}
+	modifier = {
+		add = -40
+		scope:target ?= {
+			tier = tier_hegemony
+		}
+		desc = "SCHEME_TARGET_IS_A_HEGEMONY"
+	}
+	modifier = { # Minor Lifestyle Perk protection for Courtiers
+		add = {
+			value = 0
+			subtract = prepared_for_anything_perk_secondary_percentage
+		}
+		scope:target.holder ?= {
+			is_alive = yes
+			is_ruler = no
+			court_owner ?= {
+				has_perk = prepared_for_anything_perk
+			}
+			court_owner != scope:owner
+			NOT = { has_perk = prepared_for_anything_perk }
+		}
+		desc = "SCHEME_PREPARED_FOR_ANYTHING_LIEGE_PERK_MODIFIER"
+	}
+
+	modifier = { # FP3 legacy track bonus for murdering dynasty members
+		add = 10
+		scope:target.holder ?= {
+			exists = dynasty
+			exists = scope:owner.dynasty
+			dynasty = scope:owner.dynasty
+			dynasty = { has_dynasty_perk = fp3_khvarenah_legacy_2 }
+		}
+		desc = "KHVARENAH_LEGACY_DESC"
+	}
+
+	first_valid = { # Essentially the Base
+		modifier = {
+			add = 75
+			exists = scope:target.holder.cp:councillor_spymaster
+			scope:owner = {
+				scope:target.holder.cp:councillor_spymaster = this
+			}
+			desc = "SCHEME_I_AM_SPYMASTER_OF_HOLDER"
+		}
+		modifier = {
+			add = 75
+			scope:target.holder ?= {
+				is_landed_or_landless_administrative_or_theocratic = no
+			}
+			scope:owner = {
+				exists = scope:target.liege.cp:councillor_spymaster
+				scope:target.holder.liege.cp:councillor_spymaster = this
+			}
+			desc = "SCHEME_I_AM_SPYMASTER_OF_LIEGE_OF_HOLDER"
+		}
+		modifier = {
+			add = 50
+			exists = scope:target.holder
+			scope:owner = { is_diarch_of_target = scope:target.holder }
+			desc = "SCHEME_I_AM_DIARCH_OF_HOLDER"
+		}
+		modifier = {
+			add = 15
+			exists = scope:target.holder
+			scope:owner = {
+				is_councillor_of = scope:target.holder
+			}
+			desc = "SCHEME_I_AM_COUNCILLOR_OF_HOLDER"
+		}
+		modifier = {
+			add = 15
+			exists = scope:target.holder
+			scope:owner = {
+				has_relation_lover = scope:target.holder
+			}
+			desc = "SCHEME_TARGET_IS_LOVER_OF_HOLDER"
+		}
+		modifier = {
+			add = 10
+			exists = scope:target.holder
+			scope:owner = {
+				is_spouse_of = scope:target.holder
+			}
+			desc = "SCHEME_TARGET_IS_SPOUSE_OF_HOLDER"
+		}
+		modifier = {
+			add = 5
+			exists = scope:target.holder
+			scope:owner = {
+				is_close_family_of = scope:target.holder
+				this != scope:target.holder
+			}
+			desc = "SCHEME_TARGET_IS_CLOSE_FAMILY_OF_HOLDER"
+		}
+	}
+
+	#Characters who has the disloyal trait are predisposed to scheme
+	modifier = {
+		add = 10
+		scope:owner = {
+			has_trait = disloyal
+		}
+		desc = "HAS_DISLOYAL_TRAIT"
+	}
+	modifier = {
+		add = -10
+		scope:owner = {
+			has_trait = loyal
+		}
+		desc = "HAS_LOYAL_TRAIT"
+	}
+
+	modifier = { # Vengeful Bonus
+		add = vengeful_scheme_success_chance_modifier
+		exists = scope:target.holder
+		scope:owner = {
+			has_trait = vengeful
+			has_relation_rival = scope:target.holder
+		}
+		desc = "SCHEME_VENGEFUL_RIVAL_OF_HOLDER"
+	}
+
+	modifier = { # Culture Bonus
+		add = 15
+		exists = scope:target.holder
+		scope:owner = {
+			culture = {
+				has_cultural_parameter = hostile_action_vs_rival_bonuses
+			}
+			has_relation_rival = scope:target.holder
+		}
+		desc = "SCHEME_EYE_FOR_AN_EYE_HOLDER"
+	}
+
+	modifier = { # Culture Bonus
+		add = -50
+		exists = scope:target.holder
+		scope:owner = {
+			culture = {
+				has_cultural_parameter = hostile_scheme_success_chance_vs_spouse_penalty
+			}
+			is_spouse_of = scope:target.holder
+		}
+		desc = "SCHEME_WEDDING_CEREMONIES_HOLDER"
+	}
+
+	modifier = {
+		add = -35
+		always = scope:exposed
+		desc = "SCHEME_IS_EXPOSED"
+	}
+
+	# Difficulty
+	modifier = {
+		add = -25
+		has_game_rule = easy_difficulty
+		scope:owner = {
+			is_ai = yes
+		}
+		scope:target.holder ?= {
+			is_ai = no
+		}
+		desc = "SCHEME_SUCCESS_DIFFICULTY_EASY"
+	}
+
+	modifier = {
+		add = -75
+		has_game_rule = very_easy_difficulty
+		scope:owner = {
+			is_ai = yes
+		}
+		scope:target.holder ?= {
+			is_ai = no
+		}
+		desc = "SCHEME_SUCCESS_DIFFICULTY_VERY_EASY"
+	}
+
+	# Struggle
+
+	## court_events.3060
+	modifier = {
+		add = 25
+		scope:owner = { has_character_modifier = spies_behind_every_corner_modifier }
+		desc = scheme.owner.spies_behind_every_corner_modifier.value_desc
+	}
+	modifier = {
+		add = 25
+		scope:target.holder ?= { has_character_modifier = spies_behind_every_corner_modifier }
+		desc = scheme.target.holder.spies_behind_every_corner_modifier.value_desc
+	}
+}
+
+activity_guest_shared_ai_accept_modifier = {
+	opinion_modifier = { # Opinion Factor
+		opinion_target = scope:host
+		multiplier = 0.25
+		desc = ACTIVITY_GUEST_OPINION_REASON
+	}
+	###########
+	# SPECIAL #
+	###########
+	modifier = {
+		has_variable = conqueror
+		desc = NO_FRIVOLOUS_ACTIVITIES_REASON
+		add = -10000
+	}
+	##################
+	# ACTIVITY LEVEL #
+	##################
+	modifier = {
+		desc = ACTIVITY_GUEST_ACTIVITY_LEVEL_REASON
+		add = scope:host.primary_title.tier
+	}
+	####################
+	# TIER DIFFERENCES #
+	####################
+	modifier = {
+		is_playable_character = yes
+		highest_held_title_tier < scope:host.highest_held_title_tier
+		add = {
+			value = scope:host.highest_held_title_tier
+			subtract = highest_held_title_tier
+			multiply = 5
+		}
+		desc = ACTIVITY_GUEST_LOWER_RANK_REASON
+	}
+	modifier = {
+		is_playable_character = yes
+		highest_held_title_tier > scope:host.highest_held_title_tier
+		add = {
+			value = highest_held_title_tier
+			subtract = scope:host.highest_held_title_tier
+			multiply = -5
+		}
+		desc = ACTIVITY_GUEST_HIGHER_RANK_REASON
+	}
+	##########
+	# FAMILY #
+	##########
+	modifier = {
+		is_close_family_of = scope:host
+		add = 10
+		desc = ACTIVITY_GUEST_CLOSE_FAMILY_REASON
+	}
+	modifier = {
+		NOT = { is_close_family_of = scope:host }
+		is_extended_family_of = scope:host
+		add = 5
+		desc = ACTIVITY_GUEST_EXTENDED_FAMILY_REASON
+	}
+	modifier = {
+		NOR = {
+			is_close_family_of = scope:host
+			is_extended_family_of = scope:host
+		}
+		dynasty = scope:host.dynasty
+		add = 5
+		desc = ACTIVITY_GUEST_SAME_DYNASTY_REASON
+	}
+	modifier = {
+		is_consort_of = scope:host
+		add = 50
+		desc = ACTIVITY_GUEST_SPOUSE
+	}
+	#########
+	# REALM #
+	#########
+	modifier = {
+		is_landed_or_landless_administrative_or_theocratic = yes
+		liege = scope:host
+		add = 10
+		desc = ACTIVITY_GUEST_VASSAL_REASON
+	}
+	modifier = {
+		is_landed_or_landless_administrative_or_theocratic = yes
+		this = scope:host.liege
+		add = 5
+		desc = ACTIVITY_GUEST_LIEGE_REASON
+	}
+	modifier = {
+		is_landed_or_landless_administrative_or_theocratic = yes
+		NOR = {
+			liege = scope:host
+			this = scope:host.liege
+		}
+		liege = scope:host.liege
+		add = 5
+		desc = ACTIVITY_GUEST_FELLOW_VASSAL_REASON
+	}
+	modifier = {
+		is_landed_or_landless_administrative_or_theocratic = yes
+		NOR = {
+			liege = scope:host
+			this = scope:host.liege
+			liege = scope:host.liege
+		}
+		top_liege = scope:host.top_liege
+		add = 5
+		desc = ACTIVITY_GUEST_REALM_REASON
+	}
+	#############
+	# RELATIONS #
+	#############
+	modifier = {
+		has_relation_rival = scope:host
+		NOT = { has_relation_nemesis = scope:host }
+		add = -50
+		desc = ACTIVITY_GUEST_RIVAL_REASON
+	}
+	modifier = {
+		has_relation_nemesis = scope:host
+		add = -100
+		desc = ACTIVITY_GUEST_NEMESIS_REASON
+	}
+	modifier = {
+		has_relation_friend = scope:host
+		NOT = { has_relation_best_friend = scope:host }
+		add = 50
+		desc = ACTIVITY_GUEST_FRIEND_REASON
+	}
+	modifier = {
+		has_relation_best_friend = scope:host
+		add = 100
+		desc = ACTIVITY_GUEST_BEST_FRIEND_REASON
+	}
+	modifier = {
+		has_relation_lover = scope:host
+		NOT = { has_relation_soulmate = scope:host }
+		add = 50
+		desc = ACTIVITY_GUEST_LOVER_REASON
+	}
+	modifier = {
+		has_relation_soulmate = scope:host
+		add = 100
+		desc = ACTIVITY_GUEST_SOULMATE_REASON
+	}
+	#########
+	# FAITH #
+	#########
+	modifier = {
+		has_tolerant_faith_or_culture_trigger = no
+		NOT = { has_trait = cynical }
+		NAND = {
+			rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+			scope:host.rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		}
+		faith = {
+			this != scope:host.faith
+			faith_hostility_level = {
+				target = scope:host.faith
+				value = faith_astray_level
+			}
+		}
+		add = -10
+		desc = ACTIVITY_GUEST_FAITH_ASTRAY_REASON
+	}
+	modifier = {
+		has_tolerant_faith_or_culture_trigger = no
+		NOT = { has_trait = cynical }
+		NAND = {
+			rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+			scope:host.rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		}
+		faith = {
+			this != scope:host.faith
+			faith_hostility_level = {
+				target = scope:host.faith
+				value = faith_hostile_level
+			}
+		}
+		add = -25
+		desc = ACTIVITY_GUEST_FAITH_HOSTILE_REASON
+	}
+	modifier = {
+		has_tolerant_faith_or_culture_trigger = no
+		NOT = { has_trait = cynical }
+		NAND = {
+			rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+			scope:host.rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		}
+		faith = {
+			this != scope:host.faith
+			faith_hostility_level = {
+				target = scope:host.faith
+				value = faith_evil_level
+			}
+		}
+		add = -50
+		desc = ACTIVITY_GUEST_FAITH_EVIL_REASON
+	}
+	###########
+	# CULTURE #
+	###########
+	modifier = {
+		culture = {
+			this != scope:host.culture
+			cultural_acceptance = { target = scope:host.culture value < 75 }
+			cultural_acceptance = { target = scope:host.culture value >= 50 }
+		}
+		add = -5
+		desc = ACTIVITY_GUEST_CULTURAL_ACCEPTANCE_REASON
+	}
+	modifier = {
+		culture = {
+			this != scope:host.culture
+			cultural_acceptance = { target = scope:host.culture value < 50 }
+			cultural_acceptance = { target = scope:host.culture value >= 25 }
+		}
+		add = -10
+		desc = ACTIVITY_GUEST_CULTURAL_ACCEPTANCE_REASON
+	}
+	modifier = {
+		culture = {
+			this != scope:host.culture
+			cultural_acceptance = { target = scope:host.culture value < 25 }
+		}
+		add = -15
+		desc = ACTIVITY_GUEST_CULTURAL_ACCEPTANCE_REASON
+	}
+	###############
+	# PERSONALITY #
+	###############
+	modifier = {
+		has_trait = gregarious
+		add = 10
+		desc = ACTIVITY_GUEST_GREGARIOUS_REASON
+	}
+	modifier = {
+		has_trait = shy
+		NOT = { is_in_list = special_guests }
+		add = -25
+		desc = ACTIVITY_GUEST_SHY_REASON
+	}
+	modifier = {
+		has_trait = reclusive
+		NOT = { is_in_list = special_guests }
+		add = -25
+		desc = ACTIVITY_GUEST_RECLUSIVE_REASON
+	}
+	modifier = {
+		ai_energy < 0
+		NOT = { is_in_list = special_guests }
+		add = ai_energy
+		desc = AI_VALUE_MODIFIER_ENERGY
+	}
+	###########
+	# SCHEMES #
+	###########
+	modifier = {
+		any_scheme = {
+			OR = {
+				scheme_type = murder
+				scheme_type = abduct
+				scheme_type = befriend
+				scheme_type = seduce
+			}
+			OR = {
+				scheme_target_character = scope:host
+				scheme_target_character.liege = scope:host
+			}
+		}
+		add = 15
+		desc = ACTIVITY_GUEST_SCHEME_REASON
+	}
+	#########
+	# DREAD #
+	#########
+	modifier = {
+		add = 25
+		liege = scope:host
+		has_dread_level_towards = {
+			target = scope:host
+			level = 1
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = 50
+		liege = scope:host
+		has_dread_level_towards = {
+			target = scope:host
+			level = 2
+		}
+		desc = COWED_REASON
+	}
+	#########
+	# PLAGUES #
+	#########
+	modifier = {
+		add = -40
+		would_follow_social_distancing_value >= -1
+		OR = {
+			capital_county ?= {
+				has_province_with_epidemic = { intensity < apocalyptic }
+			}
+			scope:host = {
+				any_held_title = {
+					title_tier = county
+					has_province_with_epidemic = { intensity < apocalyptic }
+				}
+			}
+		}
+		scope:minimal_travel_time >= 1
+		desc = ACTIVITY_GUEST_EPIDEMIC_REASON
+	}
+	modifier = {
+		add = -200
+		OR = {
+			capital_county ?= {
+				has_province_with_epidemic = { intensity = apocalyptic }
+			}
+			scope:host = {
+				any_held_title = {
+					title_tier = county
+					has_province_with_epidemic = { intensity = apocalyptic }
+				}
+			}
+		}
+		scope:minimal_travel_time >= 1
+		desc = ACTIVITY_GUEST_EPIDEMIC_APOCALYPTIC_REASON
+	}
+
+	#########
+	# HOUSE RELATION #
+	#########
+	modifier = {
+		add = 50
+		house ?= {
+			NOT = { scope:host.house ?= this }
+			any_house_relation = {
+				has_house_relation_parameter = increased_activity_attendance
+				any_relation_house = { scope:host.house ?= this }
+			}
+		}
+		desc = ACTIVITY_GUEST_HOUSE_RELATION_INCREASED_REASON
+	}
+	modifier = {
+		add = -50
+		house ?= {
+			NOT = { scope:host.house ?= this }
+			any_house_relation = {
+				has_house_relation_parameter = decreased_activity_attendance
+				any_relation_house = { scope:host.house ?= this }
+			}
+		}
+		desc = ACTIVITY_GUEST_HOUSE_RELATION_DECREASED_REASON
+	}
+	### BLOC
+	modifier = {
+		add = 25
+		scope:host.confederation ?= { has_cohesion_level_parameter = any_member_increased_feast_rewards }
+		desc = ACTIVITY_GUEST_HOUSE_BLOC_REASON
+	}
+	
+	#########################
+	# COURTIERS & NEIGHBORS #
+	#########################
+	modifier = {
+		add = 5
+		scope:minimal_travel_time <= 25
+		scope:minimal_travel_time > 10
+		desc = ACTIVITY_GUEST_SHORT_TRIP
+	}
+	modifier = {
+		add = 10
+		scope:minimal_travel_time <= 10
+		scope:minimal_travel_time > 0
+		desc = ACTIVITY_GUEST_VERY_SHORT_TRIP
+	}
+	modifier = {
+		add = 15
+		scope:minimal_travel_time <= 0
+		desc = ACTIVITY_GUEST_NO_TRAVEL
+	}
+	modifier = {
+		add = 10
+		is_courtier_of = scope:host
+		desc = ACTIVITY_GUEST_COURTIER
+	}
+
+	#######
+	# GDP #
+	#######
+	modifier = {
+		scope:host = { government_has_flag = government_is_merchant }
+		scope:host.suzerain ?= this
+		add = 100
+		desc = ACTIVITY_GUEST_MERCHANT_PATRON_REASON
+	}
+}
+
+activity_guest_clergy_frivolous_ai_accept_modifier = {
+	modifier = {
+		is_clergy = yes
+		add = -30
+		desc = ACTIVITY_GUEST_CLERGY_FRIVOLOUS_REASON
+	}
+}
+
+activity_guest_pilgrimage_ai_accept_modifier = {
+	#############
+	# LIFESTYLE #
+	#############
+	modifier = {
+		add = {
+			value = 10
+			if = {
+				limit = { always = no }
+				multiply = 2
+			}
+		}
+		desc = ACTIVITY_GUEST_NOT_PILGRIM_REASON
+		faith = scope:host.faith
+		NOT = { has_trait = pilgrim }
+	}
+	modifier = {
+		faith = scope:host.faith
+		has_trait = pilgrim
+		add = -10
+		desc = ACTIVITY_GUEST_PILGRIM_REASON
+	}
+	###############
+	# PERSONALITY #
+	###############
+	modifier = {
+		has_trait = zealous
+		add = 10
+		desc = ACTIVITY_GUEST_ZEALOUS_REASON
+	}
+	modifier = {
+		has_trait = humble
+		add = 10
+		desc = ACTIVITY_GUEST_HUMBLE_REASON
+	}
+	modifier = {
+		has_trait = cynical
+		add = -10
+		desc = ACTIVITY_GUEST_CYNICAL_REASON
+	}
+	modifier = {
+		has_trait = arrogant
+		add = -10
+		desc = ACTIVITY_GUEST_ARROGANT_REASON
+	}
+	##########
+	# HEALTH #
+	##########
+	activity_guest_health_ai_accept_modifier = yes
+	#########
+	# OTHER #
+	#########
+	modifier = {
+		is_female = yes
+		has_trait = devoted
+		add = 5
+		desc = ACTIVITY_GUEST_NUN_REASON
+	}
+	modifier = {
+		is_male = yes
+		has_trait = devoted
+		add = 5
+		desc = ACTIVITY_GUEST_MONK_REASON
+	}
+	modifier = {
+		is_male = yes
+		is_clergy = yes
+		NOT = { has_trait = devoted }
+		add = 5
+		desc = ACTIVITY_GUEST_PRIEST_REASON
+	}
+	modifier = {
+		is_female = yes
+		is_clergy = yes
+		NOT = { has_trait = devoted }
+		add = 5
+		desc = ACTIVITY_GUEST_PRIESTESS_REASON
+	}
+	modifier = {
+		rite = { rite_has_tenet = tenet_armed_pilgrimages }
+		add = 5
+		desc = ACTIVITY_GUEST_ARMED_PILGRIMAGES_REASON
+	}
+	modifier = {
+		culture = { has_cultural_tradition = tradition_zealous_people }
+		add = 5
+		desc = ACTIVITY_GUEST_ZEALOUS_PEOPLE_REASON
+	}
+}
+
+imperial_examination_activity_rites_modifier = {
+}
+
+marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
+	modifier = {
+		scope:puppet_or_actor = { has_character_modifier = abandoned_marriage_modifier }
+		scope:puppet_or_actor = scope:secondary_actor
+		add = -150
+		desc = ABANDONED_SPOUSE_MODIFIER
+	}
+	#########
+	# HOOKS #
+	#########
+	modifier = { #Weak hook
+		scope:hook = yes
+		add = 100
+		scope:puppet_or_actor = { NOT = { has_strong_hook = scope:recipient } }
+		desc = SCHEME_WEAK_HOOK_USED
+	}
+	modifier = { #Strong Hook (in some cases it's not auto accept)
+		scope:hook = yes
+		add = 200
+		scope:puppet_or_actor = { has_strong_hook = scope:recipient }
+		desc = SCHEME_STRONG_HOOK_USED
+	}
+
+	marriage_ai_accept_perk_modifier = yes
+	marriage_ai_accept_politic_modifier = yes
+	marriage_ai_accept_opinion_relationship_modifier = yes
+	marriage_ai_accept_succession_modifier = yes
+
+	###########################
+	# DYNASTY PRESTIGE LEVELS #
+	###########################
+	modifier = {
+		scope:secondary_actor = { has_dynasty = no }
+		add = {
+			value = -20 # AI really doesn't like marrying lowborn courtiers.
+			if = {
+				limit = { # Especially not if they're not lowborn themselves
+					scope:secondary_recipient = { has_dynasty = yes }
+				}
+				multiply = 6
+			}
+		}
+		desc = AI_DYNASTY_PRESTIGE_REASON_LOWBORN
+	}
+	modifier = {
+		scope:secondary_actor = { has_dynasty = yes }
+		scope:recipient.dynasty = scope:secondary_recipient.dynasty
+		NOT = { scope:secondary_actor.dynasty = { dynasty_prestige_level = 1 } } #Would equal a value of 0, so we hide it
+		add = {
+			value = scope:secondary_actor.dynasty.dynasty_prestige_level
+			multiply = 5
+			subtract = 5 #At 0 dynasty prestige level, there should be a penalty
+		}
+		desc = AI_DYNASTY_PRESTIGE_REASON_SECONDARY
+	}
+
+	marriage_ai_accept_faith_hostility_modifier = yes
+
+	modifier = { # Polygamy not supported
+		add = -1000
+		desc = DIVORCE_POLYGAMY
+
+		scope:secondary_actor = {
+			is_married = yes
+		}
+		# Nomads don't care about polygamy.
+		trigger_if = {
+			limit = {
+				scope:puppet_or_actor = {
+					government_has_flag = government_is_in_steppe
+				}
+			}
+			scope:recipient = {
+				NOR = {
+					government_has_flag = government_is_in_steppe
+					is_tributary_of = scope:puppet_or_actor
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					government_has_flag = government_is_in_steppe
+				}
+			}
+			scope:puppet_or_actor = {
+				NOR = {
+					government_has_flag = government_is_in_steppe
+					is_tributary_of = scope:recipient
+				}
+			}
+		}
+
+		AND = {
+			scope:secondary_recipient.culture = { NOT = { has_cultural_tradition = tradition_polygamous } }
+			scope:secondary_recipient.rite = { NOT = { rite_has_doctrine = doctrine_polygamy } }
+		}
+	}
+
+	modifier = { # Same-sex marriage not supported in recipient's faith
+		add = -1000
+		desc = SAME_SEX_MARRIAGE_FAITH_REASON
+
+		scope:secondary_recipient = {
+			sex_same_as = scope:secondary_actor
+			allowed_to_marry_same_sex_trigger = no
+		}
+	}
+
+	marriage_ai_accept_fertility_modifier = yes
+
+	modifier = { # Unimportant courtier? Fair game, have them.
+		add = 10
+
+		scope:secondary_recipient = {
+			is_adult = yes
+			NOR = {
+				dynasty = scope:recipient.dynasty
+				is_close_or_extended_family_of = scope:recipient
+
+				is_councillor_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+				is_knight_of = scope:recipient
+				exists = inspiration
+			}
+		}
+		desc = MARRY_UNIMPORTANT_COURTIER_REASON
+	}
+
+	modifier = {
+		add = -10
+		scope:secondary_recipient = {
+			is_adult = yes
+			OR = {
+				is_councillor_of = scope:recipient
+				has_relation_lover = scope:recipient
+				has_relation_friend = scope:recipient
+				is_knight_of = scope:recipient
+				inspiration ?= {
+					inspiration_sponsor ?= scope:recipient
+				}
+			}
+		}
+		desc = MARRY_CARES_ABOUT_COURTIER_REASON
+	}
+
+	modifier = {
+		add = -25
+		scope:secondary_recipient = {
+			this != scope:recipient
+			any_child = {
+				is_child_of = scope:recipient
+			}
+		}
+		desc = MARRY_PARENT_OF_CHILDREN_REASON
+	}
+
+
+	#########
+	# LIEGE #
+	#########
+	modifier = { # A recipient is more likely to agree to a marriage if the merchant in question is supported by their liege
+		add = merchant_marriage_support_acceptance_value
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_merchant
+			subject_contract_has_flag = marriage_supported
+		}
+		desc = LIEGE_SUPPORT_REASON
+	}
+
+	#########
+	# DREAD #
+	#########
+	#More likely to accept a preposition that doesn't include them if they fear you
+	modifier = {
+		add = intimidated_marriage_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = cowed_marriage_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+
+	modifier = {
+		add = intimidated_marriage_external_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = cowed_marriage_external_reason_value
+		scope:recipient = {
+			this != scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+	#Less likely to accept a marriage with someone they are scared off
+	modifier = {
+		add = -50
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = -75
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			target_is_liege_or_above = scope:puppet_or_actor
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+
+	modifier = {
+		add = -75
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = -150
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+	#More likely to accept a marriage proposal from someone they're scared of if they're not the secondary_actor
+	modifier = {
+		add = intimidated_marriage_not_secondary_reason_value
+		scope:puppet_or_actor != scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 1
+			}
+		}
+		desc = INTIMIDATED_REASON
+	}
+	modifier = {
+		add = cowed_marriage_not_secondary_reason_value
+		scope:puppet_or_actor != scope:secondary_actor
+		scope:recipient = {
+			this = scope:secondary_recipient
+			exists = top_liege
+			has_dread_level_towards = {
+				target = scope:puppet_or_actor
+				level = 2
+			}
+		}
+		desc = COWED_REASON
+	}
+
+	# Additional reluctance if recipient likes the close relative
+	## Between landed chars.
+	opinion_modifier = {
+		trigger = {
+			scope:recipient != scope:secondary_recipient
+			scope:recipient = {
+				OR = {
+					is_close_or_extended_family_of = scope:secondary_recipient
+					has_relation_lover = scope:secondary_recipient
+				}
+				opinion = {
+					target = scope:secondary_recipient
+					value > 10
+				}
+			}
+			scope:puppet_or_actor = {
+				NOT = { has_government = landless_adventurer_government }
+			}
+		}
+
+		who = scope:recipient
+		opinion_target = scope:secondary_recipient
+		multiplier = -0.15
+		desc = DEAR_TO_ME_REASON
+	}
+	## Verses an adventurer.
+	opinion_modifier = {
+		trigger = {
+			scope:puppet_or_actor = { has_government = landless_adventurer_government }
+			scope:recipient != scope:secondary_recipient
+			scope:recipient = {
+				OR = {
+					is_close_or_extended_family_of = scope:secondary_recipient
+					has_relation_lover = scope:secondary_recipient
+				}
+				opinion = {
+					target = scope:secondary_recipient
+					value > 10
+				}
+			}
+		}
+
+		who = scope:recipient
+		opinion_target = scope:secondary_recipient
+		multiplier = -1
+		desc = DEAR_TO_ME_REASON
+	}
+
+	### FAMILY CONSIDERATIONS
+	modifier = {
+		add = -1000
+		scope:recipient.rite = {
+			NOT = {
+				rite_allows_marriage_consanguinity_trigger = { CHARACTER_1 = scope:secondary_recipient CHARACTER_2 = scope:secondary_actor }
+			}
+		}
+		desc = MARRY_CONSANGUINITY_REASON
+	}
+
+	modifier = {
+		trigger = {
+			scope:secondary_recipient = {
+				effective_age > 20
+				OR = {
+					dynasty = scope:recipient.dynasty
+					is_close_or_extended_family_of = scope:recipient
+				}
+			}
+		}
+		add = {
+			value = scope:secondary_recipient.effective_age
+			subtract = 20
+		}
+		desc = MARRIAGE_DESPERATION
+	}
+
+	modifier = { #The puppet_or_actor's spouse has boosted the AI's willingness to marry the heir
+		add = 75
+		scope:secondary_actor = {
+			has_character_modifier = heir_easier_to_marry_off_modifier
+		}
+		scope:puppet_or_actor = {
+			player_heir ?= scope:secondary_actor
+		}
+		desc = MARRIAGE_SPOUSE_COUNCILLOR_BOOST_HEIR
+	}
+	modifier = {
+		add = 50
+		scope:secondary_actor = {
+			is_child_of = scope:puppet_or_actor
+			has_character_modifier = child_easier_to_marry_off_modifier
+		}
+		desc = MARRIAGE_SPOUSE_COUNCILLOR_BOOST_CHILD
+	}
+
+
+	################
+	# INSPIRATIONS #
+	################
+
+	modifier = { # Inspired people will be _very_ hesitant
+		exists = scope:secondary_recipient.inspiration
+		has_completed_inspiration = no
+		add = -100
+		desc = IS_FOCUSING_ON_INSPIRATION_MODIFIER
+	}
+
+	##################
+	# COURT GRANDEUR #
+	##################
+
+	modifier = { # Court grandeur level above expected level gives a boost
+		add = ep1_court_grandeur_marriage_acceptance_value
+		desc = COURT_GRANDEUR_LEVEL_MARRIAGE_ACCEPTANCE_BOOST_MODIFIER
+		scope:puppet_or_actor = {
+			has_royal_court = yes
+			has_dlc_feature = royal_court
+			court_grandeur_current_level > court_grandeur_minimum_expected_level
+		}
+	}
+
+	modifier = { # Court grandeur level below expected level gives a penalty
+		add = ep1_court_grandeur_marriage_acceptance_value_penalty
+		desc = COURT_GRANDEUR_LEVEL_MARRIAGE_ACCEPTANCE_PENALTY_MODIFIER
+		scope:puppet_or_actor = {
+			has_royal_court = yes
+			has_dlc_feature = royal_court
+			court_grandeur_current_level < court_grandeur_minimum_expected_level
+		}
+	}
+
+	################
+	#     YURTS    #
+	################
+
+	modifier = { # Court grandeur level below expected level gives a penalty
+		add = mpo_domicile_yurt_marriage_acceptance_value
+		desc = YURT_DOMICILE_MARRIAGE_ACCEPTANCE_MODIFIER
+		scope:puppet_or_actor.domicile ?= {
+			has_domicile_building_or_higher = marriage_yurt_01
+		}
+	}
+
+	################
+	#  TRADITIONS  #
+	################
+	modifier = { # Wedding Ceremonies
+		scope:puppet_or_actor.culture = { has_cultural_parameter = marriage_acceptance_bonus }
+		add = 10
+		desc = TRADITION_BONUS_WEDDING_CEREMONIES
+	}
+	modifier = {
+		add = isolationist_marriage_penalty_value
+		scope:recipient.culture = {
+			has_cultural_parameter = dislikes_marrying_outside_of_culture
+			this != scope:puppet_or_actor.culture
+		}
+		desc = TRADITION_PENALTY_ISOLATIONIST
+	}
+	modifier = {
+		add = isolationist_marriage_penalty_value
+		scope:recipient = { has_personal_tenet_flag = tenet_pastoral_isolation_endogamy }
+		scope:recipient.faith != scope:puppet_or_actor.faith
+		desc = PERSONAL_TENET_PASTORAL_ISOLATION_MARRIAGE_PENALTY
+	}
+	modifier = { # Wedding Ceremonies
+		exists = scope:puppet_or_actor.house
+		scope:puppet_or_actor.house = {
+			has_variable = intermarrying_with_var
+			var:intermarrying_with_var = {
+				this = scope:recipient.house
+			}
+		}
+		add = 20
+		desc = EVENT_BONUS_INTERMARRYING_ADMIN
+	}
+	################
+	#  STRUGGLES   #
+	################
+	modifier = {
+		add = 25
+		desc = STRUGGLE_MARRIAGE_ACCEPTANCE_BOTH_INVOLVED_BONUS
+		scope:puppet_or_actor = {
+			any_character_struggle = {
+				involvement = involved
+				is_struggle_parameter_active_secondary_character_involvement_involved_trigger = {
+					PARAMETER = involved_form_alliances_with_each_other_easier
+					CHAR = scope:recipient
+				}
+			}
+		}
+	}
+	modifier = { # This could technically go in piety, but since it is tied to the struggle, it goes here
+		add = 25
+		desc = STRUGGLE_MARRIAGE_ACCEPTANCE_USING_PIETY_AS_CURRENCY
+		scope:piety_cost_reduction ?= yes
+	}
+
+	modifier = {
+		add = 25
+		desc = INFLUENCE_INTERACTION_ACCEPTANCE_SEND_OPTION
+		scope:influence_send_option = yes
+	}
+
+	# Herd
+	modifier = {
+		add = 10
+		desc = HERD_INTERACTION_ACCEPTANCE_SEND_OPTION
+		scope:herd_send_option = yes
+	}
+
+	################
+	#  DIARCHIES   #
+	################
+	# Temporary or designated regents.
+	modifier = {
+		add = 10
+		scope:recipient = {
+			OR = {
+				AND = {
+					designated_diarch ?= scope:puppet_or_actor
+					# Otherwise designated diarchs that become entrenched regents'll still this bonus.
+					NOT = { exists = diarch }
+				}
+				AND = {
+					diarch ?= scope:puppet_or_actor
+					has_diarchy_active_parameter = diarchy_type_is_temporary_regency
+				}
+			}
+		}
+		desc = DIARCHY_TEMPORARY_OR_DESIGNATED_REGENT_WEDDING_ACCEPTANCE
+	}
+	# Entrenched regents.
+	modifier = {
+		add = {
+			value = scope:recipient.diarchy_swing
+			multiply = 0.5
+		}
+		scope:recipient = {
+			diarch ?= scope:puppet_or_actor
+			has_diarchy_active_parameter = diarchy_type_is_entrenched_regency
+		}
+		desc = DIARCHY_ENTRENCHED_REGENT_WEDDING_ACCEPTANCE
+	}
+
+	###########
+	#  FEUD   #
+	###########
+	modifier = {
+		add = -25
+		scope:recipient = {
+			house_has_feud_relation_with_trigger = { TARGET = scope:puppet_or_actor }
+		}
+		desc = MARRY_FAMILY_FEUD_REASON
+	}
+
+	######################
+	#  NOMAD/TRIBUTARY   #
+	######################
+	modifier = {
+		add = 50
+		scope:recipient = {
+			is_tributary_of_suzerain_or_above = scope:puppet_or_actor
+		}
+		desc = AI_TRIBUTARY_REASON
+	}
+	modifier = {
+		add = 100
+		scope:recipient = {
+			is_obedient_to = scope:puppet_or_actor
+		}
+		desc = AI_OBEDIENT_REASON
+	}
+	modifier = {
+		add = -100
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_nomadic
+		}
+		scope:recipient = {
+			is_pool_character = no
+			NOR = {
+				government_has_flag = government_is_nomadic
+				government_has_flag = government_is_tribal
+				is_vassal_or_below_of = scope:puppet_or_actor
+				is_obedient_to = scope:puppet_or_actor
+			}
+		}
+		desc = AI_FILTHY_HORSE_LORD_REASON
+	}
+	#Smaller prejudicial malus for tribals, vassals and obedient tributaries
+	modifier = {
+		add = -50
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_nomadic
+		}
+		scope:recipient = {
+			is_pool_character = no
+			NOT = { government_has_flag = government_is_nomadic }
+			OR = {
+				government_has_flag = government_is_tribal
+				is_vassal_or_below_of = scope:puppet_or_actor
+				is_obedient_to = scope:puppet_or_actor
+			}
+			NAND = {
+				is_vassal_or_below_of = scope:puppet_or_actor
+				is_obedient_to = scope:puppet_or_actor
+			}
+		}
+		desc = AI_FILTHY_HORSE_LORD_REASON
+	}
+	modifier = {
+		add = {
+			value = 14
+			subtract = scope:puppet_or_actor.prowess
+			multiply = -4
+		}
+		scope:recipient = {
+			government_has_flag = government_is_nomadic
+		}
+		scope:puppet_or_actor = {
+			prowess < 14
+		}
+		desc = AI_REASON_LOW_PROWESS
+	}
+	modifier = {
+		add = -40
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_1 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_1
+	}
+	modifier = {
+		add = -20
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_2 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_2
+	}
+	modifier = {
+		add = 10
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_4 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_4
+	}
+	modifier = {
+		add = 20
+		scope:puppet_or_actor = { has_realm_law = nomadic_authority_5 }
+		scope:recipient = { government_has_flag = government_is_nomadic }
+		desc = AI_REASON_NOMADIC_AUTHORITY_5
+	}
+	#Nomadic base malus
+	modifier = {
+		desc = NOMADIC_BASE_MALUS
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_nomadic
+		}
+		add = -20
+	}
+
+	#################
+	# GRAND WEDDING #
+	#################
+	modifier = {
+		# Being offered a Grand Wedding increases acceptance
+		add = 40
+		scope:grand_wedding_promise = yes
+
+		desc = GRAND_WEDDING_PROMISE_REASON_1
+	}
+	# Having already organized a good Grand Wedding increases acceptance
+	modifier = {
+		has_character_modifier = gwedding_magnificent_host_modifier
+		add = 25
+		desc = GRAND_WEDDING_MAGNIFICENT_HOST_REASON
+	}
+	# Don't offer the same (or parallel) Grand Wedding when a betrothal is already ongoing
+	modifier = {
+		add = -5000
+		OR = {
+			scope:secondary_actor = { has_been_promised_grand_wedding = yes }
+			scope:secondary_recipient = { has_been_promised_grand_wedding = yes }
+		}
+	}
+	#
+	modifier = {
+		add = ep2_activities_legacy_2_grand_weddings_acceptance_boost_value
+		scope:grand_wedding_promise = yes
+		scope:puppet_or_actor.dynasty ?= { has_dynasty_perk = ep2_activities_legacy_2  }
+		desc = GRAND_WEDDING_DYNASTY_LEGACY_BONUS
+	}
+
+	###########################
+	# PLAYER IS THE RECIPIENT #
+	###########################
+
+	# Secondary actor has already been refused by the player
+	modifier = {
+		add = -5000
+		scope:recipient = { is_ai = no }
+		scope:secondary_actor = { has_character_flag = player_declined_marriage }
+	}
+
+	# Don't spam the player with courtiers' marriages
+	modifier = {
+		add = -5000
+		scope:recipient = { is_ai = no }
+		scope:secondary_recipient = {
+			NOR = {
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= scope:recipient.dynasty
+			}
+		}
+	}
+
+	# Don't spam the player with weaker offers
+	modifier = {
+		add = -5000
+		scope:recipient = { is_ai = no }
+		scope:recipient.eighty_percent_of_max_military_strength > scope:puppet_or_actor.current_military_strength
+		exists = scope:recipient.primary_title
+		exists = scope:puppet_or_actor.primary_title
+		NOT = { scope:puppet_or_actor.primary_title.tier >= scope:recipient.primary_title.tier }
+	}
+
+
+	#############
+	#  HAROLD   #
+	#############
+
+	# LOW LEGITIMACY
+	modifier = {
+		desc = "LOW_LEGITIMACY_REASON"
+		scope:puppet_or_actor = {
+			OR = {
+				has_legitimacy_flag = reduced_marriage_acceptance
+				has_legitimacy_flag = very_reduced_marriage_acceptance
+				has_legitimacy_flag = massively_reduced_marriage_acceptance
+			}
+		}
+		add = {
+			value = 0
+			scope:puppet_or_actor = {
+				if = {
+					limit = { has_legitimacy_flag = reduced_marriage_acceptance }
+					add = -25
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier > tier_county
+						highest_held_title_tier < tier_empire
+						has_legitimacy_flag = very_reduced_marriage_acceptance
+					}
+					add = -50
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier >= tier_empire
+						has_legitimacy_flag = massively_reduced_marriage_acceptance
+					}
+					add = -100
+				}
+			}
+		}
+	}
+
+	# HIGH LEGITIMACY
+	modifier = {
+		desc = "HIGH_LEGITIMACY_REASON"
+		scope:puppet_or_actor = {
+			OR = {
+				has_legitimacy_flag = increased_marriage_acceptance
+				has_legitimacy_flag = very_increased_marriage_acceptance
+				has_legitimacy_flag = extra_increased_marriage_acceptance
+			}
+		}
+		add = {
+			value = 0
+			scope:puppet_or_actor = {
+				if = {
+					limit = { has_legitimacy_flag = increased_marriage_acceptance }
+					add = 25
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier <= tier_kingdom
+						has_legitimacy_flag = very_increased_marriage_acceptance
+					}
+					add = 50
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier <= tier_duchy
+						has_legitimacy_flag = extra_increased_marriage_acceptance
+					}
+					add = 100
+				}
+			}
+		}
+	}
+
+	# A little extra challenge for latin empire players
+	#Want to keep AI latin empire strengthened by allies though
+
+	##########
+	#  TGP   #
+	##########
+	# House Relations
+	modifier = {
+		add = house_relation_increased_marriage_acceptance
+		scope:secondary_recipient.house ?= {
+			scope:secondary_actor.house ?= {
+				this != prev
+				has_house_relation_with = prev
+				any_house_relation = {
+					has_house_relation_parameter = increased_marriage_acceptance
+					any_relation_house = { scope:secondary_recipient.house ?= this }
+				}
+			}
+		}
+		desc = INCREASED_MARRIAGE_ACCEPTANCE_HOUSE_RELATION_REASON
+	}
+	modifier = {
+		add = house_relation_decreased_marriage_acceptance
+		scope:secondary_recipient.house ?= {
+			scope:secondary_actor.house ?= {
+				this != prev
+				has_house_relation_with = prev
+				any_house_relation = {
+					has_house_relation_parameter = decreased_marriage_acceptance
+					any_relation_house = { scope:secondary_recipient.house ?= this }
+				}
+			}
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_HOUSE_RELATION_REASON
+	}
+	# Cultural parameter which makes other cultures less attractive to marry with
+	modifier = {
+		add = {
+			value = -25
+			if = { # Further reduction from other heritages
+				limit = {
+					NOT = { scope:secondary_actor.culture = { has_same_culture_heritage = scope:secondary_recipient.culture } }
+				}
+				add = -25
+			}
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_OUTSIDE_CULTURE_REASON
+		NOT = { scope:secondary_actor.culture = scope:secondary_recipient.culture }
+		scope:secondary_recipient.culture = { has_cultural_parameter = reduced_marriage_acceptance_outside_culture }
+		trigger_if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+	}
+	# Reversed willingness blockers for AI using certain interactions (e.g. arrange_marriage_interaction)
+	modifier = {
+		add = {
+			value = -100
+			if = { # Further reduction from other heritages
+				limit = {
+					NOT = { scope:secondary_actor.culture = { has_same_culture_heritage = scope:secondary_recipient.culture } }
+				}
+				add = -100
+			}
+		}
+		NOT = { scope:secondary_actor.culture = scope:secondary_recipient.culture }
+		scope:secondary_actor.culture = { has_cultural_parameter = reduced_marriage_acceptance_outside_culture }
+		scope:puppet_or_actor = { is_ai = yes }
+	}
+	# Cultural parameter which makes foreign realms less attractive to marry with based on distance
+	modifier = {
+		add = {
+			value = -1
+			multiply = {
+				value = "scope:from.squared_distance(scope:to)"
+				divide = 20000
+			}
+			min = -50
+			max = -1
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_DISTANT_REALMS_REASON
+		tgp_distant_realm_marriage_trigger = {
+			RECIPIENT_SPOUSE = scope:secondary_recipient
+			ACTOR_SPOUSE = scope:secondary_actor
+		}
+		trigger_if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+	}
+	# Inverted - cultural parameter which makes foreign realms less attractive to marry with based on distance
+	modifier = {
+		add = {
+			value = -1
+			multiply = {
+				value = "scope:from.squared_distance(scope:to)"
+				divide = 40000
+			}
+			min = -50
+			max = -1
+		}
+		tgp_distant_realm_marriage_trigger = {
+			RECIPIENT_SPOUSE = scope:secondary_actor
+			ACTOR_SPOUSE = scope:secondary_recipient
+		}
+		desc = REDUCED_MARRIAGE_ACCEPTANCE_DISTANT_REALMS_INVERTED_REASON
+	}
+
+	# Reversed willingness blockers for AI using certain interactions (e.g. arrange_marriage_interaction)
+	modifier = {
+		add = {
+			value = -1
+			multiply = {
+				value = "scope:from.squared_distance(scope:to)"
+				divide = 20000
+			}
+			multiply = 2
+			min = -100
+			max = -1
+		}
+		scope:puppet_or_actor = { is_ai = yes }
+		tgp_distant_realm_marriage_trigger = {
+			RECIPIENT_SPOUSE = scope:secondary_actor
+			ACTOR_SPOUSE = scope:secondary_recipient
+		}
+	}
+	modifier = { # YOU PETITIONED THE CEREMONIAL HOUSE AND THEY SAID YES
+		add = 50
+		scope:secondary_actor.house.var:petition_liege_wedding_permission_flag ?= scope:secondary_recipient.house
+		scope:secondary_recipient = { tgp_is_in_ceremonial_house_trigger = yes }
+		desc = CEREMONIAL_HOUSE_PETITION_REASON
+	}
+	modifier = { # IMPERIAL HOUSE DOES NOT LIKE LOWER HOUSES
+		add = {
+			value = -25
+			multiply = {
+				value = scope:secondary_recipient.ceremonial_liege.dynasty.dynasty_prestige_level
+				subtract = scope:secondary_actor.dynasty.dynasty_prestige_level
+			}
+			max = -25 # Base is -25
+		}
+		scope:secondary_recipient = { tgp_is_in_ceremonial_house_trigger = yes }
+		NOR = {
+			scope:secondary_actor.house.var:petition_liege_wedding_permission_flag ?= scope:secondary_recipient.house
+			tgp_shared_ceremonial_house_trigger = {
+				COMPARE_1 = scope:secondary_recipient
+				COMPARE_2 = scope:secondary_actor
+			}
+		}
+		scope:secondary_recipient.ceremonial_liege_title ?= {
+			tier > scope:secondary_actor.highest_held_title_tier
+		}
+		desc = CEREMONIAL_HOUSE_MARRYING_DOWN_REASON
+	}
+	modifier = { # IMPERIAL HOUSE DOES NOT LIKE NON-HOUSE HEADS EVEN MORE
+		add  = -50
+		scope:secondary_recipient = { tgp_is_in_ceremonial_house_trigger = yes }
+		NOR = {
+			scope:secondary_actor.house.var:petition_liege_wedding_permission_flag ?= scope:secondary_recipient.house
+			scope:secondary_actor = {
+				any_held_title = { is_noble_family_title = yes }
+			}
+			tgp_shared_ceremonial_house_trigger = {
+				COMPARE_1 = scope:secondary_recipient
+				COMPARE_2 = scope:secondary_actor
+			}
+		}
+		desc = CEREMONIAL_HOUSE_MARRYING_NON_HOUSE_HEAD
+	}
+	modifier = { # IMPERIAL HOUSE DOES NOT LIKE TO BE SECONDARY SPOUSE
+		add = -50
+		scope:secondary_actor = { is_married = yes }
+		scope:secondary_recipient = { tgp_is_in_ceremonial_house_trigger = yes }
+		NOT = {
+			tgp_shared_ceremonial_house_trigger = {
+				COMPARE_1 = scope:secondary_recipient
+				COMPARE_2 = scope:secondary_actor
+			}
+		}
+		desc = CEREMONIAL_HOUSE_SECONDARY_SPOUSE_HEAD
+	}
+
+	#On Hard/Very Hard, highly skilled characters are unwilling to marry player courtiers
+	modifier = {
+		desc = "difficulty_skilled_courtier_block"
+		OR = {
+			has_game_rule = hard_difficulty
+			has_game_rule = very_hard_difficulty
+		}
+		scope:puppet_or_actor = {
+			is_ai = no
+		}
+		scope:secondary_actor = {
+			NOR = {
+				is_close_family_of = scope:puppet_or_actor
+				this = scope:puppet_or_actor
+			}
+		}
+		scope:secondary_recipient = {
+			is_ruler = no
+			OR = {
+				diplomacy > 12
+				stewardship > 12
+				martial > 12
+				learning > 12
+				intrigue > 12
+				prowess > 12
+			}
+		}
+		add = -2000
+	}
+	# And slightly less likely to marry player children etc.
+	modifier = {
+		desc = "difficulty_skilled_courtier_block"
+		OR = {
+			has_game_rule = hard_difficulty
+			has_game_rule = very_hard_difficulty
+		}
+		scope:puppet_or_actor = {
+			is_ai = no
+		}
+		scope:secondary_actor = {
+			OR = {
+				is_close_family_of = scope:puppet_or_actor
+				this = scope:puppet_or_actor
+			}
+		}
+		scope:secondary_recipient = {
+			is_ruler = no
+			OR = {
+				diplomacy > 12
+				stewardship > 12
+				martial > 12
+				learning > 12
+				intrigue > 12
+				prowess > 12
+			}
+		}
+		add = {
+			value = -100
+			if = {
+				limit = {
+					scope:secondary_recipient.highest_skill_value >= 20
+				}
+				add = -50
+			}
+		}
+	}
+
+	# Admin family attribute bonus
+	modifier = {
+		scope:puppet_or_actor.house ?= {
+			OR = {
+				has_house_aspiration_parameter = increased_marriage_acceptance_1
+				has_house_aspiration_parameter = increased_marriage_acceptance_2
+				has_house_aspiration_parameter = increased_marriage_acceptance_3
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = {
+					scope:puppet_or_actor.house ?= { has_house_aspiration_parameter = increased_marriage_acceptance_3 }
+				}
+				add = increased_marriage_acceptance_3_value
+			}
+			else_if = {
+				limit = {
+					scope:puppet_or_actor.house ?= { has_house_aspiration_parameter = increased_marriage_acceptance_2 }
+				}
+				add = increased_marriage_acceptance_2_value
+			}
+			else = {
+				add = increased_marriage_acceptance_1_value
+			}
+		}
+		desc = you_have_diplomatic_envoys_attribute_with_value_desc
+	}
+
+	# Republics are less attractive candidates when marrying non-republics
+	modifier = {
+		scope:puppet_or_actor = { government_has_flag = government_is_republic }
+		scope:recipient = {
+			NOT = { government_has_flag = government_is_republic }
+		}
+		add = -40
+		desc = you_are_republic_value_desc
+	}
+	modifier = { # And the inverse
+		scope:puppet_or_actor = {
+			NOT = { government_has_flag = government_is_republic }
+		}
+		scope:recipient = { government_has_flag = government_is_republic }
+		add = -40
+		desc = recipient_is_republic_value_desc
+	}
+	# Special blockers for Catholic clergy in the Saeculum Obscurum
+
+	# We add hidden reluctance for AI marriages from outside an involved struggle, unless a player is in it
+	# Involved struggle characters avoid marrying anyone outside the struggle who is not already quite powerful
+	# Must stay last, since the factor scales the whole total and a later add could undo a rejection
+	modifier = {
+		factor = {
+			value = 0
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						is_ai = yes
+						any_character_struggle = {
+							involvement = involved
+							always = no
+						}
+					}
+				}
+				if = {
+					limit = {
+						scope:recipient = {
+							is_ai = yes
+							realm_size <= medium_realm_size
+						}
+					}
+					add = 0.2
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							is_ai = yes
+							any_character_struggle = {
+								involvement = involved
+								always = no
+							}
+						}
+						scope:puppet_or_actor = {
+							is_ai = yes
+							realm_size <= medium_realm_size
+						}
+					}
+					add = 0.2
+				}
+			}
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						has_trait = fp3_struggle_detractor
+						any_character_struggle = {
+							involvement = involved
+							always = no
+						}
+					}
+					scope:recipient = {
+						fp3_character_uninvolved_in_struggle_trigger = yes
+					}
+				}
+				add = 0.2
+			}
+			else_if = {
+				limit = {
+					scope:recipient = {
+						has_trait = fp3_struggle_detractor
+						any_character_struggle = {
+							involvement = involved
+							always = no
+						}
+					}
+					scope:puppet_or_actor = {
+						fp3_character_uninvolved_in_struggle_trigger = yes
+					}
+				}
+				add = 0.2
+			}
+		}
+		OR = {
+			# The puppet_or_actor is involved and try to marry with someone outside of it
+			scope:puppet_or_actor = {
+				any_character_struggle = {
+					involvement = involved
+					is_secondary_character_involvement_neither_trigger = { CHAR = scope:recipient }
+				}
+			}
+			# The puppet_or_actor is not involved and try to marry with someone inside of it
+			scope:recipient = {
+				any_character_struggle = {
+					involvement = involved
+					is_secondary_character_involvement_neither_trigger = { CHAR = scope:puppet_or_actor }
+				}
+			}
+		}
+		scope:puppet_or_actor = {
+			is_ai = yes
+		}
+		scope:recipient = {
+			is_ai = yes
+		}
+	}
+}
+
+offer_vassalization_interaction_ai_acceptance_general = {
+	# MAIN
+	# Heretic/Infidel modifier.
+	# Tier difference modifier.
+	# Dejure modifier.
+	# Distant/Remote Realm modifier.
+
+	# MINOR
+	# Rivalry modifier.
+	# Same Dynasty modifier.
+	# Cultural/Cultural Group modifiers.
+	# Ageism modifier vs kids.
+	# Ruler Legitimacy modifier.
+	# Claimant modifier.
+	# FP3 Piety Level modifier.
+
+	# OPINION SCALES
+	# Dread
+	# Compare Opinion modifier.
+
+	offer_vassalization_interaction_ai_acceptance_bonus = yes
+	offer_vassalization_interaction_ai_acceptance_religion_and_culture = yes
+	offer_vassalization_interaction_ai_acceptance_relation = yes
+	offer_vassalization_interaction_ai_acceptance_diplomacy = yes
+
+	modifier = { #Vassal opinion
+		desc = offer_vassalization_interaction_aibehavior_vassal_opinion_tt
+		trigger = {
+			scope:actor = { number_of_powerful_vassals >= 1 }
+		}
+
+		add = {
+			value = 0
+			scope:actor = {
+				every_powerful_vassal = {
+					if = {
+						limit = {
+							save_temporary_opinion_value_as = {
+								name = vassal_opinion
+								target = scope:actor
+							}
+						}
+						add = scope:vassal_opinion
+					}
+				}
+
+				if = {
+					limit = {
+						number_of_powerful_vassals > 0
+					}
+					divide = number_of_powerful_vassals
+				}
+				else = {
+					divide = 5
+				}
+			}
+
+			divide = 5
+		}
+	}
+
+	modifier = { #Ageism modifier vs kids.
+		desc = offer_vassalization_interaction_aibehavior_child_tt
+		trigger = {
+			scope:actor = {
+				age < 12
+			}
+			scope:recipient = {
+				age > 16
+			}
+		}
+		add = -5
+	}
+
+	# INFLUENCE
+		modifier = {
+			add = 25
+			scope:influence_send_option ?= yes
+			desc = INFLUENCE_INTERACTION_ACCEPTANCE_SEND_OPTION
+		}
+
+		modifier = { #Bankrupt
+			desc = bankrupt_reason
+			trigger = {
+				scope:actor.gold <= -1
+			}
+			add = -100
+		}
+		#HISTORICALLY ADMIN PEOPLES WANT TO BE ADMIN
+		modifier = {
+			add = 30
+			scope:actor = {
+				government_has_mechanic = administrative
+			}
+			scope:recipient = {
+				culture = {
+					culture_is_historically_admin_trigger = yes
+				}
+			}
+
+			desc = "HISTORICAL_ADMIN_REASON"
+		}
+
+
+		modifier = { # A Spiritual Head of Faith of King rank or above will not put their see under a liege
+			desc = HEAD_OF_FAITH_REASON
+			trigger = {
+				scope:recipient = {
+					highest_held_title_tier >= tier_kingdom
+					faith = { has_doctrine_parameter = spiritual_head_of_faith }
+					faith.religious_head ?= this
+				}
+			}
+			add = -500
+		}
+
+		modifier = {
+			trigger = {
+				scope:actor = {
+					has_variable = severed_head_vassalization
+					var:severed_head_vassalization = {
+						this = scope:recipient
+					}
+				}
+			}
+			add = 200
+			desc = COWED_BY_SEVERED_HEAD_MODIFIER
+		}
+
+}
+
+offer_vassalization_interaction_ai_acceptance_bonus = {
+	modifier = { #Illegitimacy modifier.
+		desc = offer_vassalization_interaction_aibehavior_illegitimate_tt
+		trigger = {
+			scope:actor = {
+				OR = {
+					AND = {
+						has_trait = bastard
+						scope:recipient = {
+							rite = { NOT = { rite_has_doctrine = doctrine_bastardry_none } }
+						}
+					}
+					has_trait = denounced
+					has_trait = disinherited
+				}
+			}
+		}
+		add = -10
+	}
+	# PERKS
+	modifier = { # Perk boost
+		desc = offer_vassalization_true_ruler_perk_tt
+		trigger = {
+			scope:actor = { has_perk = true_ruler_perk }
+		}
+		add = true_ruler_value
+	}
+	modifier = { # Education 5 boost
+		desc = offer_vassalization_education_diplomacy_5_tt
+		trigger = {
+			scope:actor = { has_trait_with_flag = offer_vassalisation_25 }
+		}
+		add = 25
+	}
+
+	# EVENTS - temporary bonuses gained by events
+	modifier = {
+		desc = event_bonus_to_vassal_accept_tt
+		trigger = {
+			scope:actor = { has_character_modifier = event_bonus_to_vassal_accept }
+		}
+		add = 20
+	}
+
+	# STRUGGLES - bonus gained by successful Sway scheme during the Persian Struggle
+		modifier = {
+			desc = fp3_persian_struggle_previously_swayed_tt
+			trigger = {
+				scope:recipient = {
+					has_opinion_modifier = {
+						modifier = scheme_sway_and_compelled_to_submit_opinion
+						target = scope:actor
+					}
+				}
+			}
+			add = 20
+		}
+
+		modifier = { #Rekindler of Iran
+			desc = fp3_rekindler_of_iran_modifier_reason
+			trigger = {
+				AND = {
+					scope:actor = { dynasty ?={ has_dynasty_modifier = fp3_rekindler_of_iran_modifier } }
+					scope:recipient = { culture = { has_cultural_pillar = heritage_eochaid } }
+				}
+			}
+			add = 20
+		}
+
+	# DIPLOMATIC COURT GRANDEUR BONUS
+	modifier = {
+		trigger = {
+			scope:actor = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				has_court_type = court_diplomatic
+				court_grandeur_current_level >= 1
+			}
+		}
+		add = {
+			value = scope:actor.court_grandeur_current
+			if = {
+				limit = { # Reduce the bonus if you are below your expected level
+					scope:actor = {
+						court_grandeur_current_level < court_grandeur_minimum_expected_level
+					}
+				}
+				multiply = 0.15
+			}
+			else = {
+				multiply = 0.3
+			}
+		}
+		desc = DIPLOMATIC_COURT_ACCEPTANCE_INCREASE_REASON
+	}
+
+	# INSPECTION BONUSES
+		modifier = {
+			desc = "INSPECTION_REASON"
+			add = 5
+			scope:recipient = {
+				has_variable_list = lesser_inspection_bonus
+				is_target_in_variable_list = {
+					name = lesser_inspection_bonus
+					target = scope:actor
+				}
+			}
+		}
+		modifier = {
+			desc = "INSPECTION_REASON"
+			add = 10
+			scope:recipient = {
+				has_variable_list = inspection_bonus
+				is_target_in_variable_list = {
+					name = inspection_bonus
+					target = scope:actor
+				}
+			}
+		}
+		modifier = {
+			desc = "INSPECTION_REASON_REWARD"
+			add = 10
+			scope:recipient = {
+				has_variable_list = inspection_reward
+				is_target_in_variable_list = {
+					name = inspection_reward
+					target = scope:actor
+				}
+			}
+		}
+		modifier = {
+			desc = "INSPECTION_REASON_REWARD_FOCUSED"
+			add = 10
+			scope:actor = { has_character_modifier = inspection_reward_focused_vassal_acceptance }
+		}
+
+	# LOW LEGITIMACY
+		modifier = {
+			desc = "LOW_LEGITIMACY_REASON"
+			add = -25
+			scope:actor = {
+				has_legitimacy_flag = reduced_vassalization_acceptance
+			}
+		}
+		modifier = {
+			desc = "LOW_LEGITIMACY_REASON"
+			add = -50
+			scope:actor = {
+				has_legitimacy_flag = very_reduced_vassalization_acceptance
+			}
+		}
+		modifier = {
+			desc = "LOW_LEGITIMACY_REASON"
+			add = -75
+			scope:actor = {
+				has_legitimacy_flag = massively_reduced_vassalization_acceptance
+			}
+		}
+
+	# HIGH LEGITIMACY
+		modifier = {
+			desc = "HIGH_LEGITIMACY_REASON"
+			add = 25
+			scope:actor = {
+				has_legitimacy_flag = increased_vassalization_acceptance
+			}
+		}
+		modifier = {
+			desc = "HIGH_LEGITIMACY_REASON"
+			add = 50
+			scope:actor = {
+				has_legitimacy_flag = very_increased_vassalization_acceptance
+			}
+		}
+		modifier = {
+			desc = "HIGH_LEGITIMACY_REASON"
+			add = 75
+			scope:actor = {
+				has_legitimacy_flag = extra_increased_vassalization_acceptance
+			}
+		}
+
+	# CHURCH BACKING - a ruler the clergy have crowned themselves carries their authority with them
+		modifier = {
+			desc = offer_vassalization_interaction_aibehavior_church_backing_tt
+			add = 25
+			scope:recipient = { faith = scope:actor.faith }
+			scope:actor = {
+				OR = {
+					has_character_modifier = consecrated_king_modifier
+					has_character_modifier = consecrated_king_modifier_small
+				}
+			}
+		}
+		opinion_modifier = {
+			trigger = {
+				scope:recipient = { faith = scope:actor.faith }
+				exists = scope:actor.faith.religious_head
+				scope:actor = {
+					NOT = { faith.religious_head ?= this }
+					OR = {
+						has_character_modifier = consecrated_king_modifier
+						has_character_modifier = consecrated_king_modifier_small
+					}
+				}
+			}
+			who = scope:actor.faith.religious_head
+			opinion_target = scope:actor
+			multiplier = 0.25
+			desc = offer_vassalization_interaction_aibehavior_hof_opinion_tt
+		}
+}
+
+offer_vassalization_interaction_ai_acceptance_diplomacy = {
+
+	modifier = { #I am a King! Or Emperor!
+		desc = offer_vassalization_interaction_aibehavior_hightier_tt
+		trigger = {
+			NAND = {
+				scope:actor = {
+					government_has_flag = government_is_celestial
+					highest_held_title_tier >= tier_hegemony
+				}
+				scope:recipient = {
+					government_has_flag = government_is_celestial
+				}
+			}
+			scope:recipient = { highest_held_title_tier >= tier_kingdom }
+		}
+		add = {
+			value = -50
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_theocracy
+						}
+					}
+				}
+				add = -50
+			}
+			if = {
+				limit = {
+					scope:recipient.sub_realm_size >= 10
+				}
+				add = -50
+			}
+			if = {
+				limit = {
+					scope:recipient.sub_realm_size >= 20
+				}
+				add = -100
+			}
+			if = {
+				limit = {
+					scope:recipient = { highest_held_title_tier = tier_empire }
+				}
+				multiply = 1.5 # We bump this up for emperors
+			}
+			if = {
+				limit = {
+					# i.e. called from mpo_offer_submission_or_ruin
+					scope:send_tribute ?= { always = yes }
+				}
+				multiply = 2
+			}
+		}
+	}
+
+	modifier = { #We just fought against each other.
+		desc = offer_vassalization_interaction_aibehavior_recent_war_tt
+		trigger = {
+			scope:recipient = {
+				any_truce_holder = {
+					this = scope:actor
+				}
+			}
+			# Ensure the truce wasn't purchased and is indeed from a war
+			scope:actor = {
+				NOT = {
+					has_purchased_truce_with_char = { TARGET = scope:recipient }
+				}
+			}
+			scope:recipient = {
+				NOT = {
+					has_purchased_truce_with_char = { TARGET = scope:actor }
+				}
+			}
+		}
+		add = -50
+	}
+	modifier = { #I fought an independence war against you.
+		desc = offer_vassalization_interaction_aibehavior_independence_war_tt
+		trigger = {
+			scope:recipient = {
+				exists = var:independence_war_former_liege
+				var:independence_war_former_liege = scope:actor
+			}
+		}
+		add = -200
+	}
+	# Distant Realm
+		modifier = { #Distant Realm — Overseas Connection
+			desc = offer_vassalization_interaction_aibehavior_distantrealm_tt
+			trigger = {
+				scope:actor = {
+					character_is_realm_neighbor = scope:recipient
+					NOT = { #Ibiza should want to be a vassal of Mallorca, etc.
+						character_is_land_realm_neighbor = scope:recipient
+						scope:actor = { is_rightful_liege_of = scope:recipient }
+					}
+				}
+			}
+			add = -100
+		}
+		modifier = { #Distant Realm — No Connection
+			desc = offer_vassalization_interaction_aibehavior_distantrealm_tt
+			trigger = {
+				scope:actor = {
+					NOT = {
+						character_is_realm_neighbor = scope:recipient
+					}
+				}
+				scope:recipient = {
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:actor.capital_province value < 200000 } }
+				}
+			}
+			add = -250
+		}
+		modifier = { #Remote Realm.
+			desc = offer_vassalization_interaction_aibehavior_remoterealm_tt
+			trigger = {
+				scope:actor = {
+					NOT = {
+						character_is_realm_neighbor = scope:recipient
+					}
+				}
+				scope:recipient = {
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:actor.capital_province value >= 200000 } }
+				}
+			}
+			add = -500
+		}
+	
+	modifier = { #Claimant modifier.
+		desc = offer_vassalization_interaction_aibehavior_claimant_tt
+		trigger = {
+			scope:actor.primary_title = {
+				scope:recipient = {
+					has_claim_on = prev
+				}
+			}
+		}
+		add = -20
+	}
+
+	modifier = { #Wide difference in rank
+		desc = offer_vassalization_interaction_aibehavior_widetitletier_tt
+		trigger = {
+			scope:actor = {
+				tier_difference = {
+					target = scope:recipient
+					value > 1
+				}
+			}
+		}
+		add = {
+			value = 10
+			multiply = {
+				value = scope:actor.highest_held_title_tier
+				subtract = scope:recipient.highest_held_title_tier
+				subtract = 1
+			}
+			if = {
+				limit = {
+					scope:actor = {
+						government_has_flag = government_is_celestial
+					}
+					scope:recipient = {
+						government_has_flag = government_is_celestial
+					}
+				}
+				multiply = 2
+			}
+		}
+	}
+	modifier = { # Is a Hegemon
+		desc = offer_vassalization_interaction_aibehavior_hegemony_tt
+		trigger = {
+			scope:actor = { highest_held_title_tier = tier_hegemony }
+		}
+		add = 10
+	}
+	modifier = { # Allied
+		desc = offer_vassalization_interaction_aibehavior_allied_tt
+		trigger = {
+			scope:recipient = {
+				is_allied_to = scope:actor
+			}
+		}
+		add = 20
+	}
+	modifier = { # Is the Rightful Liege of recipient
+		desc = offer_vassalization_interaction_aibehavior_rightfulliegetitleholder_tt
+		trigger = {
+			scope:actor = {
+				trigger_if = {
+					limit = {
+						government_allows = government_ignores_rightful_liege_penalties
+					}
+					scope:recipient.primary_title = {
+						any_this_title_or_de_jure_above = { holder ?= scope:actor }
+					}
+				}
+				trigger_else = {
+					is_rightful_liege_of = scope:recipient
+				}
+			}
+		}
+		add = 20
+	}
+	modifier = { #Is not the Rightful Liege of recipient
+		desc = offer_vassalization_interaction_aibehavior_not_rightfulliegetitleholder_tt
+		trigger = {
+			NOT = {
+				scope:actor = { is_rightful_liege_of = scope:recipient }
+			}
+			NOT = { scope:send_tribute ?= { always = yes } } # i.e. not in mpo_offer_submission_or_ruin
+		}
+		add = -20
+	}
+	modifier = { # Encircled
+		desc = offer_vassalization_interaction_aibehavior_encircled_tt
+		trigger = {
+			scope:recipient = {
+				NOT = {
+					any_neighboring_top_liege_realm_owner = {
+						this != scope:actor
+					}
+				}
+				NOT = {
+					any_realm_county = {
+						is_coastal_county = yes
+					}
+				}
+			}
+		}
+		add = {
+			value = 20
+			if = {
+				limit = {
+					scope:send_tribute ?= { always = yes } # i.e. not in mpo_offer_submission_or_ruin
+				}
+				add = 30
+			}
+		}
+	}
+}

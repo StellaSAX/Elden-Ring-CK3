@@ -1,0 +1,24 @@
+﻿on_game_start = {
+	on_actions = { eldl_race_generated_ruler_age }
+}
+
+eldl_race_generated_ruler_age = {
+	effect = {
+		every_living_character = {
+			limit = {
+				is_landed = yes
+				age < 18
+				NOT = { exists = father }
+				NOT = { exists = mother }
+				exists = culture
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_albinauric_secondgen
+						this = culture:cul_demihuman
+					}
+				}
+			}
+			set_age = eldl_generated_ruler_age
+		}
+	}
+}

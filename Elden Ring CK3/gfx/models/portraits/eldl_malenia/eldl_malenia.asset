@@ -1,0 +1,340 @@
+﻿# Elden Lords - Malenia: meshes and textures of her pieces (armor, golden arm, cape, winged helmet, eyes, closed left eyelid, eyelashes).
+# Armor: shape of f_clothes_noldor_war_01 (LotR: Realms in Exile, reuse allowed), fitted to the base game female skeleton.
+# Cape: f_cloaks_sp3_nob_01 of the base game, narrowed and shortened, crimson red, torn hem.
+# Lowered helmet: same helmet, lower, the front grille covers the eyes (when she commands an army).
+# Eyes: base game eyes; the left eyeball is replaced by a closed eyelid (base game face skin, same DNA shapes as the face).
+# Helmet: "Winged helmet" by Michal Cavrnoch (Sketchfab, CC BY-NC 4.0), lightened, bound to the head.
+# Internal mesh names (...Shape) must not be renamed: they are stored in the .mesh files.
+pdxmesh = {
+	name = "eldl_malenia_armor_mesh"
+	file = "eldl_malenia_armor.mesh"
+	meshsettings = {
+		name = "eldl_malenia_armureShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_armor_diffuse.dds"
+		texture_normal = "eldl_malenia_armor_normal.dds"
+		texture_specular = "eldl_malenia_armor_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_malenia_bras_orShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_golden_arm_diffuse.dds"
+		texture_normal = "eldl_malenia_golden_arm_normal.dds"
+		texture_specular = "eldl_malenia_golden_arm_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_malenia_colShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_collar_diffuse.dds"
+		texture_normal = "eldl_malenia_collar_normal.dds"
+		texture_specular = "eldl_malenia_collar_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_malenia_fourrureShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_fur_diffuse.dds"
+		texture_normal = "eldl_malenia_fur_normal.dds"
+		texture_specular = "eldl_malenia_fur_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_malenia_main_orShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_golden_hand_diffuse.dds"
+		texture_normal = "eldl_malenia_golden_hand_normal.dds"
+		texture_specular = "eldl_malenia_golden_hand_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_malenia_armor_entity"
+	pdxmesh = "eldl_malenia_armor_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_malenia_cape_mesh"
+	file = "eldl_malenia_cape.mesh"
+	meshsettings = {
+		name = "eldl_malenia_capeShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_cape_diffuse.dds"
+		texture_normal = "eldl_malenia_cape_normal.dds"
+		texture_specular = "eldl_malenia_cape_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_malenia_cape_entity"
+	pdxmesh = "eldl_malenia_cape_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_malenia_helmet_mesh"
+	file = "eldl_malenia_helmet.mesh"
+	meshsettings = {
+		name = "eldl_malenia_casqueShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_helmet_diffuse.dds"
+		texture_normal = "eldl_malenia_helmet_normal.dds"
+		texture_specular = "eldl_malenia_helmet_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_malenia_helmet_entity"
+	pdxmesh = "eldl_malenia_helmet_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_malenia_helmet_lowered_mesh"
+	file = "eldl_malenia_helmet_lowered.mesh"
+	meshsettings = {
+		name = "eldl_malenia_casque_baisseShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_helmet_diffuse.dds"
+		texture_normal = "eldl_malenia_helmet_normal.dds"
+		texture_specular = "eldl_malenia_helmet_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_malenia_helmet_lowered_entity"
+	pdxmesh = "eldl_malenia_helmet_lowered_mesh"
+}
+
+pdxmesh = {
+	name = "eldl_malenia_eyes_mesh"
+	file = "eldl_malenia_eyes.mesh"
+	streaming = Never
+	meshsettings = {
+		name = "eldl_malenia_yeux_droitShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_eyes_diffuse.dds"
+		texture_normal = "eldl_malenia_eyes_normal.dds"
+		texture_specular = "eldl_malenia_eyes_properties.dds"
+		texture = { file = "eldl_malenia_eyes_ssao_color.dds" index = 3 }
+		shader = "portrait_eye"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_malenia_yeux_gaucheShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_skin_diffuse.dds"
+		texture_normal = "eldl_malenia_skin_normal.dds"
+		texture_specular = "eldl_malenia_skin_properties.dds"
+		texture = { file = "eldl_malenia_skin_ssao_color.dds" index = 3 }
+		shader = "portrait_skin_face"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_malenia_col_couShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_collar_diffuse.dds"
+		texture_normal = "eldl_malenia_collar_normal.dds"
+		texture_specular = "eldl_malenia_collar_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_malenia_eyes_entity"
+	pdxmesh = "eldl_malenia_eyes_mesh"
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "eldl_malenia_eyelid_mesh"
+	file = "eldl_malenia_eyelid.mesh"
+	streaming = Never
+	meshsettings = {
+		name = "eldl_malenia_paupiereShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_skin_diffuse.dds"
+		texture_normal = "eldl_malenia_skin_normal.dds"
+		texture_specular = "eldl_malenia_skin_properties.dds"
+		texture = { file = "eldl_malenia_skin_ssao_color.dds" index = 3 }
+		shader = "portrait_skin_face"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		additional_shader_defines = {
+			"TRANSLUCENCY"
+			"THICKNESS_MAP"
+		}
+	}
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_def_01" type = "eldl_malenia_eyelid_bs_cheek_def_01.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_def_02" type = "eldl_malenia_eyelid_bs_cheek_def_02.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_fat_01_max" type = "eldl_malenia_eyelid_bs_cheek_fat_01_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_fat_01_min" type = "eldl_malenia_eyelid_bs_cheek_fat_01_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_fat_02_max" type = "eldl_malenia_eyelid_bs_cheek_fat_02_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_fat_03_max" type = "eldl_malenia_eyelid_bs_cheek_fat_03_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_fat_04_max" type = "eldl_malenia_eyelid_bs_cheek_fat_04_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_fat_max" type = "eldl_malenia_eyelid_bs_cheek_fat_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_fat_min" type = "eldl_malenia_eyelid_bs_cheek_fat_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_forward_max" type = "eldl_malenia_eyelid_bs_cheek_forward_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_forward_min" type = "eldl_malenia_eyelid_bs_cheek_forward_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_height_max" type = "eldl_malenia_eyelid_bs_cheek_height_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_height_min" type = "eldl_malenia_eyelid_bs_cheek_height_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_prominence_max" type = "eldl_malenia_eyelid_bs_cheek_prominence_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_width_max" type = "eldl_malenia_eyelid_bs_cheek_width_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_cheek_width_min" type = "eldl_malenia_eyelid_bs_cheek_width_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_enclosed_helm" type = "eldl_malenia_eyelid_bs_enclosed_helm.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_expression_cheek_left" type = "eldl_malenia_eyelid_bs_expression_cheek_left.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_expression_cheek_right" type = "eldl_malenia_eyelid_bs_expression_cheek_right.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_corner_depth_max" type = "eldl_malenia_eyelid_bs_eye_corner_depth_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_corner_depth_min" type = "eldl_malenia_eyelid_bs_eye_corner_depth_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_corner_height_max" type = "eldl_malenia_eyelid_bs_eye_corner_height_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_corner_height_min" type = "eldl_malenia_eyelid_bs_eye_corner_height_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_fold_shape_02_min" type = "eldl_malenia_eyelid_bs_eye_fold_shape_02_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_fold_shape_max" type = "eldl_malenia_eyelid_bs_eye_fold_shape_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_fold_shape_min" type = "eldl_malenia_eyelid_bs_eye_fold_shape_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_lower_lid_def_max" type = "eldl_malenia_eyelid_bs_eye_lower_lid_def_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_size_max" type = "eldl_malenia_eyelid_bs_eye_size_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_size_min" type = "eldl_malenia_eyelid_bs_eye_size_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_upper_lid_droop_max" type = "eldl_malenia_eyelid_bs_eye_upper_lid_droop_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_upper_lid_droop_min" type = "eldl_malenia_eyelid_bs_eye_upper_lid_droop_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_upper_lid_size_max" type = "eldl_malenia_eyelid_bs_eye_upper_lid_size_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_eye_upper_lid_size_min" type = "eldl_malenia_eyelid_bs_eye_upper_lid_size_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_fat_1" type = "eldl_malenia_eyelid_bs_fat_1_head.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_curve_max" type = "eldl_malenia_eyelid_bs_forehead_brow_curve_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_curve_min" type = "eldl_malenia_eyelid_bs_forehead_brow_curve_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_forward_max" type = "eldl_malenia_eyelid_bs_forehead_brow_forward_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_forward_min" type = "eldl_malenia_eyelid_bs_forehead_brow_forward_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_inner_height_max" type = "eldl_malenia_eyelid_bs_forehead_brow_inner_height_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_inner_height_min" type = "eldl_malenia_eyelid_bs_forehead_brow_inner_height_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_outer_height_max" type = "eldl_malenia_eyelid_bs_forehead_brow_outer_height_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_outer_height_min" type = "eldl_malenia_eyelid_bs_forehead_brow_outer_height_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_width_max" type = "eldl_malenia_eyelid_bs_forehead_brow_width_max.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_forehead_brow_width_min" type = "eldl_malenia_eyelid_bs_forehead_brow_width_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_gaunt_head" type = "eldl_malenia_eyelid_bs_gaunt_head.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_nbs_head_profile_min" type = "eldl_malenia_eyelid_bs_head_profile_min.mesh" data = "normal|tangent" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_infant_1" type = "eldl_malenia_eyelid_bs_infant_1_head.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_leper" type = "eldl_malenia_eyelid_bs_leper.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_muscular_1" type = "eldl_malenia_eyelid_bs_muscular_1.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_no_portrait" type = "eldl_malenia_eyelid_bs_no_portrait.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_old_1" type = "eldl_malenia_eyelid_bs_old_1.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_old_2" type = "eldl_malenia_eyelid_bs_old_2.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_old_3" type = "eldl_malenia_eyelid_bs_old_3.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_old_4" type = "eldl_malenia_eyelid_bs_old_4.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_temple_def" type = "eldl_malenia_eyelid_bs_temple_def.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_wounded_2" type = "eldl_malenia_eyelid_bs_wounded_2.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_bs_wounded_3" type = "eldl_malenia_eyelid_bs_wounded_3.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelid_nbs_forehead_brow_height_max" type = "eldl_malenia_eyelid_nbs_forehead_brow_height_max.mesh" data = "normal|tangent" }
+}
+entity = {
+	name = "eldl_malenia_eyelid_entity"
+	pdxmesh = "eldl_malenia_eyelid_mesh"
+	attribute = { name = "bs_cheek_def_01" blend_shape = "eldl_malenia_eyelid_bs_cheek_def_01" }
+	attribute = { name = "bs_cheek_def_02" blend_shape = "eldl_malenia_eyelid_bs_cheek_def_02" }
+	attribute = { name = "bs_cheek_fat_01_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_fat_01_max" }
+	attribute = { name = "bs_cheek_fat_01_min" blend_shape = "eldl_malenia_eyelid_bs_cheek_fat_01_min" }
+	attribute = { name = "bs_cheek_fat_02_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_fat_02_max" }
+	attribute = { name = "bs_cheek_fat_03_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_fat_03_max" }
+	attribute = { name = "bs_cheek_fat_04_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_fat_04_max" }
+	attribute = { name = "bs_cheek_fat_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_fat_max" }
+	attribute = { name = "bs_cheek_fat_min" blend_shape = "eldl_malenia_eyelid_bs_cheek_fat_min" }
+	attribute = { name = "bs_cheek_forward_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_forward_max" }
+	attribute = { name = "bs_cheek_forward_min" blend_shape = "eldl_malenia_eyelid_bs_cheek_forward_min" }
+	attribute = { name = "bs_cheek_height_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_height_max" }
+	attribute = { name = "bs_cheek_height_min" blend_shape = "eldl_malenia_eyelid_bs_cheek_height_min" }
+	attribute = { name = "bs_cheek_prominence_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_prominence_max" }
+	attribute = { name = "bs_cheek_width_max" blend_shape = "eldl_malenia_eyelid_bs_cheek_width_max" }
+	attribute = { name = "bs_cheek_width_min" blend_shape = "eldl_malenia_eyelid_bs_cheek_width_min" }
+	attribute = { name = "bs_enclosed_helmet" blend_shape = "eldl_malenia_eyelid_bs_enclosed_helm" }
+	attribute = { name = "bs_expression_cheek_left" blend_shape = "eldl_malenia_eyelid_bs_expression_cheek_left" }
+	attribute = { name = "bs_expression_cheek_right" blend_shape = "eldl_malenia_eyelid_bs_expression_cheek_right" }
+	attribute = { name = "bs_eye_corner_depth_max" blend_shape = "eldl_malenia_eyelid_bs_eye_corner_depth_max" }
+	attribute = { name = "bs_eye_corner_depth_min" blend_shape = "eldl_malenia_eyelid_bs_eye_corner_depth_min" }
+	attribute = { name = "bs_eye_corner_height_max" blend_shape = "eldl_malenia_eyelid_bs_eye_corner_height_max" }
+	attribute = { name = "bs_eye_corner_height_min" blend_shape = "eldl_malenia_eyelid_bs_eye_corner_height_min" }
+	attribute = { name = "bs_eye_fold_shape_02_min" blend_shape = "eldl_malenia_eyelid_bs_eye_fold_shape_02_min" }
+	attribute = { name = "bs_eye_fold_shape_max" blend_shape = "eldl_malenia_eyelid_bs_eye_fold_shape_max" }
+	attribute = { name = "bs_eye_fold_shape_min" blend_shape = "eldl_malenia_eyelid_bs_eye_fold_shape_min" }
+	attribute = { name = "bs_eye_lower_lid_def_max" blend_shape = "eldl_malenia_eyelid_bs_eye_lower_lid_def_max" }
+	attribute = { name = "bs_eye_size_max" blend_shape = "eldl_malenia_eyelid_bs_eye_size_max" }
+	attribute = { name = "bs_eye_size_min" blend_shape = "eldl_malenia_eyelid_bs_eye_size_min" }
+	attribute = { name = "bs_eye_upper_lid_droop_max" blend_shape = "eldl_malenia_eyelid_bs_eye_upper_lid_droop_max" }
+	attribute = { name = "bs_eye_upper_lid_droop_min" blend_shape = "eldl_malenia_eyelid_bs_eye_upper_lid_droop_min" }
+	attribute = { name = "bs_eye_upper_lid_size_max" blend_shape = "eldl_malenia_eyelid_bs_eye_upper_lid_size_max" }
+	attribute = { name = "bs_eye_upper_lid_size_min" blend_shape = "eldl_malenia_eyelid_bs_eye_upper_lid_size_min" }
+	attribute = { name = "bs_fat_1" blend_shape = "eldl_malenia_eyelid_bs_fat_1" }
+	attribute = { name = "bs_forehead_brow_curve_max" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_curve_max" }
+	attribute = { name = "bs_forehead_brow_curve_min" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_curve_min" }
+	attribute = { name = "bs_forehead_brow_forward_max" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_forward_max" }
+	attribute = { name = "bs_forehead_brow_forward_min" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_forward_min" }
+	attribute = { name = "bs_forehead_brow_inner_height_max" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_inner_height_max" }
+	attribute = { name = "bs_forehead_brow_inner_height_min" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_inner_height_min" }
+	attribute = { name = "bs_forehead_brow_outer_height_max" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_outer_height_max" }
+	attribute = { name = "bs_forehead_brow_outer_height_min" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_outer_height_min" }
+	attribute = { name = "bs_forehead_brow_width_max" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_width_max" }
+	attribute = { name = "bs_forehead_brow_width_min" blend_shape = "eldl_malenia_eyelid_bs_forehead_brow_width_min" }
+	attribute = { name = "bs_gaunt_head" blend_shape = "eldl_malenia_eyelid_bs_gaunt_head" }
+	attribute = { name = "nbs_head_profile_min" blend_shape = "eldl_malenia_eyelid_nbs_head_profile_min" }
+	attribute = { name = "bs_infant_1" blend_shape = "eldl_malenia_eyelid_bs_infant_1" }
+	attribute = { name = "bs_leper" blend_shape = "eldl_malenia_eyelid_bs_leper" }
+	attribute = { name = "bs_muscular_1" blend_shape = "eldl_malenia_eyelid_bs_muscular_1" }
+	attribute = { name = "bs_no_portrait" blend_shape = "eldl_malenia_eyelid_bs_no_portrait" }
+	attribute = { name = "bs_old_1" blend_shape = "eldl_malenia_eyelid_bs_old_1" }
+	attribute = { name = "bs_old_2" blend_shape = "eldl_malenia_eyelid_bs_old_2" }
+	attribute = { name = "bs_old_3" blend_shape = "eldl_malenia_eyelid_bs_old_3" }
+	attribute = { name = "bs_old_4" blend_shape = "eldl_malenia_eyelid_bs_old_4" }
+	attribute = { name = "bs_temple_def" blend_shape = "eldl_malenia_eyelid_bs_temple_def" }
+	attribute = { name = "bs_wounded_2" blend_shape = "eldl_malenia_eyelid_bs_wounded_2" }
+	attribute = { name = "bs_wounded_3" blend_shape = "eldl_malenia_eyelid_bs_wounded_3" }
+	attribute = { name = "nbs_forehead_brow_height_max" blend_shape = "eldl_malenia_eyelid_nbs_forehead_brow_height_max" }
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "eldl_malenia_eyelashes_mesh"
+	file = "eldl_malenia_eyelashes.mesh"
+	streaming = Never
+	meshsettings = {
+		name = "eldl_malenia_cilsShape"
+		index = 0
+		texture_diffuse = "eldl_malenia_eyelashes_diffuse.dds"
+		texture_normal = "eldl_malenia_eyelashes_normal.dds"
+		texture_specular = "eldl_malenia_eyelashes_properties.dds"
+		texture = { file = "eldl_malenia_eyelashes_ssao_color.dds" index = 3 }
+		shader = "portrait_hair_decrease_specular_light_alpha"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	blend_shape = { id = "eldl_malenia_eyelashes_bs_eye_upper_lid_size_min" type = "eldl_malenia_eyelashes_bs_eye_upper_lid_size_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelashes_bs_eye_size_min" type = "eldl_malenia_eyelashes_bs_eye_size_min.mesh" }
+	blend_shape = { id = "eldl_malenia_eyelashes_bs_eye_size_max" type = "eldl_malenia_eyelashes_bs_eye_size_max.mesh" }
+}
+entity = {
+	name = "eldl_malenia_eyelashes_entity"
+	pdxmesh = "eldl_malenia_eyelashes_mesh"
+	attribute = { name = "bs_eye_upper_lid_size_min" blend_shape = "eldl_malenia_eyelashes_bs_eye_upper_lid_size_min" }
+	attribute = { name = "bs_eye_size_min" blend_shape = "eldl_malenia_eyelashes_bs_eye_size_min" }
+	attribute = { name = "bs_eye_size_max" blend_shape = "eldl_malenia_eyelashes_bs_eye_size_max" }
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

@@ -1,6 +1,6 @@
 ﻿cul_shadowlander = {
 	color = { 0.72 0.6 0.4 }
-	parents = { cul_landsbetween } #This culture is the mix of all the ones that accompanied Messmer, not Messmer himself. From altus, liurnia and anywhere else, who knows, i imagine a lot of people from all over the lands between. I put their common ancestor as their parent.
+	parents = { cul_leyndell cul_altus }
 	history_loc_override = mixed_leyndell_shadowlander_loc
 	created = 1810.1.1
 	ethos = ethos_bellicose
@@ -45,6 +45,7 @@ cul_hornsent = {
 		tradition_by_the_sword
 		tradition_fervent_temple_builders
 		tradition_zealous_people
+		tradition_cultural_primacy
 	}
 
 	name_list = name_list_hornsent
@@ -129,7 +130,7 @@ cul_cerulean = {
 	ethos = ethos_communal
 	heritage = heritage_lands_between
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_cerulean_coast
@@ -222,7 +223,7 @@ cul_shaman = {
 	ethos = ethos_spiritual
 	heritage = heritage_numen
 	language = language_numen
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_forbearing

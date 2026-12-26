@@ -1,0 +1,1804 @@
+﻿beauty_bad_1 = {
+	opposites = {
+		beauty_good
+		beauty_bad_2
+		beauty_bad_3
+	}
+	
+	diplomacy = -1
+	fertility = -0.1
+	
+	birth = 0.5
+	random_creation = 0.5
+	
+	attraction_opinion = -10
+
+	group = beauty_bad
+	level = 1
+	
+	genetic = yes
+	physical = yes
+	portrait_extremity_shift = 0.03
+	ugliness_portrait_extremity_shift = 0.2
+	
+	ruler_designer_cost = -10
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_beauty_bad_1_desc
+			}
+			desc = trait_beauty_bad_1_character_desc
+		}
+	}
+}
+
+beauty_bad_2 = {
+	rite_modifier = {
+		parameter = tenet_mystical_birthright_blessed_marks_severe
+		learning = 3
+		maa_toughness_mult = 0.1
+		legitimacy_gain_mult = 0.2
+		dread_baseline_add = 10
+	}
+	opposites = {
+		beauty_good
+		beauty_bad_3
+		beauty_bad_1
+	}
+	
+	diplomacy = -2
+	fertility = -0.2
+	
+	birth = 0.25
+	random_creation = 0.25
+	
+	attraction_opinion = -20
+
+	group = beauty_bad
+	level = 2
+	
+	genetic = yes
+	physical = yes
+	portrait_extremity_shift = 0.07
+	ugliness_portrait_extremity_shift = 0.3
+	
+	ruler_designer_cost = -20
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_beauty_bad_2_desc
+			}
+			desc = trait_beauty_bad_2_character_desc
+		}
+	}
+}
+
+beauty_bad_3 = {
+	rite_modifier = {
+		parameter = tenet_mystical_birthright_blessed_marks_grave
+		learning = 4
+		maa_toughness_mult = 0.2
+		legitimacy_gain_mult = 0.3
+		dread_baseline_add = 20
+		clergy_opinion = 15
+	}
+	opposites = {
+		beauty_good
+		beauty_bad_2
+		beauty_bad_1
+	}
+	
+	birth = 0.15
+	random_creation = 0.15
+	
+	diplomacy = -3
+	fertility = -0.3
+	
+	attraction_opinion = -30
+	
+	group = beauty_bad
+	level = 3
+	
+	genetic = yes
+	physical = yes
+	portrait_extremity_shift = 0.12
+	ugliness_portrait_extremity_shift = 0.4
+	
+	ruler_designer_cost = -30
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_beauty_bad_3_desc
+			}
+			desc = trait_beauty_bad_3_character_desc
+		}
+	}
+}
+
+cleric = {
+	category = fame
+	icon = deacon.dds
+	piety_standalone_gain_mult = 0.05
+	study_faith_scheme_phase_duration_add = -20
+	study_scripture_scheme_phase_duration_add = -20
+
+	shown_in_ruler_designer = no
+	clergy = yes
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cleric
+			}
+			triggered_desc = {
+				trigger = {
+					faith ?= { religion_tag = order_religion }
+					is_female = no
+				}
+				desc = trait_cleric_deacon
+			}
+			triggered_desc = {
+				trigger = {
+					faith ?= { religion_tag = order_religion }
+					is_female = yes
+				}
+				desc = trait_cleric_deaconess
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_muezzin
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_hazzan
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_herbad
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_pandit
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_pandita
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_anagarika
+			}
+			desc = trait_cleric
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_cleric_desc
+			}
+			triggered_desc = {
+				trigger = { faith ?= { religion_tag = order_religion } }
+				desc = trait_cleric_christian_character_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_muslim_character_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_jewish_character_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_zoroastrian_character_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_pandit_character_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_cleric_buddhist_character_desc
+			}
+			desc = trait_cleric_character_desc
+		}
+	}
+}
+
+hajjaj = {
+	category = fame
+	flag = trait_can_be_replaced
+	
+	culture_modifier = {
+		parameter = prowess_from_religious_traits
+		prowess = 2
+	}
+	
+	character_travel_speed = 5
+	character_travel_safety = 5
+	
+	rite_modifier = {
+		parameter = mandatory_hajj
+		monthly_piety_gain_mult = 0.35 #offset the -0.25 and add 0.1
+		same_faith_opinion = 5 #offset the -5
+		zealot_opinion = 10
+	}
+	
+	ruler_designer_cost = 30
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_hajji
+			}
+			triggered_desc = {
+				trigger = {
+					is_male = yes
+				}
+				desc = trait_hajji
+			}
+			triggered_desc = {
+				trigger = {
+					is_female = yes
+				}
+				desc = trait_hajjah
+			}
+		}
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_hajjaj_neutral_desc
+			}
+			desc = trait_hajjaj_desc
+		}
+	}
+	
+	ai_zeal = 10
+}
+
+devoted = {
+	category = fame
+	flag = trait_can_be_replaced
+	monthly_piety = 0.3
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+	same_faith_opinion = 5
+	
+	culture_modifier = {
+		parameter = prowess_from_religious_traits
+		prowess = 3
+	}
+
+	culture_modifier = {
+		parameter = devoted_trait_bonuses
+		learning = 3
+	}
+	
+	flag = can_not_marry
+	inheritance_blocker = secular
+
+	clergy = yes
+
+	ai_sociability = very_low_negative_ai_value
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_devoted_male
+			}
+			triggered_desc = {
+				trigger = {
+					is_adult = no
+				}
+				desc = trait_devoted_child
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_buddhism_japanese_male
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_buddhism_japanese_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_buddhism_male
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_buddhism_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_hinduism_male
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_hinduism_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_jainism_male
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_devoted_jainism_female
+			}
+			triggered_desc = {
+				trigger = { is_female = yes }
+				desc = trait_devoted_female
+			}
+			desc = trait_devoted_male
+		}
+	}
+
+	tracks = {
+		monastic = {
+			30 = {
+				character_spiritual_fulfillment_gain_mult = 0.1
+				character_spiritual_fulfillment_loss_mult = -0.1
+				stress_gain_mult = -0.04
+				health = 0.01
+				learning_mult = 0.05
+				monthly_piety = 0.1
+			}
+			65 = {
+				character_spiritual_fulfillment_gain_mult = 0.1
+				character_spiritual_fulfillment_loss_mult = -0.1
+				stress_gain_mult = -0.06
+				health = 0.05
+				learning_mult = 0.1
+				clergy_opinion = 10
+				monthly_piety = 0.2
+			}
+			100 = {
+				character_spiritual_fulfillment_gain_mult = 0.15
+				character_spiritual_fulfillment_loss_mult = -0.15
+				stress_gain_mult = -0.1
+				health = 0.1
+				learning_mult = 0.15
+				clergy_opinion = 15
+				monthly_piety = 0.4
+			}
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_devoted_desc
+			}
+			triggered_desc = {
+				trigger = { is_adult = no }
+				desc = trait_devoted_child_desc
+			}
+			desc = trait_devoted_character_desc
+		}
+	}
+	flag = gnostic_learning_piety_trait
+}
+
+sayyid = {
+	category = fame
+	
+	flag = initial_legitimacy_boost
+	
+	ruler_designer_cost = 25
+	
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_sayyid
+			}
+			triggered_desc = {
+				trigger = { is_female = yes }
+				desc = trait_sayyida
+			}
+			desc = trait_sayyid
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_sayyid_desc
+			}
+			desc = trait_sayyid_character_desc
+		}
+	}
+
+	inherit_chance = 100
+	parent_inheritance_sex = male
+	inherit_from_real_father = no
+}
+
+saoshyant = {
+	category = fame
+	opposites = {
+		saoshyant_descendant
+	}
+	diplomacy = 1
+	learning = 2
+	prowess = 2
+
+	
+	shown_in_ruler_designer = no
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_saoshyant_desc
+			}
+			desc = trait_saoshyant_character_desc
+		}
+	}
+
+	ai_zeal = 100
+	flag = gnostic_learning_piety_trait
+}
+
+saoshyant_descendant = {
+	category = fame
+	opposites = {
+		saoshyant
+	}
+	learning = 1
+
+	
+	shown_in_ruler_designer = no
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_saoshyant_descendant_desc
+			}
+			desc = trait_saoshyant_descendant_character_desc
+		}
+	}
+}
+
+faith_warrior = {
+	category = fame
+	martial = 2
+	prowess = 3
+
+	culture_modifier = {
+		parameter = faith_warrior_traits_more_valued
+		monthly_prestige = 1
+	}
+	
+	clergy_opinion = 15
+	same_faith_opinion = 5
+	
+	ruler_designer_cost = 50
+
+	icon = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = faith_warrior.dds
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = order_religion } }
+				desc = crusader.dds
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = mujahid.dds
+			}
+			desc = faith_warrior.dds
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_faith_warrior
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = order_religion } }
+				desc = trait_crusader
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_mujahid
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_bon
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_buddhism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_dualism
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = badlands_religion } }
+				desc = trait_crusader_germanic
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_hellenism
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = crucible_religion } }
+				desc = trait_crusader_hinduism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_jainism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_judaism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_magyar
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_baltic
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_slavic
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_finno_ugric
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_siberian
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_tengrism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_west_african
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_west_african_bori
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_west_african_roog
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_zoroastrianism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_zunism
+			}
+
+			desc = trait_faith_warrior
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_faith_warrior_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_mujahid_character_desc
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = order_religion } }
+				desc = trait_crusader_character_desc
+			}
+			desc = trait_faith_warrior_character_desc
+		}
+	}
+	
+	ai_zeal = 10
+}
+
+saint = {
+	category = fame
+	monthly_piety = 2
+	legitimacy_gain_mult = 0.25
+	
+	shown_in_ruler_designer = no
+	
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_venerated_ancestor
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = order_religion } }
+				desc = trait_saint
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_waliyya
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_wali
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_diva
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_divus
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_siddha
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_kami
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_xianru
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_arya
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_zhenren
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_tzadeket
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_tzadik
+			}
+			desc = trait_venerated_ancestor
+		}
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_saint_desc
+			}
+			desc = trait_saint_character_desc
+		}
+	}
+
+	ai_zeal = 50
+	flag = gnostic_learning_piety_trait
+}
+
+herald = {
+	category = fame
+	flag = herald_bonuses_modifier
+	learning = 2
+	diplomacy = 1
+
+	monthly_piety = 1.5
+	legitimacy_gain_mult = 0.2
+	rite_creation_piety_cost_mult = -0.20
+	ai_zeal = 50
+
+	ruler_designer_cost = 100
+
+	# Per-religion names for terms that denote a living holy person (a dead one is covered by the saint trait).
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_herald
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_gaon
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_arhat
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = crucible_religion } }
+				desc = trait_sant
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_zushi  # also valid for buddhism in case we add different spelling based on culture
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_sage
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_ashavan
+			}
+			desc = trait_herald
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_herald_desc
+			}
+			desc = trait_herald_character_desc
+		}
+	}
+}
+
+crusader_king = {
+	category = fame
+
+	martial = 3
+	prowess = 2
+	
+	same_opinion_if_same_faith = 10
+	same_faith_opinion = 15
+	ignore_negative_culture_opinion = yes
+	
+	tolerance_advantage_mod = 5
+	hard_casualty_modifier = -0.15
+	retreat_losses = -0.2
+	
+	popular_opinion_add = 20
+	
+	ruler_designer_cost = 120
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_crusader_king_fallback_desc
+			}
+			triggered_desc = {
+				trigger = {
+					faith = faith:faith_kind
+				}
+				desc = beth_nahrain_crusader_desc
+			}
+			triggered_desc = {
+				trigger = { is_female = yes }
+				desc = trait_crusader_king_female_desc
+			}
+			desc = trait_crusader_king_male_desc
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_crusader_king_fallback_dead
+			}
+			triggered_desc = {
+				trigger = {
+					faith = faith:faith_kind
+				}
+				desc = nick_beth_nahrain
+			}
+			triggered_desc = {
+				trigger = {
+					faith = { religion_tag = order_religion }
+					is_female = yes
+				}
+				desc = trait_crusader_king_female
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = order_religion } }
+				desc = trait_crusader_king
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_islam
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_bon_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_bon_male
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_buddhism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_dualism
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = badlands_religion } }
+				desc = trait_crusader_king_germanic
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_hellenism_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_hellenism_male
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = crucible_religion } }
+				desc = trait_crusader_king_hinduism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_jainism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_judaism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_magyar
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_baltic
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_slavic
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_finno_ugric_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_finno_ugric_male
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_siberian
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_tengrism_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_tengrism_male
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_west_african
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_west_african_bori
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_west_african_roog
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_zoroastrianism
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_zunism_female
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_crusader_king_zunism_male
+			}
+
+			triggered_desc = {
+				trigger = { is_female = yes }
+				desc = trait_crusader_king_fallback_female
+			}
+			desc = trait_crusader_king_fallback_male
+		}
+	}
+
+	ai_zeal = 25
+}
+
+chakravarti = {
+	category = fame
+
+	diplomacy = 2
+	learning = 2
+	martial = 1
+
+	
+	shown_in_ruler_designer = no
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_chakravarti_desc
+			}
+			desc = trait_chakravarti_character_desc
+		}
+	}
+
+	ai_honor = 40
+	ai_zeal = 50
+	ai_energy = 20
+	ai_boldness = 20
+	flag = gnostic_learning_piety_trait
+}
+
+fp3_struggle_detractor = {
+	icon = "fp3_struggle_detractor.dds"
+	opposites = {
+		fp3_struggle_supporter
+	}
+
+	shown_in_ruler_designer = no
+
+	same_opinion = 10
+	opposite_opinion = -30
+	
+	ai_war_cooldown = -0.5
+	ai_war_chance = 5
+
+	flag = can_foment_revolt_interaction
+	flag = can_request_incursion_interaction
+	flag = can_change_to_iranian_faith_decision
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_fp3_struggle_detractor_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_fp3_struggle_detractor_character_desc
+			}
+			desc = trait_fp3_struggle_detractor_non_orthodox_sunni_character_desc
+		}
+	}
+}
+
+fp3_struggle_supporter = {
+	icon = "fp3_struggle_supporter.dds"
+	opposites = {
+		fp3_struggle_detractor
+	}
+
+	shown_in_ruler_designer = no
+
+	flag = can_use_install_loyalist_cb
+	
+	same_opinion = 10
+	opposite_opinion = -30
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_fp3_struggle_supporter_desc
+			}
+			triggered_desc = {
+				trigger = { always = no }
+				desc = trait_fp3_struggle_supporter_character_is_caliph_desc
+			}
+			desc = trait_fp3_struggle_supporter_character_desc
+		}
+	}
+}
+
+governor = {
+	category = fame
+	icon = governor.dds
+
+	# Modifiers
+	track = {
+		25 = {
+			monthly_influence = 1
+			stewardship = 1
+			governor_efficiency_add = 0.03
+			
+			culture_modifier = {
+				parameter = governor_trait_gives_counter_resistance
+				counter_resistance = governor_trait_counter_bonus_value
+			}
+		}
+		50 = {
+			monthly_influence = 1
+			diplomacy = 1
+			governor_efficiency_add = 0.03
+			
+			culture_modifier = {
+				parameter = governor_trait_gives_counter_resistance
+				counter_resistance = governor_trait_counter_bonus_value
+			}
+		}
+		75 = {
+			monthly_influence = 1
+			martial = 1
+			intrigue = 1
+			governor_efficiency_add = 0.03
+			
+			culture_modifier = {
+				parameter = governor_trait_gives_counter_resistance
+				counter_resistance = governor_trait_counter_bonus_value
+			}
+		}
+		100 = {
+			monthly_influence = 2
+			diplomacy = 1
+			martial = 1
+			stewardship = 1
+			intrigue = 1
+			governor_efficiency_add = 0.03
+			
+			culture_modifier = {
+				parameter = governor_trait_gives_counter_resistance
+				counter_resistance = governor_trait_counter_bonus_value
+			}
+		}
+	}
+	
+	#monthly_track_xp_degradation = { change = 0.4 }
+	
+	ruler_designer_cost = 40
+	
+	# AI Values
+	ai_rationality = 10
+
+	# Loc
+	name = {
+		first_valid = {
+			#Kokushi - Japan flavor
+			triggered_desc = {
+				trigger = {
+					exists = this
+					top_liege.culture ?= { has_cultural_pillar = heritage_reedlander }
+					is_male = yes
+				}
+				desc = count_administrative_male_japanese
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					top_liege.culture ?= { has_cultural_pillar = heritage_reedlander }
+					is_female = yes
+				}
+				desc = count_administrative_female_japanese
+			}
+			#Strategos - Byz flavor
+			triggered_desc = {
+				trigger = {
+					exists = this
+					top_liege ?= { culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } } }
+					is_male = yes
+				}
+				desc = duke_administrative_male_byzantine_group
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					top_liege ?= { culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell } culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus } } } }
+					is_female = yes
+				}
+				desc = duke_administrative_female_byzantine_group
+			}
+			#Governor - Default
+			triggered_desc = {
+				trigger = {
+					exists = this
+					is_female = yes
+				}
+				desc = duke_administrative_female
+			}
+			desc = duke_administrative_male
+		}
+	}
+
+	desc = {
+		first_valid = {
+			#The trait can never go higher than the first level if it's not assigned to a character
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_governor_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = governor
+						value >= 75
+					}
+				}
+				desc = trait_governor_3_character_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = governor
+						value >= 25
+					}
+				}
+				desc = trait_governor_2_character_desc
+			}
+			desc = trait_governor_1_character_desc
+		}
+	}
+}
+
+despoiler_of_byzantium = {
+	category = fame
+	shown_in_ruler_designer = no
+	
+	martial = 1
+	prowess = 2
+
+	dread_baseline_add = 10
+	siege_phase_time = -0.25
+	men_at_arms_maintenance_per_dread_mult = -0.0025
+	knight_effectiveness_per_dread = 0.002
+	popular_opinion_add = -10
+	clergy_opinion = -15
+
+	culture_modifier = {
+		parameter = faith_warrior_traits_more_valued
+		monthly_prestige = 1
+	}
+	
+	icon = despoiler_of_byzantium.dds
+
+	name =  trait_despoiler_of_byzantium
+
+	desc = trait_despoiler_of_byzantium_desc
+	
+	ai_compassion = -10
+	ai_greed = 10
+	ai_honor = -10
+}
+
+the_wake = {
+	category = lifestyle
+	icon = "the_wake.dds"
+
+	shown_in_ruler_designer = no
+
+	opinion_of_different_culture = -10
+	wetlands_travel_danger = -100
+	character_travel_speed = 15
+
+	# AI Values
+	ai_vengefulness = 100
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value = 100
+					}
+				}
+				desc = the_wake_5
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value >= 75
+					}
+				}
+				desc = the_wake_4
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value >= 50
+					}
+				}
+				desc = the_wake_3
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value >= 25
+					}
+				}
+				desc = the_wake_2
+			}
+			desc = the_wake_1
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value = 100
+					}
+				}
+				desc = the_wake_5_desc
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value >= 75
+					}
+				}
+				desc = the_wake_4_desc
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value >= 50
+					}
+				}
+				desc = the_wake_3_desc
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = the_wake
+						value >= 25
+					}
+				}
+				desc = the_wake_2_desc
+			}
+			desc = the_wake_1_desc
+		}
+	}
+
+	track = {
+		25 = {
+			martial = 1
+			wetlands_attrition_mult = -0.1
+			wetlands_advantage = 2
+			wetlands_supply_limit_mult = 0.1
+		}
+		50 = {
+			martial = 1
+			wetlands_attrition_mult = -0.2
+			wetlands_advantage = 3
+			wetlands_supply_limit_mult = 0.2
+		}
+		75 = {
+			martial = 1
+			prowess = 1
+			wetlands_attrition_mult = -0.2
+			wetlands_advantage = 1
+			max_combat_roll = 2
+			wetlands_supply_limit_mult = 0.2
+			dread_baseline_add = 5
+		}	
+		100 = {
+			martial = 2
+			prowess = 2
+			wetlands_supply_limit_mult = 0.1
+			uncontrolled_province_advantage = 5
+			raid_speed = 0.5
+			dread_baseline_add = 15
+		}
+	}
+}
+
+confucian_education = {
+	minimum_age = 16
+	category = fame
+	flag = trait_can_be_replaced
+
+	learning = 1
+
+	ruler_designer_cost = 15
+
+	#Also gives discount to converting to Confucianism
+
+	culture_modifier = {
+		parameter = scholar_official_trait_bonuses
+		monthly_merit_mult = 0.1
+		same_culture_opinion = 5
+	}
+	
+	track = {
+		20 = {
+			learning = 1
+			monthly_lifestyle_xp_gain_mult = 0.04
+			ai_sociability = 5
+			ai_compassion = 5
+		}
+		40 = {
+			stewardship = 1
+			monthly_lifestyle_xp_gain_mult = 0.04
+			ai_sociability = 5
+			ai_compassion = 5
+		}
+		60 = {
+			learning = 1
+			monthly_lifestyle_xp_gain_mult = 0.04
+			ai_sociability = 5
+			ai_compassion = 5
+		}
+		80 = {
+			stewardship = 1
+			monthly_lifestyle_xp_gain_mult = 0.04
+			ai_sociability = 5
+			ai_compassion = 5
+		}
+		100 = {
+			learning = 1
+			monthly_lifestyle_xp_gain_mult = 0.04
+			ai_sociability = 5
+			ai_compassion = 5
+		}
+	}
+
+
+	# Loc
+	name = {
+		first_valid = {
+			#Immaculate Sage
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value = 100
+					}
+				}
+				desc = trait_confucian_education_5
+			}
+			#Moral Paragon
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value >= 80
+					}
+				}
+				desc = trait_confucian_education_4
+			}
+			#Virtuous Ethicist
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value >= 60
+					}
+				}
+				desc = trait_confucian_education_3
+			}
+			#Studious Classicist
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value >= 40
+					}
+				}
+				desc = trait_confucian_education_2
+			}
+			#Confused Confucian
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value = 20
+					}
+				}
+				desc = trait_confucian_education_1
+			}
+			#Confucian Education
+			desc = trait_confucian_education
+		}
+	}
+
+	# Loc
+	desc = {
+		first_valid = {
+			#The trait can never go higher than the first level if it's not assigned to a character
+			triggered_desc = {
+				trigger = { 
+					NOT = { exists = this } 
+				}
+			}
+			#Immaculate Sage
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value = 80
+					}
+				}
+			}
+			#Moral Paragon
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value >= 60
+					}
+				}
+				desc = trait_confucian_education_4_desc
+			}
+			#Virtuous Ethicist
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value >= 40
+					}
+				}
+				desc = trait_confucian_education_3_desc
+			}
+			#Studious Classicit
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value >= 20
+					}
+				}
+				desc = trait_confucian_education_2_desc
+			}
+			#Genuine Confucian
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_trait_xp = {
+						trait = confucian_education
+						value >= 20
+					}
+				}
+				desc = trait_confucian_education_1_desc
+			}
+			#Confused Confucian
+			desc = trait_confucian_education_desc
+		}
+	}
+
+	ai_zeal = 10
+	flag = gnostic_learning_piety_trait
+}
+
+former_emperor = {
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_former_emperor_male
+			}
+			triggered_desc = {
+				trigger = {
+					is_male = yes
+					culture = { has_cultural_pillar = heritage_reedlander } 
+				}
+				desc = trait_former_tenno_male
+			}
+			triggered_desc = {
+				trigger = { is_male = yes }
+				desc = trait_former_emperor_male
+			}
+			triggered_desc = {
+				trigger = { culture = { has_cultural_pillar = heritage_reedlander } }
+				desc = trait_former_tenno_female
+			}
+			desc = trait_former_emperor_female
+		}
+	}
+
+	category = fame
+	
+	ai_boldness = 25
+	ai_energy = -25
+	monthly_prestige = 0.25
+	monthly_influence = 0.25
+	
+	shown_in_ruler_designer = no
+	
+	desc = trait_former_emperor_desc
+}
+
+lifestyle_scholar = {
+	icon = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = lifestyle_scholar.dds
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = order_religion } }
+				desc = lifestyle_scholar_christian.dds
+			}
+			desc = lifestyle_scholar.dds
+		}
+	}
+	minimum_age = 16
+	category = fame
+	flag = trait_can_be_replaced
+
+	learning = 1
+
+	monthly_lifestyle_xp_gain_mult = 0.05
+	trade_category_books_xp_gain_mult = 0.1
+
+	ruler_designer_cost = 15
+	
+	rite_modifier = {
+		parameter = scholasticism_is_holy
+		monthly_piety_gain_mult = 0.1
+		zealot_opinion = 10
+		learning = 1
+	}
+	
+	track = {
+		20 = {
+			trade_category_books_xp_gain_mult = 0.025
+			monthly_lifestyle_xp_gain_mult = 0.025
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		40 = {
+			trade_category_books_xp_gain_mult = 0.025
+			monthly_lifestyle_xp_gain_mult = 0.025
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		60 = {
+			trade_category_books_xp_gain_mult = 0.025
+			monthly_lifestyle_xp_gain_mult = 0.025
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		80 = {
+			trade_category_books_xp_gain_mult = 0.025
+			learning = 1
+			monthly_lifestyle_xp_gain_mult = 0.05
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		100 = {
+			learning = 1
+			monthly_lifestyle_xp_gain_mult = 0.075
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+	}
+
+
+	# Loc
+	name = {
+		first_valid = {
+			# Divine Interpreter
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value = 100
+					}
+				}
+				desc = trait_lifestyle_scholar_5
+			}
+			# Scholarly Eminence
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 80
+					}
+				}
+				desc = trait_lifestyle_scholar_4
+			}
+			# Doctor of Scripture
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 60
+					}
+				}
+				desc = trait_lifestyle_scholar_3
+			}
+			# Exegete
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 40
+					}
+				}
+				desc = trait_lifestyle_scholar_2
+			}
+			# Initiate
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value = 20
+					}
+				}
+				desc = trait_lifestyle_scholar_1
+			}
+			# Scholar
+			desc = trait_lifestyle_scholar
+		}
+	}
+
+	# Loc
+	desc = {
+		first_valid = {
+			# The trait can never go higher than the first level if it's not assigned to a character
+			triggered_desc = {
+				trigger = { 
+					NOT = { exists = this } 
+				}
+			}
+			# Divine Interpreter
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value = 100
+					}
+				}
+				desc = trait_lifestyle_scholar_5_desc
+			}
+			# Scholastic Eminence 
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 80
+					}
+				}
+				desc = trait_lifestyle_scholar_4_desc
+			}
+			# Doctor of Scripture
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 60
+					}
+				}
+				desc = trait_lifestyle_scholar_3_desc
+			}
+			# Exegete
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 40
+					}
+				}
+				desc = trait_lifestyle_scholar_2_desc
+			}
+			# Initiate
+			triggered_desc = {
+				trigger = { 
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 20
+					}
+				}
+				desc = trait_lifestyle_scholar_1_desc
+			}
+			# 
+			desc = trait_lifestyle_scholar_desc
+		}
+	}
+}

@@ -5,6 +5,14 @@
 			HERITAGE = heritage_lands_between
 		}
 	}
+	parameters = {
+		housing_fruit_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+		castle_wine_demand = yes
+		saharan_gold_minting = yes
+		imported_war_horses = yes
+	}
 	audio_parameter = european
 }
 
@@ -14,6 +22,14 @@ heritage_giant = {
 		heritage_is_shown_trigger = {
 			HERITAGE = heritage_giant
 		}
+	}
+	parameters = {
+		housing_cheese_demand = yes
+		court_finery_furs_demand = yes
+		votive_copper_demand = yes
+		fur_trimmed_finery = yes
+		northern_beer_imports = yes
+		cattle_wealth = yes
 	}
 	audio_parameter = european
 }
@@ -25,6 +41,14 @@ heritage_demihuman = {
 			HERITAGE = heritage_demihuman
 		}
 	}
+	parameters = {
+		housing_honey_demand = yes
+		court_finery_furs_demand = yes
+		votive_copper_demand = yes
+		war_paint_dyes_demand = yes
+		glass_bead_trade = yes
+		amber_amulets = yes
+	}
 	audio_parameter = european
 }
 
@@ -34,6 +58,14 @@ heritage_misbegotten = {
 		heritage_is_shown_trigger = {
 			HERITAGE = heritage_misbegotten
 		}
+	}
+	parameters = {
+		housing_fruit_demand = yes
+		court_finery_furs_demand = yes
+		votive_amber_demand = yes
+		copper_casting = yes
+		northern_salt_curing = yes
+		northern_beer_imports = yes
 	}
 	audio_parameter = european
 }
@@ -45,6 +77,14 @@ heritage_beastman = {
 			HERITAGE = heritage_beastman
 		}
 	}
+	parameters = {
+		housing_honey_demand = yes
+		court_finery_furs_demand = yes
+		votive_ivory_demand = yes
+		gilded_temples = yes
+		cattle_wealth = yes
+		amber_amulets = yes
+	}
 	audio_parameter = european
 }
 
@@ -54,6 +94,14 @@ heritage_eochaid = {
 		heritage_is_shown_trigger = {
 			HERITAGE = heritage_eochaid
 		}
+	}
+	parameters = {
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_copper_demand = yes
+		silver_ingot_currency = yes
+		northern_wine_imports = yes
+		ivory_carving_patronage = yes
 	}
 	audio_parameter = european
 }
@@ -65,6 +113,14 @@ heritage_reedlander = {
 			HERITAGE = heritage_reedlander
 		}
 	}
+	parameters = {
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_lacquerware_demand = yes
+		imported_porcelain_display = yes
+		fleet_timber_imports = yes
+		song_horse_shortage = yes
+	}
 	audio_parameter = european
 }
 
@@ -74,6 +130,13 @@ heritage_ancient_dragon = {
 		heritage_is_shown_trigger = {
 			HERITAGE = heritage_ancient_dragon
 		}
+	}
+	parameters = {
+		housing_olive_oil_demand = yes
+		court_finery_silk_demand = yes
+		votive_amber_demand = yes
+		gilded_temples = yes
+		saharan_gold_minting = yes
 	}
 	audio_parameter = european
 }
@@ -85,6 +148,14 @@ heritage_draconian = {
 			HERITAGE = heritage_draconian
 		}
 	}
+	parameters = {
+		housing_cheese_demand = yes
+		court_finery_furs_demand = yes
+		votive_copper_demand = yes
+		cattle_wealth = yes
+		northern_beer_imports = yes
+		war_paint_dyes_demand = yes
+	}
 	audio_parameter = european
 }
 
@@ -94,6 +165,13 @@ heritage_nightfolk = {
 		heritage_is_shown_trigger = {
 			HERITAGE = heritage_nightfolk
 		}
+	}
+	parameters = {
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_silver_demand = yes
+		temple_silver_offerings = yes
+		silver_ingot_currency = yes
 	}
 	audio_parameter = european
 }
@@ -105,6 +183,13 @@ heritage_numen = {
 			HERITAGE = heritage_numen
 		}
 	}
+	parameters = {
+		housing_fruit_demand = yes
+		court_finery_silk_demand = yes
+		votive_ceramics_demand = yes
+		hetaireia_guard = yes
+		castle_wine_demand = yes
+	}
 	audio_parameter = european
 }
 
@@ -112,8 +197,16 @@ heritage_astrologer = {
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
-			heritage = heritage_astrologer
+			HERITAGE = heritage_astrologer
 		}
+	}
+	parameters = {
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_gems_demand = yes
+		cloth_mordant_alum = yes
+		imported_porcelain_display = yes
+		northern_wine_imports = yes
 	}
 	audio_parameter = european
 }
@@ -122,8 +215,16 @@ heritage_ancestral_follower = {
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
-			heritage = heritage_ancestral_follower
+			HERITAGE = heritage_ancestral_follower
 		}
+	}
+	parameters = {
+		housing_honey_demand = yes
+		court_finery_furs_demand = yes
+		votive_ivory_demand = yes
+		butter_tea_drinking = yes
+		saharan_salt_reliance = yes
+		dyed_finery_demand = yes
 	}
 	audio_parameter = european
 }
@@ -132,8 +233,16 @@ heritage_hornsent = {
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
-			heritage = heritage_hornsent
+			HERITAGE = heritage_hornsent
 		}
+	}
+	parameters = {
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_incense_demand = yes
+		spiced_cuisine = yes
+		gilded_temples = yes
+		ivory_carving_patronage = yes
 	}
 	audio_parameter = european
 }
@@ -142,8 +251,15 @@ heritage_rauh = {
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
-			heritage = heritage_rauh
+			HERITAGE = heritage_rauh
 		}
+	}
+	parameters = {
+		housing_fruit_demand = yes
+		court_finery_textiles_demand = yes
+		votive_medicaments_demand = yes
+		chinese_ceramics_barter = yes
+		dyed_finery_demand = yes
 	}
 	audio_parameter = european
 }
@@ -152,8 +268,16 @@ heritage_ranah = {
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
-			heritage = heritage_ranah
+			HERITAGE = heritage_ranah
 		}
+	}
+	parameters = {
+		housing_fruit_demand = yes
+		court_finery_silk_demand = yes
+		votive_spices_demand = yes
+		spiced_cuisine = yes
+		saharan_cloth_imports = yes
+		fustian_weaving = yes
 	}
 	audio_parameter = european
 }
@@ -162,8 +286,32 @@ heritage_albinauric = {
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
-			heritage = heritage_albinauric
+			HERITAGE = heritage_albinauric
 		}
+	}
+	parameters = {
+		housing_fruit_demand = yes
+		court_finery_textiles_demand = yes
+		votive_silver_demand = yes
+		northern_salt_curing = yes
+		glass_bead_trade = yes
+	}
+	audio_parameter = european
+}
+
+heritage_albinauric_secondgen = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_albinauric_secondgen
+		}
+	}
+	parameters = {
+		housing_honey_demand = yes
+		court_finery_textiles_demand = yes
+		votive_medicaments_demand = yes
+		northern_salt_curing = yes
+		copper_casting = yes
 	}
 	audio_parameter = european
 }
@@ -172,8 +320,58 @@ heritage_bloodfiend = {
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
-			heritage = heritage_bloodfiend
+			HERITAGE = heritage_bloodfiend
 		}
 	}
+	parameters = {
+		housing_cheese_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gems_demand = yes
+		dyed_finery_demand = yes
+		war_paint_dyes_demand = yes
+	}
+	audio_parameter = european
+}
+
+heritage_nomad = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_nomad
+		}
+	}
+	parameters = {
+		housing_cheese_demand = yes
+		court_finery_textiles_demand = yes
+		votive_spices_demand = yes
+		steppe_border_trade = yes
+		spiced_cuisine = yes
+		saharan_cloth_imports = yes
+	}
+	audio_parameter = european
+}
+
+heritage_badlands = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_badlands
+		}
+	}
+	parameters = {
+		housing_cheese_demand = yes
+		court_finery_furs_demand = yes
+		votive_ivory_demand = yes
+		steppe_sable_finery = yes
+		fur_trimmed_finery = yes
+		war_paint_dyes_demand = yes
+		imported_war_horses = yes
+	}
+	audio_parameter = european
+}
+
+heritage_er_wilderness = {
+	type = heritage
+	is_shown = { always = no }
 	audio_parameter = european
 }

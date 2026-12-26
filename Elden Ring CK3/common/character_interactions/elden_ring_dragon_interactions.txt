@@ -9,6 +9,10 @@
 		ai_recipients = scripted_relations
 	}
 	
+	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
+	}
+
 	is_shown = {
 		scope:puppet_or_actor = {
 			has_magic_affinity = no
@@ -65,6 +69,10 @@ dragon_learn_communion_interaction = {
 		ai_recipients = scripted_relations
 	}
 	
+	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
+	}
+
 	is_shown = {
 		scope:puppet_or_actor = {
 			has_magic_affinity = no
@@ -121,6 +129,10 @@ dragon_teach_lightning_interaction = {
 		ai_recipients = scripted_relations
 	}
 	
+	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
+	}
+
 	is_shown = {
 		scope:puppet_or_actor = {
 			has_trait = lightning_affinity
@@ -190,6 +202,10 @@ dragon_teach_communion_interaction = {
 		ai_recipients = scripted_relations
 	}
 	
+	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
+	}
+
 	is_shown = {
 		scope:puppet_or_actor = {
 			has_trait = dragon_affinity

@@ -55,3 +55,33 @@ godrick_crown_template = {
 		}
 	}
 }
+
+malenia_helmet_template = {
+	can_equip = {
+		is_adult = yes
+	}
+	can_benefit = {
+		always = yes
+	}
+	fallback = {
+		#always = yes
+	}
+	unique = yes
+	ai_score = {
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					is_adult = yes
+				}
+			}
+			add = -10000
+		}
+		if = {
+			limit = {
+				is_malenia = yes
+			}
+			add = 1000
+		}
+	}
+}

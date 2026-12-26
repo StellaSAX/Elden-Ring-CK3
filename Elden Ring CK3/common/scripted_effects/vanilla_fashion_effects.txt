@@ -1,0 +1,40 @@
+﻿# Cultural fashion, only with clothing styles that cultures in this mod use
+
+adopt_cultural_fashion_effect = {
+	save_scope_as = culture_adopter
+	if = {
+		limit = {
+			NOT = { culture = { has_clothing_gfx = northern_clothing_gfx } }
+			scope:advanced_culture = { has_clothing_gfx = northern_clothing_gfx }
+		}
+		adopt_cultural_fashion_culture_effect = { CULTURE = northern }
+	}
+	else_if = {
+		limit = {
+			NOT = { culture = { has_clothing_gfx = iberian_christian_clothing_gfx } }
+			scope:advanced_culture = { has_clothing_gfx = iberian_christian_clothing_gfx }
+		}
+		adopt_cultural_fashion_culture_effect = { CULTURE = iberian_christian }
+	}
+	else_if = {
+		limit = {
+			NOT = { culture = { has_clothing_gfx = western_clothing_gfx } }
+			scope:advanced_culture = { has_clothing_gfx = western_clothing_gfx }
+		}
+		adopt_cultural_fashion_culture_effect = { CULTURE = western }
+	}
+	else_if = {
+		limit = {
+			NOT = { culture = { has_clothing_gfx = dde_hre_clothing_gfx } }
+			scope:advanced_culture = { has_clothing_gfx = dde_hre_clothing_gfx }
+		}
+		adopt_cultural_fashion_culture_effect = { CULTURE = dde_hre }
+	}
+	else_if = {
+		limit = {
+			NOT = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+			scope:advanced_culture = { has_clothing_gfx = japanese_clothing_gfx }
+		}
+		adopt_cultural_fashion_culture_effect = { CULTURE = japanese }
+	}
+}

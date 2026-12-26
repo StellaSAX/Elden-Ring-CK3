@@ -30,37 +30,6 @@
 	}
 }
 
-faith_academy = {
-	main_rite = academy_rite
-	origin = faith_primeval
-	faith_details = {
-		religion = cosmos_religion
-		color = { 0.1 0.1 0.5 }
-		icon = faith_academy
-		reformed_icon = faith_academy
-		graphical_faith = "pagan_gfx"
-	}
-	
-	eminent_holy_sites = {
-		raya_lucaria
-		sorcerer_azur
-		manus_metyr
-	}
-
-	holy_sites = {
-		star_gazer_ruin
-		caria_manor
-		sellia_sorcery
-	}
-
-	tenets = {
-		tenet_astrology
-		tenet_glintstone
-		tenet_pursuit_of_knowledge
-		#tenet_adaptive
-    }
-}
-
 faith_primeval = {
 	main_rite = primeval_rite
 	faith_details = {
@@ -90,6 +59,37 @@ faith_primeval = {
 		tenet_glintstone
 		tenet_pursuit_of_knowledge
 		#tenet_sacrificial_ceremonies
+    }
+}
+
+faith_academy = {
+	main_rite = academy_rite
+	origin = faith_primeval
+	faith_details = {
+		religion = cosmos_religion
+		color = { 0.1 0.1 0.5 }
+		icon = faith_academy
+		reformed_icon = faith_academy
+		graphical_faith = "pagan_gfx"
+	}
+	
+	eminent_holy_sites = {
+		raya_lucaria
+		sorcerer_azur
+		manus_metyr
+	}
+
+	holy_sites = {
+		star_gazer_ruin
+		caria_manor
+		sellia_sorcery
+	}
+
+	tenets = {
+		tenet_astrology
+		tenet_glintstone
+		tenet_pursuit_of_knowledge
+		#tenet_adaptive
     }
 }
 
@@ -158,9 +158,35 @@ faith_crucible = {
     }
 }
 
+faith_death = {
+	main_rite = death_rite
+	faith_details = {
+		religion = death_religion
+		color = { 0.2 0.2 0.2 }
+		icon = faith_deathbird
+		reformed_icon = faith_deathbird
+		graphical_faith = "pagan_gfx"
+	}
+
+	eminent_holy_sites = {
+		deeproot
+		death_catacombs
+	}
+
+	holy_sites = {
+	}
+	
+	tenets = {
+		#tenet_astrology
+		tenet_ancestor_worship
+		tenet_fp3_fedayeen
+		tenet_sacred_shadows
+    }
+}
+
 faith_death_prince = {
 	main_rite = death_prince_rite
-	origin = faith_old_death
+	origin = faith_death
 	faith_details = {
 		religion = death_religion
 		color = { 0.1 0.1 0.1 }
@@ -191,29 +217,40 @@ faith_death_prince = {
     }
 }
 
-faith_death = {
-	main_rite = death_rite
+faith_golden = {
+	main_rite = golden_rite
 	faith_details = {
-		religion = death_religion
-		color = { 0.2 0.2 0.2 }
-		icon = faith_deathbird
-		reformed_icon = faith_deathbird
+		religion = order_religion
+		color = { 0.9 0.7 0.3 }
+		icon = faith_golden_order
+		reformed_icon = faith_golden_order
 		graphical_faith = "pagan_gfx"
+		#religious_head = k_golden_order
+		head_of_rite = k_golden_order
 	}
 
 	eminent_holy_sites = {
-		deeproot
-		death_catacombs
+		leyndell_capital
 	}
 
 	holy_sites = {
+		west_altus_divine_tower
+		east_altus_divine_tower
+		liurnia_divine_tower
+		caelid_divine_tower
+		isolated_divine_tower
+		limgrave_divine_tower
+	}
+
+	doctrines = {
+		doctrine_temporal_head
 	}
 	
 	tenets = {
-		#tenet_astrology
-		tenet_ancestor_worship
-		tenet_fp3_fedayeen
-		tenet_sacred_shadows
+		tenet_armed_pilgrimages
+		#tenet_literalism
+		tenet_religious_legal_pronouncements
+		tenet_golden_order
     }
 }
 
@@ -469,43 +506,6 @@ faith_moons = {
     }
 }
 
-faith_golden = {
-	main_rite = golden_rite
-	faith_details = {
-		religion = order_religion
-		color = { 0.9 0.7 0.3 }
-		icon = faith_golden_order
-		reformed_icon = faith_golden_order
-		graphical_faith = "pagan_gfx"
-		#religious_head = k_golden_order
-		head_of_rite = k_golden_order
-	}
-
-	eminent_holy_sites = {
-		leyndell_capital
-	}
-
-	holy_sites = {
-		west_altus_divine_tower
-		east_altus_divine_tower
-		liurnia_divine_tower
-		caelid_divine_tower
-		isolated_divine_tower
-		limgrave_divine_tower
-	}
-
-	doctrines = {
-		doctrine_temporal_head
-	}
-	
-	tenets = {
-		tenet_armed_pilgrimages
-		#tenet_literalism
-		tenet_religious_legal_pronouncements
-		tenet_golden_order
-    }
-}
-
 faith_kind = {
 	main_rite = compassion_rite
 	origin = faith_golden
@@ -529,9 +529,8 @@ faith_kind = {
 	}
 
 	tenets = {
-		tenet_rite
 		tenet_unalloyed_order
-		#tenet_pursuit_of_power
+		tenet_pursuit_of_power
 		tenet_struggle_submission
     }
 }

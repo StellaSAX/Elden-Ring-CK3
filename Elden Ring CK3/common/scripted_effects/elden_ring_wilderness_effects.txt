@@ -1,0 +1,834 @@
+﻿#Transferring the colonized county to the one who colonized it
+er_wilderness_transfer_county_effect = {
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = er_change
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = $NEW_HOLDER$
+		change = scope:er_change
+		take_baronies = yes
+	}
+	resolve_title_and_vassal_change = scope:er_change
+	clear_saved_scope = er_change
+}
+
+#The county gets transferred back to the wilderness in case something unintended occurs
+er_wilderness_reclaim_title_effect = {
+	if = {
+		limit = { tier = tier_county }
+		er_wilderness_transfer_county_effect = { NEW_HOLDER = $WILD$ }
+		er_wilderness_mark_county_effect = yes
+	}
+	else = {
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = er_change
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $WILD$
+			change = scope:er_change
+		}
+		resolve_title_and_vassal_change = scope:er_change
+		clear_saved_scope = er_change
+		# A reclaimed barony also becomes a wilderness holding, so the engine has no reason to give it away again
+		title_province ?= {
+			if = {
+				limit = {
+					has_holding = yes
+					NOT = { has_holding_type = er_wilderness_holding }
+				}
+				set_holding_type = er_wilderness_holding
+			}
+		}
+	}
+}
+
+#Remove every county non-capital holding on wilderness generation
+er_wilderness_strip_noncapital_holdings_effect = {
+	every_county_province = {
+		limit = {
+			is_county_capital = no
+			has_holding = yes
+		}
+		remove_holding = yes
+	}
+}
+
+er_wilderness_mark_county_effect = {
+	if = {
+		limit = { NOT = { has_county_modifier = er_untamed_wilds } }
+		add_county_modifier = er_untamed_wilds
+	}
+	er_wilderness_strip_noncapital_holdings_effect = yes
+	every_county_province = {
+		limit = {
+			is_county_capital = yes
+			has_holding = yes
+			NOT = { has_holding_type = er_wilderness_holding }
+		}
+		set_holding_type = er_wilderness_holding
+	}
+	if = {
+		limit = { NOT = { culture = culture:cul_er_wilderness } }
+		set_county_culture = culture:cul_er_wilderness
+	}
+	if = {
+		limit = { NOT = { faith = faith:faith_er_wilderness } }
+		set_county_faith = faith:faith_er_wilderness
+	}
+	set_county_rite = rite:er_wilderness_rite
+}
+
+#In case a character is created within the wilderness realm, move that character to the nearest viable location and change their culture and rite to that
+er_wilderness_rehome_character_effect = {
+	# Destination: a settled county next to where they are, otherwise any settled county
+	if = {
+		limit = {
+			location ?= {
+				county ?= {
+					any_neighboring_county = {
+						er_is_wilderness_county = no
+						exists = holder
+						exists = title_province
+					}
+				}
+			}
+		}
+		location.county = {
+			random_neighboring_county = {
+				limit = {
+					er_is_wilderness_county = no
+					exists = holder
+					exists = title_province
+				}
+				title_province = { save_scope_as = er_rehome_province }
+			}
+		}
+	}
+	else = {
+		random_county = {
+			limit = {
+				er_is_wilderness_county = no
+				exists = holder
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_rehome_province }
+		}
+	}
+
+	if = {
+		limit = { exists = scope:er_rehome_province }
+		if = {
+			limit = { culture = culture:cul_er_wilderness }
+			set_culture = scope:er_rehome_province.culture
+		}
+		if = {
+			limit = { faith = faith:faith_er_wilderness }
+			set_character_faith = scope:er_rehome_province.faith
+			set_character_rite = scope:er_rehome_province.rite
+		}
+		if = {
+			limit = {
+				is_landed = no
+				OR = {
+					location ?= { county ?= { er_is_wilderness_county = yes } }
+					employer ?= { er_is_wilderness_ruler = yes }
+				}
+			}
+			move_to_pool_at = scope:er_rehome_province
+		}
+		clear_saved_scope = er_rehome_province
+	}
+}
+
+#Wilderness setup when the game starts
+er_wilderness_setup_effect = {
+	if = {
+		limit = {
+			NOT = { exists = global_var:er_wilderness_ruler }
+			any_county = {
+				er_is_starting_wilderness_county = yes
+				exists = title_province
+			}
+		}
+
+		# Pick a county to place the ruler in
+		random_county = {
+			limit = {
+				er_is_starting_wilderness_county = yes
+				exists = title_province
+			}
+			save_scope_as = er_wild_capital
+		}
+
+		er_wilderness_create_ruler_effect = { LOCATION = scope:er_wild_capital.title_province }
+
+		culture:cul_er_wilderness = { set_variable = culture_invis }
+
+		every_county = {
+			limit = {
+				er_is_starting_wilderness_county = yes
+				exists = title_province
+			}
+			er_wilderness_strip_noncapital_holdings_effect = yes # before the transfer, so the ruler never holds them
+			er_wilderness_transfer_county_effect = { NEW_HOLDER = scope:er_wild }
+			er_wilderness_mark_county_effect = yes
+		}
+
+		scope:er_wild = {
+			get_title = title:d_er_untamed_wilds
+			er_wilderness_finish_ruler_effect = yes
+		}
+
+		clear_saved_scope = er_wild_capital
+		clear_saved_scope = er_wild
+	}
+}
+
+#Creates the wilderness ruler
+er_wilderness_create_ruler_effect = {
+	set_global_variable = er_creating_wilderness_ruler
+	create_character = {
+		name = "Daniel"
+		age = 26
+		gender_female_chance = 0
+		culture = culture:cul_er_wilderness
+		faith = faith:faith_er_wilderness
+		rite = rite:er_wilderness_rite
+		location = $LOCATION$
+		dynasty = none
+		random_traits = no
+		save_scope_as = er_wild
+		after_creation = {
+			add_trait = er_wilderness_ruler_trait
+			add_character_flag = immune_to_disease
+			give_nickname = nick_the_master
+		}
+	}
+	set_global_variable = {
+		name = er_wilderness_ruler
+		value = scope:er_wild
+	}
+	remove_global_variable = er_creating_wilderness_ruler
+}
+
+#Applies the government to the wilderness ruler and makes it independant
+er_wilderness_finish_ruler_effect = {
+	if = {
+		limit = { is_independent_ruler = no }
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = er_change
+			add_claim_on_loss = no
+		}
+		becomes_independent = { change = scope:er_change }
+		resolve_title_and_vassal_change = scope:er_change
+		clear_saved_scope = er_change
+	}
+	if = {
+		limit = { NOT = { government_has_flag = government_is_er_wilderness } }
+		change_government = er_wilderness_government
+	}
+	if = {
+		limit = { NOT = { has_character_flag = immune_to_disease } }
+		add_character_flag = immune_to_disease # vanilla flag: can_contract_disease_trigger refuses every disease
+	}
+}
+
+#If for any reason the wilderness ruler dies, a new duplicate wilderness ruler is created in its place, should prevent the collapse of the universe
+er_wilderness_succession_effect = {
+	save_scope_as = er_old_wild
+
+	if = {
+		limit = { exists = capital_province }
+		capital_province = { save_scope_as = er_wild_location }
+	}
+	else_if = {
+		limit = { exists = location }
+		location = { save_scope_as = er_wild_location }
+	}
+	else = {
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_wild_location }
+		}
+	}
+
+	if = {
+		limit = { exists = scope:er_wild_location }
+
+		er_wilderness_create_ruler_effect = { LOCATION = scope:er_wild_location }
+
+		scope:er_old_wild = {
+			every_held_title = {
+				limit = { tier = tier_county }
+				er_wilderness_transfer_county_effect = { NEW_HOLDER = scope:er_wild }
+			}
+			every_held_title = {
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = er_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:er_wild
+					change = scope:er_change
+				}
+				resolve_title_and_vassal_change = scope:er_change
+				clear_saved_scope = er_change
+			}
+		}
+
+		scope:er_wild = {
+			er_wilderness_finish_ruler_effect = yes
+			trigger_event = {
+				id = er_wilderness.0002
+				days = 1
+			}
+		}
+
+		clear_saved_scope = er_wild
+		clear_saved_scope = er_wild_location
+	}
+	clear_saved_scope = er_old_wild
+}
+
+#If any wilderness county got transferred to someone else without the colonization mechanic specifically, aka unintended behavior, the county gets transferred back to the wilderness
+er_wilderness_repair_effect = {
+	# 1. Make sure there is a living wilderness ruler
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = global_var:er_wilderness_ruler }
+				global_var:er_wilderness_ruler = { is_alive = no }
+			}
+			any_county = { has_county_modifier = er_untamed_wilds }
+		}
+		random_county = {
+			limit = {
+				has_county_modifier = er_untamed_wilds
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_wild_location }
+		}
+		er_wilderness_create_ruler_effect = { LOCATION = scope:er_wild_location }
+		clear_saved_scope = er_wild_location
+		clear_saved_scope = er_wild
+	}
+
+	# 2. Every wilderness county belongs to the wilderness ruler
+	if = {
+		limit = {
+			exists = global_var:er_wilderness_ruler
+			global_var:er_wilderness_ruler = { is_alive = yes }
+		}
+		global_var:er_wilderness_ruler = { save_scope_as = er_wild }
+		every_county = {
+			limit = {
+				has_county_modifier = er_untamed_wilds
+				NOT = {
+					exists = holder
+					holder = scope:er_wild
+				}
+			}
+			holder ?= { save_scope_as = er_former_holder }
+			er_wilderness_reclaim_title_effect = { WILD = scope:er_wild }
+			scope:er_former_holder ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						is_ai = yes
+						er_needs_wilderness_rehome = yes
+					}
+					er_wilderness_rehome_character_effect = yes
+				}
+			}
+			clear_saved_scope = er_former_holder
+		}
+		# The titular realm title, if it ended up elsewhere
+		if = {
+			limit = {
+				exists = title:d_er_untamed_wilds.holder
+				NOT = { title:d_er_untamed_wilds.holder = scope:er_wild }
+			}
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = er_change
+				add_claim_on_loss = no
+			}
+			title:d_er_untamed_wilds = {
+				change_title_holder = {
+					holder = scope:er_wild
+					change = scope:er_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:er_change
+			clear_saved_scope = er_change
+		}
+		else_if = {
+			limit = { NOT = { exists = title:d_er_untamed_wilds.holder } }
+			scope:er_wild = { get_title = title:d_er_untamed_wilds }
+		}
+		scope:er_wild = { er_wilderness_finish_ruler_effect = yes }
+		clear_saved_scope = er_wild
+	}
+}
+
+#Yearly wilderness maintenance to prevent slip ups
+er_wilderness_maintenance_effect = {
+	er_wilderness_repair_effect = yes
+	er_wilderness_retire_if_empty_effect = yes
+	if = {
+		limit = {
+			exists = global_var:er_wilderness_ruler
+			global_var:er_wilderness_ruler = { is_alive = yes }
+		}
+		global_var:er_wilderness_ruler = {
+			if = {
+				limit = { NOT = { government_has_flag = government_is_er_wilderness } }
+				change_government = er_wilderness_government
+			}
+			er_wilderness_clear_schemes_effect = yes
+			if = {
+				limit = { gold > 0 }
+				remove_short_term_gold = gold
+			}
+			# The wilderness ruler must never have vassals: take back whatever they hold
+			save_scope_as = er_wild
+			every_vassal = {
+				every_held_title = {
+					limit = {
+						OR = {
+							tier = tier_county
+							tier = tier_barony
+						}
+					}
+					er_wilderness_reclaim_title_effect = { WILD = scope:er_wild }
+				}
+			}
+			clear_saved_scope = er_wild
+			every_held_title = {
+				limit = { tier = tier_county }
+				er_wilderness_mark_county_effect = yes
+			}
+		}
+	}
+}
+
+#Colonizing a county makes that county the same culture and rite as the colonizer, with certain exceptions.
+er_colonize_county_effect = {
+	remove_short_term_gold = scope:county.er_colonize_gold_cost
+
+	custom_tooltip = er_colonize_effect_tt
+	custom_tooltip = er_colonize_$HOLDING$_tt
+	hidden_effect = {
+		scope:county = {
+			set_variable = {
+				name = er_being_colonized
+				days = 10
+			}
+			er_wilderness_transfer_county_effect = { NEW_HOLDER = root }
+			#Bayle is not getting more drakes
+			if = {
+				limit = { root.culture = culture:cul_drake }
+				set_county_culture = culture:cul_jagged
+			}
+			else = {
+				set_county_culture = root.culture
+			}
+			set_county_faith = root.faith
+			if = {
+				limit = { exists = root.rite }
+				set_county_rite = root.rite
+			}
+			remove_county_modifier = er_untamed_wilds
+			
+			every_county_province = {
+				limit = { has_holding_type = er_wilderness_holding }
+				set_holding_type = $HOLDING$
+			}
+			add_county_modifier = {
+				modifier = er_newly_settled
+				years = 10
+			}
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = er_colonize_toast_title
+			left_icon = root
+			right_icon = scope:county
+			custom_tooltip = er_colonize_toast_desc
+		}
+		#If no more wilderness counties are left on the map, the wilderness ruler can finally die in peace
+		er_wilderness_retire_if_empty_effect = yes
+	}
+}
+
+#If some dude somehow converts to the wilderness faith, reverse that
+er_wilderness_undo_faith_conversion_effect = {
+	if = {
+		limit = {
+			exists = scope:old_faith
+			exists = scope:old_rite
+			NOT = { scope:old_faith = faith:faith_er_wilderness }
+		}
+		set_character_faith = scope:old_faith
+		set_character_rite = scope:old_rite
+	}
+	else_if = {
+		limit = {
+			is_landed = yes
+			exists = capital_province
+			capital_province = {
+				NOT = { faith = faith:faith_er_wilderness }
+			}
+		}
+		set_character_faith = capital_province.faith
+		set_character_rite = capital_province.rite
+	}
+	else = {
+		er_wilderness_rehome_character_effect = yes
+	}
+}
+
+#If a wilderness ruler is targeted by a story cycle for whatever reason, cancel it
+er_wilderness_clear_stories_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = immune_to_disease } }
+		add_character_flag = immune_to_disease
+	}
+	every_owned_story = {
+		end_story = yes
+	}
+	if = {
+		limit = { has_trait = conqueror }
+		remove_trait = conqueror
+	}
+	if = {
+		limit = { has_character_modifier = ai_extreme_conqueror_modifier }
+		remove_character_modifier = ai_extreme_conqueror_modifier
+	}
+	if = {
+		limit = { has_character_modifier = ai_weak_conqueror_modifier }
+		remove_character_modifier = ai_weak_conqueror_modifier
+	}
+	if = {
+		limit = { has_variable = conqueror }
+		remove_variable = conqueror
+	}
+}
+
+#If a scheme targets the wilderness ruler for any reason, cancel it
+er_wilderness_clear_schemes_effect = {
+	every_scheme = {
+		end_scheme = yes
+	}
+	every_targeting_scheme = {
+		end_scheme = yes
+	}
+	# Any faction aimed at the wilderness realm (e.g. a peasant revolt from a wilderness county) is dissolved
+	every_targeting_faction = {
+		destroy_faction = yes
+	}
+}
+
+#The wilderness realm and ruler are destroyed if every county on the map is colonized
+er_wilderness_retire_if_empty_effect = {
+	if = {
+		limit = {
+			exists = global_var:er_wilderness_ruler
+			global_var:er_wilderness_ruler = { is_alive = yes }
+			NOT = { any_county = { has_county_modifier = er_untamed_wilds } }
+		}
+		global_var:er_wilderness_ruler = { save_scope_as = er_wild }
+		remove_global_variable = er_wilderness_ruler
+		if = {
+			limit = { exists = title:d_er_untamed_wilds.holder }
+			destroy_title = title:d_er_untamed_wilds
+		}
+		scope:er_wild = {
+			death = { death_reason = death_disappearance }
+		}
+		clear_saved_scope = er_wild
+	}
+}
+
+### AI colonization
+
+#AI will prefer to colonize its home region, it will also always choose the castle holding type, and tribals can only pick the tribal holding
+er_ai_colonize_effect = {
+	capital_county.kingdom ?= { save_scope_as = er_home_kingdom }
+	global_var:er_wilderness_ruler = {
+		if = {
+			limit = { exists = scope:er_home_kingdom }
+			random_held_county = {
+				limit = { er_ai_colonize_home_candidate_trigger = yes }
+				save_scope_as = county
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:county } }
+			random_held_county = {
+				limit = { er_ai_colonize_candidate_trigger = yes }
+				save_scope_as = county
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:county }
+		if = {
+			limit = { government_has_flag = government_is_tribal }
+			er_colonize_county_effect = { HOLDING = tribal_holding }
+		}
+		else = {
+			er_colonize_county_effect = { HOLDING = castle_holding }
+		}
+	}
+}
+
+#If a character is created through an event or other means while another might be travelling inside the wilderness realm, that created character will have a culture applied to them based on the region they are in, and the faith will be randomized
+er_wilderness_regional_identity_effect = {
+	if = {
+		limit = { location ?= { geographical_region = region_stormveil } }
+		set_culture = culture:cul_limgrave
+		#set_character_faith = faith:faith_golden
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_weeping_peninsula } }
+		set_culture = culture:cul_weeping_peninsula
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_red_wastes } }
+		set_culture = culture:cul_caelid
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_dragonbarrow } }
+		set_culture = culture:cul_dragonbarrow
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_rayalucaria } }
+		set_culture = culture:cul_liurnia
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_caria } }
+		set_culture = culture:cul_caria
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_altus } }
+		set_culture = culture:cul_altus
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_royal_capital } }
+		set_culture = culture:cul_leyndell
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_gelmir } }
+		set_culture = culture:cul_gelmir
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_gianttops } }
+		set_culture = culture:cul_northerner
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_snowfields } }
+		set_culture = culture:cul_low_northerner
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_deeproot } }
+		set_culture = culture:cul_leyndell
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_haligtree } }
+		set_culture = culture:cul_haligtree
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_ainsel } }
+		set_culture = culture:cul_nox
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_siofra } }
+		set_culture = culture:cul_ancestral_follower
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = world_farum_azula } }
+		set_culture = culture:cul_beastman
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_hinterlands } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_scadu_altus } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_gravesite } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_rauh } }
+		set_culture = culture:cul_shadowlander
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_jagged_peak } }
+		set_culture = culture:cul_jagged
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_abyssal_woods } }
+		set_culture = culture:cul_hornsent
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_cerulean_coast } }
+		set_culture = culture:cul_cerulean
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_charo_grave } }
+		set_culture = culture:cul_charolean
+		er_wilderness_random_rite_effect = yes
+	}
+	if = {
+		limit = { location ?= { geographical_region = region_belurat } }
+		set_culture = culture:cul_hornsent
+		er_wilderness_random_rite_effect = yes
+	}
+	else = {
+		er_wilderness_neighbor_identity_effect = yes
+	}
+}
+
+#Random rite selection for characters created within the wilderness through events
+er_wilderness_random_rite_effect = {
+	random_list = {
+		10 = { set_character_rite = rite:golden_rite }
+		5 = { set_character_rite = rite:fundamentalist_rite }
+		1 = { set_character_rite = rite:st_trina_rite }
+		1 = { set_character_rite = rite:dragon_cult_rite }
+		1 = { set_character_rite = rite:moons_rite }
+		1 = { set_character_rite = rite:rot_rite }
+		1 = { set_character_rite = rite:academy_rite }
+		1 = { set_character_rite = rite:crucible_rite }
+		1 = { set_character_rite = rite:duskborn_rite }
+	}
+}
+
+#Fallback to apply the culture and faith of the nearest viable county in case the above fails
+er_wilderness_neighbor_identity_effect = {
+	location.county ?= {
+		random_neighboring_county = {
+			limit = {
+				er_is_wilderness_county = no
+				exists = holder
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_identity_province }
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:er_identity_province } }
+		random_county = {
+			limit = {
+				er_is_wilderness_county = no
+				exists = holder
+				exists = title_province
+			}
+			title_province = { save_scope_as = er_identity_province }
+		}
+	}
+	if = {
+		limit = { exists = scope:er_identity_province }
+		set_culture = scope:er_identity_province.culture
+		set_character_faith = scope:er_identity_province.faith
+		set_character_rite = scope:er_identity_province.rite
+		clear_saved_scope = er_identity_province
+	}
+}
+
+# Character scope (the wilderness ruler). The wilderness is never a patron (suzerain). Merchant companies
+# end up as its tributaries when they are founded or based in a wilderness county.
+# Each tributary: a company based in the wilds is moved to settled land next to the wilds, the link to the
+# wilderness ruler is ended, and the holder of the county the company is now based in becomes its patron.
+er_wilderness_release_tributaries_effect = {
+	every_tributary = {
+		save_scope_as = er_trib
+		if = {
+			limit = {
+				domicile ?= { domicile_location.county ?= { er_is_wilderness_county = yes } }
+			}
+			domicile.domicile_location.county = {
+				random_neighboring_county = {
+					limit = {
+						er_is_wilderness_county = no
+						exists = holder
+						exists = title_province
+					}
+					title_province = { save_scope_as = er_new_domicile }
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:er_new_domicile } }
+				random_county = {
+					limit = {
+						er_is_wilderness_county = no
+						exists = holder
+						exists = title_province
+					}
+					title_province = { save_scope_as = er_new_domicile }
+				}
+			}
+			if = {
+				limit = { exists = scope:er_new_domicile }
+				domicile = { move_domicile = scope:er_new_domicile }
+			}
+		}
+		hidden_effect = { end_tributary = yes }
+		if = {
+			limit = {
+				government_has_flag = government_is_merchant
+				domicile ?= {
+					domicile_location.county ?= {
+						exists = holder
+						holder = { er_is_wilderness_ruler = no }
+					}
+				}
+				NOT = { domicile.domicile_location.county.holder = scope:er_trib }
+			}
+			domicile.domicile_location.county.holder = { save_scope_as = er_new_patron }
+			start_tributary_interaction_effect = {
+				TRIBUTARY = scope:er_trib
+				SUZERAIN = scope:er_new_patron
+			}
+		}
+		clear_saved_scope = er_new_domicile
+		clear_saved_scope = er_new_patron
+		clear_saved_scope = er_trib
+	}
+}

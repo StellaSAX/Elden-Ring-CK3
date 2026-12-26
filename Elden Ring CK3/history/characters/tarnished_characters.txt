@@ -42,12 +42,12 @@ patches = {
 	sexuality = asexual
 	dynasty = dynn_pacchi
 	
-	diplomacy = 10
-	martial = 8
+	diplomacy = 11
+	martial = 7
 	stewardship = 15
 	intrigue = 31
-	learning = 9
-	prowess = 15
+	learning = 8
+	prowess = 16
 	health = 10
 	
 	rite = golden_rite
@@ -81,6 +81,7 @@ patches = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 			set_landless_government_effect = yes
 		}
 	}
@@ -121,10 +122,10 @@ gideon = {
 	sexuality = heterosexual
 	dynasty = dynn_ofnir
 	
-	diplomacy = 22
-	martial = 18
+	diplomacy = 18
+	martial = 14
 	stewardship = 12
-	intrigue = 30
+	intrigue = 28
 	learning = 35
 	prowess = 20
 	health = 10
@@ -139,7 +140,7 @@ gideon = {
 	trait = education_learning_5
 	trait = intellect_good_3
 	trait = shrewd
-	trait = scholar
+	trait = erudite
 	trait = schemer
 	trait = glintstone_affinity
 	trait = order_affinity
@@ -163,6 +164,7 @@ gideon = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 	}
 	7923.1.1 = {
@@ -194,10 +196,10 @@ eleonora = {
 	sexuality = heterosexual
 	dynasty = dynn_veletta
 	
-	diplomacy = 2
-	martial = 27
+	diplomacy = 4
+	martial = 21
 	stewardship = 8
-	intrigue = 24
+	intrigue = 23
 	learning = 10
 	prowess = 36
 	health = 10
@@ -260,7 +262,7 @@ nerijus = {
 	culture = cul_limgrave
 	
 	trait = wrathful
-	trait = callous
+	trait = vengeful
 	trait = sadistic
 	trait = education_martial_3
 	trait = lifestyle_blademaster
@@ -336,7 +338,7 @@ ravenmount_assassin = {
 	dynasty = dynn_ravenmount
 	
 	diplomacy = 6
-	martial = 22
+	martial = 17
 	stewardship = 6
 	intrigue = 15
 	learning = 11
@@ -374,11 +376,11 @@ vyke = {
 	sexuality = heterosexual
 	dynasty = dynn_dargatzes
 	
-	diplomacy = 24
-	martial = 31
+	diplomacy = 21
+	martial = 29
 	stewardship = 13
-	intrigue = 12
-	learning = 20
+	intrigue = 13
+	learning = 21
 	prowess = 44
 	health = 10
 	
@@ -411,6 +413,7 @@ vyke = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -466,6 +469,7 @@ anastasia = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -480,9 +484,9 @@ boggart = {
 	dynasty = dynn_fagan
 	
 	diplomacy = 9
-	martial = 15
+	martial = 14
 	stewardship = 12
-	intrigue = 14
+	intrigue = 12
 	learning = 5
 	prowess = 16
 	health = 10
@@ -505,9 +509,15 @@ boggart = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
+		}
+	}
+	8301.1.1 = {
+		effect = {
+			add_character_flag = { flag = gdp_starting_company_size_fixed days = 1 }
 		}
 	}
 }
@@ -630,6 +640,7 @@ devin = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -674,6 +685,7 @@ darian = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -715,23 +727,27 @@ dolores = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
 		}
 	}
+	8184.5.11 = {
+		employer = seluvis
+	}
 }
 
 dungeater = {
-	name = "Dung Eater"
+	name = "Dung_Eater"
 	dna = dungeater_dna
 	sexuality = asexual
 	dynasty = dynn_kuso
 	
 	diplomacy = 3
-	martial = 24
+	martial = 18
 	stewardship = 4
-	intrigue = 23
+	intrigue = 24
 	learning = 13
 	prowess = 38
 	health = 10
@@ -763,6 +779,7 @@ dungeater = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -777,9 +794,9 @@ ensha = {
 	dynasty = dynn_gordeor
 	
 	diplomacy = 4
-	martial = 16
+	martial = 14
 	stewardship = 3
-	intrigue = 28
+	intrigue = 19
 	learning = 5
 	prowess = 33
 	health = 10
@@ -804,6 +821,7 @@ ensha = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -856,7 +874,7 @@ fia = {
 	sexuality = bisexual
 	dynasty = dynn_berouan
 	
-	diplomacy = 23
+	diplomacy = 19
 	martial = 4
 	stewardship = 8
 	intrigue = 30
@@ -867,7 +885,7 @@ fia = {
 	rite = duskborn_rite
 	culture = cul_leyndell
 	
-	trait = lustful
+	#trait = lustful
 	trait = zealous
 	trait = gregarious
 	trait = calm
@@ -887,6 +905,7 @@ fia = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -917,7 +936,8 @@ goldmask = {
 	trait = zealous
 	trait = education_learning_5
 	trait = intellect_good_3
-	trait = scholar
+	trait = lifestyle_scholar
+	trait = erudite
 	trait = theologian
 	trait = lifestyle_mystic
 	trait = lifestyle_traveler
@@ -933,6 +953,7 @@ goldmask = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -976,6 +997,7 @@ tragoth = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1032,8 +1054,8 @@ juno_hoslow = {
 	sexuality = heterosexual
 	dynasty = dynn_hoslow
 	
-	diplomacy = 20
-	martial = 30
+	diplomacy = 18
+	martial = 25
 	stewardship = 12
 	intrigue = 14
 	learning = 8
@@ -1062,6 +1084,7 @@ juno_hoslow = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1270,6 +1293,7 @@ magnus = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1284,8 +1308,8 @@ leda = {
 	sexuality = heterosexual
 	dynasty = dynn_whiteglade
 	
-	diplomacy = 24
-	martial = 30
+	diplomacy = 22
+	martial = 27
 	stewardship = 10
 	intrigue = 27
 	learning = 17
@@ -1315,6 +1339,7 @@ leda = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1438,6 +1463,7 @@ rileigh = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1529,11 +1555,11 @@ rogier = {
 	sexuality = heterosexual
 	dynasty = dynn_jalau
 	
-	diplomacy = 19
+	diplomacy = 15
 	martial = 12
 	stewardship = 9
 	intrigue = 16
-	learning = 24
+	learning = 23
 	prowess = 18
 	health = 10
 	
@@ -1643,6 +1669,7 @@ vargram = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		add_character_modifier = {
 			modifier = gift_from_the_eternal
@@ -1696,6 +1723,7 @@ bigjeffepic = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 			set_landless_government_effect = yes
 		}
 	}
@@ -1728,7 +1756,7 @@ chiptooth = {
 	trait = paranoid
 	trait = education_diplomacy_2
 	trait = lifestyle_mystic
-	trait = scholar
+	trait = erudite
 	trait = reclusive
 	trait = lunatic_genetic
 	trait = cancer
@@ -1750,6 +1778,7 @@ chiptooth = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 			set_landless_government_effect = yes
 		}
 	}
@@ -1801,6 +1830,7 @@ zarion = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 			set_landless_government_effect = yes
 		}
 	}
@@ -1848,6 +1878,7 @@ tructa = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 			set_landless_government_effect = yes
 		}
 	}
@@ -1898,6 +1929,7 @@ grace = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 			set_landless_government_effect = yes
 		}
 	}
@@ -2130,6 +2162,7 @@ samuel = {
 		effect = {
 			add_character_flag = do_not_generate_starting_family
 			set_landless_government_effect = yes
+			add_character_flag = had_nickname_event
 			#add_secret = { type = secret_non_believer }
 		}
 		#make_character_crypto_religionist_effect = { #will figure this out later

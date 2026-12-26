@@ -1,4 +1,4 @@
-﻿elden_ring_elden_lord_crown_effect = {
+﻿er_elden_lord_crown_effect = {
 	$OWNER$ = {
 		save_scope_as = owner
 	}
@@ -15,7 +15,7 @@
 			type = created
 			date = 733.1.1
 			recipient = character:hoarah_loux
-			location = scope:location
+			location = scope:owner.location
 			actor = character:hoarah_loux
 		}
 		modifier = artifact_monthly_prestige_20_modifier
@@ -40,7 +40,7 @@
 	}
 }
 
-elden_ring_godrick_crown_effect = {
+er_godrick_crown_effect = {
 	$OWNER$ = {
 		save_scope_as = owner
 	}
@@ -57,7 +57,7 @@ elden_ring_godrick_crown_effect = {
 			type = created
 			date = 7202.8.3
 			recipient = character:godrick
-			location = scope:location
+			location = scope:owner.location
 			actor = character:godrick
 		}
 		modifier = artifact_monthly_prestige_10_modifier
@@ -71,5 +71,36 @@ elden_ring_godrick_crown_effect = {
 	scope:newly_created_artifact ?= {
 		equip_artifact_to_owner_replace = yes
 		set_variable = { name = historical_unique_artifact value = yes }
+	}
+}
+
+er_malenia_helmet_effect = {
+	$OWNER$ = {
+		save_scope_as = owner
+	}
+	set_artifact_rarity_illustrious = yes
+	create_artifact = {
+		name = malenia_helmet_name
+		visuals = malenia_helmet_visual
+		description = malenia_helmet_description
+		type = helmet
+		wealth = scope:wealth
+		quality = scope:quality
+		template = malenia_helmet_template
+		history = {
+			location = scope:owner.location
+			actor = scope:owner
+			recipient = scope:owner
+			type = discovered
+		}
+		modifier = artifact_negate_prowess_penalty_add_2_modifier
+		modifier = artifact_dread_baseline_add_2_modifier
+		modifier = artifact_monthly_prestige_2_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+	scope:newly_created_artifact = {
+		set_variable = { name = malenia_helmet_artifact value = yes }
+		equip_artifact_to_owner_replace = yes
 	}
 }

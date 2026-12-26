@@ -487,6 +487,7 @@ arrange_marriage_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
 		pam_ai_marriage_respects_clerical_restraint_trigger = yes
 		#If we're opening this interaction through the interaction menu (i.e. not all scopes exist yet)
 		#This was giving double-warnings about a marry-able character existing so it's commented out for now
@@ -3044,6 +3045,7 @@ offer_concubine = {
 	}
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
 		custom_description = {
 			text = take_concubine_available_character_opp
 			object = scope:recipient
@@ -6795,6 +6797,7 @@ elope_interaction = {
 
 
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes # Elden Ring: no dealings across the barrier without passage
 		scope:actor = {
 			can_start_scheme = {
 				type = elope

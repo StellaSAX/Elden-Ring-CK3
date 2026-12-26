@@ -32,8 +32,9 @@ become_landless_adventurer_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
 	}
-	sort_order = 82
-	
+	sort_order = 41
+	decision_group_type = realm
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 120
@@ -47,78 +48,101 @@ become_landless_adventurer_decision = {
 	selection_tooltip = become_landless_adventurer_decision_tooltip
 
 	is_shown = {
-		#DLC check.
-		has_ep3_dlc_trigger = yes
-		OR = {
-			ai_can_valid_to_create_laamp_trigger = yes
-			is_ai = no
-		}
 		#Standard filter checks.
 		OR = {
 			is_landed = yes
 			AND = {
 				is_ai = no
-				government_allows = administrative
-				top_liege = this
+				government_has_mechanic = administrative
+				top_liege ?= this
 				is_landed = no
 			}
+			government_has_flag = government_is_merchant
 		}
 		# Relevant cultures/faiths
 		OR = {
-			culture = { has_cultural_parameter = unlock_voluntary_laampdom }
-			faith = { has_doctrine_parameter = unlock_voluntary_laampdom_faith }
-			has_trait = nomadic_philosophy
-			has_character_modifier = tgp_gave_up_modifier
+			government_has_flag = government_is_merchant
+			rite ?= { rite_has_parameter = unlock_voluntary_laampdom_faith }
+			culture ?= { has_cultural_parameter = unlock_voluntary_laampdom }
+			has_personal_tenet_flag = unlock_voluntary_laampdom_faith
 			AND = {
 				is_ai = no
-				government_allows = administrative
-				top_liege = this
+				government_has_mechanic = administrative
+				top_liege ?= this
 				is_landed = no
 			}
+			has_character_modifier = tgp_gave_up_modifier
+			has_trait = nomadic_philosophy
 		}
 		save_temporary_scope_as = potential_laamp_temp
-		can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:potential_laamp_temp } # Registered fighting license
+		OR = {
+			ai_can_valid_to_create_laamp_trigger = yes
+			is_ai = no
+		}
+		#DLC check.
+		has_playable_adventurer_dlc_trigger = yes
+		# Players may become adventurers regardless of their culture's martial gender
+		trigger_if = {
+			limit = {
+				is_ai = yes
+			}
+			can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:potential_laamp_temp } # Registered fighting license
+		}
 	}
 
 	is_valid = {
-		is_valid_for_laampdom = yes
-		# Is not HOF
-		custom_tooltip = {
-			text = become_landless_adventurer_decision_hof_tt
-			faith.religious_head_title.holder != root
-		}
-		# Counts and dukes only
-		custom_tooltip = {
-			text = become_landless_adventurer_decision_tier_tt
-			highest_held_title_tier >= tier_county
-			highest_held_title_tier <= tier_duchy
-		}
-		# Not too big
-		custom_tooltip = {
-			text = become_landless_adventurer_decision_domain_size_tt
-			domain_size <= 3
-		}
-		# Relevant cultures/faiths
-		trigger_if = {
+		trigger_if = { # Triggers for non-merchants
 			limit = {
-				NAND = {
-					is_ai = no
-					government_allows = administrative
-					top_liege = this
-					is_landed = no
-				}
+				NOT = { government_has_flag = government_is_merchant }
 			}
-			OR = {
-				culture = { has_cultural_parameter = unlock_voluntary_laampdom }
-				faith = { has_doctrine_parameter = unlock_voluntary_laampdom_faith }
-				has_trait = nomadic_philosophy
-				custom_tooltip = {
-					text = nomadic_government_tt
-					government_has_flag = government_is_nomadic
+			is_valid_for_laampdom = yes
+			# Is not HOF
+			custom_tooltip = {
+				text = become_landless_adventurer_decision_hof_tt
+				faith.religious_head_title.holder != root
+			}
+			# Counts and dukes only
+			custom_tooltip = {
+				text = become_landless_adventurer_decision_tier_tt
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+			}
+			# Not too big
+			custom_tooltip = {
+				text = become_landless_adventurer_decision_domain_size_tt
+				domain_size <= 3
+			}
+			# Relevant cultures/faiths
+			trigger_if = {
+				limit = {
+					NAND = {
+						is_ai = no
+						government_has_mechanic = administrative
+						top_liege = this
+						is_landed = no
+					}
 				}
-				has_character_modifier = tgp_gave_up_modifier
+				OR = {
+					culture = { has_cultural_parameter = unlock_voluntary_laampdom }
+					rite = { rite_has_parameter = unlock_voluntary_laampdom_faith }
+					has_personal_tenet_flag = unlock_voluntary_laampdom_faith
+					has_trait = nomadic_philosophy
+					custom_tooltip = {
+						text = nomadic_government_tt
+						government_has_flag = government_is_nomadic
+					}
+					has_character_modifier = tgp_gave_up_modifier
+				}
 			}
 		}
+		# Triggers for merchants
+		trigger_else = {
+			custom_tooltip = {
+				text = gdp_recently_became_merchant_decision_cooldown_tt
+				NOT = { exists = var:gdp_recently_became_merchant_cooldown }
+			}
+		}
+
 	}
 
 	is_valid_showing_failures_only = {
@@ -126,15 +150,24 @@ become_landless_adventurer_decision = {
 		is_alive = yes
 		is_available_adult = yes
 		has_contagious_deadly_disease_trigger = no
+		custom_tooltip = {
+			text = is_antipope_blocked_tt
+			pam_is_antipope_trigger = no
+		}
 	}
 
 	effect = {
 		save_scope_as = adventurer
+		set_variable = {
+			name = gdp_recently_became_adventurer_cooldown
+			years = 5
+		}
 		if = {
 			limit = {
 				player_heir ?= {
 					this != root
 					is_adult = yes
+					is_ruler = no
 				}
 			}
 			player_heir = {
@@ -144,7 +177,26 @@ become_landless_adventurer_decision = {
 			}
 		}
 		else_if = {
-			limit = { top_liege != this }
+			limit = {
+				primary_heir ?= {
+					this != root
+					is_adult = yes
+				}
+			}
+			primary_heir = {
+				save_scope_as = laamp_heir
+				save_scope_as = laamp_inheritor
+				custom_tooltip = become_landless_adventurer_decision_title_scope_tt
+			}
+		}
+		else_if = {
+			limit = {
+				liege != this
+				any_held_title = {
+					count = all
+					is_landless_type_title = no
+				}
+			}
 			liege = {
 				save_scope_as = laamp_liege
 				save_scope_as = laamp_inheritor
@@ -162,6 +214,7 @@ become_landless_adventurer_decision = {
 						template = laamp_inheritor_template
 						culture = root.capital_county.culture
 						faith = root.capital_county.faith
+						rite = root.capital_county.rite
 						dynasty = generate
 						location = root.capital_province
 						after_creation = {
@@ -174,11 +227,28 @@ become_landless_adventurer_decision = {
 		}
 		create_landless_adventurer_title_tooltip_effect = yes
 		show_as_tooltip = {
-			add_prestige = medium_prestige_gain
+			if = {
+				limit = {
+					NOT = { government_has_flag = government_is_merchant }
+				}
+				add_prestige = medium_prestige_gain
+			}
 			add_character_modifier = {
 				modifier = ep3_voluntary_laamp_character_modifier
 				years = 5
 			}
+		}
+		if = {
+			limit = {
+				any_in_list = { variable = owes_me_money }
+			}
+			custom_tooltip = gdp_become_adventurer_debtors_to_contracts_tt
+		}
+		if = {
+			limit = {
+				any_owned_story = { story_type = story_cycle_loan }
+			}
+			custom_tooltip = gdp_become_adventurer_debts_transferred_tt
 		}
 		trigger_event = { id = ep3_laamps.0030 }
 		# Debug tracking
@@ -203,7 +273,7 @@ become_landless_adventurer_decision = {
 			debug_log = "AI became adventurer voluntarily"
 			debug_log_scopes = yes
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			craven = minor_stress_impact_gain
 			content = minor_stress_impact_gain
 			lazy = minor_stress_impact_gain
@@ -267,17 +337,17 @@ wipe_slate_decision = {
 
 	is_shown = {
 		# DLC check.
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
 		# Plus, we must have the actual trait.
 		has_trait = gallowsbait
 	}
 
 	cost = {
 		gold = {
-			value = 100
+			value = 50
 			add = {
 				value = highest_held_title_tier
-				multiply = 25
+				multiply = 12
 			}
 		}
 		prestige = {
@@ -303,6 +373,7 @@ wipe_slate_decision = {
 		gui = "decision_view_widget_option_list_generic"
 		controller = decision_option_list_controller
 		decision_to_second_step_button = "WIPE_SLATE_DECISION_NEXT_STEP_BUTTON"
+		show_from_start = yes
 		item = {
 			value = track_bandit
 			is_valid = {
@@ -527,7 +598,7 @@ wipe_slate_decision = {
 			}
 		}
 	}
-	
+
 	ai_potential = {
 		government_has_flag = government_is_landless_adventurer
 		ai_honor > 0
@@ -563,7 +634,7 @@ adopt_a_kennel_dog = {
 	cooldown = { years = 5 }
 	is_shown = {
 		#DLC check.
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
 		#Standard filter checks.
 		domicile ?= { has_domicile_parameter = camp_unlocks_adopt_a_kennel_dog_decision }
 		NOT = {
@@ -635,7 +706,7 @@ treasure_hunting_contract_decision = {
 
 	is_shown = {
 		#DLC check.
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
 
 		any_character_active_contract = {
 			task_contract_type = laamp_treasure_hunting_contract
@@ -656,590 +727,344 @@ treasure_hunting_contract_decision = {
 		gui = "decision_view_widget_option_list_generic"
 		controller = decision_option_list_controller
 		decision_to_second_step_button = "TREASURE_HUNTING_CONTRACT_DECISION_NEXT_STEP_BUTTON"
-		#cover world regions, have to be the same as in get_adventure_inspiration_start_location 
+		show_from_start = yes
+		#every option needs a matching flag in get_adventure_inspiration_start_location (common/scripted_effects/zz_er_treasure_hunt_effects.txt)
+		#The Lands Between and its underground: can be searched from anywhere there
 		item = {
-			value = search_europe_north
+			value = search_er_limgrave
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_europe
-							geographical_region = world_steppe_west
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_europe_north
-			icon = "gfx/interface/icons/terrain_types/taiga.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_europe_west
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_europe
-							geographical_region = world_africa_north
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_europe_west
+			localization = er_treasure_hunt_option_limgrave
 			icon = "gfx/interface/icons/terrain_types/plains.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_europe_east
+			value = search_er_liurnia
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_europe
-							geographical_region = world_steppe_west
-							geographical_region = world_asia_minor		
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_europe_east
-			icon = "gfx/interface/icons/terrain_types/forest.dds"
+			localization = er_treasure_hunt_option_liurnia
+			icon = "gfx/interface/icons/terrain_types/wetlands.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_europe_south
+			value = search_er_caelid
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_europe
-							geographical_region = world_steppe_west
-							geographical_region = world_asia_minor
-							geographical_region = world_africa_north
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_europe_south
-			icon = "gfx/interface/icons/terrain_types/coastal_sea.dds"
+			localization = er_treasure_hunt_option_caelid
+			icon = "gfx/interface/icons/terrain_types/scarlet_swamp.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_africa_north
+			value = search_er_leyndell
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_europe_west
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east_jerusalem
-							geographical_region = world_africa
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_africa_north
-			icon = "gfx/interface/icons/terrain_types/drylands.dds"
+			localization = er_treasure_hunt_option_leyndell
+			icon = "gfx/interface/icons/terrain_types/farmlands.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_africa_west
+			value = search_er_mountaintops
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_africa
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_africa_west
-			icon = "gfx/interface/icons/terrain_types/jungle.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_africa_east
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east_jerusalem
-							geographical_region = world_middle_east_arabia
-							geographical_region = world_africa
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_africa_east
-			icon = "gfx/interface/icons/terrain_types/hills.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_middle_east_jerusalem
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_middle_east_jerusalem
-			icon = "gfx/interface/icons/terrain_types/drylands.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_asia_minor
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_asia_minor
-			icon = "gfx/interface/icons/terrain_types/hills.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_middle_east_arabia
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_middle_east_arabia
-			icon = "gfx/interface/icons/terrain_types/desert.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_middle_east_persia
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_europe_south
-							geographical_region = world_middle_east
-							geographical_region = world_africa_north
-							geographical_region = world_africa_east
-							geographical_region = world_india_rajastan
-							geographical_region = world_steppe_west
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_middle_east_persia
-			icon = "gfx/interface/icons/terrain_types/desert_mountains.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_india_rajastan
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_middle_east
-							geographical_region = world_india
-							geographical_region = world_steppe_west
-							geographical_region = world_burma
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_india_rajastan
-			icon = "gfx/interface/icons/terrain_types/desert.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_india_deccan
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_middle_east
-							geographical_region = world_india
-							geographical_region = world_steppe_west
-							geographical_region = world_burma
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_india_deccan
-			icon = "gfx/interface/icons/terrain_types/drylands.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_india_bengal
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_middle_east
-							geographical_region = world_india
-							geographical_region = world_steppe_west
-							geographical_region = world_burma
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_india_bengal
-			icon = "gfx/interface/icons/terrain_types/jungle.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_burma
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_india
-							geographical_region = world_tibet
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_burma
-			icon = "gfx/interface/icons/terrain_types/floodplains.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_siberia
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_europe_north
-							geographical_region = world_steppe_west
-							geographical_region = world_siberia
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_siberia
+			localization = er_treasure_hunt_option_mountaintops
 			icon = "gfx/interface/icons/terrain_types/taiga.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_tibet
+			value = search_er_haligtree
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_india
-							geographical_region = world_steppe
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_tibet
-			icon = "gfx/interface/icons/terrain_types/mountains.dds"
+			localization = er_treasure_hunt_option_haligtree
+			icon = "gfx/interface/icons/terrain_types/forest.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_steppe_tarim
+			value = search_er_deeproot
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_india
-							geographical_region = world_tibet
-							geographical_region = world_steppe
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_tarim
-			icon = "gfx/interface/icons/terrain_types/desert.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_steppe_west
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_india
-							geographical_region = world_tibet
-							geographical_region = world_steppe
-							geographical_region = world_europe_east
-							geographical_region = world_europe_north
-							geographical_region = world_asia_minor
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_west
-			icon = "gfx/interface/icons/terrain_types/steppe.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_steppe_central
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_asia_minor
-							geographical_region = world_india
-							geographical_region = world_tibet
-							geographical_region = world_steppe
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_central
-			icon = "gfx/interface/icons/terrain_types/steppe.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_steppe_east
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_india
-							geographical_region = world_tibet
-							geographical_region = world_steppe
-							geographical_region = world_asia_china
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_steppe_east
-			icon = "gfx/interface/icons/terrain_types/mountains.dds"
-			ai_chance = {
-				value = 50
-			}
-		}
-		item = {
-			value = search_southeast_asia_islands
-			is_valid = {
-				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_asia_southeast_mainland
-							geographical_region = world_asia_southeast_islands
-							geographical_region = world_asia_china
-							geographical_region = world_asia_china
-						}
-					}
-				}
-			}
-			localization = treasure_hunting_contract_decision_option_search_southeast_asia_islands
+			localization = er_treasure_hunt_option_deeproot
 			icon = "gfx/interface/icons/terrain_types/jungle.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_southeast_asia_mainland
+			value = search_er_siofra
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_asia_southeast_mainland
-							geographical_region = world_asia_southeast_islands
-							geographical_region = world_burma
-							geographical_region = world_asia_china
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_southeast_asia_mainland
-			icon = "gfx/interface/icons/terrain_types/jungle.dds"
+			localization = er_treasure_hunt_option_siofra
+			icon = "gfx/interface/icons/terrain_types/floodplains.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_north_east_asia
+			value = search_er_ainsel
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_asia_north_east
-							geographical_region = world_steppe_east
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_sakhalin_hokkaido
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_north_east_asia
-			icon = "gfx/interface/icons/terrain_types/mountains.dds"
+			localization = er_treasure_hunt_option_ainsel
+			icon = "gfx/interface/icons/terrain_types/oasis.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_china
+			value = search_er_farum_azula
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
+					text = er_treasure_hunt_limit_lands_between
+					capital_province ?= {
 						OR = {
-							geographical_region = world_steppe_east
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_china
-							geographical_region = world_asia_japan
-							geographical_region = world_asia_southeast_islands
-							geographical_region = world_asia_southeast_mainland
+							geographical_region = world_lands_between
+							geographical_region = world_siofra
+							geographical_region = world_ainsel
+							geographical_region = world_farum_azula
 						}
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_china
+			localization = er_treasure_hunt_option_farum_azula
+			icon = "gfx/interface/icons/terrain_types/desert_mountains.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		#Land of Shadows
+		item = {
+			value = search_er_gravesite
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_gravesite
+			icon = "gfx/interface/icons/terrain_types/drylands.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_scadu_altus
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_scadu_altus
 			icon = "gfx/interface/icons/terrain_types/hills.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_japan
+			value = search_er_rauh
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_asia_china
-							geographical_region = world_asia_north_east
-							geographical_region = world_steppe_east
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_sakhalin_hokkaido
-							geographical_region = world_asia_southeast_islands
-						}
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_japan
+			localization = er_treasure_hunt_option_rauh
+			icon = "gfx/interface/icons/terrain_types/terraced_hills.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_hinterlands
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_hinterlands
+			icon = "gfx/interface/icons/terrain_types/steppe.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_jagged_peak
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_jagged_peak
+			icon = "gfx/interface/icons/terrain_types/mountains.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = {
+			value = search_er_cerulean_coast
+			is_valid = {
+				custom_description = {
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
+					}
+				}
+			}
+			localization = er_treasure_hunt_option_cerulean_coast
 			icon = "gfx/interface/icons/terrain_types/coastal_sea.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_korea
+			value = search_er_charo_grave
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_asia_china
-							geographical_region = world_asia_north_east
-							geographical_region = world_steppe_east
-							geographical_region = world_asia_japan
-							geographical_region = world_asia_sakhalin_hokkaido
-							geographical_region = world_asia_southeast_islands
-						}
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_korea
-			icon = "gfx/interface/icons/terrain_types/hills.dds"
+			localization = er_treasure_hunt_option_charo_grave
+			icon = "gfx/interface/icons/terrain_types/bog_poison.dds"
 			ai_chance = {
 				value = 50
 			}
 		}
 		item = {
-			value = search_sakhalin_hokkaido
+			value = search_er_abyssal_woods
 			is_valid = {
 				custom_description = {
-					text = treasure_hunting_contract_decision_limit
-					capital_province = {
-						OR = {
-							geographical_region = world_asia_north_east
-							geographical_region = world_asia_japan
-							geographical_region = world_asia_korea
-						}
+					text = er_treasure_hunt_limit_shadowland
+					capital_province ?= {
+						geographical_region = world_shadowland
 					}
 				}
 			}
-			localization = treasure_hunting_contract_decision_option_search_sakhalin_hokkaido
-			icon = "gfx/interface/icons/terrain_types/wetlands.dds"
+			localization = er_treasure_hunt_option_abyssal_woods
+			icon = "gfx/interface/icons/terrain_types/abyssal_woods.dds"
 			ai_chance = {
 				value = 50
 			}
@@ -1249,172 +1074,112 @@ treasure_hunting_contract_decision = {
 	effect = {
 		switch = {
 			trigger = yes
-			scope:search_africa_north = {
+			scope:search_er_limgrave = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:africa_north
+					value = flag:er_limgrave
 				}
 			}
-			scope:search_africa_west = {
+			scope:search_er_liurnia = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:africa_west
+					value = flag:er_liurnia
 				}
 			}
-			scope:search_africa_east = {
+			scope:search_er_caelid = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:africa_east
+					value = flag:er_caelid
 				}
 			}
-			scope:search_europe_north = {
+			scope:search_er_leyndell = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_north
+					value = flag:er_leyndell
 				}
 			}
-			scope:search_europe_west = {
+			scope:search_er_mountaintops = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_west
+					value = flag:er_mountaintops
 				}
 			}
-			scope:search_europe_east = {
+			scope:search_er_haligtree = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_east
+					value = flag:er_haligtree
 				}
 			}
-			scope:search_europe_south = {
+			scope:search_er_deeproot = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:europe_south
+					value = flag:er_deeproot
 				}
 			}
-			scope:search_middle_east_jerusalem = {
+			scope:search_er_siofra = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:middle_east_jerusalem
+					value = flag:er_siofra
 				}
 			}
-			scope:search_middle_east_arabia = {
+			scope:search_er_ainsel = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:middle_east_arabia
+					value = flag:er_ainsel
 				}
 			}
-			scope:search_middle_east_persia = {
+			scope:search_er_farum_azula = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:middle_east_persia
+					value = flag:er_farum_azula
 				}
 			}
-			scope:search_india_deccan = {
+			scope:search_er_gravesite = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:india_deccan
+					value = flag:er_gravesite
 				}
 			}
-			scope:search_india_bengal = {
+			scope:search_er_scadu_altus = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:india_bengal
+					value = flag:er_scadu_altus
 				}
 			}
-			scope:search_india_rajastan = {
+			scope:search_er_rauh = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:india_rajastan
+					value = flag:er_rauh
 				}
 			}
-			scope:search_steppe_west = {
+			scope:search_er_hinterlands = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_west
+					value = flag:er_hinterlands
 				}
 			}
-			scope:search_steppe_central = {
+			scope:search_er_jagged_peak = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_central
+					value = flag:er_jagged_peak
 				}
 			}
-			scope:search_steppe_east = {
+			scope:search_er_cerulean_coast = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_east
+					value = flag:er_cerulean_coast
 				}
 			}
-			scope:search_steppe_tarim = {
+			scope:search_er_charo_grave = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:steppe_tarim
+					value = flag:er_charo_grave
 				}
 			}
-			scope:search_asia_minor = {
+			scope:search_er_abyssal_woods = {
 				set_variable = {
 					name = adventure_destination
-					value = flag:asia_minor
-				}
-			}
-			scope:search_burma = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:burma
-				}
-			}
-			scope:search_siberia = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:siberia
-				}
-			}
-			scope:search_tibet = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:tibet
-				}
-			}
-			scope:search_china = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:china
-				}
-			}
-			scope:search_japan = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:japan
-				}
-			}
-			scope:search_korea = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:korea
-				}
-			}
-			scope:search_sakhalin_hokkaido = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:sakhalin_hokkaido
-				}
-			}
-			scope:search_southeast_asia_islands = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:southeast_asia_islands
-				}
-			}
-			scope:search_southeast_asia_mainland = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:southeast_asia_mainland
-				}
-			}
-			scope:search_north_east_asia = {
-				set_variable = {
-					name = adventure_destination
-					value = flag:north_east_asia
+					value = flag:er_abyssal_woods
 				}
 			}
 		}
@@ -1468,8 +1233,10 @@ visit_local_settlement_decision = {
 
 	is_shown = {
 		#DLC check.
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
 		has_government = landless_adventurer_government
+		# Elden Ring wilderness: hidden while standing in the untamed wilds
+		NOT = { location ?= { er_province_is_wilderness = yes } }
 	}
 
 	is_valid_showing_failures_only = {
@@ -1479,7 +1246,7 @@ visit_local_settlement_decision = {
 		root.location = {
 			has_holding = yes
 			is_occupied = no
-			is_raided = no	
+			is_raided = no
 		}
 		custom_description = {
 			text = "visit_local_settlement_decision_sieged"
@@ -1498,7 +1265,7 @@ visit_local_settlement_decision = {
 			NOT = { has_variable = ep3_laamp_decision_1000_is_visiting }
 		}
 	}
-	
+
 	effect = {
 		if = {
 			limit = {
@@ -1508,7 +1275,7 @@ visit_local_settlement_decision = {
 						has_holding_type = tribal_holding
 						has_holding_type = nomad_holding
 						has_holding_type = herder_holding
-					} 
+					}
 				}
 			}
 			#The base tooltip
@@ -1548,13 +1315,13 @@ visit_local_settlement_decision = {
 			player = root
 		}
 	}
-	
+
 	ai_check_interval = 0
 
 	ai_potential = {
 		always = no
 	}
-	
+
 	ai_will_do = {
 		base = 0
 	}
@@ -1580,20 +1347,20 @@ treasure_map_contract_decision = {
 	decision_group_type = adventurer_minor
 
 	is_shown = {
-		#DLC check.
-		has_ep3_dlc_trigger = yes
 		any_character_active_contract = { task_contract_type = laamp_treasure_map_contract }
+		#DLC check.
+		has_playable_adventurer_dlc_trigger = yes
 		any_character_artifact = { has_variable = 1025_treasure_map }
 	}
 
-	is_valid_showing_failures_only = { 
-		is_available_allow_travelling = yes
+	is_valid_showing_failures_only = {
+		is_available = yes
 		custom_description = {
 			text = "decision_already_excavating_treasure"
 			subject = root
-			NOR = { 
-				has_variable = ep3_laamp_decision_1000_is_planning_excavation_trip
-				has_variable = ep3_laamp_decision_1000_is_excavating 
+			has_none_of_variables = {
+				name = ep3_laamp_decision_1000_is_planning_excavation_trip
+				name = ep3_laamp_decision_1000_is_excavating
 			}
 		}
 	}
@@ -1606,7 +1373,23 @@ treasure_map_contract_decision = {
 		gui = "decision_view_widget_option_list_generic"
 		controller = decision_option_list_controller
 		decision_to_second_step_button = "TREASURE_MAP_CONTRACT_DECISION_NEXT_STEP_BUTTON"
+		show_from_start = yes
 		item = {
+			is_valid = {
+				custom_tooltip = {
+					text = can_move_domicile_camp_exile.tt
+					any_character_task_contract = {
+						has_variable = contract_treasure_location
+						save_temporary_scope_as = task_contract
+						NOT = {
+							is_laamp_exiled_from_province_trigger = {
+								PROVINCE = scope:task_contract.var:contract_treasure_location
+								LAAMP = root
+							}
+						}
+					}
+				}
+			}
 			value = travel_with_camp
 			localization = option_travel_with_camp
 			icon = "gfx/interface/icons/travel/icon_travel_hud_placeholder.dds"
@@ -1626,7 +1409,17 @@ treasure_map_contract_decision = {
 
 	effect = {
 		random_character_task_contract = {
-			limit = { has_variable = contract_treasure_location }
+			limit = {
+				has_variable = contract_treasure_location
+				save_temporary_scope_as = task_contract
+				NOT = {
+					is_laamp_exiled_from_province_trigger = {
+						PROVINCE = scope:task_contract.var:contract_treasure_location
+						LAAMP = root
+					}
+				}
+			}
+			alternative_limit = { has_variable = contract_treasure_location }
 			save_scope_as = task_contract
 		}
 		switch = {
@@ -1693,8 +1486,16 @@ reject_inheritance_decision = {
 		# Standard filter checks.
 		is_playable_character = yes
 		exists = dynasty
-		# And naturally, you can't do this if you've already got the trait.
-		NOT = { has_trait = gallivanter }
+		NOR = {
+			# And naturally, you can't do this if you've already got the trait.
+			has_trait = gallivanter
+			# Merit governments refuse appointments via tgp_refuse_appointments_decision instead.
+			AND = {
+				government_has_flag = government_has_merit
+				this != top_liege
+				has_tgp_dlc_trigger = yes
+			}
+		}
 	}
 
 	is_valid = {
@@ -1723,7 +1524,7 @@ reject_inheritance_decision = {
 		## Fake-gain the trait — we do this up here so that it's at the top, but also so that the trait being added doesn't affect the stress block below..
 		show_as_tooltip = { add_trait = gallivanter }
 		## Next, we just _nuke_ your stress for this one.
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			base = -200
 			arrogant = 100
 			ambitious = 100
@@ -1757,7 +1558,10 @@ reject_inheritance_decision = {
 					# They have children with you.
 					any_child = {
 						count >= 1
-						NOT = { has_trait = disinherited }
+						NOR = { 
+							has_trait = disinherited 
+							has_trait = adopted_no_inheritance
+						}
 						any_parent = { this = root }
 					}
 					# Or thought they might.
@@ -1927,7 +1731,7 @@ renounce_vows_decision = {
 	}
 
 	effect = {
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = medium_stress_impact_gain
 			humble = medium_stress_impact_gain
 			cynical = medium_stress_impact_loss
@@ -1952,7 +1756,7 @@ renounce_vows_decision = {
 
 	ai_will_do = {
 		base = 0
-		
+
 		modifier = {
 			add = 100
 			NOT = {
@@ -2005,7 +1809,7 @@ embrace_responsibilities_decision = {
 		## Fake-lose the trait — we do this up here so that it's at the top, but also so that the trait being removed doesn't affect the stress block below..
 		show_as_tooltip = { remove_trait = gallivanter }
 		## Next, stress is quite high from this, unless you're keen for the resumption of responsibilities.
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			base = 100
 			diligent = -10
 			arrogant = -50
@@ -2112,6 +1916,12 @@ embrace_responsibilities_decision = {
 ### Change Election Candidacy Status ###
 change_election_candidacy_status_decision = {
 	# Everyone else's picture.
+	picture = {
+		trigger = {
+			government_has_flag = government_is_republic
+		}
+		reference = "gfx/interface/illustrations/decisions/fractious.dds"
+	}
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
 	desc = {
 		first_valid = {
@@ -2126,7 +1936,7 @@ change_election_candidacy_status_decision = {
 
 	is_shown = {
 		is_ai = no
-		liege = {
+		liege ?= {
 			any_held_title = {
 				title_tier >= kingdom
 				has_title_law_flag = elective_succession_law
@@ -2240,6 +2050,35 @@ bandit_king_decision = {
 		has_ep3_dlc_trigger = yes
 		government_has_flag = government_is_landless_adventurer
 		NOT = { has_character_flag = bandit_king_var }
+		OR = {
+			has_trait = ambitious
+			has_trait = schemer
+			has_trait_xp = {
+				trait = gallowsbait
+				track = bandit
+				value >= 40
+			}
+			has_trait_xp = {
+				trait = gallowsbait
+				track = thief
+				value >= 40
+			}
+			has_trait_xp = {
+				trait = gallowsbait
+				track = poacher
+				value >= 40
+			}
+			has_trait_xp = {
+				trait = gallowsbait
+				track = marauder
+				value >= 40
+			}
+			has_trait_xp = {
+				trait = gallowsbait
+				track = trickster
+				value >= 40
+			}
+		}
 	}
 
 	is_valid = {
@@ -2283,10 +2122,10 @@ bandit_king_decision = {
 	}
 
 	cost = {
-		gold = 500
+		gold = 250
 		prestige = 2000
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -2295,11 +2134,11 @@ bandit_king_decision = {
 		empire = 0
 		hegemony = 0
 	}
-	
+
 	ai_potential = {
 		government_has_flag = government_is_landless_adventurer
 	}
-	
+
 	ai_will_do = {
 		base = 100
 	}
@@ -2329,7 +2168,7 @@ gather_provisions_decision = {
 
 	is_shown = {
 		#DLC check.
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
 		has_government = landless_adventurer_government
 	}
 
@@ -2385,14 +2224,14 @@ seasoned_visitor_decision = {
 		custom_tooltip = {
 			text = seasoned_visitor_decision_not_enough_poi
 			has_variable = poi_visited
-			var:poi_visited >= 26 #1066 all poi in India. If you change the value here, please also change the value in loc string above
+			var:poi_visited >= 35
 		}
 		calc_true_if = {
 			amount >= 2
 			custom_tooltip = {
 				text = seasoned_visitor_decision_not_enough_poi_advanced
 				has_variable = poi_visited
-				var:poi_visited >= 42 #1066 all poi in two Indias. If you change the value here, please also change the value in loc string above
+				var:poi_visited >= 60
 			}
 			prestige_level >= 4
 			has_trait_xp = {
@@ -2410,8 +2249,8 @@ seasoned_visitor_decision = {
 	}
 
 	cost = {
-		prestige = 1500
-		gold = 500
+		prestige = seasoned_visitor_decision_prestige_cost_value
+		gold = seasoned_visitor_decision_gold_cost_value
 	}
 
 	effect = {
@@ -2431,11 +2270,11 @@ seasoned_visitor_decision = {
 		empire = 0
 		hegemony = 0
 	}
-	
+
 	ai_potential = {
 		government_has_flag = government_is_landless_adventurer
 	}
-	
+
 	ai_will_do = {
 		base = 100
 	}
@@ -2467,21 +2306,42 @@ zealous_missionary_prep_decision = {
 	}
 
 	is_valid = {
-		calc_true_if = {
-			amount >= 2
-			custom_tooltip = {
-				text = zealous_missionary_prep_decision_holy_sites_visited_req
-				has_variable = visited_unique_holy_sites_count
-				OR = {
-					var:visited_unique_holy_sites_count >= 2
-					is_ai = yes
-				}
-				
-			}
-			has_trait = theologian
-			piety_level >= 4
+		trigger_if = {
+			limit = { rite = { rite_has_parameter = tenet_acts_of_apostles_laamp_missionary_bonus } is_ai = yes }
+			is_ai = yes
 		}
-		
+		trigger_else_if = {
+			limit = { rite = { rite_has_parameter = tenet_acts_of_apostles_laamp_missionary_bonus } is_ai = no }
+			calc_true_if = {
+				amount >= 1
+				custom_tooltip = {
+					text = zealous_missionary_prep_decision_holy_sites_visited_req
+					has_variable = visited_unique_holy_sites_count
+					OR = {
+						var:visited_unique_holy_sites_count >= 2
+						is_ai = yes
+					}
+				}
+				has_trait = theologian
+				piety_level >= 3
+			}
+		}
+		trigger_else = {
+			calc_true_if = {
+				amount >= 2
+				custom_tooltip = {
+					text = zealous_missionary_prep_decision_holy_sites_visited_req
+					has_variable = visited_unique_holy_sites_count
+					OR = {
+						var:visited_unique_holy_sites_count >= 2
+						is_ai = yes
+					}
+				}
+				has_trait = theologian
+				piety_level >= 4
+			}
+		}
+
 
 		custom_tooltip = {
 			text = zealous_missionary_prep_decision_holy_site
@@ -2505,7 +2365,15 @@ zealous_missionary_prep_decision = {
 							faith = location.faith
 						}
 					}
-					current_month = 4 # 12 times less ai missionaries getting spawned 
+					current_month = 4 # 12 times less ai missionaries getting spawned
+				}
+				AND = {
+					is_ai = yes
+					rite = { rite_has_parameter = tenet_acts_of_apostles_laamp_missionary_bonus }
+					OR = {
+						has_trait = zealous
+						learning > 10
+					}
 				}
 			}
 		}
@@ -2518,7 +2386,19 @@ zealous_missionary_prep_decision = {
 	}
 
 	cost = {
-		piety = 2500
+		piety = {
+			value = 2500
+			if = {
+				limit = { rite = { rite_has_parameter = tenet_acts_of_apostles_laamp_missionary_bonus } }
+				subtract = 1500
+			}
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				subtract = 750
+			}
+		}
 	}
 
 	effect = {
@@ -2556,14 +2436,18 @@ zealous_missionary_prep_decision = {
 		empire = 0
 		hegemony = 0
 	}
-	
+
 	ai_potential = {
 		ai_zeal >= 50
 		government_has_flag = government_is_landless_adventurer
 	}
-	
+
 	ai_will_do = {
 		base = 100
+		modifier = {
+			add = 100
+			rite = { rite_has_parameter = tenet_acts_of_apostles_laamp_missionary_bonus }
+		}
 	}
 }
 
@@ -2586,8 +2470,8 @@ zealous_missionary_start_decision = {
 			is_ai = yes
 			any_player = {
 				OR = {
-					this = location.county.holder
-					this = location.county.holder.top_liege
+					this = root.location.county.holder
+					this = root.location.county.holder.top_liege
 				}
 			}
 		}
@@ -2623,13 +2507,13 @@ zealous_missionary_start_decision = {
 		empire = 0
 		hegemony = 0
 	}
-	
+
 	ai_potential = {
 		ai_zeal >= 50
 		has_character_flag = zealous_missionary_prep
 		government_has_flag = government_is_landless_adventurer
 	}
-	
+
 	ai_will_do = {
 		base = 100
 	}
@@ -2724,7 +2608,7 @@ become_conqueror_decision = {
 				}
 				martial >= 28
 			}
-			
+
 			custom_tooltip = {
 				text = become_conqueror_decision_enough_troops
 				current_military_strength >= 4000
@@ -2757,7 +2641,7 @@ become_conqueror_decision = {
 					}
 				}
 			}
-			
+
 		}
 	}
 
@@ -2819,109 +2703,9 @@ become_conqueror_decision = {
 				}
 			}
 		}
-		
+
 	}
 	ai_check_interval = 0
-}
-
-#############################################
-# Found a City
-# by Krzysztof Lankowski
-#############################################
-
-### Found a Holding ###
-start_city_construction_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/ep3_decision_city.dds"
-	}
-	sort_order = 200
-	decision_group_type = adventurer
-	desc = start_city_construction_decision_desc
-	selection_tooltip = start_city_construction_decision_tooltip
-
-	is_shown = {
-		has_ep3_dlc_trigger = yes
-		government_has_flag = government_is_landless_adventurer
-		NOT = { has_character_flag = laamp_city_builder }
-	}
-
-	is_valid = {
-		custom_tooltip = {
-			text = start_city_construction_decision_empty_holding
-			exists = location.county.holder
-			location = { has_holding = no }
-		}	
-		culture = { has_innovation = innovation_city_planning }
-		location.county.holder ?= {
-			opinion = {
-				target = root
-				value >= 10
-			}
-		}
-		calc_true_if = {
-			amount >= 3
-			gold >= 1000
-			piety_level >= 3
-			prestige_level >= 3
-			has_trait = architect
-			stewardship >= 18
-		}
-	}
-
-	is_valid_showing_failures_only = {
-		NOT = { has_trait = incapable }	 
-	}
-
-	cost = {
-		gold = 400
-	}
-
-	effect = {
-		if = {
-			limit = {
-				location.county.holder = { government_has_flag = government_is_mandala }
-			}
-			show_as_tooltip = {
-				location = {
-					begin_create_holding = { type = temple_citadel_holding }
-				}
-			}
-			set_variable = {
-				name = city_construction_is_temple_citadel
-				value = location.county
-			}
-		}
-		else = {
-			show_as_tooltip = {
-				location = {
-					begin_create_holding = { type = castle_holding }
-				}
-			}
-			set_variable = {
-				name = city_construction_is_castle
-				value = location.county
-			}	
-		}
-		custom_tooltip = start_city_construction_decision_more_rewards
-		trigger_event = ep3_laamp_decision_event.1130
-	}
-
-	ai_check_interval_by_tier = {
-		barony = 0
-		county = 0
-		duchy = 32
-		kingdom = 0
-		empire = 0
-		hegemony = 0
-	}
-	
-	ai_potential = {
-		government_has_flag = government_is_landless_adventurer
-	}
-	
-	ai_will_do = {
-		base = 100
-	}
 }
 
 #############################################
@@ -2942,7 +2726,7 @@ knight_errant_decision = {
 		NOT = { has_trait = knight_errant }
 		NOT = { has_variable = knight_errant_decision_var }
 	}
-	
+
 	is_valid = {
 		prestige_level >= 4
 		custom_tooltip = {
@@ -2963,7 +2747,7 @@ knight_errant_decision = {
 			save_temporary_scope_value_as = {
 				name = contract_tally
 				value = 0
-			}				
+			}
 		}
 		custom_tooltip = {
 			text = knight_errant_decision_tt
@@ -2979,7 +2763,7 @@ knight_errant_decision = {
 			is_incapable = yes
 		}
 	}
-	
+
 	cost = {
 		prestige = 2000
 	}
@@ -3000,14 +2784,14 @@ knight_errant_decision = {
 		empire = 0
 		hegemony = 0
 	}
-	
+
 	ai_potential = {
 		ai_honor >= 25
 		government_has_flag = government_is_landless_adventurer
 		prestige > 500
 		NOT = { has_trait = arrogant }
 	}
-	
+
 	ai_will_do = {
 		base = 50
 		modifier = {
@@ -3034,7 +2818,7 @@ butcher_animals_decision = {
 
 	is_shown = {
 		# DLC check.
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
 		# Standard filters.
 		has_government = landless_adventurer_government
 		# Flavour checks.
@@ -3066,6 +2850,7 @@ butcher_animals_decision = {
 		gui = "decision_view_widget_option_list_generic"
 		controller = decision_option_list_controller
 		decision_to_second_step_button = "BUTCHER_ANIMALS_DECISION_NEXT_STEP_BUTTON"
+		show_from_start = yes
 		item = {
 			value = butcher_dogs
 			is_valid = {
@@ -3180,18 +2965,18 @@ humiliate_the_stooge_decision = {
 	}
 	sort_order = 150
 	decision_group_type = adventurer_minor
-	
+
 	cooldown = { years = 2 }
-	
+
 	ai_potential = {
 		stress > 0
 	}
 
 	is_shown = {
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
 		has_government = landless_adventurer_government
 	}
-	
+
 	is_valid = {
 		employs_court_position = stooge_camp_officer
 	}
@@ -3203,7 +2988,7 @@ humiliate_the_stooge_decision = {
 			is_incapable = yes
 		}
 	}
-	
+
 	cost = {
 		prestige = 20
 	}

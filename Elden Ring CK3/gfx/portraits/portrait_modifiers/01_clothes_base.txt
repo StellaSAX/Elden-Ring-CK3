@@ -203,7 +203,6 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 		}
 	}
 
-
 	## Western ##
 
 	western_commoners = {
@@ -709,6 +708,17 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				OR = {
 					portrait_era3_trigger = yes
 					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = -50
+				OR = {
+					portrait_royalty_clothing_trigger = {
+						CULTURE_INPUT = western
+					}
+					portrait_imperial_clothing_trigger = {
+						CULTURE_INPUT = western
+					}
 				}
 			}
 		}
@@ -2486,6 +2496,7 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			court_fashion_level_4_modifier = { INPUT_PARAMETER = chinese }
 			modifier = {
 				add = 100
+				is_merit_based_official = no
 				portrait_low_nobles_clothing_trigger = {
 					CULTURE_INPUT = chinese
 				}
@@ -2493,6 +2504,7 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			}
 			modifier = {
 				add = 120
+				is_merit_based_official = no
 				OR = {
 					portrait_high_nobles_clothing_trigger = {
 						CULTURE_INPUT = chinese
@@ -2526,6 +2538,10 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			court_fashion_level_4_modifier = { INPUT_PARAMETER = chinese }
 			modifier = {
 				add = 100
+				trigger_if = {
+					limit = { has_tgp_dlc_trigger = yes }
+					is_merit_based_official = no
+				}
 				OR = {
 					portrait_low_nobles_clothing_trigger = {
 						CULTURE_INPUT = chinese
@@ -2563,6 +2579,11 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				portrait_high_nobles_trigger = {
 					CULTURE_INPUT = chinese
 				}
+				NOT = {
+					portrait_imperial_trigger = {
+						CULTURE_INPUT = chinese
+					}
+				}
 				has_tgp_dlc_trigger = yes
 			}
 		}
@@ -2584,17 +2605,35 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				is_merit_based_official = yes
 				OR = {
 					liege.culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 					culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}	
 					}
 				}
 				has_tgp_dlc_trigger = yes
-				merit_level <= 2
-				NOT = { exists = global_var:chinese_fashion_change }
+				# Korean handling
+				trigger_if = {
+					limit = {
+					 	OR = {
+							liege.culture = { has_clothing_gfx = korean_clothing_gfx }
+							culture = { has_clothing_gfx = korean_clothing_gfx }
+						}
+					}
+					portrait_era1_trigger = yes
+					# No use of green by Silla officials, so we skip to red
+					korea_low_rank_trigger = yes
+				}
+				trigger_else = {
+					merit_level <= 2
+					global_var:chinese_fashion ?= flag:tang
+				}
 			}
 		}
 	}
@@ -2628,7 +2667,7 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 					merit_level = 4
 					merit_level = 3
 				}
-				NOT = { exists = global_var:chinese_fashion_change }
+				global_var:chinese_fashion ?= flag:tang
 			}
 		}
 	}
@@ -2649,20 +2688,38 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				is_merit_based_official = yes
 				OR = {
 					liege.culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 					culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}	
 					}
 				}
 				has_tgp_dlc_trigger = yes
-				OR = {
-					merit_level = 6
-					merit_level = 5
+				# Korean handling
+				trigger_if = {
+					limit = {
+					 	OR = {
+							liege.culture = { has_clothing_gfx = korean_clothing_gfx }
+							culture = { has_clothing_gfx = korean_clothing_gfx }
+						}
+					}
+					portrait_era1_trigger = yes
+					# No use of green by Silla officials, so we skip to red
+					korea_mid_rank_trigger = yes
 				}
-				NOT = { exists = global_var:chinese_fashion_change }
+				trigger_else = {
+					OR = {
+						merit_level = 6
+						merit_level = 5
+					}
+					global_var:chinese_fashion ?= flag:tang
+				}
 			}
 		}
 	}
@@ -2683,17 +2740,40 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				is_merit_based_official = yes
 				OR = {
 					liege.culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 					culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}	
 					}
 				}
 				has_tgp_dlc_trigger = yes
-				merit_level >= 7
-				NOT = { exists = global_var:chinese_fashion_change }
+				# Korean handling
+				trigger_if = {
+					limit = {
+					 	OR = {
+							liege.culture = { has_clothing_gfx = korean_clothing_gfx }
+							culture = { has_clothing_gfx = korean_clothing_gfx }
+						}
+					}
+					portrait_era1_trigger = yes
+					OR = {
+						korea_high_rank_trigger = yes
+						royal_councillor_or_regent_trigger = yes
+					}
+				}
+				trigger_else = {
+					OR = {
+						merit_level >= 7
+						royal_councillor_or_regent_trigger = yes
+					}
+					global_var:chinese_fashion ?= flag:tang
+				}
 			}
 		}
 	}
@@ -2724,7 +2804,9 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				}
 				has_tgp_dlc_trigger = yes
 				merit_level <= 2
-				exists = global_var:chinese_fashion_change
+				# Councillors or regents of the ruler are always highest
+				royal_councillor_or_regent_trigger = no
+				global_var:chinese_fashion ?= flag:song
 			}
 		}
 	}
@@ -2745,20 +2827,40 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				is_merit_based_official = yes
 				OR = {
 					liege.culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 					culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 				}
 				has_tgp_dlc_trigger = yes
-				OR = {
-					merit_level = 4
-					merit_level = 3
+				trigger_if = {
+					limit = {
+						OR = {
+							liege.culture = { has_clothing_gfx = korean_clothing_gfx }
+							culture = { has_clothing_gfx = korean_clothing_gfx }
+						}
+					}
+					portrait_era1_trigger = no
+					# No use of blue by Goryeo officials, so we skip to red
+					korea_low_rank_trigger = yes
 				}
-				exists = global_var:chinese_fashion_change
+				trigger_else = {
+					OR = {
+						merit_level = 4
+						merit_level = 3
+					}
+					# Councillors or regents of the ruler are always highest
+					global_var:chinese_fashion ?= flag:song
+				}
+				# Councillors or regents of the ruler are always highest
+				royal_councillor_or_regent_trigger = no
 			}
 		}
 	}
@@ -2779,20 +2881,42 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				is_merit_based_official = yes
 				OR = {
 					liege.culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 					culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+						 	has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 				}
 				has_tgp_dlc_trigger = yes
-				OR = {
-					merit_level = 6
-					merit_level = 5
+				# Korean handling
+				trigger_if = {
+					limit = {
+					 	OR = {
+							liege.culture = { has_clothing_gfx = korean_clothing_gfx }
+							culture = { has_clothing_gfx = korean_clothing_gfx }
+						}
+					}
+					portrait_era1_trigger = no
+					# No use of blue by Goryeo officials, so we skip from green to red
+					korea_mid_rank_trigger = yes
+					# Councillors or regents of the ruler are always highest
+					royal_councillor_or_regent_trigger = no
 				}
-				exists = global_var:chinese_fashion_change
+				trigger_else = {
+					OR = {
+						merit_level = 6
+						merit_level = 5
+					}
+					# Councillors or regents of the ruler are always highest
+					royal_councillor_or_regent_trigger = no
+				}
+				global_var:chinese_fashion ?= flag:song
 			}
 		}
 	}
@@ -2810,20 +2934,52 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			base = 0
 			modifier = {
 				add = 100
+				is_alive = no
+				tgp_primary_title_is_ministry = yes
+				highest_held_title_tier = tier_empire
+				has_tgp_dlc_trigger = yes
+			}
+			modifier = {
+				add = 100
 				is_merit_based_official = yes
 				OR = {
 					liege.culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 					culture = {
-						has_clothing_gfx = chinese_clothing_gfx
-						NOT = { has_clothing_gfx = korean_clothing_gfx }
+						OR = {
+							has_clothing_gfx = chinese_clothing_gfx
+							has_clothing_gfx = korean_clothing_gfx
+						}
 					}
 				}
 				has_tgp_dlc_trigger = yes
-				merit_level >= 7
-				exists = global_var:chinese_fashion_change
+				# Korean handling
+				trigger_if = {
+					limit = {
+					 	OR = {
+							liege.culture = { has_clothing_gfx = korean_clothing_gfx }
+							culture = { has_clothing_gfx = korean_clothing_gfx }
+						}
+					}
+					portrait_era1_trigger = no
+					OR = {
+						korea_high_rank_trigger = yes
+						# Councillors or regents of the ruler are always highest
+						royal_councillor_or_regent_trigger = yes
+					}
+				}
+				trigger_else = {
+					OR = {
+						merit_level >= 7
+						# Councillors or regents of the ruler are always highest
+						royal_councillor_or_regent_trigger = yes
+					}
+					global_var:chinese_fashion ?= flag:song
+				}
 			}
 		}
 	}
@@ -3038,12 +3194,17 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			}
 			modifier = {
 				add = 120
-				primary_title ?= title:h_china
-				NOT = { exists = global_var:chinese_fashion_change }
+				portrait_imperial_clothing_trigger = {
+					CULTURE_INPUT = chinese
+				}
+				global_var:chinese_fashion ?= flag:tang
 			}
 			modifier = {
 				add = 120
-				primary_title ?= title:h_china
+				OR = {
+					primary_title ?= title:h_china
+					primary_spouse.primary_title ?= title:h_china
+				}
 				has_tgp_dlc_trigger = no
 			}
 		}
@@ -3063,10 +3224,9 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			modifier = {
 				add = 120
 				has_tgp_dlc_trigger = yes
-				exists = global_var:chinese_fashion_change
-				OR = {
-					primary_title ?= title:h_china
-					primary_spouse.primary_title ?= title:h_china
+				global_var:chinese_fashion ?= flag:song
+				portrait_imperial_clothing_trigger = {
+					CULTURE_INPUT = chinese
 				}
 			}
 			modifier = {
@@ -3242,6 +3402,7 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			base = 0
 			modifier = {
 				add = 100
+				is_merit_based_official = no
 				portrait_commoner_clothing_trigger = {
 					CULTURE_INPUT = korean
 				}
@@ -3263,8 +3424,21 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			base = 0
 			modifier = {
 				add = 100
+				# Song style court dress post-Silla
+				trigger_if = {
+					limit = { portrait_era1_trigger = no }
+					is_merit_based_official = no
+				}
 				portrait_low_nobles_trigger = {
 					CULTURE_INPUT = korean
+				}
+				NOR = {
+					portrait_high_nobles_trigger = {
+						CULTURE_INPUT = korean
+					}
+					portrait_imperial_trigger = {
+						CULTURE_INPUT = korean
+					}
 				}
 				has_tgp_dlc_trigger = yes
 			}
@@ -3284,8 +3458,18 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			base = 0
 			modifier = {
 				add = 100
+				# Song style court dress post-Silla
+				trigger_if = {
+					limit = { portrait_era1_trigger = no }
+					is_merit_based_official = no
+				}
 				portrait_high_nobles_trigger = {
 					CULTURE_INPUT = korean
+				}
+				NOT = {
+					portrait_imperial_trigger = {
+						CULTURE_INPUT = korean
+					}
 				}
 				has_tgp_dlc_trigger = yes
 			}
@@ -3399,66 +3583,66 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 		}
 	}
 
-#	## TGP - Ainu ##
-#
-#	ainu_commoner_clothes = {
-#		dna_modifiers = {
-#			accessory = {
-#				mode = add
-#				gene = clothes
-#				template = tgp_ainu_commoner_clothes
-#				range = { 0 1 } # For the randomness to work correctly
-#			}
-#		}
-#		weight = {
-#			base = 0
-#			modifier = {
-#				add = 100
-#				portrait_commoner_clothing_trigger = {
-#					CULTURE_INPUT = ainu
-#				}
-#				has_tgp_dlc_trigger = yes
-#				has_cp7_dlc_trigger = no
-#			}
-#			modifier = {
-#				factor = 0
-#				portrait_emishi_clothing_trigger = yes
-#				has_cp7_dlc_trigger = yes
-#			}
-#		}
-#	}
-#
-#	ainu_nobility_clothes = {
-#		dna_modifiers = {
-#			accessory = {
-#				mode = add
-#				gene = clothes
-#				template = tgp_ainu_low_nobility_clothes
-#				range = { 0 1 } # For the randomness to work correctly
-#			}
-#		}
-#		weight = {
-#			base = 0
-#			modifier = {
-#				add = 100
-#				OR = {
-#					portrait_low_nobles_trigger = {
-#						CULTURE_INPUT = ainu
-#					}
-#					portrait_high_nobles_trigger = {
-#						CULTURE_INPUT = ainu
-#					}
-#				}
-#				has_tgp_dlc_trigger = yes
-#				has_cp7_dlc_trigger = no
-#			}
-#			modifier = {
-#				factor = 0
-#				portrait_emishi_clothing_trigger = yes
-#				has_cp7_dlc_trigger = yes
-#			}
-#		}
-#	}
+	## TGP - Ainu ##
+
+	ainu_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_ainu_commoner_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = ainu
+				}
+				has_tgp_dlc_trigger = yes
+				has_cp7_dlc_trigger = no
+			}
+			modifier = {
+				factor = 0
+				portrait_emishi_clothing_trigger = yes
+				has_cp7_dlc_trigger = yes
+			}
+		}
+	}
+
+	ainu_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_ainu_low_nobility_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				OR = {
+					portrait_low_nobles_trigger = {
+						CULTURE_INPUT = ainu
+					}
+					portrait_high_nobles_trigger = {
+						CULTURE_INPUT = ainu
+					}
+				}
+				has_tgp_dlc_trigger = yes
+				has_cp7_dlc_trigger = no
+			}
+			modifier = {
+				factor = 0
+				portrait_emishi_clothing_trigger = yes
+				has_cp7_dlc_trigger = yes
+			}
+		}
+	}
 
 	## CCP7 EMISHI AINU ##
 
@@ -3787,6 +3971,855 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				}
 				has_cp9_dlc_trigger = yes
 				portrait_era4_trigger = yes
+			}
+		}
+	}
+
+	## GDP - Silk & Silver - Western ##
+
+	gdp_western_era1_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era1_commoner_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				has_gdp_dlc_trigger = yes
+				OR = {
+					portrait_era1_trigger = yes
+					portrait_era2_trigger = yes
+				}
+				OR = {
+					portrait_commoner_clothing_trigger = {
+						CULTURE_INPUT = western
+					}
+					portrait_commoner_clothing_trigger = {
+						CULTURE_INPUT = northern
+					}
+				}
+			}
+		}
+	}
+
+	gdp_western_era4_commoner_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_commoner_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = yes
+				OR = {
+					portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = 50
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = yes
+				portrait_era4_trigger = yes
+			}
+		}
+	}
+
+	gdp_western_early_era_commoner_clothes = {            #dlc free
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_early_era_commoner_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				has_gdp_dlc_trigger = no
+				OR = {
+					portrait_era1_trigger = yes
+					portrait_era2_trigger = yes
+				}
+				OR = {
+					portrait_commoner_clothing_trigger = {
+						CULTURE_INPUT = western
+					}
+					portrait_commoner_clothing_trigger = {
+						CULTURE_INPUT = northern
+					}
+				}
+			}
+		}
+	}
+
+	gdp_western_early_era_barony_republicans = {       #dlc free
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_early_era_commoner_clothes
+                range = { 0 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 50
+                portrait_gdp_barony_republican_trigger = {
+                    CULTURE_INPUT = western
+                }
+                has_gdp_dlc_trigger = no
+                OR = {
+                    portrait_era1_trigger = yes
+                    portrait_era2_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_late_era_low_nobility_clothes = {        #dlc free
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_late_era_low_nobility_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = no
+				OR = {
+					# portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = 20
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = no
+				portrait_era4_trigger = yes
+			}
+		}
+	}
+
+	gdp_western_late_era_commoner_clothes = {           #dlc free
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_late_era_commoner_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = no
+				OR = {
+					portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = 50
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = no
+				portrait_era4_trigger = yes
+			}
+		}
+	}
+
+	gdp_western_era4_low_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_low_nobility_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 75
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = yes
+				OR = {
+					# portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = 20
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = yes
+				portrait_era4_trigger = yes
+			}
+		}
+	}
+
+	gdp_western_era4_high_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_era4_high_nobility_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_high_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				NOR = {
+					portrait_royalty_clothing_trigger = {
+						CULTURE_INPUT = western
+					}
+					portrait_imperial_clothing_trigger = {
+						CULTURE_INPUT = western
+					}				
+				}
+				portrait_doge_trigger = no
+				has_gdp_dlc_trigger = yes
+				OR = {
+					# portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = 50
+				portrait_high_nobles_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				NOT = {
+					portrait_royalty_clothing_trigger = {
+						CULTURE_INPUT = western
+					}				
+				}
+				portrait_doge_trigger = no
+				has_gdp_dlc_trigger = yes
+				portrait_era4_trigger = yes
+			}
+		}
+	}
+
+	gdp_western_era4_royalty_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_western_royalty_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				portrait_royalty_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = yes
+				OR = {
+					# portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = 40
+				is_female = yes
+				OR = {
+					portrait_royalty_clothing_trigger = {
+						CULTURE_INPUT = western
+					}
+					portrait_imperial_clothing_trigger = {
+						CULTURE_INPUT = western
+					}				
+				}
+				has_gdp_dlc_trigger = yes
+				OR = {
+					# portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+			modifier = {
+				add = 50
+				portrait_royalty_clothing_trigger = {
+					CULTURE_INPUT = western
+				}
+				has_gdp_dlc_trigger = yes
+				portrait_era4_trigger = yes
+			}
+			modifier = {
+				add = 100
+				portrait_doge_trigger = yes
+				has_gdp_dlc_trigger = yes
+				OR = {
+					portrait_era3_trigger = yes
+					portrait_era4_trigger = yes
+				}
+			}
+		}
+	}
+
+	gdp_mena_nobility_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_mena_high_nobility_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 15
+				has_gdp_dlc_trigger = yes
+				OR = {
+					portrait_low_nobles_clothing_trigger = {
+						CULTURE_INPUT = mena
+					}
+					portrait_high_nobles_clothing_trigger = {
+						CULTURE_INPUT = mena
+					}
+				}
+			}
+		}
+	}
+
+	gdp_chinese_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_nobility_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				is_merit_based_official = no
+				OR = {
+					portrait_low_nobles_clothing_trigger = {
+						CULTURE_INPUT = chinese
+					}
+					portrait_high_nobles_headgear_trigger = {
+						CULTURE_INPUT = chinese
+					}
+					portrait_low_nobles_clothing_trigger = {
+						CULTURE_INPUT = korean
+					}
+					portrait_high_nobles_headgear_trigger = {
+						CULTURE_INPUT = korean
+					}
+				}
+				has_gdp_dlc_trigger = yes
+			}
+		}
+	}
+
+	gdp_chinese_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gdp_chinese_royalty_clothes
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				is_female = no
+				OR = {
+					portrait_high_nobles_headgear_trigger = {
+						CULTURE_INPUT = chinese
+					}
+				}
+				has_gdp_dlc_trigger = yes
+			}
+		}
+	}
+
+    ## Silk & Silver Merchants ##
+
+    gdp_western_era1_doge = { # Early era Doge uses "republic" outfit but still with the Corno Ducale 
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_era1_republic_clothes
+                range = { 0 1 }
+            }
+        }
+        outfit_tags = { mayor_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                portrait_doge_trigger = yes
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era1_trigger = yes
+                    portrait_era2_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_era1_county_republicans = { # Mayors and patricians of County rank and above
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_era1_republic_clothes
+                range = { 0 1 }
+            }
+        }
+        outfit_tags = { mayor_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                portrait_gdp_county_republican_trigger = {
+                    CULTURE_INPUT = western
+                }
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era1_trigger = yes
+                    portrait_era2_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_era1_barony_republicans = { # Mayors and patricians of Barony rank
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_era1_commoner_clothes
+                range = { 0 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 50
+                portrait_gdp_barony_republican_trigger = {
+                    CULTURE_INPUT = western
+                }
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era1_trigger = yes
+                    portrait_era2_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_era4_doge = { 
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_royalty_clothes
+                range = { 0 1 }
+            }
+        }
+        outfit_tags = { mayor_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                portrait_doge_trigger = yes
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era3_trigger = yes
+                    portrait_era4_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_era4_county_republicans = { # Mayors and patricians of County rank and above
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_era4_republic_clothes
+                range = { 0 1 }
+            }
+        }
+        outfit_tags = { mayor_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                portrait_gdp_county_republican_trigger = {
+                    CULTURE_INPUT = western
+                }
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era3_trigger = yes
+                    portrait_era4_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_era4_barony_mayors = { # Mayors and patricians of Barony rank
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_era4_high_nobility_clothes
+                range = { 0 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                portrait_gdp_barony_republican_trigger = {
+                    CULTURE_INPUT = western
+                }
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era3_trigger = yes
+                    portrait_era4_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_era4_wealthy_merchants = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_era4_high_nobility_clothes
+                range = { 0 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                portrait_gdp_wealthy_merchant_trigger = {
+                    CULTURE_INPUT = western
+                }
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era3_trigger = yes
+                    portrait_era4_trigger = yes
+                }
+            }
+        }
+    }
+
+    gdp_western_era4_merchants = { # Regular merchants
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_western_era4_low_nobility_clothes
+                range = { 0 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                portrait_gdp_merchant_trigger = {
+                    CULTURE_INPUT = western
+                }
+                has_gdp_dlc_trigger = yes
+                OR = {
+                    portrait_era3_trigger = yes
+                    portrait_era4_trigger = yes
+                }
+            }
+        }
+    }
+
+    ## Chinese ##
+
+    gdp_chinese_barony_republicans = { # Republicans of Baron rank and above
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_chinese_royalty_clothes
+                range = { 0 1 }
+            }
+        }
+        outfit_tags = { mayor_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                OR = {
+	                portrait_gdp_county_republican_trigger = {
+	                    CULTURE_INPUT = chinese
+	                }
+	                portrait_gdp_county_republican_trigger = {
+	                    CULTURE_INPUT = korean
+	                }
+	                portrait_gdp_county_republican_trigger = {
+	                    CULTURE_INPUT = viet
+	                }
+	                portrait_gdp_barony_republican_trigger = {
+	                    CULTURE_INPUT = chinese
+	                }
+	                portrait_gdp_barony_republican_trigger = {
+	                    CULTURE_INPUT = korean
+	                }
+	                portrait_gdp_barony_republican_trigger = {
+	                    CULTURE_INPUT = viet
+	                }
+                }
+                has_gdp_dlc_trigger = yes
+            }
+        }
+    }
+
+    gdp_chinese_wealthy_merchants = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_chinese_nobility_clothes
+                range = { 0.51 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                OR = {
+	                portrait_gdp_wealthy_merchant_trigger = {
+	                    CULTURE_INPUT = chinese
+	                }
+	                portrait_gdp_wealthy_merchant_trigger = {
+	                    CULTURE_INPUT = korean
+	                }	
+	                portrait_gdp_wealthy_merchant_trigger = {
+	                    CULTURE_INPUT = viet
+	                }	                                
+                }
+                has_gdp_dlc_trigger = yes
+            }
+        }
+    }
+
+    gdp_chinese_merchants = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_chinese_nobility_clothes
+                range = { 0.0 0.49 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                OR = {
+	                portrait_gdp_merchant_trigger = {
+	                    CULTURE_INPUT = chinese
+	                }
+	                portrait_gdp_merchant_trigger = {
+	                    CULTURE_INPUT = korean
+	                }	
+	                portrait_gdp_merchant_trigger = {
+	                    CULTURE_INPUT = viet
+	                }	                                
+                }
+                has_gdp_dlc_trigger = yes
+            }
+        }
+    }
+
+    ## MENA ##
+
+    gdp_mena_barony_republicans = { # Republicans of Baron rank and above
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_mena_republic_clothes
+                range = { 0 1 }
+            }
+        }
+        outfit_tags = { mayor_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                OR = {
+	                portrait_gdp_county_republican_trigger = {
+	                    CULTURE_INPUT = mena
+	                }
+	                portrait_gdp_barony_republican_trigger = {
+	                    CULTURE_INPUT = mena
+	                }
+                }
+                has_gdp_dlc_trigger = yes
+            }
+        }
+    }
+
+    gdp_mena_wealthy_merchants = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_mena_high_nobility_clothes
+                range = { 0 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                OR = {
+	                portrait_gdp_wealthy_merchant_trigger = {
+	                    CULTURE_INPUT = mena
+	                }	                                
+                }
+                has_gdp_dlc_trigger = yes
+            }
+        }
+    }
+
+    gdp_mena_merchants = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = gdp_mena_low_nobility_clothes
+                range = { 0 1 }
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110
+                OR = {
+	                portrait_gdp_merchant_trigger = {
+	                    CULTURE_INPUT = mena
+	                }                                
+                }
+                has_gdp_dlc_trigger = yes
+            }
+        }
+    }
+	
+	## ELDEN LORDS - NOX ##
+
+	nox_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = er_nox_clothes_commoner
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20
+				portrait_commoner_clothing_trigger = {
+					CULTURE_INPUT = nox # CULTURE_INPUT gets added into the trigger referenced in 00_clothing_triggers.txt so it's important the input is a correct match to an existing culture trigger
+				}
+			}
+		}
+	}
+
+	nox_low_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = er_nox_clothes_low_nobility
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			court_fashion_level_4_modifier = { INPUT_PARAMETER = nox } # common/scripted_modifiers/00_portrait_modifiers.txt
+			modifier = {
+				add = 50
+				portrait_low_nobles_clothing_trigger = {
+					CULTURE_INPUT = nox # CULTURE_INPUT gets added into the trigger referenced in 00_clothing_triggers.txt so it's important the input is a correct match to an existing culture trigger
+				}
+			}
+		}
+	}
+
+	nox_high_nobles = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = er_nox_clothes_high_nobility
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			court_fashion_level_5_modifier = { INPUT_PARAMETER = nox }
+			modifier = {
+				add = 50
+				portrait_high_nobles_clothing_trigger = {
+					CULTURE_INPUT = nox
+				}
 			}
 		}
 	}

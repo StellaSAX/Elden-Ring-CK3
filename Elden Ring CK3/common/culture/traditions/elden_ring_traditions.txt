@@ -1,5 +1,4 @@
-﻿
-tradition_hornsent_spiral = {
+﻿tradition_hornsent_spiral = {
 	category = regional
 
 	layers = {
@@ -8,12 +7,12 @@ tradition_hornsent_spiral = {
 		4 = hornsent.dds
 	}
 
+	is_shown = {
+		has_cultural_pillar = heritage_hornsent
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_giants_fire
-		}
+		has_cultural_pillar = heritage_hornsent
 	}
 	
 	parameters = {
@@ -22,6 +21,7 @@ tradition_hornsent_spiral = {
 		more_fervor_on_church_construction = yes
 		prestige_from_temple_construction = yes
 	}
+	
 	character_modifier = {
 		learning = 2
 		different_faith_opinion = -25
@@ -53,12 +53,18 @@ tradition_carian_royal = {
 		1 = mediterranean
 		4 = carian.dds
 	}
+	
+	is_shown = {
+		OR = {
+			scope:character ?= { dynasty = dynasty:dynn_caria }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+		}
+	}
 
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_hornsent_spiral 
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_giants_fire
+		OR = {
+			scope:character = { dynasty = dynasty:dynn_caria }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
 		}
 	}
 	
@@ -71,6 +77,7 @@ tradition_carian_royal = {
 		can_change_glintstone_to_carian = yes
 		can_construct_rises = yes
 	}
+	
 	character_modifier = {
 		learning = 2
 		different_culture_opinion = 10
@@ -100,19 +107,21 @@ tradition_liurnian_scholarship = {
 		1 = mediterranean
 		4 = liurnian_scholarship.dds
 	}
+	
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+	}
 
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_hornsent_spiral 
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_giants_fire
-		}
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+		
 		custom_description = {
 			text = culture_not_bellicose
 			NOT = {
 				culture_pillar:ethos_bellicose = { is_in_list = traits }
 			}
 		}
+		
 		NOT = { has_cultural_tradition = tradition_warrior_culture }
 	}
 	
@@ -123,6 +132,7 @@ tradition_liurnian_scholarship = {
 		rowdy_trait_less_common = yes
 		innovation_from_learning_traits = yes
 	}
+	
 	character_modifier = {
 		learning = 2
 		monthly_learning_lifestyle_xp_gain_mult = 0.1
@@ -163,7 +173,7 @@ tradition_liurnian_scholarship = {
 								count >= 5
 								culture = prev
 								primary_title.tier >= tier_county
-								has_trait = scholar
+								has_trait = erudite
 							}
 						}
 					}
@@ -183,7 +193,6 @@ tradition_liurnian_scholarship = {
 						has_variable = tradition_philosopher_culture_travel_discount
 					}
 				}
-
 				add = {
 					value = tradition_travel_discount
 					desc = tradition_travel_discount_desc
@@ -199,7 +208,6 @@ tradition_liurnian_scholarship = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -225,15 +233,15 @@ tradition_golden_order = {
 	layers = {
 		0 = learning
 		1 = mediterranean
-		4 = golde_order.dds
+		4 = golden_order.dds
+	}
+
+	is_shown = {
+		has_cultural_pillar = heritage_lands_between
 	}
 
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_hornsent_spiral 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_giants_fire
-		}
+		has_cultural_pillar = heritage_lands_between
 	}
 	
 	parameters = {
@@ -241,11 +249,13 @@ tradition_golden_order = {
 		gender_equal_inheritance = yes
 		incantation_order_more_common = yes
 	}
+	
 	culture_modifier = {
 		cultural_acceptance_gain_mult = 0.1
 	}
+	
 	character_modifier = {
-		different_faith_opinion = -25
+		opinion_of_different_faith = -10
 		ai_zeal = 25
 		life_expectancy = 30
 		years_of_fertility = 30
@@ -275,11 +285,17 @@ tradition_giants_fire = {
 		4 = giant_fire.dds
 	}
 
+	is_shown = {
+		OR = {
+			has_cultural_pillar = heritage_giant
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+		}
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
+		OR = {
+			has_cultural_pillar = heritage_giant
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
 		}
 	}
 	
@@ -293,11 +309,12 @@ tradition_giants_fire = {
 		incantation_flame_more_common = yes
 		giants_and_fire_at_birth = yes
 	}
+	
 	character_modifier = {
 		mountains_travel_danger = mountains_medium_danger_reduction
 		mountains_construction_gold_cost = -0.1
 		mountains_holding_construction_gold_cost = -0.1
-		mountains_levy_size = -0.1
+		mountains_levy_size = 0.1
 		mountains_supply_limit_mult = 0.25
 		defender_advantage = 5
 	}
@@ -326,7 +343,11 @@ tradition_stormlords = {
 	}
 
 	is_shown = {
-		always = no
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_stormhill }
+	}
+	
+	can_pick = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_stormhill }
 	}
 
 	parameters = {
@@ -353,10 +374,8 @@ tradition_stormlords = {
 			}
 		}
 	}
-
-	ai_will_do = {
-		value = 100
-	}
+	
+	ai_will_do = { value = 100 }
 }
 
 tradition_ancestral_follower = {
@@ -367,24 +386,25 @@ tradition_ancestral_follower = {
 		1 = mediterranean
 		4 = ancestral_follower.dds
 	}
+	
+	is_shown = {
+		has_cultural_pillar = heritage_ancestral_follower
+	}
 
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		has_cultural_pillar = heritage_ancestral_follower
 	}
 	
 	parameters = {
 		#we don't have an affinity just for them, should we make one? i just gave them things that are similar
 		sorcery_death_more_common = yes #for the whole spiritual(ghost?) aspect of the ancestor spirit
 		incantation_crucible_more_common = yes # for the nature part
-		
 	}
+	
 	character_modifier = {
 		#TD maybe create an underground terrain and give them bonuses
 	}
+	
 	province_modifier = {
 		
 	}
@@ -412,12 +432,12 @@ tradition_bayle_followers = {
 		4 = dragon_communion.dds
 	}
 
+	is_shown = {
+		always = no #Works bettter as a religious tenet than a cultural tradition
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		always = no #Works bettter as a religious tenet than a cultural tradition
 	}
 	
 	parameters = {
@@ -425,6 +445,7 @@ tradition_bayle_followers = {
 		incantation_flame_more_common = yes
 		ambitious_trait_more_common = yes
 	}
+	
 	character_modifier = {
 		prowess_per_stress_level = 3
 		monthly_martial_lifestyle_xp_gain_mult = 0.2
@@ -440,6 +461,7 @@ tradition_bayle_followers = {
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
+	
 	ai_will_do = { value = 100 }
 }
 
@@ -452,12 +474,12 @@ tradition_beast_clergy = {
 		4 = beast_clergy.dds
 	}
 
+	is_shown = {
+		has_cultural_pillar = heritage_beastman
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		has_cultural_pillar = heritage_beastman
 	}
 	
 	parameters = {
@@ -472,12 +494,12 @@ tradition_beast_clergy = {
 		monastery_prowess_martial_bonus = yes
 		prowess_from_learning_education = yes
 	}
+	
 	character_modifier = {
 		knight_effectiveness_mult = 1
 		learning_per_piety_level = 1
 		prowess_per_piety_level = 1
 	}
-	
 	
 	cost = {
 		prestige = {
@@ -489,23 +511,36 @@ tradition_beast_clergy = {
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
+	
 	ai_will_do = { value = 100 }
 }
 
-tradition_blood_of_landsbetween = { #for the followers of Messmer
+tradition_blood_of_landsbetween = {
 	category = regional
 
 	layers = {
 		0 = learning
 		1 = mediterranean
-		4 = golde_order.dds
+		4 = golden_order.dds
+	}
+	
+	is_shown = {
+		has_cultural_pillar = heritage_lands_between
+		
+		any_culture_county = {
+			title_province = {
+				geographical_region = world_shadowland
+			}
+		}
 	}
 
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_hornsent_spiral 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_giants_fire
+		has_cultural_pillar = heritage_lands_between
+		
+		any_culture_county = {
+			title_province = {
+				geographical_region = world_shadowland
+			}
 		}
 	}
 	
@@ -517,18 +552,21 @@ tradition_blood_of_landsbetween = { #for the followers of Messmer
 		loyal_trait_more_common = yes
 		culture_can_raid_over_land_even_if_feudal_no_restrictions = yes
 	}
+	
 	culture_modifier = {
-		cultural_acceptance_gain_mult = 0.15
+		cultural_acceptance_gain_mult = -0.25
 	}
+	
 	character_modifier = {
-		different_faith_opinion = -25
-		ignore_negative_opinion_of_culture = yes
+		opinion_of_different_faith = -10
+		#ignore_negative_opinion_of_culture = yes
 		ai_zeal = 25
 		ai_boldness = 25
-		levy_toughness = 15
-		levy_pursuit = 15
-		levy_screen = 15
+		levy_toughness = 2
+		levy_pursuit = 2
+		levy_screen = 2
 	}
+	
 	province_modifier = {
 		levy_size = -0.1
 	}
@@ -556,11 +594,19 @@ tradition_cerulean_coast = {
 		4 = grave_glovewort.dds
 	}
 
+	is_shown = {
+		any_culture_county = {
+			title_province = {
+				geographical_region = region_cerulean_coast
+			}
+		}
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
+		any_culture_county = {
+			title_province = {
+				geographical_region = region_cerulean_coast
+			}
 		}
 	}
 	
@@ -568,9 +614,11 @@ tradition_cerulean_coast = {
 		sorcery_death_more_common = yes
 		sleep_affinity_more_common = yes
 	}
+	
 	character_modifier = {
 		
 	}
+	
 	province_modifier = {
 		
 	}
@@ -597,13 +645,13 @@ tradition_crucible_knights = {
 		1 = mediterranean
 		4 = crucible_knights.dds
 	}
-
+	
+	is_shown = {
+		always = no #im not sure how a possible crucible knight cultural tradition should be done, if at all
+	}
+	
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		always = no #im not sure how a possible crucible knight cultural tradition should be done, if at all
 	}
 	
 	parameters = {
@@ -613,16 +661,16 @@ tradition_crucible_knights = {
 		blademaster_traits_more_common = yes
 		better_knights_from_decision = yes
 	}
+	
 	character_modifier = {
-		knight_effectiveness_mult = 1
-		knight_limit = 10
+		#knight_effectiveness_mult = 1
+		knight_limit = 6
 		martial_per_piety_level = 1
+		fertility = -0.3
 	}
-	character_modifier = {
-		fertility = -0.1
-	}
+	
 	province_modifier = {
-		levy_size = -0.5
+		levy_size = -0.25
 	}
 	
 	cost = {
@@ -635,6 +683,7 @@ tradition_crucible_knights = {
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
+	
 	ai_will_do = { value = 100 }
 }
 
@@ -647,12 +696,12 @@ tradition_rotborn = {
 		4 = scarlet_rot.dds
 	}
 
+	is_shown = {
+		always = no #Works bettter as a religious tenet than a cultural tradition
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		always = no #Works bettter as a religious tenet than a cultural tradition
 	}
 	
 	parameters = {
@@ -662,12 +711,14 @@ tradition_rotborn = {
 		loyal_trait_more_common = yes
 		courtiers_less_likely_to_leave_same_culture_court = yes
 	}
+	
 	character_modifier = {
 		fertility = 0.2
 	}
+	
 	county_modifier = {
-		development_growth_factor = 0.15
-		county_opinion_add = 10
+		prosperity_growth_factor = 0.15
+		popular_opinion_add = 5
 	}
 	
 	cost = {
@@ -680,6 +731,7 @@ tradition_rotborn = {
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
+	
 	ai_will_do = { value = 100 }
 }
 
@@ -692,23 +744,25 @@ tradition_dancer_ranah = {
 		4 = dancer_ranah.dds
 	}
 
+	is_shown = {
+		has_cultural_pillar = heritage_ranah
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		has_cultural_pillar = heritage_ranah
 	}
 	
 	parameters = {
 		incantation_flame_more_common = yes
 		gregarious_trait_gives_bonuses = yes
 	}
+	
 	character_modifier = {
 		same_culture_opinion = 5
 		different_culture_opinion = 10
 		ignore_negative_opinion_of_culture = yes
 	}
+	
 	province_modifier = {
 	}
 	
@@ -735,12 +789,12 @@ tradition_dragon_communion = {
 		4 = dragon_communion.dds
 	}
 
+	is_shown = {
+		always = no #Works bettter as a religious tenet than a cultural tradition
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		always = no #Works bettter as a religious tenet than a cultural tradition
 	}
 	
 	parameters = {
@@ -749,6 +803,7 @@ tradition_dragon_communion = {
 		less_likely_to_force_conversion = yes
 		ambitious_trait_more_common = yes
 	}
+	
 	character_modifier = {
 		prowess_per_prestige_level = 1
 		martial = 1
@@ -765,6 +820,7 @@ tradition_dragon_communion = {
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
+	
 	ai_will_do = { value = 100 }
 }
 
@@ -777,18 +833,19 @@ tradition_frenzied_flame = {
 		4 = frenzied_flame.dds
 	}
 
+	is_shown = {
+		always = no #Works bettter as a religious tenet than a cultural tradition
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		always = no #Works bettter as a religious tenet than a cultural tradition
 	}
 	
 	parameters = {
 		frenzied_flame_at_birth = yes
 		incantation_frenzy_more_common = yes
 	}
+	
 	character_modifier = {
 		dread_per_tyranny_add = 0.3
 		dread_decay_mult = -0.3
@@ -796,7 +853,7 @@ tradition_frenzied_flame = {
 		stress_gain_mult = -0.1
 		hostile_county_attrition_raiding = -0.3
 		different_faith_opinion = -25
-		different_faith_county_opinion_mult = -0.25
+		different_faith_popular_opinion_mult = -0.25
 	}
 	
 	cost = {
@@ -809,6 +866,7 @@ tradition_frenzied_flame = {
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
+	
 	ai_will_do = { value = 100 }
 }
 
@@ -822,7 +880,11 @@ tradition_zamor = {
 	}
 
 	is_shown = {
-		always = yes
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
+	}
+	
+	can_pick = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_zamor }
 	}
 
 	parameters = {
@@ -836,6 +898,7 @@ tradition_zamor = {
 	character_modifier = {
 		mountains_travel_danger = mountains_low_danger_reduction
 	}
+	
 	province_modifier = {
 		mountains_levy_size = 0.1
 		mountains_supply_limit_mult = 0.25
@@ -850,10 +913,8 @@ tradition_zamor = {
 			}
 		}
 	}
-
-	ai_will_do = {
-		value = 100
-	}
+	
+	ai_will_do = { value = 100 }
 }
 
 tradition_mt_gelmir = {
@@ -865,12 +926,12 @@ tradition_mt_gelmir = {
 		4 = gelmir.dds
 	}
 
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
 	}
 	
 	parameters = {
@@ -880,13 +941,15 @@ tradition_mt_gelmir = {
 		can_recruit_mountain_specialist = yes
 		hill_farms_building_bonuses = yes
 	}
+	
 	character_modifier = {
 		mountains_travel_danger = hills_medium_danger_reduction
 		hills_travel_danger = hills_medium_danger_reduction
 		drylands_travel_danger = drylands_medium_danger_reduction
 	}
+	
 	province_modifier = {
-		garrison_size = 0.2
+		garrison_size = 0.25
 	}
 	
 	cost = {
@@ -903,21 +966,21 @@ tradition_mt_gelmir = {
 	ai_will_do = { value = 100 }
 }
 
-tradition_red_manes = {
+tradition_redmanes = {
 	category = regional
 
 	layers = {
 		0 = learning
 		1 = mediterranean
-		4 = red_mane.dds
+		4 = redmane.dds
 	}
 
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+	}
+	
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
 	}
 	
 	parameters = {
@@ -925,11 +988,13 @@ tradition_red_manes = {
 		sorcery_gravity_more_common = yes
 		better_disease_resistance = yes
 	}
+	
 	character_modifier = {
 		negate_health_penalty_add = 2
 		defender_advantage = 10
 		controlled_province_advantage = 5
 	}
+	
 	province_modifier = {
 		garrison_size = 0.25
 	}
@@ -957,12 +1022,12 @@ tradition_nox = {
 		4 = nox.dds
 	}
 
+	is_shown = {
+		has_cultural_pillar = heritage_nightfolk
+	}
+
 	can_pick = {
-		NOR = { 
-			has_cultural_tradition = tradition_carian_royal
-			has_cultural_tradition = tradition_golden_order
-			has_cultural_tradition = tradition_hornsent_spiral
-		}
+		has_cultural_pillar = heritage_nightfolk
 	}
 	
 	parameters = {
@@ -974,9 +1039,11 @@ tradition_nox = {
 		can_recruit_mountain_specialist = yes
 		resistant_to_mountain_privation = yes
 	}
+	
 	character_modifier = {
 		#TD maybe create an underground terrain and give them bonuses
 	}
+	
 	province_modifier = {
 		
 	}
@@ -994,8 +1061,3 @@ tradition_nox = {
 	
 	ai_will_do = { value = 100 }
 }
-
-
-
-
-

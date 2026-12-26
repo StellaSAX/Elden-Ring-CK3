@@ -1,0 +1,27 @@
+﻿### Elden Ring – Wilderness faith
+faith_er_wilderness = {
+	main_rite = er_wilderness_rite
+	faith_details = {
+		religion = er_wilderness_religion
+		color = { 0.0314 0.0314 0.0314 } # transparent on the map
+		icon = custom_faith_tree_01
+		reformed_icon = custom_faith_tree_01
+		graphical_faith = "pagan_gfx"
+	}
+
+	eminent_holy_sites = {
+	}
+
+	holy_sites = {
+	}
+
+	tenets = {
+		tenet_ancestor_worship
+		tenet_sanctity_of_nature
+		tenet_astrology
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}

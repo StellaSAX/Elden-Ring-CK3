@@ -231,3 +231,57 @@ manserpent = {
 	health = 3
 	prowess = 5
 }
+
+albinauric_second_gen = {
+	category = health
+	icon = "albinauric_second_gen.dds"
+	ruler_designer_cost = 0
+	
+	diplomacy = -1
+}
+
+eldl_demihuman_race = {
+	category = health
+	icon = "race_demihuman.dds"
+	shown_in_ruler_designer = no #assuming that the trait would get applied automatically by on_actions anyway, it technically isnt necessary to have it on the ruler designer
+	ruler_designer_cost = 0
+
+	prowess = 6
+	intrigue = 1
+	learning = -3
+	diplomacy = -2
+	fertility = 0.1
+
+	same_opinion = 10
+}
+
+eldl_fire_giant = {
+	category = health
+	icon = "race_fire_giant.dds"
+	shown_in_ruler_designer = no
+	flag = can_not_marry
+	
+	can_have_children = no
+
+	prowess = 30
+	martial = 3
+	diplomacy = -2
+	health = 3
+	fertility = -1
+
+	dread_baseline_add = 30
+}
+
+eldl_nox_race = {
+	category = health
+	icon = "race_nox.dds"
+	shown_in_ruler_designer = no #assuming that the trait would get applied automatically by on_actions anyway, it technically isnt necessary to have it on the ruler designer
+	ruler_designer_cost = 0
+
+	learning = 2
+	intrigue = 2
+	diplomacy = -1
+	fertility = -0.1
+
+	same_opinion = 10
+}

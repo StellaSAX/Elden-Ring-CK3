@@ -1,0 +1,92 @@
+﻿### The barrier between the Lands Between and the Realm of Shadow
+# The two sides are the regions world_lands_between_full and world_shadowland.
+# Who may cross or make contact is decided by can_access_shadowrealm (elden_ring_scripted_triggers.txt).
+
+# Character scope: does this character belong to the given region?
+# Rulers count by capital, adventurers by camp, courtiers by the court they serve, everyone else by where they stand.
+er_belongs_to_region_trigger = {
+	trigger_if = {
+		limit = { exists = capital_province }
+		capital_province = { geographical_region = $REGION$ }
+	}
+	trigger_else_if = {
+		limit = {
+			exists = domicile
+			exists = domicile.domicile_location
+		}
+		domicile.domicile_location = { geographical_region = $REGION$ }
+	}
+	trigger_else_if = {
+		limit = {
+			exists = court_owner
+			exists = court_owner.capital_province
+		}
+		court_owner.capital_province = { geographical_region = $REGION$ }
+	}
+	trigger_else = {
+		exists = location
+		location = { geographical_region = $REGION$ }
+	}
+}
+
+er_is_in_shadowland_trigger = {
+	er_belongs_to_region_trigger = { REGION = world_shadowland }
+}
+
+er_is_in_lands_between_trigger = {
+	er_belongs_to_region_trigger = { REGION = world_lands_between_full }
+}
+
+# Character scope: does the barrier stand between these two characters?
+er_barrier_separates_from_trigger = {
+	OR = {
+		AND = {
+			er_is_in_shadowland_trigger = yes
+			$TARGET$ = { er_is_in_lands_between_trigger = yes }
+		}
+		AND = {
+			er_is_in_lands_between_trigger = yes
+			$TARGET$ = { er_is_in_shadowland_trigger = yes }
+		}
+	}
+}
+
+# Character scope: can these two have dealings with each other? One of them having access is enough.
+er_can_contact_across_barrier_trigger = {
+	OR = {
+		can_access_shadowrealm = yes
+		$TARGET$ = { can_access_shadowrealm = yes }
+		NOT = { er_barrier_separates_from_trigger = { TARGET = $TARGET$ } }
+	}
+}
+
+# Character scope: can this character travel to that province?
+er_can_reach_province_trigger = {
+	OR = {
+		can_access_shadowrealm = yes
+		NOR = {
+			AND = {
+				er_is_in_shadowland_trigger = yes
+				$PROVINCE$ = { geographical_region = world_lands_between_full }
+			}
+			AND = {
+				er_is_in_lands_between_trigger = yes
+				$PROVINCE$ = { geographical_region = world_shadowland }
+			}
+		}
+	}
+}
+
+# For character interactions: used in is_valid_showing_failures_only
+er_interaction_barrier_trigger = {
+	trigger_if = {
+		limit = {
+			exists = scope:actor
+			exists = scope:recipient
+		}
+		custom_tooltip = {
+			text = er_realm_barrier_tt
+			scope:actor = { er_can_contact_across_barrier_trigger = { TARGET = scope:recipient } }
+		}
+	}
+}

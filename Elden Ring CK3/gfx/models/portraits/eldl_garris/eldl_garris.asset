@@ -1,0 +1,97 @@
+﻿# Elden Lords - Necromancer Garris: 3D models (head, facial hair, body, outfit)
+# Textures: _properties = R unused, G specular, B metalness, A roughness; _normal = X in R and G, Y in A.
+
+# Head: the vanilla male head with Garris's face baked in (same bones and weights as the vanilla head,
+# so blinking, speech and expressions still work). 5360 triangles.
+pdxmesh = {
+	name = "eldl_garris_head_mesh"
+	file = "eldl_garris_head.mesh"
+	meshsettings = {
+		name = "eldl_garris_headShape"
+		index = 0
+		texture_diffuse = "eldl_garris_skin_diffuse.dds"
+		texture_normal = "eldl_garris_skin_normal.dds"
+		texture_specular = "eldl_garris_skin_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_garris_head_entity"
+	pdxmesh = "eldl_garris_head_mesh"
+}
+
+# Facial hair (alpha-tested hair cards): beard 7440 tris, moustache 834, eyebrows 750
+pdxmesh = {
+	name = "eldl_garris_facial_hair_mesh"
+	file = "eldl_garris_facial_hair.mesh"
+	meshsettings = {
+		name = "eldl_garris_beardShape"
+		index = 0
+		texture_diffuse = "eldl_garris_beard_diffuse.dds"
+		texture_normal = "eldl_garris_beard_normal.dds"
+		texture_specular = "eldl_garris_beard_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_garris_moustacheShape"
+		index = 0
+		texture_diffuse = "eldl_garris_beard_diffuse.dds"
+		texture_normal = "eldl_garris_beard_normal.dds"
+		texture_specular = "eldl_garris_beard_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_garris_eyebrowsShape"
+		index = 0
+		texture_diffuse = "eldl_garris_eyebrows_diffuse.dds"
+		texture_normal = "eldl_garris_eyebrows_normal.dds"
+		texture_specular = "eldl_garris_eyebrows_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_garris_facial_hair_entity"
+	pdxmesh = "eldl_garris_facial_hair_mesh"
+}
+
+# Body: the vanilla male body (3206 vertices, same bones and weights) painted with the same skin as the head
+pdxmesh = {
+	name = "eldl_garris_body_mesh"
+	file = "eldl_garris_body.mesh"
+	meshsettings = {
+		name = "eldl_garris_bodyShape"
+		index = 0
+		texture_diffuse = "eldl_garris_body_diffuse.dds"
+		texture_normal = "eldl_garris_body_normal.dds"
+		texture_specular = "eldl_garris_body_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_garris_body_entity"
+	pdxmesh = "eldl_garris_body_mesh"
+}
+
+# Outfit: 11 pieces merged into one mesh, 19 436 triangles, one 2048 texture atlas
+pdxmesh = {
+	name = "eldl_garris_outfit_mesh"
+	file = "eldl_garris_outfit.mesh"
+	meshsettings = {
+		name = "eldl_garris_outfitShape"
+		index = 0
+		texture_diffuse = "eldl_garris_outfit_diffuse.dds"
+		texture_normal = "eldl_garris_outfit_normal.dds"
+		texture_specular = "eldl_garris_outfit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "eldl_garris_outfit_entity"
+	pdxmesh = "eldl_garris_outfit_mesh"
+}

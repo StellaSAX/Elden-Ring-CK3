@@ -1,0 +1,13 @@
+﻿### Elden Ring – Wilderness holding
+# Every holding in a wilderness county becomes this. It has no districts and nothing can be built in it.
+er_wilderness_holding = {
+	primary_district = er_wilderness_holding_district
+	can_be_inherited = yes
+	counts_toward_domain_limit_if_disabled = no
+
+	parameters = {
+		no_sprawl
+		no_buildings
+		no_levies
+	}
+}

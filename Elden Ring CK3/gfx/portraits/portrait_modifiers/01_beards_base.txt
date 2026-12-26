@@ -61,9 +61,18 @@ beards = {
 				}
 			}
 			modifier = {
+				add = 1000
+				exists = this
+				culture = { has_clothing_gfx = nox_clothing_gfx }
+			}
+			modifier = {
 				add = -20
 				exists = this
 				portrait_steppe_clothing_trigger = yes
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven (order_members excluded)
+				add = 65
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 			portrait_clean_shaven_clothing_modifier = yes
 		}
@@ -96,12 +105,20 @@ beards = {
 				}
 				portrait_western_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				portrait_western_clothing_trigger = yes
 			}
 			modifier = {
@@ -111,6 +128,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -131,23 +152,31 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_curly
 					}			
 				}
 				portrait_western_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				portrait_western_clothing_trigger = yes
 			}
 			modifier = {
@@ -157,6 +186,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -177,7 +210,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_straight
 					}	   
@@ -192,12 +225,20 @@ beards = {
 					portrait_japanese_clothing_trigger = yes
 				}
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				OR = {
 					portrait_mena_clothing_trigger = yes
 					portrait_african_clothing_trigger = yes
@@ -236,7 +277,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
@@ -251,12 +292,20 @@ beards = {
 					portrait_japanese_clothing_trigger = yes
 				}
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				OR = {
 					portrait_mena_clothing_trigger = yes
 					portrait_african_clothing_trigger = yes
@@ -306,12 +355,20 @@ beards = {
 				}
 				portrait_byzantine_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				portrait_byzantine_clothing_trigger = yes
 			}
 			modifier = {
@@ -352,12 +409,20 @@ beards = {
 				}
 				portrait_byzantine_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				portrait_byzantine_clothing_trigger = yes
 			}
 			modifier = {
@@ -387,7 +452,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_straight
 					}	   
@@ -398,12 +463,20 @@ beards = {
 				}
 				portrait_indian_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				portrait_indian_clothing_trigger = yes
 			}
 			modifier = {
@@ -433,7 +506,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
@@ -444,12 +517,20 @@ beards = {
 				}
 				portrait_indian_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				portrait_indian_clothing_trigger = yes
 			}
 			modifier = {
@@ -485,10 +566,7 @@ beards = {
 			}
 			modifier = { # Muslims should always have a beard
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
 				trigger_if = {
 					limit = { exists = this }
 					has_gene = {
@@ -536,8 +614,8 @@ beards = {
 				OR = {
 					NOT = { exists = this }
 					has_gene = {
-					   category = gene_hair_type
-					   template = hair_straight
+					  category = gene_hair_type
+					  template = hair_straight
 					}	   
 					has_gene = {
 						category = gene_hair_type
@@ -546,12 +624,20 @@ beards = {
 				}
 				portrait_steppe_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				portrait_steppe_clothing_trigger = yes
 			}
 			modifier = {
@@ -602,12 +688,16 @@ beards = {
 				portrait_steppe_clothing_trigger = yes
 				has_mpo_dlc_trigger = yes 
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				trigger_if = { # The mpo_mongol beards are tuned for thin-beard hair genes (matches the +50 sibling)
+					limit = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight_thin_beard
+					}
+				}
 				portrait_steppe_clothing_trigger = yes
 			}
 			modifier = {
@@ -637,7 +727,7 @@ beards = {
 				add = 50
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
@@ -648,12 +738,20 @@ beards = {
 				}
 				portrait_steppe_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				portrait_steppe_clothing_trigger = yes
 			}
 			modifier = {
@@ -683,7 +781,7 @@ beards = {
 				add = 50
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_straight
 					}	   
@@ -697,12 +795,20 @@ beards = {
 					portrait_sami_clothing_trigger = yes
 				}
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				OR = {
 					portrait_northern_clothing_trigger = yes
 					portrait_sami_clothing_trigger = yes
@@ -715,6 +821,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -749,12 +859,20 @@ beards = {
 					portrait_sami_clothing_trigger = yes
 				}
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				OR = {
 					portrait_northern_clothing_trigger = yes
 					portrait_sami_clothing_trigger = yes
@@ -767,6 +885,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -786,20 +908,21 @@ beards = {
 			modifier = {
 				add = 70
 				exists = this
-				 has_gene = {
+				has_gene = {
 					category = gene_hair_type
 					template = hair_afro
 				}			  
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene.
+				# We skip the clothing check so afro characters who must have a beard never get has_no_beard
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
 				OR = {
-					portrait_african_clothing_trigger = yes
-					portrait_papuan_clothing_trigger = yes
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_afro
+					}
 				}
 			}
 			modifier = {
@@ -843,12 +966,20 @@ beards = {
 					portrait_sp2_western_clothing_trigger = yes 
 				}
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				OR = {
 					portrait_sp2_western_clothing_trigger = yes
 				}
@@ -860,6 +991,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -883,7 +1018,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_straight
 					}	   
@@ -894,12 +1029,20 @@ beards = {
 				}
 				portrait_fp3_iranian_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				portrait_fp3_iranian_clothing_trigger = yes
 			}
 			modifier = {
@@ -929,7 +1072,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
@@ -940,12 +1083,20 @@ beards = {
 				}
 				portrait_fp3_iranian_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				portrait_fp3_iranian_clothing_trigger = yes
 			}
 			modifier = {
@@ -976,7 +1127,7 @@ beards = {
 				add = 50
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_straight
 					}	   
@@ -987,12 +1138,20 @@ beards = {
 				}
 				portrait_fp3_turkic_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				portrait_fp3_turkic_clothing_trigger = yes
 			}
 			modifier = {
@@ -1022,7 +1181,7 @@ beards = {
 				add = 50
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
@@ -1033,12 +1192,20 @@ beards = {
 				}
 				portrait_fp3_turkic_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				portrait_fp3_turkic_clothing_trigger = yes
 			}
 			modifier = {
@@ -1069,7 +1236,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_straight
 					}	   
@@ -1083,12 +1250,20 @@ beards = {
 					portrait_fp2_iberian_christian_clothing_trigger = yes
 				}
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				OR = {
 					portrait_fp2_iberian_muslim_clothing_trigger = yes
 					portrait_fp2_iberian_christian_clothing_trigger = yes
@@ -1101,6 +1276,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -1120,7 +1299,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
@@ -1134,12 +1313,20 @@ beards = {
 					portrait_fp2_iberian_christian_clothing_trigger = yes
 				}
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				OR = {
 					portrait_fp2_iberian_muslim_clothing_trigger = yes
 					portrait_fp2_iberian_christian_clothing_trigger = yes
@@ -1152,6 +1339,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -1174,7 +1365,7 @@ beards = {
 				add = 90
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_straight
 					}	   
@@ -1185,12 +1376,20 @@ beards = {
 				}
 				portrait_fp1_norse_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
 				portrait_fp1_norse_clothing_trigger = yes
 			}
 			modifier = {
@@ -1200,6 +1399,10 @@ beards = {
 					is_from_ruler_designer = yes
 					has_character_flag = has_scripted_appearance
 				}
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
 			}
 		}
 	}
@@ -1220,7 +1423,7 @@ beards = {
 				add = 70
 				OR = {
 					NOT = { exists = this }
-					 has_gene = {
+					has_gene = {
 						category = gene_hair_type
 						template = hair_wavy
 					}	   
@@ -1231,12 +1434,20 @@ beards = {
 				}
 				portrait_fp1_norse_clothing_trigger = yes
 			}
-			modifier = { # Muslims should always have a beard
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
 				portrait_northern_clothing_trigger = yes
 			}
 			modifier = {
@@ -1247,44 +1458,93 @@ beards = {
 					has_character_flag = has_scripted_appearance
 				}
 			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
+			}
 		}
 	}
 
-	orthodox_beards = {
+	# Weight 90 leaves room for the byzantine and ep3 +200 guarantee-beard boosts
+	orthodox_beards_straight = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = beards
-				template = orthodox_beards
+				template = orthodox_beards_straight
 				range = { 0 1 } # For the randomness to work correctly
 			}
-		}   
+		}
 		weight = {
 			base = 0
-			modifier = { # Orthodox priests
-				add = 200
+			modifier = { # Orthodox clergy with straight/wavy hair genes
+				add = 90
 				exists = this
 				OR = {
-					has_character_flag = need_priest_outfit
-					is_theocratic_lessee = yes
-					AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+				portrait_religious_orthodox_trigger = yes
+				OR = {
+					portrait_religious_devoted_trigger = yes
+					portrait_religious_high_trigger = yes
+					portrait_religious_high_no_poverty_trigger = yes
 					AND = { # Orthodox patriarch
 						exists = primary_title
 						primary_title = {
 							any_controlled_faith = {
 								this = faith:orthodox
 							}
-						}					
+						}
 					}
 				}
+			}
+		}
+	}
+
+	orthodox_beards_curly = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = orthodox_beards_curly
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = { # Orthodox clergy with wavy/curly hair genes
+				add = 90
+				exists = this
 				OR = {
-					faith = faith:orthodox
-					faith = faith:armenian_apostolic
-					faith = faith:coptic
-					faith = faith:messalian
-					faith = faith:bogomilist
-					faith = faith:paulician
-					faith = faith:nestorian
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
+				portrait_religious_orthodox_trigger = yes
+				OR = {
+					portrait_religious_devoted_trigger = yes
+					portrait_religious_high_trigger = yes
+					portrait_religious_high_no_poverty_trigger = yes
+					AND = { # Orthodox patriarch
+						exists = primary_title
+						primary_title = {
+							any_controlled_faith = {
+								this = faith:orthodox
+							}
+						}
+					}
 				}
 			}
 		}
@@ -1361,6 +1621,46 @@ beards = {
 				factor = 0
 				portrait_western_clothing_trigger = no
 			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
+			}
+		}
+	}
+
+	### PAM beards ###
+
+	pam_beards_western = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = pam_western_beards
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 55
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+				portrait_western_clothing_trigger = yes
+				has_pam_dlc_trigger = yes
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
+			}
 		}
 	}
 
@@ -1393,6 +1693,23 @@ beards = {
 				portrait_byzantine_clothing_trigger = yes
 				has_ep3_dlc_trigger = yes
 			}
+			modifier = { # Guarantee-beard groups (notably Orthodox clergy) should have a shot at the EP3 byzantine beards
+				add = 200
+				should_always_have_beard_trigger = yes
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_straight
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+				portrait_byzantine_clothing_trigger = yes
+				has_ep3_dlc_trigger = yes
+			}
 		}
 	}
 
@@ -1409,6 +1726,23 @@ beards = {
 			base = 0
 			modifier = {
 				add = 75
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+				}
+				portrait_byzantine_clothing_trigger = yes
+				has_ep3_dlc_trigger = yes
+			}
+			modifier = { # Guarantee-beard groups (notably Orthodox clergy) should have a shot at the EP3 byzantine beards
+				add = 200
+				should_always_have_beard_trigger = yes
 				OR = {
 					NOT = { exists = this }
 					has_gene = {
@@ -1606,10 +1940,7 @@ beards = {
 			}
 			modifier = { # Muslims should always have a beard
 				add = 200
-				# OR = {
-					# scope:faith.religion = religion:islam_religion
-					# is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-				# }
+				should_always_have_beard_trigger = yes
 				trigger_if = {
 					limit = { exists = this }
 					has_gene = {
@@ -1643,16 +1974,248 @@ beards = {
             }
             modifier = { # Muslims should always have a beard
                 add = 200
-                # OR = {
-                    # scope:faith.religion = religion:islam_religion
-                    # is_culture_or_descended_from_trigger = { CULTURE = culture:emishi }
-                # }
+                should_always_have_beard_trigger = yes
                 portrait_ainu_clothing_trigger = yes
             }
         }
+    } 
+
+    cp7_beards_emishi_straight = {	# very similar to tgp ainu stuff above but checks for hair type genes - i made this before the gene tgp gene was added so i consolidated them together for cp7 --aj
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = beards
+                template = cp7_emishi_ainu_beards_straight
+                range = { 0 1 } # For the randomness to work correctly
+            }
+        }   
+        weight = {
+            base = 0
+            modifier = {
+                add = 170
+                exists = this
+                portrait_emishi_clothing_trigger = yes
+				has_gene = {
+					category = gene_hair_type
+					template = hair_straight
+				}
+            }
+            modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
+                add = 200
+                should_always_have_beard_trigger = yes
+                OR = {
+                    NOT = { exists = this }
+                    has_gene = {
+                        category = gene_hair_type
+                        template = hair_straight
+                    }
+                }
+                portrait_emishi_clothing_trigger = yes
+            }
+        }
     }  
+    cp7_beards_emishi_wavy = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = beards
+                template = cp7_emishi_ainu_beards_wavy
+                range = { 0 1 } # For the randomness to work correctly
+            }
+        }   
+        weight = {
+            base = 0
+            modifier = {
+                add = 170
+                exists = this
+                portrait_emishi_clothing_trigger = yes
+				has_gene = {
+					category = gene_hair_type
+					template = hair_wavy
+				}
+            }
+            modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
+                add = 200
+                should_always_have_beard_trigger = yes
+                OR = {
+                    NOT = { exists = this }
+                    has_gene = {
+                        category = gene_hair_type
+                        template = hair_wavy
+                    }
+                }
+                portrait_emishi_clothing_trigger = yes
+            }
+        }
+    } 
+    cp7_beards_emishi_curly = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = beards
+                template = cp7_emishi_ainu_beards_curly
+                range = { 0 1 } # For the randomness to work correctly
+            }
+        }   
+        weight = {
+            base = 0
+            modifier = {
+                add = 170
+                exists = this
+                portrait_emishi_clothing_trigger = yes
+				OR = {
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_afro
+					}
+				}
+            }
+            modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
+                add = 200
+                should_always_have_beard_trigger = yes
+                OR = {
+                    NOT = { exists = this }
+                    has_gene = {
+                        category = gene_hair_type
+                        template = hair_curly
+                    }
+                    has_gene = {
+                        category = gene_hair_type
+                        template = hair_afro
+                    }
+                }
+                portrait_emishi_clothing_trigger = yes
+            }
+        }
+    }  
+    cp7_beards_emishi_straight_thin = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = beards
+                template = tgp_chinese_beards
+                range = { 0 1 } # For the randomness to work correctly
+            }
+        }   
+        weight = {
+            base = 0
+            modifier = {
+                add = 170
+                exists = this
+                portrait_emishi_clothing_trigger = yes
+				has_gene = {
+					category = gene_hair_type
+					template = hair_straight_thin_beard
+				}
+            }
+            modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
+                add = 200
+                should_always_have_beard_trigger = yes
+                OR = {
+                    NOT = { exists = this }
+                    has_gene = {
+                        category = gene_hair_type
+                        template = hair_straight_thin_beard
+                    }
+                }
+                portrait_emishi_clothing_trigger = yes
+            }
+        }
+    }  
+  ### SP5 Beard ###
+
+	sp5_western_beards = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = sp5_western_beards
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 15
+				OR = {
+					NOT = { exists = this }
+					has_gene = {
+						category = gene_hair_type
+						template = hair_curly
+					}
+					has_gene = {
+						category = gene_hair_type
+						template = hair_wavy
+					}
+				}
+				OR = {
+					portrait_western_clothing_trigger = yes
+					portrait_byzantine_clothing_trigger = yes
+				}
+
+				has_sp5_dlc_triggers = yes
+			}
+			modifier = {
+				factor = 0
+				portrait_western_clothing_trigger = no
+			}
+			modifier = { # Western Christian monks/priests were mostly clean-shaven
+				add = -50
+				portrait_western_christian_clean_shaven_clergy_trigger = yes
+			}
+		}
+	}
+
+	east_asian_curly_fallback = { # Chinese and Southeast Asian wardrobes have no curly beards; Japanese ones already use mena_curly
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = beards
+				template = mena_beards_curly
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 70
+				exists = this
+				has_gene = {
+					category = gene_hair_type
+					template = hair_curly
+				}
+				portrait_east_asian_hair_fallback_trigger = yes
+				NOT = { portrait_japanese_clothing_trigger = yes }
+			}
+			modifier = { # Guarantee-beard groups (Muslims, Orthodox clergy, etc.) should still match their hair gene
+				add = 200
+				should_always_have_beard_trigger = yes
+				exists = this
+				has_gene = {
+					category = gene_hair_type
+					template = hair_curly
+				}
+				portrait_east_asian_hair_fallback_trigger = yes
+				NOT = { portrait_japanese_clothing_trigger = yes }
+			}
+			modifier = {
+				add = -100
+				exists = this
+				OR = {
+					is_from_ruler_designer = yes
+					has_character_flag = has_scripted_appearance
+				}
+			}
+		}
+	}
 
 }
+
+
 
 
 

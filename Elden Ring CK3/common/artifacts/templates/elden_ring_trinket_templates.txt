@@ -11,3 +11,15 @@
 		value = 100
 	}
 }
+
+unalloyed_gold_needle_broken_template = {
+	can_equip = {
+		always = yes
+	}
+	can_benefit = {
+	}
+	unique = yes
+	ai_score = {
+		value = 100
+	}
+}

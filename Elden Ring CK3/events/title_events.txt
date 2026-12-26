@@ -1,0 +1,629 @@
+﻿#########################################
+# TITLE SPECIFIC EVENTS					#
+#########################################
+namespace = title_event
+
+# 0001-0010: Title name changes, by Emil Tisander
+# 0011-0020: Asturias becomes Leon & Castille, by Ewan Cowhig Croft
+# 0030-0039: Title change follow-ups delayed until the player heir has taken control after a succession
+
+#########################################
+
+# West Francia becomes France when no longer controlled by a Karling
+title_event.0001 = {
+	orphan = yes
+	type = character_event
+	title = title_event_francia_name_change.title
+	desc = title_event_francia_name_change.desc
+	theme = crown
+	right_portrait = root
+	
+	trigger = { always = no }
+	
+	immediate = {
+		set_global_variable = {
+			name = west_francia_renamed
+			value = yes
+		}
+	}
+	
+	option = {
+		name = title_event_francia_name_change.a
+		custom_tooltip = {
+			text = title_event_francia_name_change.a_tt_1
+			
+		}
+	}
+}
+
+# East Francia becomes Germany when no longer controlled by a Karling
+title_event.0002 = {
+	orphan = yes
+	type = character_event
+	title = title_event_francia_name_change.title
+	desc = title_event_francia_name_change.desc
+	theme = crown
+	right_portrait = root
+	
+	trigger = { always = no }
+	
+	immediate = {
+		set_global_variable = {
+			name = east_francia_renamed
+			value = yes
+		}
+	}
+	
+	option = {
+		name = title_event_francia_name_change.a
+		custom_tooltip = {
+			text = title_event_francia_name_change.a_tt_2
+			
+		}
+	}
+}
+
+##################################################
+# Splitting the Crown
+# by Ewan Cowhig Croft
+# 0011 - 0020
+##################################################
+
+#	Hidden management event to determine if we need to axe Asturias &, if we do, what notification events to send out afterwards.
+title_event.0011 = {
+	orphan = yes
+	hidden = yes
+
+	trigger = { always = no }
+
+	immediate = {
+		# Set up some scopes for easy reference.
+		## Plus one for backgrounds; we take this one to get the hilly backdrops of northern Iberia.
+		province:1815 = { save_scope_as = background_terrain_scope }
+		# Then fire off relevant notifications to scope:leon_char & scope:castille_char.
+		## If Asturias doesn't exist when Leon is created, we just send Castille one.
+		if = {
+			limit = { always = yes }
+			scope:castille_char = { trigger_event = title_event.0012 }
+		}
+		## & if Leon & Castille are now held by the same char, they get another.
+		else_if = {
+			limit = { scope:leon_char = scope:castille_char }
+			scope:castille_char = { trigger_event = title_event.0013 }
+		}
+		## Otherwise, we send out the standard two-person configuration.
+		else = {
+			scope:leon_char = { trigger_event = title_event.0014 }
+			scope:castille_char = { trigger_event = title_event.0015 }
+		}
+		# Finally, execute the effects.
+		asturias_becomes_leon_and_castille_effect = yes
+	}
+}
+
+#	There is no Asturian King, but Castille now exists.
+title_event.0012 = {
+	type = character_event
+	title = title_event.0012.t
+	desc = title_event.0012.desc
+	theme = realm
+	left_portrait = {
+		character = scope:castille_char
+		animation = personality_honorable
+	}
+	override_background = { reference = terrain_scope }
+
+	immediate = {
+		show_as_tooltip = { asturias_becomes_leon_and_castille_effect = yes }
+	}
+
+	# As it should be.
+	option = {
+		name = title_event.0012.a
+
+		# No stress needed for a single-option notification event.
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+}
+
+#	The Asturian King is also King of Castille.
+title_event.0013 = {
+	type = character_event
+	title = title_event.0013.t
+	desc = title_event.0013.desc
+	theme = realm
+	left_portrait = {
+		character = scope:castille_char
+		animation = personality_honorable
+	}
+	override_background = { reference = terrain_scope }
+
+	immediate = {
+		show_as_tooltip = { asturias_becomes_leon_and_castille_effect = yes }
+	}
+
+	# Two crowns are better than one!
+	option = {
+		name = title_event.0013.a
+
+		# No stress needed for a single-option notification event.
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+}
+
+#	Leon POV: Asturias becomes Leon.
+title_event.0014 = {
+	type = character_event
+	title = title_event.0014.t
+	desc = title_event.0014.desc
+	theme = realm
+	left_portrait = {
+		character = scope:leon_char
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:castille_char
+		animation = personality_greedy
+	}
+	override_background = { reference = terrain_scope }
+
+	immediate = {
+		show_as_tooltip = { asturias_becomes_leon_and_castille_effect = yes }
+	}
+
+	# Splitters!
+	option = {
+		name = title_event.0014.a
+
+		# No stress needed for the default option in a notification event.
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+	
+	# We'll get those lands back some day...
+	option = {
+		name = title_event.0014.b
+		# We only want to allow the mechanical effect options as RP-outlets for players.
+		trigger = { is_ai = no }
+
+		progress_towards_rival_effect = {
+			REASON = rival_lands_stolen
+			CHARACTER = scope:castille_char
+			OPINION = default_rival_opinion
+		}
+
+		stress_and_fulfillment_impact = { forgiving  = minor_stress_impact_gain }
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+	
+	# Huzzah! A whole _kingdom_ of comrades!
+	option = {
+		name = title_event.0014.c
+		# We only want to allow the mechanical effect options as RP-outlets for players.
+		trigger = { is_ai = no }
+
+		progress_towards_friend_effect = {
+			REASON = friend_castille_leon
+			CHARACTER = scope:castille_char
+			OPINION = default_friend_opinion
+		}
+
+		stress_and_fulfillment_impact = { vengeful = minor_stress_impact_gain }
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+}
+
+#	Castille POV: Asturias becomes Leon.
+title_event.0015 = {
+	type = character_event
+	title = title_event.0015.t
+	desc = title_event.0015.desc
+	theme = realm
+	left_portrait = {
+		character = scope:castille_char
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:leon_char
+		animation = anger
+	}
+	override_background = { reference = terrain_scope }
+
+	immediate = {
+		show_as_tooltip = { asturias_becomes_leon_and_castille_effect = yes }
+	}
+
+	# Power is back where it should always have been.
+	option = {
+		name = title_event.0015.a
+
+		# No stress needed for the default option in a notification event.
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+	
+	# Today, Castille. Tomorrow, _Leon_.
+	option = {
+		name = title_event.0015.b
+		# We only want to allow the mechanical effect options as RP-outlets for players.
+		trigger = { is_ai = no }
+		scope:leon_char = {
+			progress_towards_rival_effect = {
+				REASON = rival_leon_formed
+				CHARACTER = scope:castille_char
+				OPINION = default_rival_opinion
+			}
+		}
+		stress_and_fulfillment_impact = { forgiving  = minor_stress_impact_gain }
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+	
+	# We may be divided in rule, but we're united by blood!
+	option = {
+		name = title_event.0015.c
+		# We only want to allow the mechanical effect options as RP-outlets for players.
+		trigger = { is_ai = no }
+		scope:leon_char = {
+			progress_towards_friend_effect = {
+				REASON = friend_castille_leon
+				CHARACTER = scope:castille_char
+				OPINION = default_friend_opinion
+			}
+		}
+		stress_and_fulfillment_impact = { vengeful = minor_stress_impact_gain }
+		ai_chance = {
+			# No fine tweaking needed for the AI chance on a notification event.
+			base = 100
+		}
+	}
+}
+
+#	Rename/recolor the Empire of Britannia based on which culture forms it.
+title_event.0021 = {
+	hidden = yes
+
+	trigger = { always = no }
+
+	immediate = {
+		culture = {
+			switch = {
+				trigger = has_name_list
+				name_list_irish = {
+				}
+				name_list_scottish = {
+				}
+				name_list_gaelic = {
+				}
+				name_list_welsh = {
+				}
+				name_list_cornish = {
+				}
+				name_list_pictish = {
+				}
+				fallback = {
+				}
+			}
+		}
+	}
+}
+
+# Mongol Empire and Greatest of Khans AI holders lose their other empires, from on_title_gain
+title_event.0030 = {
+	orphan = yes
+	hidden = yes
+
+	trigger = {
+		is_ai = yes
+		scope:title.holder ?= root
+		# The AI may already have picked the inherited empire as primary, so check holding instead
+		mpo_has_gok_mongol_empire_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { always = no }
+		}
+		else_if = {
+			limit = {
+				exists = global_var:greatest_of_khans_title
+				global_var:greatest_of_khans_title.holder ?= root
+				primary_title ?= {
+					NOT = { this = global_var:greatest_of_khans_title }
+					tier = global_var:greatest_of_khans_title.tier
+				}
+			}
+			set_primary_title_to = global_var:greatest_of_khans_title
+		}
+		every_held_title = {
+			limit = {
+				tier = tier_empire
+				is_landless_type_title = no
+				NOR = {
+					AND = {
+						exists = global_var:greatest_of_khans_title
+						this = global_var:greatest_of_khans_title
+					}
+				}
+			}
+			add_to_temporary_list = mongol_other_empires
+		}
+		every_in_list = {
+			list = mongol_other_empires
+			root = { destroy_title = prev }
+		}
+	}
+}
+
+# Rank up achievements, from on_rank_up
+title_event.0031 = {
+	orphan = yes
+	hidden = yes
+
+	trigger = {
+		is_ai = no
+		is_landed = yes
+	}
+
+	immediate = {
+		add_achievement_flag_effect = { FLAG = achievement_moving_up_in_the_world_flag }
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add_achievement_global_variable_effect = {
+				VARIABLE = rags_to_riches_to_rags_to_riches_first_empire
+				VALUE = yes
+			}
+			if = {
+				limit = { exists = global_var:rags_to_riches_to_rags_to_riches_adventurer }
+				add_achievement_global_variable_effect = {
+					VARIABLE = finished_rags_to_riches_to_rags_to_riches_achievement
+					VALUE = yes
+				}
+			}
+		}
+	}
+}
+
+# Struggling AI adventurer camps are disbanded on succession, from on_title_gain
+title_event.0032 = {
+	orphan = yes
+	hidden = yes
+
+	trigger = {
+		is_ai = yes
+		has_government = landless_adventurer_government
+	}
+
+	immediate = {
+		destroy_laamp_effect = { ADVENTURER = root }
+	}
+}
+
+# Japanese AI house head goes to the independent ruler, from on_title_gain
+title_event.0033 = {
+	orphan = yes
+	hidden = yes
+
+	trigger = {
+		is_ai = yes
+		is_house_head = no
+		is_independent_ruler = yes
+		government_is_japanese_trigger = yes
+		house.house_head ?= {
+			is_ai = yes
+			is_vassal_or_below_of = root
+		}
+	}
+
+	immediate = {
+		house = { set_house_head = root }
+	}
+}
+
+
+# Ascended Throne memory maintenance
+title_event.9900 = {
+	type = character_event
+	hidden = yes
+	cooldown = { days = 1 }
+
+	trigger = {
+		is_landless_adventurer = no
+		any_in_list = { variable = new_titles }
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = root.var:ascended_throne_reason }
+			root.var:ascended_throne_reason = { save_scope_as = real_transfer_type }
+		}
+		else = {
+			scope:transfer_type = { save_scope_as = real_transfer_type }
+		}
+		if = {
+			limit = {
+				is_target_in_variable_list = {
+					name = new_titles
+					target = root.primary_title
+				}
+			}
+			primary_title = { save_scope_as = new_primary_title }
+		}
+		else = {
+			ordered_in_list = {
+				variable = new_titles
+				order_by = tier
+				save_scope_as = new_primary_title
+			}
+		}
+		if = {
+			limit = { exists = scope:new_primary_title.previous_holder }
+			scope:new_primary_title.previous_holder = { save_scope_as = flavor }
+		}
+		else = { save_scope_as = flavor }
+		create_character_memory = {
+			type = ascended_throne_memory
+
+			participants = {
+				flavor_character = scope:flavor
+			}
+		}
+		set_variable = {
+			name = title_count
+			value = -1
+		}
+		every_in_list = {
+			variable = new_titles
+			save_temporary_scope_as = title_temp
+			scope:new_memory = {
+				add_to_variable_list = {
+					name = new_titles
+					target = scope:title_temp
+				}
+			}
+			root = {
+				change_variable = {
+					name = title_count
+					add = 1
+				}
+			}
+		}
+		scope:new_memory = {
+			set_variable = {
+				name = title_count
+				value = root.var:title_count
+			}
+			set_variable = {
+				name = landed_title
+				value = scope:new_primary_title
+			}
+			set_variable = {
+				name = reason
+				value = scope:real_transfer_type
+			}
+			#Only children should get childhood memories
+			if = {
+				limit = {
+					root = { is_adult = no }
+				}
+				set_variable = childhood_memory
+			}
+			# Bonus scopes
+			if = {
+				limit = { exists = root.var:ascended_throne_extra }
+				set_variable = {
+					name = ascended_throne_extra
+					value = root.var:ascended_throne_extra
+				}
+				root = { remove_variable = ascended_throne_extra }
+			}
+		}
+		clear_variable_list = new_titles
+		remove_variable = title_count	
+	}
+}
+
+#Lost title memory maintenance
+title_event.9901 = {
+	type = character_event
+	hidden = yes
+	cooldown = { days = 1 }
+
+	immediate = {
+		ordered_in_list = {
+			variable = lost_titles
+			order_by = tier
+			save_scope_as = highest_old_title
+		}
+		create_character_memory = {
+			type = lost_title_memory
+			
+			participants = {
+				new_holder = scope:new_holder
+			}
+		}
+		set_variable = {
+			name = title_count
+			value = -1
+		}
+		every_in_list = {
+			variable = lost_titles
+			save_temporary_scope_as = title_temp
+			scope:new_memory = {
+				add_to_variable_list = {
+					name = lost_titles
+					target = scope:title_temp
+				}
+			}
+			root = {
+				change_variable = {
+					name = title_count
+					add = 1
+				}
+			}
+		}
+		scope:new_memory = {
+			set_variable = {
+				name = title_count
+				value = root.var:title_count
+			}
+			set_variable = {
+				name = landed_title
+				value = scope:highest_old_title
+			}
+			set_variable = {
+				name = reason
+				value = scope:real_transfer_type
+			}
+			#Only children should get childhood memories
+			if = {
+				limit = {
+					root = { is_adult = no }
+				}
+				set_variable = childhood_memory
+			}
+			# Bonus scopes
+			if = {
+				limit = { exists = root.var:ascended_throne_extra }
+				set_variable = {
+					name = ascended_throne_extra
+					value = root.var:ascended_throne_extra
+				}
+				root = { remove_variable = ascended_throne_extra }
+			}
+		}
+		clear_variable_list = new_titles
+		remove_variable = title_count
+	}
+}
+
+# Make sure newbie adventurers aren't locked out of their camp.
+title_event.9911 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		government_has_flag = government_is_landless_adventurer
+		should_in_default_location_trigger = yes
+	}
+
+	immediate = { set_location_to_default = yes }
+}

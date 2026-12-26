@@ -1,6 +1,5 @@
 ﻿namespace = er_knights
 
-
 er_knights.0001 = { #become a knight
 
 	type = character_event
@@ -63,7 +62,7 @@ er_knights.0001 = { #become a knight
 		name = er_knights.0001.b
 		trigger = {
 			OR = {
-				martial >= 15
+				martial >= 20
 				has_trait = brave
 				has_trait = wrathful
 				has_trait = diligent
@@ -102,10 +101,9 @@ er_knights.0001 = { #become a knight
 		name = er_knights.0001.c
 		trigger = {
 			OR = {
-				has_trait = crucible_affinity
-				has_trait = misbegotten_trait
-				has_trait = omen_horn_trait
-				has_trait = omen_no_horn_trait
+				has_trait = incantation_crucible
+				has_trait = omen_horned
+				has_trait = omen_hornless
 				has_trait = diligent
 			}
 		}
@@ -114,19 +112,15 @@ er_knights.0001 = { #become a knight
 			base = 50 
 			modifier = {  
 				add = 100
-				has_trait = crucible_affinity
+				has_trait = incantation_crucible
 			}
 			modifier = {  
 				add = 30
-				has_trait = misbegotten_trait
+				has_trait = omen_horned
 			}
 			modifier = {  
 				add = 30
-				has_trait = omen_horn_trait
-			}
-			modifier = {  
-				add = 30
-				has_trait = omen_no_horn_trait
+				has_trait = omen_hornless
 			}
 			modifier = {  
 				add = 30
@@ -205,7 +199,7 @@ er_knights.0001 = { #become a knight
 			OR = {
 				has_trait = glintstone_affinity
 				has_trait = gravity_affinity 
-				learning >= 15
+				learning >= 20
 			}
 		}
 		add_trait = sorcerous_knight
@@ -221,7 +215,7 @@ er_knights.0001 = { #become a knight
 			}
 			modifier = {  
 				add = 20
-				scope:ROOT = { learning >= 15 }
+				learning >= 20
 			}
 			modifier = {  
 				add = 20
@@ -250,7 +244,7 @@ er_knights.0001 = { #become a knight
 		trigger = {
 			OR = {
 				has_trait = lifestyle_hunter
-				martial >= 15
+				martial >= 20
 			}
 		}
 		add_trait = bloodhound_knight
@@ -383,7 +377,7 @@ er_knights.0001 = { #become a knight
 		name = er_knights.0001.k
 		trigger = {
 			AND = {
-				learning >= 15
+				learning >= 20
 				OR = {
 					has_trait = diligent
 					has_trait = ambitious
@@ -395,8 +389,8 @@ er_knights.0001 = { #become a knight
 		ai_chance = {
 			base = 50 
 			modifier = {  
-				add = 20
-				learning >= 15
+				add = 10
+				learning >= 20
 			}
 			modifier = {  
 				add = 20
@@ -427,6 +421,7 @@ er_knights.0001 = { #become a knight
 	option = { # become drake_knight
 		name = er_knights.0001.l
 		trigger = {
+			NOT = { culture = { has_cultural_pillar = heritage_ancient_dragon } }
 			OR = {
 				has_trait = dragon_affinity
 				has_trait = brave
@@ -481,7 +476,6 @@ er_knights.0001 = { #become a knight
 				has_trait = death_affinity
 				has_trait = diligent
 			}
-			
 		}
 		add_trait = death_knight
 		ai_chance = {
@@ -532,7 +526,6 @@ er_knights.0001 = { #become a knight
 				has_trait = calm
 				has_trait = diligent
 			}
-			
 		}
 		add_trait = ice_knight
 		ai_chance = {

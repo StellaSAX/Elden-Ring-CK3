@@ -140,14 +140,7 @@
 			house ?= { save_scope_as = new_landless_adventurer_house }
 			location ?= { save_scope_as = new_landless_adventurer_location }
 		}
-		trigger = {
-			OR = {
-				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					NOT = { religion = faith:ashari.religion }
-				}
-			}
-		}
+		trigger = { always = yes }
 		localization_key = boars
 	}
 	text = {
@@ -1804,7 +1797,7 @@ GetAdventureNamePrefixes = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -3237,7 +3230,7 @@ GetAdventureNameBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -3334,7 +3327,7 @@ GetAdventureNameBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# NOR = {
@@ -3450,12 +3443,6 @@ GetAdventureNameBand = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith = faith:catholic
-					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
-					}
-				}
 			}
 		}
 		localization_key = cavaliers
@@ -3492,7 +3479,7 @@ GetAdventureNameBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -3616,7 +3603,7 @@ GetAdventureNameBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					OR = {
 						has_education_martial_trigger = yes
@@ -3641,7 +3628,7 @@ GetAdventureNameBand = {
 				scope:new_landless_adventurer ?= {
 					culture = {
 						NOT = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 				}
@@ -3660,7 +3647,7 @@ GetAdventureNameBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -3918,7 +3905,7 @@ GetAdventureNameBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					OR = {
 						has_education_martial_trigger = yes
@@ -4065,7 +4052,7 @@ GetAdventureNameBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -4085,7 +4072,7 @@ GetAdventureNameBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -4145,16 +4132,6 @@ GetAdventureNameBand = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					OR = {
-						has_trait = lifestyle_mystic
-						has_trait = devoted
-						has_education_learning_trigger = yes
-					}
-					faith = {
-						has_doctrine = tenet_monasticism
-					}
-				}
 			}
 		}
 		localization_key = monks
@@ -4171,7 +4148,7 @@ GetAdventureNameBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -4191,7 +4168,7 @@ GetAdventureNameBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					# faith = faith:catholic
@@ -4562,7 +4539,7 @@ GetAdventureNameBand = {
 					}
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					prowess >= high_skill_rating
@@ -4590,7 +4567,7 @@ GetAdventureNameBand = {
 					}
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -4636,7 +4613,7 @@ GetAdventureNameBand = {
 					# }
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -4859,7 +4836,7 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					# faith.religion = religion:christianity_religion
@@ -4880,7 +4857,7 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					# faith.religion = religion:christianity_religion
@@ -4901,7 +4878,7 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					# faith.religion = religion:christianity_religion
@@ -4922,7 +4899,7 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					# faith.religion = religion:christianity_religion
@@ -4943,7 +4920,7 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					# faith.religion = religion:christianity_religion
@@ -5003,7 +4980,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_late_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_late
 					}
 					# location = {
 						# geographical_region = world_europe
@@ -5024,7 +5001,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -5088,7 +5065,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer = {
 					culture = {
-						has_cultural_era_or_later = culture_era_late_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -5133,7 +5110,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -5408,7 +5385,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -5443,7 +5420,7 @@ GetAdventureNameSuffix = {
 						# }
 					# }
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -5461,7 +5438,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -5485,7 +5462,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -5533,7 +5510,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -5650,7 +5627,7 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer = {
 					OR = {
 						has_education_learning_trigger = yes
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 					}
 					# location = {
 						# NOR = {
@@ -5829,9 +5806,6 @@ GetAdventureNameSuffix = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith.religion = religion:christianity_religion
-				}
 			}
 		}
 		localization_key = belfry
@@ -6228,7 +6202,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# NOR = {
@@ -6278,7 +6252,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -6332,7 +6306,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -6354,7 +6328,7 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_education_learning_trigger = yes
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 					}
 					# location = {
 						# NOR = {
@@ -6378,7 +6352,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# NOR = {
@@ -6403,7 +6377,7 @@ GetAdventureNameSuffix = {
 				# scope:new_landless_adventurer ?= {
 					# faith.religion = religion:christianity_religion
 					# culture = {
-						# has_cultural_era_or_later = culture_era_early_medieval
+						# has_cultural_era_or_later = culture_era_eight_millenium_late
 					# }
 				# }
 			# }
@@ -6442,7 +6416,7 @@ GetAdventureNameSuffix = {
 						# geographical_region = world_europe_west
 					# }
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -6458,18 +6432,6 @@ GetAdventureNameSuffix = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith.religion = religion:christianity_religion
-					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
-					}
-					# location = {
-						# NOR = {
-							# geographical_region = world_asia_east
-							# geographical_region = world_asia_southeast
-						# }
-					# }
-				}
 			}
 		}
 		localization_key = gauntlet
@@ -6531,7 +6493,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# NOR = {
@@ -6571,7 +6533,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# NOR = {
@@ -6674,7 +6636,7 @@ GetAdventureNameSuffix = {
 						# geographical_region = world_europe
 					# }
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 			}
@@ -6753,7 +6715,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 			}
@@ -6827,7 +6789,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -6870,7 +6832,7 @@ GetAdventureNameSuffix = {
 						# geographical_region = world_europe_west
 					# }
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 			}
@@ -7024,7 +6986,7 @@ GetAdventureNameSuffix = {
 					# faith.religion = religion:christianity_religion
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -7045,7 +7007,7 @@ GetAdventureNameSuffix = {
 					# faith.religion = religion:christianity_religion
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -7066,7 +7028,7 @@ GetAdventureNameSuffix = {
 					# faith.religion = religion:christianity_religion
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -7407,7 +7369,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 						NOT = {
 							has_cultural_tradition = tradition_horse_lords
 						}
@@ -7428,7 +7390,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -7479,7 +7441,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -7498,7 +7460,7 @@ GetAdventureNameSuffix = {
 				# scope:new_landless_adventurer ?= {
 					# culture = {
 						# OR = {
-							# has_cultural_era_or_later = culture_era_early_medieval
+							# has_cultural_era_or_later = culture_era_eight_millenium_late
 							# this = culture:greek
 							# this = culture:roman
 							# any_parent_culture_or_above = {
@@ -7549,9 +7511,6 @@ GetAdventureNameSuffix = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith.religion = religion:christianity_religion
-				}
 			}
 		}
 		localization_key = narthex
@@ -7621,17 +7580,6 @@ GetAdventureNameSuffix = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					is_female = yes
-					faith = {
-						has_doctrine = tenet_monasticism
-					}
-					OR = {
-						has_trait = lifestyle_mystic
-						has_trait = scholar
-						has_education_learning_trigger = yes
-					}
-				}
 			}
 		}
 		localization_key = nunnery
@@ -7728,7 +7676,7 @@ GetAdventureNameSuffix = {
 					# faith.religion = religion:christianity_religion
 					# OR = {
 						# has_trait = devoted
-						# has_trait = scholar
+						# has_trait = lifestyle_scholar
 						# has_education_learning_trigger = yes
 					# }
 				# }
@@ -7836,7 +7784,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -7860,7 +7808,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -7884,7 +7832,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# OR = {
@@ -7908,7 +7856,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					has_education_intrigue_trigger = yes
 					# location = {
@@ -7933,7 +7881,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					has_education_diplomacy_trigger = yes
 					# location = {
@@ -8011,7 +7959,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					has_education_diplomacy_trigger = yes
 					# location = {
@@ -8078,7 +8026,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -8100,10 +8048,6 @@ GetAdventureNameSuffix = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith.religion = religion:christianity_religion
-					ai_zeal >= low_positive_ai_value
-				}
 			}
 		}
 		localization_key = pilgrimage
@@ -8196,7 +8140,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# NOR = {
@@ -8255,16 +8199,6 @@ GetAdventureNameSuffix = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith = {
-						has_doctrine = tenet_monasticism
-					}
-					OR = {
-						has_trait = lifestyle_mystic
-						has_trait = scholar
-						has_education_learning_trigger = yes
-					}
-				}
 			}
 		}
 		localization_key = priory
@@ -8379,7 +8313,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					location = {
 						OR = {
@@ -8802,7 +8736,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -8888,7 +8822,7 @@ GetAdventureNameSuffix = {
 				# NOT = { exists = scope:new_landless_adventurer }
 				# scope:new_landless_adventurer ?= {
 					# culture = {
-						# has_cultural_era_or_later = culture_era_high_medieval
+						# has_cultural_era_or_later = culture_era_ninth_millenium_early
 					# }
 					# location = {
 						# geographical_region = world_europe_west
@@ -8909,7 +8843,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -8951,7 +8885,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -9114,7 +9048,7 @@ GetAdventureNameSuffix = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# OR = {
@@ -9677,16 +9611,6 @@ GetAdventureNameSuffix = {
 				scope:new_landless_adventurer ?= {
 					has_trait = fecund
 					ai_honor <= medium_negative_ai_value
-					#too rude
-					NOT = {
-						faith.religion = religion:islam_religion
-					}
-					# location = {
-						# NOR = {
-							# geographical_region = world_asia_east
-							# geographical_region = world_asia_southeast
-						# }
-					# }
 				}
 			}
 		}
@@ -10180,7 +10104,7 @@ GetAdventureNameWeapon = {
 				# NOT = { exists = scope:new_landless_adventurer }
 				# scope:new_landless_adventurer = {
 					# culture = {
-						# has_cultural_era_or_later = culture_era_high_medieval
+						# has_cultural_era_or_later = culture_era_ninth_millenium_early
 					# }
 					# location = {
 						# geographical_region = world_europe_west
@@ -10243,7 +10167,7 @@ GetAdventureNameWeapon = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -10267,7 +10191,7 @@ GetAdventureNameWeapon = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -10315,7 +10239,7 @@ GetAdventureNameWeapon = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -10336,7 +10260,7 @@ GetAdventureNameWeapon = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# geographical_region = world_europe_west
@@ -10666,7 +10590,7 @@ GetAdventureNameSwordBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -10766,10 +10690,6 @@ GetAdventureNameSwordBand = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith.religion = religion:christianity_religion
-					ai_zeal > low_positive_ai_value
-				}
 			}
 		}
 		localization_key = pilgrims
@@ -10802,7 +10722,7 @@ GetAdventureNameSwordBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -10822,7 +10742,7 @@ GetAdventureNameSwordBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -10882,16 +10802,6 @@ GetAdventureNameSwordBand = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					OR = {
-						has_trait = lifestyle_mystic
-						has_trait = devoted
-						has_education_learning_trigger = yes
-					}
-					faith = {
-						has_doctrine = tenet_monasticism
-					}
-				}
 			}
 		}
 		localization_key = monks
@@ -11177,7 +11087,7 @@ GetAdventureNameSwordBand = {
 					# }
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					prowess >= high_skill_rating
@@ -11205,7 +11115,7 @@ GetAdventureNameSwordBand = {
 					}
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -11251,7 +11161,7 @@ GetAdventureNameSwordBand = {
 					# }
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -11319,7 +11229,7 @@ GetAdventureNameReverentBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -11422,7 +11332,7 @@ GetAdventureNameReverentBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					# location = {
 						# NOR = {
@@ -11542,7 +11452,7 @@ GetAdventureNameReverentBand = {
 				scope:new_landless_adventurer ?= {
 					# faith = faith:catholic
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 			}
@@ -11581,7 +11491,7 @@ GetAdventureNameReverentBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					# location = {
 						# NOR = {
@@ -11603,9 +11513,6 @@ GetAdventureNameReverentBand = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					faith = faith:catholic
-				}
 			}
 		}
 		localization_key = paladins
@@ -11684,7 +11591,7 @@ GetAdventureNameReverentBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					OR = {
 						has_education_martial_trigger = yes
@@ -11709,7 +11616,7 @@ GetAdventureNameReverentBand = {
 				scope:new_landless_adventurer ?= {
 					culture = {
 						NOT = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 				}
@@ -11728,7 +11635,7 @@ GetAdventureNameReverentBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 			}
@@ -11891,7 +11798,7 @@ GetAdventureNameReverentBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -11911,7 +11818,7 @@ GetAdventureNameReverentBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -11971,16 +11878,6 @@ GetAdventureNameReverentBand = {
 		trigger = {
 			OR = {
 				NOT = { exists = scope:new_landless_adventurer }
-				scope:new_landless_adventurer ?= {
-					OR = {
-						has_trait = lifestyle_mystic
-						has_trait = devoted
-						has_education_learning_trigger = yes
-					}
-					faith = {
-						has_doctrine = tenet_monasticism
-					}
-				}
 			}
 		}
 		localization_key = monks
@@ -12018,7 +11915,7 @@ GetAdventureNameReverentBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					ai_zeal >= low_positive_ai_value
@@ -12039,7 +11936,7 @@ GetAdventureNameReverentBand = {
 				scope:new_landless_adventurer ?= {
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					# faith = faith:catholic
@@ -12267,7 +12164,7 @@ GetAdventureNameReverentBand = {
 				NOT = { exists = scope:new_landless_adventurer }
 				scope:new_landless_adventurer ?= {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					OR = {
 						has_education_martial_trigger = yes
@@ -12373,7 +12270,7 @@ GetAdventureNameReverentBand = {
 					# }
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 					prowess >= high_skill_rating
@@ -12401,7 +12298,7 @@ GetAdventureNameReverentBand = {
 					}
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}
@@ -12447,7 +12344,7 @@ GetAdventureNameReverentBand = {
 					# }
 					OR = {
 						has_trait = lifestyle_mystic
-						has_trait = scholar
+						has_trait = lifestyle_scholar
 						has_education_learning_trigger = yes
 					}
 				}

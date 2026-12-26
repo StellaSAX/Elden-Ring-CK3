@@ -24,16 +24,20 @@
 				has_variable = great_rune_variable		
 			}
 		}
+		OR = {
+			is_god = yes
+			is_demigod = yes
+		}
 	}
 	
 	is_valid = {
 		is_independent_ruler = yes
         is_landed = yes
 		piety_level >= high_piety_level
-		OR = {
-			is_god = yes
-			is_demigod = yes
-		}
+		#OR = {
+		#	is_god = yes
+		#	is_demigod = yes
+		#}
 	}
 
 	is_valid_showing_failures_only = {
@@ -87,6 +91,7 @@ create_elden_ring_decisions = {
 				has_variable = elden_ring_variable		
 			}
 		}
+		is_god = yes
 	}
 	
 	is_valid = {

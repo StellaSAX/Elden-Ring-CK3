@@ -31,9 +31,9 @@
  gain_trait_death_companion_desc:0 "I hear their call, they want warmth even now. After their Death."
  gain_trait_black_assassin_desc:0 "I hide in the shadows already, now i will also be the one to use a knife blessed by death."
  gain_trait_godskin_apostle_desc:0 "The flame in my heatf burns, the black flame wishes to burn all around it, and i am goint to let it free."
- gain_trait_fire_monk_desc:0 "Let's search for a book that will teach me how to use the flame in my heart."
- gain_trait_snow_witch_desc:0 "I feel the cold in my bones, i am going to search for a way to let my enemies sufer it."
- gain_trait_sanguine_noble_desc:0 "My blood is strong, a symbol of my power, I declare myself a noble of a bloody lineage."
+ gain_trait_fire_monk_desc:0 "I shall search for a book that will teach me how to use the flame in my heart."
+ gain_trait_snow_witch_desc:0 "I feel the cold in my bones, I am going to search for a way for my enemies to suffer the cold too."
+ gain_trait_sanguine_noble_desc:0 "My blood is strong, a symbol of my power! I declare myself a noble of a bloody lineage."
 
  gain_trait_death_companion_confirm:0 "Become a Deathcompanion"
  gain_trait_black_assassin_confirm:0 "Become a Black Knife Assassin"
@@ -137,9 +137,9 @@
  no_lover_or_soulmate:0 "No Lover or Soulmate"
  have_more_than_0_piety:0 "More than 0 piety"
  
- become_perfumer_decision:0 "Become Perfumer"
+ become_perfumer_decision:0 "Research the Arts of Perfuming"
  become_perfumer_decision_desc:0 "The duty of the perfumer is that of an apothecary, they learn the art of mixing spices and flower to heal the people's suffering.\n\nBut this knowledge could be used for nefarious ends like the creation of poisons and explosives."
- become_perfumer_decision_tooltip:0 "Become Perfumer"
+ become_perfumer_decision_tooltip:0 "Research Perfuming"
  become_perfumer_decision_confirm:0 "Bring me books about perfumes"
  
  expand_gelmir:0 "Expand Gelmir Towards the Plateau"
@@ -210,7 +210,7 @@
  remove_access_to_shadowland_tooltip:0 "POOP!"
  
  get_special_weapon_elden_ring:0 "Get Special Sword"
- get_special_weapon_elden_ring_desc:0 "I am a skilled warrior but don't have a weapon up to my standards, maybe i should commission something that will make it clear that i am a knight."
+ get_special_weapon_elden_ring_desc:0 "I am a skilled warrior but don't have a weapon up to my standards, maybe I should commission something that will make it clear that I am a knight."
  get_special_weapon_elden_ring_confirm:0 "Bring a Blacksmith"
  get_special_weapon_elden_ring_tooltip:0 "Get Special Sword"
  get_special_weapon_elden_ring.tt:0 "Obtain a Special Sword"
@@ -224,7 +224,9 @@
  # Establish Rise
  er_establish_rise:0 "Establish Rise"
  er_establish_rise_desc:0 "Rising"
- must_be_sorcerer_expert_or_above:0 "You must be an expert [Select_CString(sorcerer.IsFemale,'Sorceress','Sorcerer')|l] or above"
+ er_establish_rise_confirm:0 "Let my name be known"
+ er_establish_rise_tooltip:0 "Begin the construction of your very own rise."
+ must_be_sorcerer_expert_or_above:0 "You must be an expert [Select_CString(sorcerer.IsFemale,'Sorceress','Sorcerer')|l] of the Carian or Glintstone arts."
  must_be_famous_sorcerer:0 "Must be a famous or established [Select_CString(sorcerer.IsFemale,'Sorceress','Sorcerer')|l]"
  er_establish_rise.relation_toast.title:0 "Rise Established"
  er_establish_rise.relation_toast.tt:0 "Your [receiver.Custom2('RelationToMe', SCOPE.sC('founder'))] has established [founder.GetHerHis] own personal rise in [barony.GetName]."
@@ -233,3 +235,28 @@
  remove_no_marriage_desc:0 "I decided to not get married because of how complex the situation was, but now someone convinced me that it would not be a bad idea to get a partner."
  remove_no_marriage_confirm:0 "Who shall be my consort?"
  remove_no_marriage_tooltip:0 "Allow yourself marriage"
+ 
+ gather_fire_pots_caelid:0 "Gather Fire Pots"
+ gather_fire_pots_caelid_desc:0 "Caelid must be cleansed of the Scarlet Rot! No sorcerer or wise man have been able to conjure up a solution for this matter, but I can. The rot must be utterly burned down to its roots, deep beneath the earth, so that nothing of it will remain. Caelid will be scarred by this action, but the earth will heal... in time... But the Scarlet Rot may never return."
+ gather_fire_pots_caelid_confirm:0 "Burn the Rot Down!"
+ gather_fire_pots_caelid_tooltip:0 "Gather the Fire Pots required to burn the Scarlet Rot in Caelid down"
+ gather_fire_pots_caelid_effect_tt:0 "The [GetTrait('scarlet_rot').GetName( GetNullCharacter )] will gradually burn down within the next couple of years until it fully dissipates."
+ gather_fire_pots_caelid_opinion_tt:0 "Those who live in Caelid will greatly dislike this action"
+ burn_down_caelid_tt:0 "The lands where the Scarlet Rot once resided will have [GetModifier('caelid_burned').GetNameWithTooltip] for 300 years"
+ 
+ must_be_master_cleric:0 "You must be a master Cleric of either the Order, Erdtree or Two Finger arts."
+ has_gold_producing_county_tt:0 "Your realm controls a Gold producing county."
+ destroy_rot_unalloyed_tt:0 "The [GetTrait('scarlet_rot').GetName( GetNullCharacter )] will gradually wither away within the next couple of years until it fully dissipates."
+ 
+ gather_unalloyed_gold_caelid:0 "Create Unalloyed Gold"
+ gather_unalloyed_gold_caelid_desc:0 "A way must be found to cure Caelid from the Scarlet Rot. Perhaps we can mimic the ways Miquella used to create Unalloyed Gold, except in this case in far greater quantities than he ever did.\n\nIf we can procure this much Unalloyed Gold with mastery of the Incantation arts, we can perhaps create a magnificent blanket of Unalloyed God, in a manner of speaking, to cover the affected areas of Caelid and in time rid it of the rot that has plagued it for so long."
+ gather_unalloyed_gold_caelid_confirm:0 "Cleanse the Rot!"
+ gather_unalloyed_gold_caelid_tooltip:0 "Create Large amounts of Unalloyed Gold to fight the Scarlet Rot in Caelid"
+ cure_caelid_opinion_tt:0 "Those who live in Caelid will greatly approve of this action"
+ 
+ end_the_crusade:0 "End the Crusade"
+ end_the_crusade_desc:0 "TEMP"
+ end_the_crusade_confirm:0 "Time to put down the spear."
+ end_the_crusade_tooltip:0 "End the crusade that has lasted for so many millenia"
+ end_crusade_vassal_tt:0 "Every vassal and tributary becomes independent"
+ messmer_no_high_tier_titles_tt:0 "The Crusade situation doesnt allow you to manually create titles of a higher rank than Duchies"

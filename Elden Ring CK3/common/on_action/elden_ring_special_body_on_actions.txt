@@ -1,0 +1,36 @@
+﻿random_yearly_everyone_pulse = {
+	on_actions = {
+		er_special_body_weight_pulse
+	}
+}
+
+er_special_body_weight_pulse = {
+	trigger = {
+		OR = {
+			has_special_body = yes
+			is_god_or_demigod = yes
+		}
+	}
+	effect = {
+		er_reset_special_body_weight_effect = yes
+	}
+}
+
+on_trait_gained = {
+	on_actions = {
+		er_special_body_remove_drunkard
+	}
+}
+
+er_special_body_remove_drunkard = {
+	trigger = {
+		scope:trait = trait:drunkard
+		OR = {
+			has_special_body = yes
+			is_god_or_demigod = yes
+		}
+	}
+	effect = {
+		remove_trait = drunkard
+	}
+}

@@ -1,0 +1,75 @@
+﻿# Never shown and never pickable. It only makes the vanilla demand and building parameters exist,
+# so buildings that ask for them no longer log errors.
+# To bring a demand into play, copy its line into the parameters of one of your own traditions or heritages.
+tradition_er_unused_parameters = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = mediterranean
+		4 = hornsent.dds
+	}
+
+	is_shown = { always = no }
+	can_pick = { always = no }
+
+	parameters = {
+		amber_amulets = yes
+		block_printing_scriptorium_bonuses = yes
+		bookkeeping_collect_taxes_bonus = yes
+		butter_tea_drinking = yes
+		castle_wine_demand = yes
+		cattle_wealth = yes
+		champa_rice_building_bonuses = yes
+		cheaper_adventure_inspiration = yes
+		cheaper_book_inspiration = yes
+		chinese_ceramics_barter = yes
+		cloth_mordant_alum = yes
+		coastal_holding_bonuses = yes
+		coastal_tribe_bonuses = yes
+		coking_smith_bonuses = yes
+		copper_casting = yes
+		cupellation_mine_building_bonuses = yes
+		dyed_finery_demand = yes
+		fleet_timber_imports = yes
+		fur_trimmed_finery = yes
+		fustian_weaving = yes
+		gilded_temples = yes
+		glass_bead_trade = yes
+		halakha_rabbinic_education_competitiveness = yes
+		halakha_toraic_education_capacity = yes
+		hetaireia_guard = yes
+		imported_porcelain_display = yes
+		imported_war_horses = yes
+		ivory_carving_patronage = yes
+		may_commission_kris = yes
+		northern_beer_imports = yes
+		northern_salt_curing = yes
+		northern_wine_imports = yes
+		physician_pharmacopoeia_bonus = yes
+		reduces_court_fashion_costs_parameter = yes
+		saharan_cloth_imports = yes
+		saharan_gold_minting = yes
+		saharan_salt_reliance = yes
+		silver_ingot_currency = yes
+		song_horse_shortage = yes
+		spiced_cuisine = yes
+		steppe_border_trade = yes
+		steppe_hunt_success_chance = yes
+		steppe_sable_finery = yes
+		temple_silver_offerings = yes
+		tiefutu_iron_armor = yes
+		unlock_dragon_kiln_buildings = yes
+		unlock_lacquerware_buildings = yes
+		unlocks_rice_winery = yes
+		unlocks_tea_house_buildings = yes
+		war_paint_dyes_demand = yes
+		waterworks_agricultural_bonuses = yes
+	}
+
+	cost = {
+		prestige = { value = tradition_base_cost }
+	}
+
+	ai_will_do = { value = 0 }
+}

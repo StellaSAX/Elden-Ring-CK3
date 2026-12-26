@@ -1,0 +1,126 @@
+﻿er_colonize_gold_cost = {
+	value = 300
+	if = {
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = plains
+					terrain = farmlands
+					terrain = floodplains
+					terrain = steppe
+					terrain = drylands
+					terrain = oasis
+				}
+			}
+		}
+		value = 300
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = forest
+					terrain = taiga
+				}
+			}
+		}
+		value = 400
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				terrain = desert
+			}
+		}
+		value = 450
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = hills
+					terrain = terraced_hills
+					terrain = wetlands
+					terrain = jungle
+				}
+			}
+		}
+		value = 500
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+		value = 600
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				terrain = bog_poison
+			}
+		}
+		value = 700
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				terrain = narrow_path
+			}
+		}
+		value = 750
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				OR = {
+					terrain = scarlet_swamp
+					terrain = abyssal_woods
+				}
+			}
+		}
+		value = 850
+	}
+	else_if = {
+		limit = {
+			title_province ?= {
+				terrain = lava_lake
+			}
+		}
+		value = 1000
+	}
+}
+
+#Yearly chance for AI colonization, base chance is 30, certain traits can increase or decrease said chance
+er_ai_colonize_chance = {
+	value = 20
+	if = { limit = { has_trait = ambitious } add = 15 }
+	if = { limit = { has_trait = diligent } add = 10 }
+	if = { limit = { has_trait = arrogant } add = 8 }
+	if = { limit = { has_trait = greedy } add = 5 }
+	if = { limit = { has_trait = brave } add = 3 }
+	if = { limit = { has_trait = craven } add = -3 }
+	if = { limit = { has_trait = content } add = -5 }
+	if = { limit = { has_trait = lazy } add = -10 }
+	if = { limit = { has_trait = depressed_1 } add = -15 }
+	if = { limit = { has_trait = depressed_genetic } add = -15 }
+	min = 5
+	max = 60
+}
+
+#AI will colonize if it has the required money for it plus 100 gold on reserve so it has spare money left
+er_ai_colonize_gold_needed = {
+	value = er_colonize_gold_cost
+	add = 100
+}
+
+#Cheap pre-check before the AI searches for a county: the cheapest colonize price (open land) plus the 100 gold reserve.
+#Keep this in step with the lowest price in er_colonize_gold_cost.
+er_ai_colonize_min_gold = {
+	value = 300
+	add = 100
+}

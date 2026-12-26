@@ -316,13 +316,13 @@ sorcery_glintstone = {
 	}
 	
 	triggered_opinion = {
-		parameter = glinststone_affinity_illegal
-		opinion_modifier = glinststone_affinity_crime
+		parameter = glintstone_affinity_illegal
+		opinion_modifier = glintstone_affinity_crime
 		ignore_opinion_value_if_same_trait = yes
 	}
 	triggered_opinion = {
-		parameter = glinststone_affinity_shunned
-		opinion_modifier = glinststone_affinity_intolerant
+		parameter = glintstone_affinity_shunned
+		opinion_modifier = glintstone_affinity_intolerant
 		ignore_opinion_value_if_same_trait = yes
 	}
 }
@@ -3134,7 +3134,7 @@ incantation_crucible = {
 			movement_speed = 0.02
 			accolade_glory_gain_mult = 0.04
 			monthly_prestige_gain_mult = 0.02
-			development_decline_factor = -0.1
+			prosperity_decline_factor = -0.1
 		}
 	}
 	
@@ -3542,7 +3542,7 @@ incantation_dragon_communion = {
 			stress_gain_mult = 0.2
 			life_expectancy = 100
 			dread_gain_mult = 0.1
-			can_have_children = no
+			fertility = -10
 			character_travel_speed = 2
 		}
 	}
@@ -4332,8 +4332,7 @@ incantation_frenzy = {
 			general_opinion = -10
 			dread_baseline_add = 5
 			stress_gain_mult = -0.03
-			development_growth_factor = -0.05
-			development_decline_factor = 0.05
+			prosperity_growth_factor = -0.04
 			county_fertility_growth_mult = -0.05
 		}
 		40 = {
@@ -4342,8 +4341,7 @@ incantation_frenzy = {
 			general_opinion = -10
 			dread_baseline_add = 5
 			stress_gain_mult = -0.04
-			development_growth_factor = -0.1
-			development_decline_factor = 0.1
+			prosperity_growth_factor = -0.08
 			county_fertility_growth_mult = -0.1
 		}
 		60 = {
@@ -4352,8 +4350,7 @@ incantation_frenzy = {
 			general_opinion = -10
 			dread_baseline_add = 5
 			stress_gain_mult = -0.05
-			development_growth_factor = -0.15
-			development_decline_factor = 0.15
+			prosperity_growth_factor = -0.12
 			county_fertility_growth_mult = -0.15
 		}
 		80 = {
@@ -4362,8 +4359,7 @@ incantation_frenzy = {
 			general_opinion = -10
 			dread_baseline_add = 5
 			stress_gain_mult = -0.06
-			development_growth_factor = -0.2
-			development_decline_factor = 0.2
+			prosperity_growth_factor = -0.16
 			county_fertility_growth_mult = -0.2
 		}
 		100 = {
@@ -4374,8 +4370,7 @@ incantation_frenzy = {
 			dread_baseline_add = 5
 			dread_gain_mult = 1.0
 			stress_gain_mult = -0.12
-			development_growth_factor = -0.4
-			development_decline_factor = 0.4
+			prosperity_growth_factor = -0.2
 			county_fertility_growth_mult = -0.4
 		}
 	}
@@ -5718,14 +5713,23 @@ moon_princess = {
 	ruler_designer_cost = 500
 	#immortal = yes
 	#set_immortal_age = 25
-	life_expectancy = 99999
-	years_of_fertility = 99999
+	life_expectancy = 50000
+	years_of_fertility = 50000
 	negate_health_penalty_add = 5
-	health = 10
-	fertility = -0.2
+	health = 5
 	no_prowess_loss_from_age = yes
+	
+	enemy_hostile_scheme_phase_duration_add = 365
+	enemy_hostile_scheme_success_chance_growth_add = -10
+	enemy_personal_scheme_success_chance_add = -50
+	
+	flag = immune_to_disease
 	
 	ai_greed = very_high_positive_ai_value
 	ai_energy = very_high_positive_ai_value
 	ai_boldness = high_positive_ai_value
+	
+	opposites = {
+		incapable
+	}
 }

@@ -2,7 +2,7 @@
 	icon = tenet_primordial_curse
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -20,7 +20,7 @@
 		has_doctrine = doctrine_erdtree_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_golden_order_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	
@@ -61,7 +61,7 @@ tenet_great_spiral = {
 	icon = tenet_great_spiral
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -79,7 +79,7 @@ tenet_great_spiral = {
 		has_doctrine = doctrine_spiral_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_golden_order_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	
@@ -123,7 +123,7 @@ tenet_ancient_dragon = {
 	icon = tenet_primordial_curse
 	piety_cost = {
 		if = {
-			limit = { religion_tag = dragon_religion }
+			limit = { rite_religion_tag = dragon_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -144,11 +144,11 @@ tenet_ancient_dragon = {
 		}
 		custom_description = {
 			text = incompatible_tenet_bayle_desc
-			NOT = { doctrine:tenet_bayle_dragon = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_bayle_dragon = { is_in_list = selected_doctrines } }	
 		}
 		custom_description = {
 			text = incompatible_tenet_ancient_dragon_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 5
@@ -166,7 +166,7 @@ tenet_ancient_dragon = {
 	character_modifier = {
 		advantage = 5
 		army_toughness_mult = 0.1
-		prestige_gain_mult = 0.1
+		monthly_prestige_gain_mult = 0.1
 		short_reign_duration_mult = -0.15
 	}
 	
@@ -175,7 +175,7 @@ tenet_ancient_dragon = {
 			drake_knight = { weight = 20 scale = 1 }
 		}
 		sins = {
-			lesser_dragon_elden_ring = { weight = 20 scale = 1 }
+			lesser_dragon = { weight = 20 scale = 1 }
 		}
 	}
 	
@@ -185,7 +185,7 @@ tenet_bayle_dragon = {
 	icon = tenet_bayle_dragon
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -200,11 +200,11 @@ tenet_bayle_dragon = {
 	can_pick = {
 		custom_description = {
 			text = incompatible_tenet_ancient_dragon_desc
-			NOT = { doctrine:tenet_ancient_dragon = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_ancient_dragon = { is_in_list = selected_doctrines } }	
 		}
 		custom_description = {
 			text = incompatible_tenet_golden_order_desc
-			NOT = { doctrine:tenet_golden_order = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_golden_order = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 5
@@ -231,7 +231,7 @@ tenet_bayle_dragon = {
 	
 	traits = {
 		virtues = { 
-			lesser_dragon_elden_ring = { weight = 20 scale = 1 }
+			lesser_dragon = { weight = 20 scale = 1 }
 		}
 		sins = { 
 			drake_knight = { weight = 20 scale = 1 }
@@ -244,7 +244,7 @@ tenet_dragon_cult = {
 	icon = tenet_dragon_cult
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -302,13 +302,13 @@ tenet_dragon_cult = {
 	
 	character_modifier = {
 		advantage = 5
-		prestige_gain_mult = 0.1
+		monthly_prestige_gain_mult = 0.1
 		short_reign_duration_mult = -0.15
 	}
 	
 	traits = {
 		virtues = { 
-			ancient_dragon_elden_ring = { weight = 15 scale = 1 }
+			ancient_dragon = { weight = 15 scale = 1 }
 			incantation_dragon_cult = { weight = 15 scale = 1 }
 			incantation_dragon_communion = { weight = 15 scale = 1 }
 		}
@@ -319,7 +319,7 @@ tenet_golden_order = {
 	icon = tenet_golden_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -336,7 +336,7 @@ tenet_golden_order = {
 		has_doctrine = doctrine_order_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_primordial_desc
-			NOT = { doctrine:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 5
@@ -377,7 +377,7 @@ tenet_unalloyed_order = {
 	icon = tenet_unalloyed_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -393,7 +393,7 @@ tenet_unalloyed_order = {
 		has_doctrine = doctrine_order_affinity_virtuous
 		custom_description = {
 			text = incompatible_tenet_primordial_desc
-			NOT = { doctrine:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
+			NOT = { tenet:tenet_primordial_curse = { is_in_list = selected_doctrines } }	
 		}
 	}
 	divergence_multiplier = 3
@@ -426,7 +426,7 @@ tenet_glintstone = { #all things glintstone related, we love magic here
 	icon = tenet_glintstone
 	piety_cost = {
 		if = {
-			limit = { religion_tag = cosmos_religion }
+			limit = { rite_religion_tag = cosmos_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -469,7 +469,7 @@ tenet_destroy_golden_order = { #enemy of all the order faiths( for the dungeater
 	icon = tenet_golden_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = cosmos_religion }
+			limit = { rite_religion_tag = cosmos_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -488,7 +488,7 @@ tenet_destroy_golden_order = { #enemy of all the order faiths( for the dungeater
 		}
 	}
 	
-	divergence_multiplier = 5
+	divergence_multiplier = 1
 
 	parameters = {
 		enemy_of_order_religion #for localization
@@ -515,9 +515,6 @@ tenet_destroy_golden_order = { #enemy of all the order faiths( for the dungeater
 		hostility_level_override = {
 			order_hostility_doctrine = evil
 		}
-		parameter_opinion_override = {
-			order_syncretic_recipient = -30
-		}
 	}
 	
 	traits = {
@@ -531,7 +528,7 @@ tenet_live_in_death = {
 	icon = tenet_live_in_death
 	piety_cost = {
 		if = {
-			limit = { religion_tag = cosmos_religion }
+			limit = { rite_religion_tag = cosmos_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -547,12 +544,19 @@ tenet_live_in_death = {
 		has_doctrine = doctrine_death_affinity_virtuous
 	}
 	divergence_multiplier = 5
+	
 	parameters = {
 		death_sorcery_bonuses
 		clergy_can_fight
 		no_seek_indulgences
 		unattractive_for_character_conversions
 	}
+	
+	personal_tenet_modifier = {
+		undead_maintenance_mult = -0.15
+		undead_recruitment_cost_mult = -0.10
+	}
+	
 	personal_tenet_parameters = {
 		clergy_can_fight_personal
 	}
@@ -622,7 +626,7 @@ tenet_st_trinas_blessing = {
 	icon = tenet_st_trinas_blessing
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -682,7 +686,7 @@ tenet_golden_order_syncretism = {
 	icon = tenet_golden_order
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -741,7 +745,7 @@ tenet_children_of_the_badlands = {
 	icon = tenet_children_of_the_badlands
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -773,17 +777,15 @@ tenet_children_of_the_badlands = {
 	personal_tenet_modifier = {	
 		stress_loss_mult = 0.15
 		army_damage_mult = 0.10
-		pursuit_mult = 0.15
-		county_conversion_speed = 0.1
+		army_pursuit_mult = 0.15
 		monthly_prestige = 0.25
 	}
 	
 	character_modifier = {
 		stress_loss_mult = 0.05
 		army_damage_mult = 0.05
-		pursuit_mult = 0.15
-		county_conversion_speed = 0.1
-		development_growth_factor = -0.05
+		army_pursuit_mult = 0.15
+		prosperity_growth_factor = -0.05
 	}
 	
 	traits = {
@@ -798,7 +800,7 @@ tenet_giants_flame = {
 	icon = tenet_giants_flame
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -818,7 +820,6 @@ tenet_giants_flame = {
 	}
 	personal_tenet_modifier = {	
 		army_damage_mult = 0.10
-		county_conversion_speed = 0.1
 		maa_siege_value_mult = 0.1
 	}
 
@@ -834,9 +835,8 @@ tenet_giants_flame = {
 	
 	character_modifier = {
 		dread_gain_mult = 0.3
-		hostile_scheme_power_mult = 0.1
+		owned_hostile_scheme_success_chance_add = 5
 		siege_phase_time = -0.1
-		conversion_resistance = 0.2
 	}
 	
 	traits = {
@@ -854,7 +854,7 @@ tenet_frenzied_flame = {
 	icon = tenet_frenzied_flame
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -881,15 +881,13 @@ tenet_frenzied_flame = {
 	
 	character_modifier = {
 		dread_gain_mult = 0.2
-		hostile_scheme_power_mult = 0.15
+		owned_hostile_scheme_success_chance_add = 8
 		general_opinion = -15
 		same_faith_opinion = 5
 		stress_gain_mult = 0.25
-		monthly_piety_per_stress_level = 0.2
-		faith_hostility_advantage = 10
-		monthly_control_growth = -0.1
+		monthly_control_change = -0.1
 		army_damage_mult = 0.15
-		fatal_casualties_mult = 0.1
+		hard_casualty_modifier = 0.1
 	}
 	personal_tenet_modifier = {
 		dread_gain_mult = 0.25
@@ -913,7 +911,7 @@ tenet_rot = {
 	icon = tenet_rot
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -935,13 +933,13 @@ tenet_rot = {
 	}
 	
 	personal_tenet_modifier = {
-		disease_resistance = 2.5
-		garrison_toughness = 0.2
+		epidemic_resistance = 2.5
+		garrison_size = 0.2
 		army_toughness_mult = 0.15
 	}
 	
 	character_modifier = {
-		natural_dread = 10
+		dread_baseline_add = 5
 		fertility = 0.15
 		different_faith_opinion = -10
 		attraction_opinion = -10
@@ -965,7 +963,7 @@ tenet_serpents = {
 	icon = tenet_serpents
 	piety_cost = {
 		if = {
-			limit = { religion_tag = crucible_religion_elden_ring }
+			limit = { rite_religion_tag = crucible_religion }
 			value = faith_tenet_cost_low
 		}
 		else = {
@@ -1002,7 +1000,7 @@ tenet_serpents = {
 	}
 	
 	character_modifier = {
-		hostile_scheme_power_mult = 0.2
+		owned_hostile_scheme_success_chance_add = 10
 		scheme_discovery_chance_mult = -0.1
 		ai_war_chance = 1
 		ai_war_cooldown = -0.5
@@ -1051,7 +1049,6 @@ tenet_night = {
 		dread_gain_mult = 0.25
 		different_faith_opinion = -10
 		same_faith_different_rite_opinion = 10
-		same_faith_different_rite_county_opinion_add = 15
 	}
 	
 	personal_tenet_parameters = {

@@ -1,0 +1,46 @@
+﻿end_the_crusade = {
+	ai_check_interval = 0
+
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_end_the_crusade.dds" }
+
+	decision_group_type = major
+
+	is_shown = {
+		is_messmer = yes
+		messmer_crusade_active = yes
+		has_title = title:k_messmer_army
+	}
+	
+	is_valid = {
+		stress_level >= 2
+	}
+	
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_adult = yes
+		is_at_war = no
+		is_travelling = no
+	}
+	
+	cost = {
+		prestige = 1000
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_global_variable = messmers_crusade_active
+		}
+		destroy_title = title:k_messmer_army
+		add_prestige_level = -2
+		add_piety_level = -1
+		
+		custom_tooltip = {
+			text = end_crusade_vassal_tt
+			every_vassal = { becomes_independent = yes }
+			every_tributary = { end_tributary = yes }
+		}
+	}
+	
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

@@ -26,8 +26,8 @@
  trait_mute:0 "Mute"
  trait_mute_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] is unable to speak [ROOT.GetCharacter.GetHerHis] mind — or at all."
  
- trait_puppet:0 "Puppet"
- trait_puppet_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] has been turned into a puppet."
+ trait_mindless_puppet:0 "Puppet"
+ trait_mindless_puppet_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] has been turned into a puppet."
  
  trait_death_nonpermanent:0 "Dead"
  trait_death_nonpermanent_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] has died in one way or another."
@@ -88,6 +88,8 @@
 
  trait_ice_knight:0 "Ice Knight"
  trait_ice_knight_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] is a Knight that has control over ice and snow, they move like a hail and hit like an avalanche, they are a master of winter."
+ 
+ TRAIT_FLAG_DESC_immune_to_disease:0 "Cannot be affected by most diseases"
 
  golden_knight_decision:0 "Golden Knight"
  mounted_knight_decision:0 "Mounted Knight"
@@ -220,6 +222,7 @@
  trait_track_grafting_desc:0 "Are you going to keep grafting innocents..."
 
  trait_nugget:0 "Lost Limbs"
+ trait_nugget_desc:0 "Whether lost in battle or ill fortune, this character is without both leg and arm."
  trait_nugget_character_desc:0 "Whether lost in battle or ill fortune, [ROOT.GetCharacter.GetFirstNameNoTooltip] is without both leg and arm."
 
  trait_tarnished:0 "Tarnished"
@@ -263,6 +266,9 @@
  trait_albinauric_3_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip]'s life has faded away."
  trait_track_albinauric:0 "Albinauric Aging"
  trait_track_albinauric_desc:0 "Watch your legsies."
+ 
+ trait_albinauric_second_gen:0 "Second Generation Albinauric"
+ trait_albinauric_second_gen_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] is sussy."
  
  trait_sorcery_glintstone:0 "Glintstone [Select_CString(ROOT.Char.IsFemale,'Sorceress','Sorcerer')]"
  trait_sorcery_glintstone_1:0 "Novice Glintstone [Select_CString(ROOT.Char.IsFemale,'Sorceress','Sorcerer')]"
@@ -743,3 +749,14 @@
  trait_track_incantation_two_fingers:0 "Two Fingers Incantations"
  trait_track_incantation_two_fingers_desc:0 "My fingers are powerful..."
  
+ trait_eldl_nox_race:0 "Nox"
+ trait_eldl_nox_race_desc:0 "The Nox once ruled on the surface, until their ambition drew the wrath of the Greater Will. Banished beneath the earth, they built the Eternal City under a starry sky of their own making. Hidden behind silver masks, they master the sorcery of night and living metal, and still await the day a lord of night leads them back into the light."
+ trait_eldl_nox_race_character_desc:0 "[ROOT.Char.GetFirstName] is a Nox, a descendant of the people the Greater Will banished beneath the earth."
+ 
+ trait_eldl_fire_giant:0 "Fire Giant"
+ trait_eldl_fire_giant_desc:0 "The last of the Fire Giants, the towering race that once ruled the Mountaintops. Cursed by Queen Marika to tend the Flame of Ruin, [ROOT.Char.GetSheHe] keeps watch over the Forge of the Giants, alone, since the rest of [ROOT.Char.GetHerHis] kind was slain."
+ trait_eldl_fire_giant_character_desc:0 "[ROOT.Char.GetFirstName] is the last Fire Giant, keeper of the Forge of the Giants."
+ 
+ trait_eldl_demihuman_race:0 "Demi-Human"
+ trait_eldl_demihuman_race_desc:0 "Long ago, the Demi-Humans watched the heavens and followed the course of the stars. Their minds have since dimmed, and their blood boils beneath the moon: they now gather in feral hordes in caves and ruins, ruled by their queens and their towering chieftains. Shunned by humankind, they remain fiercely loyal to their own."
+ trait_eldl_demihuman_race_character_desc:0 "[ROOT.Char.GetFirstName] is a Demi-Human, one of the feral folk shunned by humankind."

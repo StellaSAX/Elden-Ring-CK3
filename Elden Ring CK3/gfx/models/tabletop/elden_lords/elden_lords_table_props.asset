@@ -1,0 +1,62 @@
+﻿# Elden Lords - Table of the Supreme Will: props (candlestick, coins, flasks, orb, runestone).
+# Internal mesh names (...Shape) are stored in the .mesh files: do not rename them.
+pdxmesh = {
+	name = "elden_lords_table_props_mesh"
+	file = "elden_lords_table_props.mesh"
+	cull_distance = 50000
+
+	meshsettings = {
+		name = "elden_prop_candlestickShape"
+		index = 0
+		texture_diffuse = "elden_props_diffuse.dds"
+		texture_normal = "elden_props_normal.dds"
+		texture_specular = "elden_props_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_prop_coinsShape"
+		index = 0
+		texture_diffuse = "elden_props_diffuse.dds"
+		texture_normal = "elden_props_normal.dds"
+		texture_specular = "elden_props_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_prop_flasksShape"
+		index = 0
+		texture_diffuse = "elden_props_diffuse.dds"
+		texture_normal = "elden_props_normal.dds"
+		texture_specular = "elden_props_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_prop_orbShape"
+		index = 0
+		texture_diffuse = "elden_props_diffuse.dds"
+		texture_normal = "elden_props_normal.dds"
+		texture_specular = "elden_props_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_prop_runestoneShape"
+		index = 0
+		texture_diffuse = "elden_props_diffuse.dds"
+		texture_normal = "elden_props_normal.dds"
+		texture_specular = "elden_props_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "elden_lords_table_props_entity"
+	pdxmesh = "elden_lords_table_props_mesh"
+}

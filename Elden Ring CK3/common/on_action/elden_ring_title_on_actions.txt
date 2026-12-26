@@ -10,7 +10,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = fort_haight_reclaimed
-			trigger_event = er_haight.0001 days = 1
+			trigger_event = { id = er_haight.0001 days = 1 }
 		}
 		
 		if = {
@@ -22,7 +22,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_expands_realm
-			trigger_event = er_haight.0002 days = 1
+			trigger_event = { id = er_haight.0002 days = 1 }
 		}
 		
 		if = {
@@ -35,7 +35,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_expands_realm
-			trigger_event = er_haight.0002 days = 1
+			trigger_event = { id = er_haight.0002 days = 1 }
 		}
 		
 		if = {
@@ -48,7 +48,7 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_gains_stormveil
-			trigger_event = er_haight.0003 days = 1
+			trigger_event = { id = er_haight.0003 days = 1 }
 		}
 		
 		if = {
@@ -60,7 +60,35 @@
 				game_start_date >= 8301
 			}
 			set_global_variable = haight_gains_limgrave
-			trigger_event = er_haight.0004 days = 1
+			trigger_event = { id = er_haight.0004 days = 1 }
+		}
+	}
+}
+
+er_on_title_lost = {
+	effect = {
+		#Messmer losing his special kingdom title will end the crusade
+		if = {
+			limit = {
+				is_messmer = yes
+				messmer_crusade_active = yes
+				scope:title = title:k_messmer_army
+			}
+			destroy_title = title:k_messmer_army
+			remove_global_variable = messmers_crusade_active
+		}
+	}
+}
+
+er_on_title_destroyed = {
+	effect = {
+		#If messmers title is destroyed in another way it also ends the crusade
+		if = {
+			limit = {
+				messmer_crusade_active = yes
+				scope:landed_title = title:k_messmer_army
+			}
+			remove_global_variable = messmers_crusade_active
 		}
 	}
 }

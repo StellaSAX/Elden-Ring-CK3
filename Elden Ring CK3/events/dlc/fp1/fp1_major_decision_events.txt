@@ -25,6 +25,7 @@
 
 #	Founder event
 fp1_major_decisions.0001 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0001.t
 	desc = fp1_major_decisions.0001.desc
@@ -57,6 +58,7 @@ fp1_major_decisions.0001 = {
 
 #	Vassal notification event
 fp1_major_decisions.0002 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0002.t
 	desc = fp1_major_decisions.0002.desc
@@ -95,6 +97,7 @@ fp1_major_decisions.0002 = {
 
 #	Distant players notification event
 fp1_major_decisions.0003 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0003.t
 	desc = fp1_major_decisions.0003.desc
@@ -154,6 +157,7 @@ fp1_major_decisions.0003 = {
 
 #	Founder event
 fp1_major_decisions.0011 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0011.t
 	desc = fp1_major_decisions.0011.desc
@@ -172,47 +176,19 @@ fp1_major_decisions.0011 = {
 	option = {
 		name = fp1_major_decisions.0011.a
 
-		trigger = {
-			#Must have title:c_kiev in order to make it your capital.
-			any_sub_realm_county = { this = title:c_kiev }
-			#And Kiev cannot be held by a player who has _only_ title:c_kiev, unless that player is you.
-			title:c_kiev.holder = {
-				OR = {
-					is_ai = yes
-					any_held_title = {
-						count >= 1
-						title_tier = county
-						NOT = { this = title:c_kiev }
-					}
-					this = scope:founder
-				}
-			}
-		}
+		trigger = { always = no }
 
 		#Organise the usurpation/capital move of title:c_kiev if appropriate.
 		if = {
-			limit = {
-				NOT = { title:c_kiev.holder = scope:founder }
-			}
+			limit = { always = yes }
 			create_title_and_vassal_change = {
 				type = usurped
 				save_scope_as = change
 				add_claim_on_loss = yes
 			}
-			title:c_kiev = {
-				change_title_holder = {
-					holder = root
-					change = scope:change
-				}
-			}
 			resolve_title_and_vassal_change = scope:change
 		}
-		set_realm_capital = title:c_kiev
 		#Otherwise, set title:c_kiev to be scope:new_rus_capital & go through with the effect.
-		title:c_kiev = {
-			save_scope_as = new_rus_capital
-			found_capital_of_rus_scripted_effect = yes
-		}
 
 		ai_chance = {
 			#AI should always take this option if it's available.
@@ -225,16 +201,9 @@ fp1_major_decisions.0011 = {
 		name = fp1_major_decisions.0011.b
 
 		#Not generally necessary, but just to stop some weird loc eventualities.
-		trigger = {
-			NOT = { capital_county = title:c_kiev }
-		}
+		trigger = { always = yes }
 
 		#We try to use the player's current capital, but if they've moved it outside of e_russia, then we go with the default set in the standard decision entry.
-		if = {
-			limit = { capital_county.empire = title:e_russia }
-			#Formatted a little inefficiently for readability.
-			capital_county = { save_scope_as = new_rus_capital }
-		}
 		#Then enact the actual effects.
 		found_capital_of_rus_scripted_effect = yes
 
@@ -330,8 +299,7 @@ fp1_major_decisions.0013 = {
 		name = fp1_major_decisions.0013.a
 		trigger = {
 			OR = {
-				culture = { has_cultural_pillar = heritage_north_germanic }
-				culture = { has_cultural_pillar = heritage_east_slavic }
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
 			}
 		}
 
@@ -346,8 +314,7 @@ fp1_major_decisions.0013 = {
 		name = fp1_major_decisions.0013.b
 		trigger = {
 			NOR = {
-				culture = { has_cultural_pillar = heritage_north_germanic }
-				culture = { has_cultural_pillar = heritage_east_slavic }
+				culture = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner } }
 			}
 		}
 
@@ -376,6 +343,7 @@ fp1_major_decisions.0013 = {
 
 #	Founder event
 fp1_major_decisions.0021 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0021.t
 	desc = fp1_major_decisions.0021.desc
@@ -429,6 +397,7 @@ fp1_major_decisions.0021 = {
 
 #	Vassal notification event
 fp1_major_decisions.0022 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0022.t
 	desc = fp1_major_decisions.0022.desc
@@ -470,6 +439,7 @@ fp1_major_decisions.0022 = {
 
 #	Distant players notification event
 fp1_major_decisions.0023 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0023.t
 	desc = fp1_major_decisions.0023.desc
@@ -517,6 +487,7 @@ fp1_major_decisions.0023 = {
 
 #	Founder event
 fp1_major_decisions.0031 = {
+	orphan = yes
 	type = character_event
 	title = fp1_major_decisions.0031.t
 	desc = fp1_major_decisions.0031.desc
@@ -543,13 +514,11 @@ fp1_major_decisions.0031 = {
 		every_player = {
 			limit = {
 				OR = {
-					religion = religion:germanic_religion
 					save_temporary_scope_as = neighbouring_players
 					scope:founder = {
 						any_neighboring_and_across_water_top_liege_realm_owner = { this = scope:neighbouring_players }
 					}
 				}
-				#Obviously, we exempt scope:founder themselves.
 				this != scope:founder
 			}
 			#Vassal players get a separate event.
@@ -580,7 +549,7 @@ fp1_major_decisions.0031 = {
 		# Get your bonus troops.
 		forge_the_jomsvikings_maa_reward_effect = yes
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			# Usually bad form to give stress impact on single event options, but if you're cynical and taking this option, you *know* you're doing it for purely cynical reasons.
 			zealous = massive_stress_impact_loss
 			cynical = medium_stress_impact_gain
@@ -713,7 +682,7 @@ fp1_major_decisions.0033 = {
 		show_as_tooltip = {
 			scope:founder.faith = {
 				change_fervor = {
-					value = 10
+					value = significant_fervor_gain
 					desc = fervor_gain_holy_order_founded
 				}
 			}
@@ -741,14 +710,14 @@ fp1_major_decisions.0033 = {
 	option = {
 		name = {
 			trigger = {
-				religion = { is_in_family = rf_pagan }
+				religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands is_in_family = rf_shaman is_in_family = rf_serpent is_in_family = rf_rot is_in_family = rf_death is_in_family = rf_defilement is_in_family = rf_destined_death is_in_family = rf_formless is_in_family = rf_frenzied is_in_family = rf_fell } }
 			}
 			text = fp1_major_decisions.0033.b.competition
 		}
 		name = {
 			trigger = {
 				NOT = {
-					religion = { is_in_family = rf_pagan }
+					religion = { OR = { is_in_family = rf_spirits is_in_family = rf_badlands is_in_family = rf_shaman is_in_family = rf_serpent is_in_family = rf_rot is_in_family = rf_death is_in_family = rf_defilement is_in_family = rf_destined_death is_in_family = rf_formless is_in_family = rf_frenzied is_in_family = rf_fell } }
 				}
 			}
 			text = fp1_major_decisions.0033.b.heathens
@@ -832,26 +801,7 @@ fp1_major_decisions.1001 = {
 		animation = admiration
 	}
 
-	trigger = {
-		# DLC check.
-		has_fp1_dlc_trigger = yes
-		# Since this is a once-only event for e_north_sea, we can early-out by checking if we're even looking at them.
-		has_title = title:e_north_sea
-		# And that this even has never happened before.
-		NOT = { exists = global_var:had_event_fp1_major_decisions_1001 }
-		# Then, that we're within -ish the legendary frame.
-		current_date <= 1050.1.1
-		# And might actually have a problem with all this deceit.
-		NOR = {
-			has_trait = arrogant
-			has_trait = trusting
-			has_trait = deceitful
-		}
-		# Finally (for once), standard checks.
-		is_available_at_peace_adult = yes
-		# And at least one sycophantic courtier.
-		any_courtier_or_guest = { fp1_major_decisions_1001_valid_sycophant_trigger = yes }
-	}
+	trigger = { always = no }
 
 	weight_multiplier = {
 		base = 1
@@ -898,7 +848,7 @@ fp1_major_decisions.1001 = {
 		custom_tooltip = fp1_major_decisions.1001.a.tt
 		trigger_event = fp1_major_decisions.1002
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			humble = major_stress_impact_loss
 			paranoid = major_stress_impact_loss
 			honest = major_stress_impact_loss
@@ -931,7 +881,7 @@ fp1_major_decisions.1001 = {
 		# Gain some very minor stress loss for opting out.
 		## Stress loss handled in stress_impact.
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			base = minor_stress_loss
 			vengeful = minor_stress_impact_gain
 			impatient = minor_stress_impact_gain
@@ -1041,7 +991,7 @@ fp1_major_decisions.1002 = {
 			}
 		}
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			cynical = medium_stress_impact_loss
 			humble = major_stress_impact_loss
 		}
@@ -1079,7 +1029,7 @@ fp1_major_decisions.1002 = {
 			}
 		}
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			humble = major_stress_impact_loss
 			zealous = massive_stress_impact_loss
 		}
@@ -1114,7 +1064,7 @@ fp1_major_decisions.1002 = {
 					has_character_modifier = high_queen_of_the_seas_fp1_modifier
 				}
 			}
-			stress_impact = {
+			stress_and_fulfillment_impact = {
 				base = massive_stress_gain
 				paranoid = major_stress_impact_loss
 				honest = major_stress_impact_gain
@@ -1122,7 +1072,7 @@ fp1_major_decisions.1002 = {
 		}
 		## Ordinary stress otherwise.
 		else = {
-			stress_impact = {
+			stress_and_fulfillment_impact = {
 				paranoid = major_stress_impact_loss
 				honest = major_stress_impact_gain
 			}
@@ -1173,7 +1123,7 @@ fp1_major_decisions.1002 = {
 		# The court is confused and afraid.
 		fp1_major_decisions_1002_courtiers_terrified_effect = yes
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			vengeful = major_stress_impact_loss
 			forgiving = minor_stress_impact_gain
 		}
@@ -1207,7 +1157,7 @@ fp1_major_decisions.1002 = {
 		# The court is confused and afraid.
 		fp1_major_decisions_1002_courtiers_terrified_effect = yes
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			cynical = medium_stress_impact_loss
 			craven = medium_stress_impact_gain
 			zealous = medium_stress_impact_gain
@@ -1251,6 +1201,7 @@ scripted_effect fp1_1011_gib_pretty_hair_effect = {
 
 #	Tanglehair becomes Fairhair.
 fp1_major_decisions.1011 = {
+	orphan = yes
 	type = character_event
 	window = big_event_window
 	title = fp1_major_decisions.1011.t
@@ -1279,61 +1230,6 @@ fp1_major_decisions.1011 = {
 	immediate = {
 		play_music_cue = "mx_cue_succession"
 		# Check to see if Gyda is still around and kicking, and if so, treat this as a romance.
-		character:166044 = {
-			hidden_effect = {
-				if = {
-					limit = {
-						betrothed ?= {
-							NOR = {
-								this = character:144000
-								is_ai = no
-							}
-						}
-					}
-					break_betrothal = betrothed
-				}
-				else_if = {
-					limit = {
-						is_adult = yes
-						is_married = yes
-						any_spouse = {
-							NOR = {
-								this = character:144000
-								is_ai = no
-							}
-						}
-					}
-					every_spouse = {
-						prev = {
-							divorce = prev
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						exists = concubinist
-						concubinist = {
-							NOR = {
-								this = character:144000
-								is_ai = no
-							}
-						}
-					}
-					concubinist = {
-						remove_concubine = prev
-					}
-				}
-				if = {
-					limit = {
-						is_alive = yes
-						could_marry_character_trigger = { CHARACTER = root }
-						has_any_bad_relationship_with_root_trigger = no
-						is_ai = yes
-					}
-					save_scope_as = gyda
-				}
-			}
-		}
 	}
 	
 	# Gyda, my love!
@@ -1349,22 +1245,11 @@ fp1_major_decisions.1011 = {
 		if = {
 			limit = {
 				is_married = yes
-				primary_spouse ?= {
-					NOT = {
-						this = character:144000
-					}
-				}
 			}
 			divorce = primary_spouse
 		}
 		else_if = {
-			limit = {
-				betrothed ?= {
-					NOT = {
-						this = character:144000
-					}
-				}
-			}
+			limit = { always = yes }
 			break_betrothal = betrothed
 		}
 
@@ -1446,6 +1331,7 @@ fp1_major_decisions.1011 = {
 
 # Check Norway's creation status.
 fp1_major_decisions.1012 = {
+	orphan = yes
 	hidden = yes
 
 	# ... flag that.
@@ -1455,25 +1341,5 @@ fp1_major_decisions.1012 = {
 			value = yes
 		}
 		# And if it's not Harald Fairhair who did it, shame him.
-		if = {
-			limit = {
-				exists = character:144000
-				NOT = { this = character:144000 }
-				character:144000 = { is_alive = yes }
-			}
-			hidden_effect = {
-				# Save the current King of Norway.
-				save_scope_as = king_of_norway
-				# And message Harald with the bad news.
-				character:144000 = {
-					send_interface_toast = {	
-						title = fp1_major_decisions.1012.t
-						left_icon = scope:king_of_norway
-						hidden_effect = { remove_character_modifier = harald_tanglehairs_vow_modifier }
-						add_character_modifier = harald_tanglehairs_vow_broken_modifier
-					}
-				}
-			}
-		}
 	}
 }

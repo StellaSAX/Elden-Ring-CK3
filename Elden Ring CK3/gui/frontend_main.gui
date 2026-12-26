@@ -592,10 +592,8 @@ widget = {
 						button_frontend = {
 							name = "new_game_button"
 							text = "NEW_GAME"
-							tooltip = "NEW_GAME"
 							fontsize = 20
 							onclick = "[FrontEndMainView.OnNewGame]"
-							shortcut = menu_1
 
 							state = {
 								name = _mouse_hierarchy_enter
@@ -625,10 +623,8 @@ widget = {
 								name = "load_game_button"
 								visible = "[FrontEndLoadView.CanDoContinue]"
 								text = "LOAD"
-								tooltip  ="LOAD"
 								fontsize = 20
 								onclick = "[FrontEndMainView.OnLoad]"
-								shortcut = menu_2
 
 								state = {
 									name = _mouse_hierarchy_enter
@@ -666,8 +662,8 @@ widget = {
 								onclick = "[FrontEndMainView.OnHost]"
 								onclick = "[RefreshIllustration]"
 								enabled = "[JominiIsMultiplayerAccessible]"
+								tooltip_visible = "[Not(JominiIsMultiplayerAccessible)]"
 								tooltip = "[JominiGetMultiplayerAccessibleString]"
-								shortcut = menu_3
 
 								state = {
 									name = _mouse_hierarchy_enter
@@ -687,8 +683,8 @@ widget = {
 								onclick = "[FrontEndMainView.OnMultiPlayer]"
 								onclick = "[RefreshIllustration]"
 								enabled = "[JominiIsMultiplayerAccessible]"
+								tooltip_visible = "[Not(JominiIsMultiplayerAccessible)]"
 								tooltip = "[JominiGetMultiplayerAccessibleString]"
-								shortcut = menu_4
 
 								state = {
 									name = _mouse_hierarchy_enter
@@ -902,7 +898,6 @@ widget = {
 
 					button_group = {
 						onclick = "[FrontEndMainView.OnSettings]"
-						shortcut = "menu_10"
 
 						flowcontainer = {
 							spacing = 5
@@ -972,17 +967,8 @@ widget = {
 				margin_right = 10
 				expand = {}
 
-				text_single = {
-					text = "SOCIALS"
-					autoresize = yes
-					max_width = 70
-					minimumsize = { 0 25 }
-					align = nobaseline
-					using = Font_Size_Medium
-				}
-
 				spacer = {
-					size = { 1 24 }
+					size = { 1 5 }
 				}
 
 				text_single = {
@@ -1001,37 +987,6 @@ widget = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
 				spacing = 4
-
-				hbox = {
-					layoutpolicy_horizontal = expanding
-					spacing = 8
-
-					button_standard = {
-						size = { 44 44 }
-
-						icon = {
-							size = { 100% 100%}
-							texture = "gfx/interface/icons/social_media/youtube_button.dds"
-						}
-						onclick = "[FrontEndMainView.OnOpenYoutubeUrl]"
-						tooltip = youtube_tooltip
-						using = tooltip_ne
-					}
-
-					button_standard = {
-						size = { 44 44 }
-
-						icon = {
-							size = { 100% 100%}
-							texture = "gfx/interface/icons/social_media/discord_button.dds"
-						}
-						onclick = "[FrontEndMainView.OnOpenDiscordUrl]"
-						tooltip = discord_tooltip
-						using = tooltip_ne
-					}
-
-					expand = {}
-				}
 
 				hbox = { # DLCs
 					layoutpolicy_horizontal = expanding

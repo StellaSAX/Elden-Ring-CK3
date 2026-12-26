@@ -1,0 +1,42 @@
+﻿# Elden Lords - Table of the Supreme Will: shield and Dark Moon sword on the table.
+# Internal mesh names (...Shape) are stored in the .mesh files: do not rename them.
+pdxmesh = {
+	name = "elden_lords_table_items_mesh"
+	file = "elden_lords_table_items.mesh"
+	cull_distance = 50000
+
+	meshsettings = {
+		name = "elden_shield_frontShape"
+		index = 0
+		texture_diffuse = "elden_table_shield_front_diffuse.dds"
+		texture_normal = "elden_table_shield_front_normal.dds"
+		texture_specular = "elden_table_shield_front_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_shield_backShape"
+		index = 0
+		texture_diffuse = "elden_table_shield_back_diffuse.dds"
+		texture_normal = "elden_table_shield_back_normal.dds"
+		texture_specular = "elden_table_shield_back_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_darkmoonShape"
+		index = 0
+		texture_diffuse = "elden_table_darkmoon_diffuse.dds"
+		texture_normal = "elden_table_darkmoon_normal.dds"
+		texture_specular = "elden_table_darkmoon_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "elden_lords_table_items_entity"
+	pdxmesh = "elden_lords_table_items_mesh"
+}

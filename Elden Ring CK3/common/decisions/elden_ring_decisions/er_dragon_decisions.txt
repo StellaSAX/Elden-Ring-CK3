@@ -7,11 +7,11 @@
 	decision_group_type = decisions
 
 	is_shown = {
+		is_landed = yes
 		highest_held_title_tier >= 3
 	}
 	
 	is_valid = {
-        is_landed = yes
 		prestige_level >= high_prestige_level
 	}
 

@@ -25,11 +25,11 @@ rennala = {
 	sexuality = heterosexual
 	dynasty = dynn_caria
 	
-	diplomacy = 27
-	martial = 18
+	diplomacy = 24
+	martial = 19
 	stewardship = 15
-	intrigue = 11
-	learning = 35
+	intrigue = 12
+	learning = 39
 	prowess = 18
 	health = 10
 	
@@ -71,6 +71,7 @@ rennala = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = moon_princess
 	}
@@ -103,10 +104,10 @@ rellana = {
 	sexuality = heterosexual
 	dynasty = dynn_caria
 	
-	diplomacy = 14
-	martial = 32
+	diplomacy = 13
+	martial = 28
 	stewardship = 11
-	intrigue = 13
+	intrigue = 15
 	learning = 24
 	prowess = 48
 	health = 10
@@ -118,7 +119,6 @@ rellana = {
 	trait = diligent
 	trait = patient
 	trait = brave
-	trait = glintstone_affinity
 	trait = carian_affinity
 	trait = glintstone_affinity
 	trait = fire_affinity
@@ -141,6 +141,7 @@ rellana = {
 		birth = yes
 		effect = {
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = had_nickname_event
 		}
 		trait = moon_princess
 	}

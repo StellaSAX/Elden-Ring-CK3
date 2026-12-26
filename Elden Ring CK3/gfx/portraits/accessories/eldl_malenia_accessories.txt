@@ -1,0 +1,30 @@
+﻿# Elden Lords - Malenia: her pieces, bound to the base game skeleton (they follow every animation).
+# Armor: same tags as the Noldor armor of Realms in Exile, so the body shrinks under it (no skin showing through).
+# Helmet: "helmet" tag, so the hair takes its flattened "under a helmet" shape.
+eldl_malenia_armor = {
+	set_tags = "shrink_hands,shrink_arms,shrink_chest,shrink_belly,shrink_legs"
+	entity = { required_tags = ""	shared_pose_entity = torso	entity = "eldl_malenia_armor_entity" }
+}
+eldl_malenia_cape = {
+	entity = { required_tags = ""	shared_pose_entity = torso	entity = "eldl_malenia_cape_entity" }
+}
+eldl_malenia_helmet = {
+	set_tags = "helmet,snug_headgear"
+	entity = { required_tags = ""	shared_pose_entity = head	entity = "eldl_malenia_helmet_entity" }
+}
+
+eldl_malenia_eyes = {
+	entity = { required_tags = "" shared_pose_entity = head entity = "eldl_malenia_eyes_entity" }
+}
+
+eldl_malenia_helmet_lowered = {
+	set_tags = "helmet,snug_headgear"
+	entity = { required_tags = "" shared_pose_entity = head entity = "eldl_malenia_helmet_lowered_entity" }
+}
+
+eldl_malenia_eyelid = {
+	entity = { required_tags = "" shared_pose_entity = head entity = "eldl_malenia_eyelid_entity" }
+}
+eldl_malenia_eyelashes = {
+	entity = { required_tags = "" shared_pose_entity = head entity = "eldl_malenia_eyelashes_entity" }
+}

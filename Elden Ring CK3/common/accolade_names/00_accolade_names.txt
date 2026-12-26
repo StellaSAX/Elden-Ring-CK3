@@ -1185,7 +1185,7 @@ accolade_leader_of_the_culture_maa = {
 				trigger = {
 					culture = {
 						NOT = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -1194,7 +1194,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 				desc = accolade_captain
@@ -1202,7 +1202,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 				desc = accolade_officer
@@ -1211,7 +1211,7 @@ accolade_leader_of_the_culture_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 					NOT = {
@@ -1240,7 +1240,7 @@ accolade_leader_of_the_culture_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1268,7 +1268,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						this = accolade_type:archer_attribute
@@ -1280,7 +1280,7 @@ accolade_leader_of_the_culture_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1310,7 +1310,7 @@ accolade_leader_of_the_culture_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 					scope:accolade_type = {
@@ -1322,7 +1322,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						this = accolade_type:pike_attribute
@@ -1334,7 +1334,7 @@ accolade_leader_of_the_culture_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1347,7 +1347,7 @@ accolade_leader_of_the_culture_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1360,7 +1360,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = cavalry
@@ -1371,7 +1371,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = cavalry
@@ -1383,7 +1383,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1394,7 +1394,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1406,7 +1406,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1417,7 +1417,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1429,7 +1429,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1440,7 +1440,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1452,7 +1452,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_late_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_late
 					}
 					scope:accolade_type = {
 						NOR = {
@@ -1499,7 +1499,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = siege
@@ -1510,7 +1510,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = siege
@@ -1529,7 +1529,7 @@ accolade_leader_of_the_culture_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						this = accolade_type:camelry_attribute
@@ -1616,7 +1616,7 @@ accolade_leader_of_the_lieges_maa = {
 					is_female = yes
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					NOT = {
 						culture = {
@@ -1630,7 +1630,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					culture = {
 						NOT = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -1639,7 +1639,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 				desc = accolade_captain
@@ -1647,7 +1647,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 				desc = accolade_officer
@@ -1656,7 +1656,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -1672,7 +1672,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1699,7 +1699,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						this = accolade_type:archer_attribute
@@ -1711,7 +1711,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1741,7 +1741,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 					scope:accolade_type = {
@@ -1753,7 +1753,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						this = accolade_type:pike_attribute
@@ -1765,7 +1765,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1778,7 +1778,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -1791,7 +1791,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = cavalry
@@ -1802,7 +1802,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = cavalry
@@ -1814,7 +1814,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1825,7 +1825,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1837,7 +1837,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1848,7 +1848,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1860,7 +1860,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1871,7 +1871,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -1883,7 +1883,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_late_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_late
 					}
 					scope:accolade_type = {
 						NOR = {
@@ -1930,7 +1930,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = siege
@@ -1942,7 +1942,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					OR = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 						culture = {
 							has_cultural_parameter = unlock_maa_ballistrai
@@ -1965,7 +1965,7 @@ accolade_leader_of_the_lieges_maa = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						this = accolade_type:camelry_attribute
@@ -1999,7 +1999,7 @@ accolade_leader_of_the_lieges_maa = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -2019,7 +2019,6 @@ accolade_leader_of_the_lieges_maa = {
 									has_cultural_parameter = unlock_maa_metsanvartija
 									has_cultural_parameter = unlock_maa_maturkan_warriors
 									has_cultural_parameter = unlock_maa_longbowmen
-									has_innovation = innovation_bamboo_bows
 								}
 							}
 						}
@@ -2028,7 +2027,10 @@ accolade_leader_of_the_lieges_maa = {
 								this = accolade_type:crossbowmen_attribute
 							}
 							culture = {
-								has_innovation = innovation_repeating_crossbow
+								OR = {
+									culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+									culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+								}
 							}
 						}
 					}
@@ -2053,8 +2055,6 @@ accolade_leader_of_the_lieges_maa = {
 									has_cultural_parameter = unlock_maa_huscarls
 									has_cultural_parameter = unlock_maa_mountaineer
 									has_cultural_parameter = unlock_maa_zbrojnosh
-									has_innovation = innovation_sarawit
-									has_innovation = innovation_legionnaires
 									has_cultural_parameter = unlock_maa_skoutatoi
 									has_cultural_parameter = unlock_zhanmadao
 									has_cultural_parameter = unlock_burenjia
@@ -2067,9 +2067,8 @@ accolade_leader_of_the_lieges_maa = {
 							}
 							culture = {
 								OR = {
-									has_innovation = innovation_rectilinear_schiltron
-									has_innovation = innovation_pike_columns
-									has_innovation = innovation_zweihanders
+									culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+									culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
 								}
 							}
 						}
@@ -2088,10 +2087,8 @@ accolade_leader_of_the_lieges_maa = {
 								OR = {
 									has_cultural_parameter = unlock_maa_cataphract
 									has_cultural_parameter = unlock_maa_monaspa
-									has_innovation = innovation_valets
 									has_cultural_parameter = unlock_maa_conrois
 									has_cultural_parameter = unlock_maa_cataphract_archers
-									has_innovation = innovation_tiefutu
 									has_cultural_parameter = unlock_maa_black_armor_cavalry
 									
 								}
@@ -2105,10 +2102,6 @@ accolade_leader_of_the_lieges_maa = {
 								OR = {
 									has_cultural_parameter = unlock_maa_mulaththamun
 									has_cultural_parameter = unlock_maa_hussar
-									has_innovation = innovation_desert_tactics
-									has_innovation = innovation_caballeros
-									has_innovation = innovation_hobbies
-									has_innovation = innovation_sahel_horsemen
 									has_cultural_parameter = unlock_maa_ayrudzi
 								}
 							}
@@ -2128,7 +2121,6 @@ accolade_leader_of_the_lieges_maa = {
 							has_cultural_parameter = unlock_maa_shomer
 							has_cultural_parameter = unlock_maa_abudrar
 							has_cultural_parameter = unlock_maa_guinea_warrior
-							has_innovation = innovation_adaptive_militia
 							has_cultural_parameter = unlock_maa_akritai
 						}
 					}
@@ -2175,7 +2167,7 @@ accolade_leader_of_the_culture_unit = {
 					}
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 				desc = accolade_paragon
@@ -2230,7 +2222,7 @@ accolade_leader_of_the_culture_unit = {
 					is_female = yes
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					NOT = {
 						culture = {
@@ -2244,7 +2236,7 @@ accolade_leader_of_the_culture_unit = {
 				trigger = {
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 				desc = accolade_officer
@@ -2253,7 +2245,7 @@ accolade_leader_of_the_culture_unit = {
 				trigger = {
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						NOT = { type_has_accolade_category = militant }
@@ -2265,7 +2257,7 @@ accolade_leader_of_the_culture_unit = {
 				trigger = {
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						NOT = { type_has_accolade_category = militant }
@@ -2316,7 +2308,7 @@ accolade_leader_of_the_culture_unit = {
 					exists = liege
 					liege.culture = {
 						NOT = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -2326,7 +2318,7 @@ accolade_leader_of_the_culture_unit = {
 				trigger = {
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					liege = {
 						highest_held_title_tier >= tier_duchy
@@ -2351,7 +2343,7 @@ accolade_leader_of_the_culture_unit = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						OR = {
@@ -2382,7 +2374,7 @@ accolade_leader_of_the_culture_unit = {
 					}
 					NOT = {
 						liege.culture ?= {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 				}
@@ -2392,7 +2384,7 @@ accolade_leader_of_the_culture_unit = {
 				trigger = {
 					NOR = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 						liege ?= {
 							highest_held_title_tier >= tier_kingdom
@@ -2417,7 +2409,7 @@ accolade_leader_of_the_culture_unit = {
 					NOR = {
 						liege.culture ?= {
 							OR = {
-								has_cultural_era_or_later = culture_era_high_medieval
+								has_cultural_era_or_later = culture_era_ninth_millenium_early
 								has_cultural_tradition = tradition_byzantine_succession
 								has_cultural_tradition = tradition_ep3_roman_ceremonies
 								has_cultural_tradition = tradition_republican_legacy
@@ -2486,7 +2478,7 @@ accolade_leader_of_the_lieges_unit = {
 					}
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 				desc = accolade_paragon
@@ -2523,7 +2515,7 @@ accolade_leader_of_the_lieges_unit = {
 					is_female = yes
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					NOT = {
 						culture = {
@@ -2554,7 +2546,7 @@ accolade_leader_of_the_lieges_unit = {
 				trigger = {
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 				desc = accolade_officer
@@ -2563,7 +2555,7 @@ accolade_leader_of_the_lieges_unit = {
 				trigger = {
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						NOT = { type_has_accolade_category = militant }
@@ -2575,7 +2567,7 @@ accolade_leader_of_the_lieges_unit = {
 				trigger = {
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						NOT = { type_has_accolade_category = militant }
@@ -2634,7 +2626,7 @@ accolade_leader_of_the_lieges_unit = {
 					exists = liege
 					liege.culture = {
 						NOT = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -2657,7 +2649,7 @@ accolade_leader_of_the_lieges_unit = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						OR = {
@@ -2693,7 +2685,7 @@ accolade_leader_of_the_lieges_unit = {
 				trigger = {
 					NOR = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 						liege ?= {
 							highest_held_title_tier >= tier_kingdom
@@ -2717,7 +2709,7 @@ accolade_leader_of_the_lieges_unit = {
 				trigger = {
 					NOR = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 						is_female = yes
 					}
@@ -2774,7 +2766,7 @@ accolade_knight_of_god = {
 					}
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 				desc = accolade_paragon
@@ -2785,7 +2777,7 @@ accolade_knight_of_god = {
 					exists = liege
 					NOT = {
 						liege.culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 				}
@@ -2859,7 +2851,7 @@ accolade_knight_of_god = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 				desc = accolade_banner
@@ -3072,7 +3064,7 @@ accolade_bearer_of_the_lieges_item = {
 
 	potential = {
 		culture = {
-			has_cultural_era_or_later = culture_era_early_medieval
+			has_cultural_era_or_later = culture_era_eight_millenium_late
 		}
 		liege ?= {
 			highest_held_title_tier > tier_county
@@ -3354,7 +3346,7 @@ accolade_the_warrior_in_the_terrain = {
 					exists = liege
 					NOT = {
 						liege.culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 				}
@@ -3486,7 +3478,7 @@ accolade_the_warrior_in_the_terrain = {
 					liege ?= {
 						NOT = { government_has_flag = government_is_tribal }
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 					scope:accolade_type = {
@@ -3623,7 +3615,7 @@ accolade_the_defender_of_lieges_title = {
 					}
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 				desc = accolade_paragon
@@ -3667,7 +3659,7 @@ accolade_the_defender_of_lieges_title = {
 					exists = liege
 					NOT = {
 						liege.culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 				}
@@ -3734,7 +3726,7 @@ accolade_the_defender_of_lieges_title = {
 					liege ?= {
 						NOT = { government_has_flag = government_is_tribal }
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 				}
@@ -3747,7 +3739,7 @@ accolade_the_defender_of_lieges_title = {
 					}
 					liege ?= {
 						culture = {
-							NOT = { has_cultural_era_or_later = culture_era_high_medieval }
+							NOT = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
 						}
 					}
 				}
@@ -3784,7 +3776,7 @@ accolade_the_defender_of_lieges_title = {
 					liege ?= {
 						government_has_flag = government_is_feudal
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 				}
@@ -3871,18 +3863,14 @@ accolade_the_foe_of_enemy_faith = {
 		random_valid = {
 			triggered_desc = {
 				trigger = {
-					faith.religion = {
-						is_in_family = rf_abrahamic
-					}
 					faith = {
 						NOR = {
-							has_doctrine_parameter = unreformed_syncretic_actor_opinion_active
 							has_doctrine_parameter = unreformed
 						}
 					}
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 				}
@@ -3890,127 +3878,11 @@ accolade_the_foe_of_enemy_faith = {
 			}
 			triggered_desc = {
 				trigger = {
-					faith.religion = { is_in_family = rf_abrahamic }
 					faith = {
 						fervor < 50
 					}
 				}
 				desc = accolade_heretics
-			}
-			triggered_desc = {
-				trigger = {
-					NOR = {
-						faith.religion = religion:christianity_religion
-						faith = {
-							has_doctrine_parameter = christian_syncretic_actor_opinion_active
-						}
-					}
-					liege.capital_county.title_province ?= {
-						OR = {
-							geographical_region = world_europe
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east_jerusalem
-							geographical_region = world_africa_north_west
-							geographical_region = world_africa_north_east
-							geographical_region = world_africa_east
-							geographical_region = world_steppe_west
-						}
-					}
-				}
-				desc = accolade_christians
-			}
-			triggered_desc = {
-				trigger = {
-					NOR = {
-						faith.religion = religion:christianity_religion
-						faith = {
-							has_doctrine_parameter = christian_syncretic_actor_opinion_active
-						}
-					}
-					liege.capital_county.title_province ?= {
-						OR = {
-							geographical_region = world_europe
-							geographical_region = world_asia_minor
-							geographical_region = world_middle_east_jerusalem
-							geographical_region = world_africa_north_west
-							geographical_region = world_africa_north_east
-							geographical_region = world_africa_east
-							geographical_region = world_steppe_west
-						}
-					}
-				}
-				desc = accolade_christendom
-			}
-			triggered_desc = {
-				trigger = {
-					faith.religion = {
-						is_in_family = rf_abrahamic
-					}
-					NOR = {
-						faith.religion = religion:buddhism_religion
-						faith = {
-							has_doctrine_parameter = eastern_syncretic_actor_opinion_active
-						}
-					}
-					liege.capital_county.title_province ?= {
-						OR = {
-							geographical_region = world_tibet
-							geographical_region = world_steppe_tarim
-							geographical_region = world_burma
-							geographical_region = world_india_rajastan
-							geographical_region = world_india_bengal
-							geographical_region = world_asia_china
-							geographical_region = world_asia_japan
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_southeast
-						}
-					}
-				}
-				desc = accolade_buddhists
-			}
-			triggered_desc = {
-				trigger = {
-					faith.religion = {
-						is_in_family = rf_abrahamic
-					}
-					NOR = {
-						faith.religion = religion:buddhism_religion
-						faith = {
-							has_doctrine_parameter = eastern_syncretic_actor_opinion_active
-						}
-					}
-					liege.capital_county.title_province ?= {
-						OR = {
-							geographical_region = world_tibet
-							geographical_region = world_steppe_tarim
-							geographical_region = world_burma
-							geographical_region = world_india_rajastan
-							geographical_region = world_india_bengal
-							geographical_region = world_asia_china
-							geographical_region = world_asia_japan
-							geographical_region = world_asia_korea
-							geographical_region = world_asia_southeast
-						}
-					}
-				}
-				desc = accolade_buddhism
-			}
-			triggered_desc = {
-				trigger = {
-					faith.religion = {
-						is_in_family = rf_abrahamic
-					}
-					NOR = {
-						faith.religion = religion:hinduism_religion
-						faith = {
-							has_doctrine_parameter = eastern_syncretic_actor_opinion_active
-						}
-					}
-					liege.capital_county.title_province ?= {
-						geographical_region = world_india
-					}
-				}
-				desc = accolade_hindus
 			}
 			desc = accolade_demons
 			desc = accolade_non_believers
@@ -4025,12 +3897,11 @@ accolade_the_foe_of_enemy_faith = {
 		faith = {
 			NOR = {
 				has_doctrine = doctrine_pluralism_pluralistic
-				has_doctrine_parameter = pacifist_opinion_active
 			}
 		}
 		NOT = {
 			culture = {
-				has_cultural_era_or_later = culture_era_late_medieval
+				has_cultural_era_or_later = culture_era_ninth_millenium_late
 			}
 		}
 		scope:accolade_type = {
@@ -4390,7 +4261,7 @@ accolade_goodest_of_knights = {
 							}
 						}
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -4521,7 +4392,7 @@ accolade_goodest_of_knights = {
 				trigger = {
 					NOR = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 						liege ?= {
 							highest_held_title_tier >= tier_kingdom
@@ -4565,7 +4436,7 @@ accolade_goodest_of_knights = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 					}
 					scope:accolade_type = {
@@ -4578,7 +4449,7 @@ accolade_goodest_of_knights = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -4594,7 +4465,7 @@ accolade_goodest_of_knights = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 					scope:accolade_type = {
@@ -4609,7 +4480,7 @@ accolade_goodest_of_knights = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						OR = {
@@ -4623,7 +4494,7 @@ accolade_goodest_of_knights = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						OR = {
@@ -4637,7 +4508,7 @@ accolade_goodest_of_knights = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = militant
@@ -4648,7 +4519,7 @@ accolade_goodest_of_knights = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						NOT = { has_cultural_era_or_later = culture_era_early_medieval }
+						NOT = { has_cultural_era_or_later = culture_era_eight_millenium_late }
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = militant
@@ -4659,7 +4530,7 @@ accolade_goodest_of_knights = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						type_has_accolade_category = infantry
@@ -4700,7 +4571,7 @@ accolade_goodest_of_knights = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 					scope:accolade_type = {
 						this = accolade_type:camelry_attribute
@@ -4712,7 +4583,7 @@ accolade_goodest_of_knights = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -4733,7 +4604,7 @@ accolade_goodest_of_knights = {
 					exists = liege
 					liege.culture = {
 						NOT = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -4757,7 +4628,7 @@ accolade_goodest_of_knights = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 					scope:accolade_type = {
 						OR = {
@@ -4792,7 +4663,7 @@ accolade_goodest_of_knights = {
 				trigger = {
 					NOR = {
 						culture = {
-							has_cultural_era_or_later = culture_era_high_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
 						}
 						is_female = yes
 					}
@@ -4894,7 +4765,7 @@ accolade_the_material_knight = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 				desc = accolade_steel
@@ -4930,7 +4801,7 @@ accolade_the_material_knight = {
 					}
 					exists = liege
 					liege.culture = {
-						has_cultural_era_or_later = culture_era_early_medieval
+						has_cultural_era_or_later = culture_era_eight_millenium_late
 					}
 				}
 				desc = accolade_paragon
@@ -4939,7 +4810,7 @@ accolade_the_material_knight = {
 				trigger = {
 					NOT = {
 						culture = {
-							has_cultural_era_or_later = culture_era_early_medieval
+							has_cultural_era_or_later = culture_era_eight_millenium_late
 						}
 					}
 				}
@@ -4948,22 +4819,10 @@ accolade_the_material_knight = {
 			triggered_desc = {
 				trigger = {
 					culture = {
-						has_cultural_era_or_later = culture_era_high_medieval
+						has_cultural_era_or_later = culture_era_ninth_millenium_early
 					}
 				}
 				desc = accolade_commission
-			}
-			triggered_desc = {
-				trigger = {
-					faith.religion = religion:christianity_religion
-					OR = {
-						has_trait = pilgrim
-						has_trait = holy_warrior
-						has_trait = faith_warrior
-						has_trait = zealous
-					}
-				}
-				desc = accolade_pilgrim
 			}
 			triggered_desc = {
 				trigger = {
@@ -5026,19 +4885,11 @@ accolade_the_material_knight = {
 			}
 			triggered_desc = {
 				trigger = {
-					faith.religion = religion:buddhism_religion
-					exists = liege
-					liege.faith.religion = religion:buddhism_religion
-				}
-				desc = accolade_buddha
-			}
-			triggered_desc = {
-				trigger = {
 					is_female = yes
 					exists = liege
 					NOT = {
 						liege.culture = {
-							has_cultural_era_or_later = culture_era_late_medieval
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
 						}
 					}
 				}

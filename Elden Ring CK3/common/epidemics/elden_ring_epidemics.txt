@@ -1,5 +1,4 @@
-﻿
-scarlet_rot = {
+﻿scarlet_rot = {
 	trait = scarlet_rot
 	color = { 200 12 31 }
 	priority = 3
@@ -8,64 +7,110 @@ scarlet_rot = {
 		strength = 0.8
 		edge_fade = 0.25
 		tile_multiplier = 0.004702
-		texture_index = 0
+		texture_index = 2
 		channel = alpha
 	}
 
 	name = scarlet_rot
-	
+
 	on_start = {
-		
-		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+		if = {
+			limit = {
+				NOT = { outbreak_intensity = apocalyptic }
+			}
+			epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
+		}
 	}
 
 	on_monthly = {
-		#this thing will stay permanently, no reason to spam normal events, maybe make special events for living
-		# trigger_event = {
-			# on_action = epidemic_ongoing_events
-		# }
+		
 	}
 
 	character_infection_chance = {
 		value = character_infection_chance_default_value
-		multiply = 0.02 #The only way we can make it not kill every single character in the game
+		multiply = 0.1
+		if = {
+			limit = { has_trait = cleanrot_knight }
+			multiply = 0.2
+		}
+		if = {
+			limit = { has_trait = rot_affinity }
+			multiply = 0.5
+		}
+		if = {
+			limit = { has_trait = scarlet_rot_child }
+			multiply = 0.7
+		}
 	}
 
 	can_infect_character = {
-		can_contract_disease_trigger = { DISEASE = scarlet_rot }
-		immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		#can_contract_disease_trigger = { DISEASE = scarlet_rot }
+		#immune_to_epidemic = { EPIDEMIC = scope:epidemic }
+		cannot_catch_scarlet_rot = no
+		has_special_body = no
+		NOT = { has_character_flag = disease_immunity_scarlet_rot }
 	}
 
 	on_character_infected = {
+		if = {
+			limit = {
+				NOT = { has_trait = scarlet_rot }
+			}
+			add_trait = scarlet_rot
+		}
 		contract_disease_notify_effect = { DISEASE = scarlet_rot }
 	}
 
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.1
-				supply_limit_mult = -0.2
-				county_opinion_add = -5
+				all_tax_mult = -0.30
+				province_size_baseline_add = -70
+				monthly_province_size_change_when_above_baseline_add = -6
+				monthly_control_change_when_above_baseline_add = -0.7
+				levy_reinforcement_rate = -0.3
+				levy_size = -0.25
+				supply_limit_mult = -0.25
+				popular_opinion_add = -10
 				epidemic_travel_danger = 30
-				development_decline = -3
+				prosperity_decline = -5
+			}
+			county_modifier = {
+				control_baseline_add = -20
 			}
 		}
 		50 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.1
-				supply_limit_mult = -0.2
-				county_opinion_add = -5
-				epidemic_travel_danger = 30
-				development_decline = -3
-			}	
+				all_tax_mult = -0.60
+				province_size_baseline_add = -140
+				monthly_province_size_change_when_above_baseline_add = -12
+				monthly_control_change_when_above_baseline_add = -0.8
+				levy_reinforcement_rate = -0.5
+				levy_size = -0.4
+				supply_limit_mult = -0.6
+				popular_opinion_add = -25
+				epidemic_travel_danger = 60
+				prosperity_decline = -10
+			}
+			county_modifier = {
+				control_baseline_add = -35
+			}
 		}
 		80 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.1
-				supply_limit_mult = -0.2
-				county_opinion_add = -5
-				epidemic_travel_danger = 30
-				development_decline = -3
+				all_tax_mult = -0.90
+				province_size_baseline_add = -200
+				monthly_province_size_change_when_above_baseline_add = -18
+				monthly_control_change_when_above_baseline_add = -0.9
+				levy_reinforcement_rate = -1
+				levy_size = -0.5
+				supply_limit_mult = -1
+				popular_opinion_add = -25
+				epidemic_travel_danger = 90
+				prosperity_decline = -15
+			}
+			county_modifier = {
+				control_baseline_add = -50
 			}
 		}
 	}
@@ -76,7 +121,7 @@ scarlet_rot = {
 				value = outbreak_chance_minor_default_value
 				multiply = outbreak_chance_minor_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				multiply = 0.0005 #should almost never be minor
+				multiply = 0.0005 # should almost never be minor
 				if = {
 					limit = {
 						has_game_rule = epidemic_frequency_disabled
@@ -108,7 +153,7 @@ scarlet_rot = {
 				value = outbreak_chance_major_default_value
 				multiply = outbreak_chance_major_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				multiply = 0.005 #should almost never be major
+				multiply = 0.005 # should almost never be major
 				if = {
 					limit = {
 						has_game_rule = epidemic_frequency_disabled
@@ -124,80 +169,89 @@ scarlet_rot = {
 			max_provinces = { 540 900 }
 
 			infection_duration = {
-				#months = { 12 24 }
-				years = { 100 101 }
+				months = { 12 24 }
 			}
 
 			infection_progress_duration = {
-				#days = { 25 35 }
-				years = { 100 101 }
+				days = { 25 35 }
 			}
 
 			infection_recovery_duration = {
-				#days = { 50 70 }
-				years = { 100 101 }
+				days = { 50 70 }
 			}
 		}
 
-		apocalyptic = { 
-		
+		apocalyptic = {
+			notification = {
+				global = no
+				holder_event = ""
+				liege_event = ""
+				realm_event = ""
+				holder_notification = ""
+				liege_notification = ""
+				realm_notification = ""
+			}
+
 			outbreak_chance = 0
+
 			spread_chance = {
 				value = spread_chance_epidemics_default_value
 				multiply = spread_chance_epidemics_mult_value
-
 				if = {
 					limit = {
-						NOT = { geographical_region = world_caelid }
+						geographical_region = scarlet_rot_caelid
 					}
+					multiply = 5
+				}
+				else = {
 					multiply = 0
 				}
-				if = {
-					limit = {
-						province = 1525
-					}
-					multiply = 10
-				}
 			}
-			max_provinces = { 300 400 }
+
+			max_provinces = { 200 200 }
 
 			infection_duration = {
-				years = { 1000 1001 }
+				years = { 2 3 }
 			}
-			
+
 			infection_progress_duration = {
-				#days = { 5 9 }
-				years = { 100 101 }
+				days = { 1 2 }
 			}
 
 			infection_recovery_duration = {
-				years = { 100 101 }
+				days = { 7 14 }
 			}
 		}
 	}
-	
-	
+
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 5 }
+			apply_infection_prosperity_loss = { BASE = 5 }
 		}
-		#cant_touch_this_achievement_effect = yes
+		apply_infection_trade_disruption = yes
 	}
-	
+
 	on_province_recovered = {
 		county = {
 			remove_isolated_capital_modifiers_effect = yes
 		}
-		add_to_variable_list = {
-			name = epidemic_cooldown
-			target = scope:epidemic.epidemic_type
-			years = 50
+		county = {
+			er_scarlet_rot_caelid_maintenance_county_effect = yes
 		}
-		set_variable = {
-			name = epidemic_cooldown_general
-			years = 15
+		if = {
+			limit = {
+				er_scarlet_rot_caelid_is_permanent_trigger = no
+			}
+			add_to_variable_list = {
+				name = epidemic_cooldown
+				target = scope:epidemic.epidemic_type
+				years = 5
+			}
+			set_variable = {
+				name = epidemic_cooldown_general
+				years = 15
+			}
+			plague_recovery_event_effect = yes
 		}
-		# Prosperity event
-		plague_recovery_event_effect = yes
 	}
 }

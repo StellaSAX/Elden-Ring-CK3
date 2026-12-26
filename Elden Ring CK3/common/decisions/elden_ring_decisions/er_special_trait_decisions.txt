@@ -1,5 +1,5 @@
 ﻿gain_trait_death_companion = {
-	ai_check_interval = 60
+	ai_check_interval = 0
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
 	}
@@ -28,22 +28,18 @@
 		}
 	}
 
-	#cooldown = { years = 5 }
 	cooldown = { months = 5 }
-	
-	ai_check_interval = 50
-
 
 	effect = {
 		add_trait = death_companion
 	}
 	
 	ai_potential = {
-		always = yes
+		always = no
 	}
 	
 	ai_will_do = {
-		base = 100
+		base = 0
 	}
 }
 
@@ -84,11 +80,7 @@ gain_trait_black_assassin = {
 		}
 	}
 
-	#cooldown = { years = 5 }
 	cooldown = { months = 5 }
-	
-	ai_check_interval = 50
-
 
 	effect = {
 		add_trait = black_knife_assassin
@@ -138,11 +130,7 @@ gain_trait_godskin_apostle = {
 		}
 	}
 
-	#cooldown = { years = 5 }
 	cooldown = { months = 5 }
-	
-	ai_check_interval = 50
-
 
 	effect = {
 		add_trait = godskin_apostle
@@ -168,6 +156,15 @@ gain_trait_fire_monk = {
 	is_shown = {
 		has_trait = fire_affinity
 		is_knight_elden_ring = no
+		
+		NOR = {
+			rite = {
+				rite_has_doctrine = doctrine_fire_affinity_crime
+			}
+			rite = {
+				rite_has_doctrine = doctrine_fire_affinity_shunned
+			}
+		}
 	}
 	
 	is_valid = {
@@ -187,12 +184,8 @@ gain_trait_fire_monk = {
 		}
 	}
 
-	#cooldown = { years = 5 }
 	cooldown = { months = 5 }
 	
-	ai_check_interval = 50
-
-
 	effect = {
 		add_trait = fire_monk
 	}
@@ -239,11 +232,7 @@ gain_trait_snow_witch = {
 		}
 	}
 
-	#cooldown = { years = 5 }
 	cooldown = { months = 5 }
-	
-	ai_check_interval = 50
-
 
 	effect = {
 		add_trait = snow_witch
@@ -287,11 +276,7 @@ gain_trait_sanguine_noble = {
 		}
 	}
 
-	#cooldown = { years = 5 }
 	cooldown = { months = 5 }
-	
-	ai_check_interval = 50
-
 
 	effect = {
 		add_trait = sanguine_noble
@@ -307,6 +292,7 @@ gain_trait_sanguine_noble = {
 }
 
 gain_nickname_elden_ring = {
+	ai_check_interval = 0
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
 	}
@@ -314,6 +300,7 @@ gain_nickname_elden_ring = {
 	decision_group_type = decisions
 
 	is_shown = {
+		always = no
 		is_adult = yes
 		has_any_nickname = no
 	}
@@ -332,11 +319,7 @@ gain_nickname_elden_ring = {
 		}
 	}
 
-	#cooldown = { years = 5 }
 	cooldown = { months = 5 }
-	
-	ai_check_interval = 0
-
 
 	effect = {
 		trigger_event = {
@@ -345,7 +328,7 @@ gain_nickname_elden_ring = {
 	}
 	
 	ai_potential = {
-		always = yes
+		always = no
 	}
 	
 	ai_will_do = {
@@ -371,7 +354,6 @@ god_serpent_decision = {
 	desc = god_serpent_decision_desc
 	selection_tooltip = god_serpent_decision_tooltip
 	
-
 	is_shown = {	
 		religion = religion:serpent_religion
 		NOT = {
@@ -389,7 +371,7 @@ god_serpent_decision = {
 			}
 		}
 		any_sub_realm_county = {
-			this = title:c_gelmir
+			this = title:c_manor_area_one
 		}
 		religion = religion:serpent_religion
 	}
@@ -400,6 +382,7 @@ god_serpent_decision = {
 
 	effect = {
 		add_trait = god_serpent
+		hidden_effect = { er_reset_special_body_weight_effect = yes }
 	}
 
 	cost = {
@@ -434,6 +417,7 @@ become_perfumer_decision = {
 	cooldown = { years = 10 }
 
 	is_shown = {
+		has_trait = lifestyle_herbalist
 		OR = {
 			NOT = { has_trait = perfumer}
 			has_trait_xp = {

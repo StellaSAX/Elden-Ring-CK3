@@ -14,7 +14,7 @@ pdxmesh = {
 		texture_normal = "cerulean_pine_normal.dds"
 		texture_specular = "cerulean_pine_properties.dds"
 		texture = { file = "cerulean_pine_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 
@@ -25,7 +25,7 @@ pdxmesh = {
 		texture_normal = "cerulean_pine_normal.dds"
 		texture_specular = "cerulean_pine_properties.dds"
 		texture = { file = "cerulean_pine_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_lod_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 
@@ -36,7 +36,7 @@ pdxmesh = {
 		texture_normal = "cerulean_pine_normal.dds"
 		texture_specular = "cerulean_pine_properties.dds"
 		texture = { file = "cerulean_pine_tint.dds" index = 3 srgb = yes }
-		shader = "tree"
+		shader = "tree_lod_shadow_lift"
 		shader_file = "gfx/FX/tree.shader"
 	}
 }

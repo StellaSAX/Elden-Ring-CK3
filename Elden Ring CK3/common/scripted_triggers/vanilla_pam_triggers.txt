@@ -1,0 +1,1198 @@
+﻿# Vanilla triggers without the checks for real-world religions and titles
+
+rite_has_pre_scripted_liturgical_language_trigger = {
+	always = no
+}
+
+pam_rite_is_regional_trigger = {
+	always = no
+}
+
+pam_latin_as_liturgical_language_trigger = {
+	OR = {
+		AND = {
+			rite_has_pre_scripted_liturgical_language_trigger = no
+			head_of_rite.culture ?= {
+				OR = {
+					this = culture:italian
+					has_same_culture_language = culture:italian
+				}
+			}
+		}
+	}
+}
+
+pam_greek_as_liturgical_language_trigger = {
+	OR = {
+		AND = {
+			rite_has_pre_scripted_liturgical_language_trigger = no
+			head_of_rite.culture ?= {
+				OR = {
+					this = culture:greek
+					has_same_culture_language = culture:greek
+				}
+			}
+		}
+	}
+}
+
+pam_irish_as_liturgical_language_trigger = {
+	OR = {
+		AND = {
+			rite_has_pre_scripted_liturgical_language_trigger = no
+			head_of_rite.culture ?= {
+				OR = {
+					this = culture:irish
+					has_same_culture_language = culture:irish
+				}
+			}
+		}
+	}
+}
+
+pam_ethiopic_as_liturgical_language_trigger = {
+	OR = {
+		AND = {
+			rite_has_pre_scripted_liturgical_language_trigger = no
+			head_of_rite.culture ?= {
+				OR = {
+					this = culture:ethiopian
+					has_same_culture_language = culture:ethiopian
+				}
+			}
+		}
+	}
+}
+
+pam_armenian_as_liturgical_language_trigger = {
+	OR = {
+		AND = {
+			rite_has_pre_scripted_liturgical_language_trigger = no
+			head_of_rite.culture ?= {
+				OR = {
+					this = culture:armenian
+					has_same_culture_language = culture:armenian
+				}
+			}
+		}
+	}
+}
+
+can_hold_ecumenical_council_trigger = {
+	always = no
+}
+
+the_christian_church_radical_change_allowed_trigger = {
+	always = no
+}
+
+pam_mass_rite_conversion_conversion_phase_trigger = {
+	always = no
+}
+
+pam_great_schism_progress_can_change_trigger = {
+	always = no
+}
+
+pam_can_pick_great_schism_stance_trigger = {
+	always = no
+}
+
+pam_schism_can_seat_head_of_faith_trigger = {
+	always = no
+}
+
+pam_is_ecumenical_patriarch_trigger = {
+	always = no
+}
+
+pam_schism_stance_supports_rite_trigger = {
+	always = no # Real-world churches only. The lines below just keep the parameters in use
+	$OTHER_RITE$ = $OTHER_RITE$
+	$RITE$ = $RITE$
+}
+
+pam_schism_is_chalcedonian_trigger = {
+	OR = {
+		faith = scope:schism_western_faith
+		faith = scope:schism_eastern_faith
+	}
+}
+
+pam_is_head_of_schism_pair_rite_trigger = {
+	always = no
+}
+
+pam_schism_characters_in_opposite_pair_rites_trigger = {
+	always = no # Real-world churches only. The lines below just keep the parameters in use
+	$FIRST$ = $FIRST$
+	$SECOND$ = $SECOND$
+}
+
+pam_schism_head_of_rite_and_opposing_character_trigger = {
+	always = no # Real-world churches only. The lines below just keep the parameters in use
+	$HEAD$ = $HEAD$
+	$OTHER$ = $OTHER$
+}
+
+pam_schism_rite_in_pair_trigger = {
+	always = no # Real-world churches only. The lines below just keep the parameters in use
+	$RITE$ = $RITE$
+}
+
+pam_schism_county_rite_in_pair_trigger = {
+	always = no # Real-world churches only. The lines below just keep the parameters in use
+	$COUNTY$ = $COUNTY$
+}
+
+pam_clerical_self_candidacy_restriction_trigger = {
+	trigger_if = {
+		limit = {
+			exists = scope:secondary_recipient
+			scope:actor = {
+				is_landless_adventurer = yes
+				this = scope:secondary_recipient
+			}
+		}
+		scope:actor = {
+			employs_court_position = camp_priest_camp_officer
+		}
+	}
+	trigger_if = {
+		limit = {
+			exists = scope:target
+			scope:actor ?= scope:secondary_recipient
+			scope:actor = {
+				any_held_title = { has_clerical_region = yes }
+			}
+		}
+		custom_tooltip = {
+			text = pam_clerical_self_candidacy_restriction_tt
+			scope:target = {
+				OR = {
+					is_head_of_faith = yes
+					holder ?= { faith.religious_head ?= this }
+				}
+			}
+		}
+	}
+}
+
+pam_can_use_investiture_conflict_cb_trigger = {
+	always = no
+}
+
+pam_main_power_faith_conditional_appointment_trigger = {
+	always = no
+}
+
+pam_investiture_crisis_has_contested_faith_trigger = {
+	always = no
+}
+
+pam_court_wants_monk_courtiers_trigger = {
+	always = no
+}
+
+pam_better_siphon_treasury_trigger = {
+	always = no
+}
+
+pam_the_christian_church_no_coronation_trigger = {
+	always = no
+}
+
+pam_the_christian_church_antipope_coronations_trigger = {
+	always = no
+}
+
+pam_is_non_christian_kingdom_holder_in_europe_trigger = {
+	highest_held_title_tier >= tier_kingdom
+	is_alive = yes
+	NOT = { has_variable = pam_non_christian_kingdom_holder_in_europe_trigger_var }
+	capital_province = {
+		geographical_region = world_europe
+	}
+}
+
+pam_is_senior_cleric_of_character_trigger = {
+	always = no # Real-world churches only. The lines below just keep the parameters in use
+	$CHARACTER$ = $CHARACTER$
+}
+
+pam_ai_reform_rite_replacement_trigger = {
+	always = no
+}
+
+pam_head_of_rite_had_short_reign_trigger = {
+	always = no
+}
+
+pam_clergy_court_chaplain_murdered_catalyst_trigger = {
+	always = no
+}
+
+pam_clergy_archbishop_murdered_catalyst_trigger = {
+	always = no
+}
+
+pam_clergy_cardinal_murdered_catalyst_trigger = {
+	always = no
+}
+
+pam_clergy_head_of_rite_murdered_catalyst_trigger = {
+	always = no
+}
+
+pam_the_christian_church_head_of_faith_murdered_catalyst_trigger = {
+	always = no
+}
+
+pam_the_christian_church_civil_war_in_christian_kingdom_participant_trigger = {
+	always = no
+}
+
+pam_neighboring_unreformed_pagan_raid_you_catalyst_trigger = {
+	always = no
+}
+
+pam_the_christian_church_ruler_died_in_battle_against_non_christian_catalyst_trigger = {
+	always = no
+}
+
+pam_tenet_ai_may_permit_trigger = {
+	trigger_if = {
+		limit = {
+			$CHARACTER$.faith = { has_tenet_popularity_trigger = yes }
+			pam_tenet_is_christian_vice_trigger = yes
+		}
+		OR = {
+			pam_tenet_is_at_least_very_popular_trigger = { CHARACTER = $CHARACTER$ }
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			$CHARACTER$.faith = { has_tenet_popularity_trigger = yes }
+			OR = {
+				pam_tenet_is_christological_heresy_trigger = yes
+				pam_tenet_is_christian_abomination_trigger = yes
+				tenet_is_anathema_to_faith_trigger = { FAITH = $CHARACTER$.faith }
+			}
+		}
+		pam_tenet_is_overwhelmingly_popular_trigger = { CHARACTER = $CHARACTER$ }
+	}
+	trigger_else = {
+		always = yes
+	}
+}
+
+pam_tenet_ai_should_purge_trigger = {
+	always = no # Real-world churches only. The lines below just keep the parameters in use
+	$CHARACTER$ = $CHARACTER$
+}
+
+pam_rite_can_swap_exclusive_ascetic_tenet_trigger = {
+	$NEW$ = { pam_tenet_is_exclusive_ascetic_tenet_trigger = yes }
+	$DROPPED$ = {
+		pam_tenet_is_exclusive_ascetic_tenet_trigger = yes
+		NOT = { this = $NEW$ }
+	}
+	rite_has_tenet = $DROPPED$
+	NOT = {
+		any_rite_tenet = {
+			count >= 2
+			pam_tenet_is_exclusive_ascetic_tenet_trigger = yes
+		}
+	}
+	trigger_if = {
+		limit = { $NEW$ = { pam_tenet_is_christian_exclusive_ascetic_tenet_trigger = yes } }
+		always = no
+	}
+}
+
+pam_ai_meaningful_jewish_presence_trigger = {
+	always = no
+}
+
+pam_ai_meaningful_christian_presence_trigger = {
+	always = no
+}
+
+pam_ai_meaningful_islamic_presence_trigger = {
+	always = no
+}
+
+pam_ai_meaningful_eastern_presence_trigger = {
+	always = no
+}
+
+pam_ai_meaningful_sinitic_presence_trigger = {
+	always = no
+}
+
+pam_ai_oriental_christian_actor_trigger = {
+	OR = {
+		culture = { has_same_culture_language = culture:ethiopian }
+	}
+}
+
+pam_ai_southeast_asian_actor_trigger = {
+	always = no
+}
+
+is_proto_hof_trigger = {
+	always = no
+}
+
+pam_catholic_hof_weak_papal_state_control_trigger = {
+	always = no
+}
+
+pam_byzantine_emperor_non_christian_trigger = {
+	always = no
+}
+
+pam_is_christian_clergy_trigger = {
+	always = no
+}
+
+pam_is_eastern_christian_trigger = {
+	always = no
+}
+
+pam_is_western_christian_trigger = {
+	always = no
+}
+
+pam_can_hold_cardinalate_trigger = {
+	faith ?= { has_doctrine_parameter = has_clerical_electors }
+	trigger_if = {
+		limit = { NOT = { has_global_variable = pam_great_schism_decision_taken } }
+		always = yes
+	}
+}
+
+pam_church_event_background_is_grand_western_trigger = {
+	current_year >= 1130
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	trigger_else_if = {
+		limit = {
+			exists = scope:activity.activity_host
+		}
+		scope:activity.activity_host.rite = {
+			rite_has_doctrine = special_doctrine_is_western_christian_faith
+		}
+	}
+	trigger_else = {
+		location.rite ?= {
+			rite_has_doctrine = special_doctrine_is_western_christian_faith
+		}
+	}
+	OR = {
+		AND = {
+			this = faith.religious_head
+			highest_held_title_tier >= tier_kingdom
+			capital_county.faith ?= faith
+		}
+		domicile ?= { has_domicile_building_or_higher = ecclesiastical_domicile_main_03 }
+		capital_county ?= {
+			any_county_province = {
+				has_building_with_flag = { flag = grand_cathedral_flag }
+			}
+		}
+		holy_order ?= {
+			num_leased_titles >= 12
+		}
+	}
+}
+
+pam_church_event_background_is_grand_western_pre_gothic_trigger = {
+	current_year < 1130
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	trigger_else_if = {
+		limit = {
+			exists = scope:activity.activity_host
+		}
+		scope:activity.activity_host.rite = {
+			rite_has_doctrine = special_doctrine_is_western_christian_faith
+		}
+	}
+	trigger_else = {
+		location.rite ?= {
+			rite_has_doctrine = special_doctrine_is_western_christian_faith
+		}
+	}
+	OR = {
+		AND = {
+			this = faith.religious_head
+			highest_held_title_tier >= tier_kingdom
+			capital_county.faith ?= faith
+		}
+		domicile ?= { has_domicile_building_or_higher = ecclesiastical_domicile_main_03 }
+		capital_county ?= {
+			any_county_province = {
+				has_building_with_flag = { flag = grand_cathedral_flag }
+			}
+		}
+		holy_order ?= {
+			num_leased_titles >= 12
+		}
+	}
+}
+
+pam_church_event_background_is_grand_eastern_trigger = {
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	trigger_else_if = {
+		limit = {
+			exists = scope:activity.activity_host
+		}
+		scope:activity.activity_host.rite = {
+			rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+		}
+	}
+	trigger_else = {
+		location.rite ?= {
+			rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+		}
+	}
+	OR = {
+		AND = {
+			this = faith.religious_head
+			highest_held_title_tier >= tier_kingdom
+			capital_county.faith ?= faith
+		}
+		domicile ?= { has_domicile_building_or_higher = ecclesiastical_domicile_main_03 }
+		capital_county ?= {
+			any_county_province = {
+				has_building_with_flag = { flag = grand_cathedral_flag }
+			}
+		}
+		holy_order ?= {
+			num_leased_titles >= 12
+		}
+	}
+}
+
+pam_church_event_background_is_developed_trigger = {
+	OR = {
+		domicile ?= { has_domicile_building_or_higher = ecclesiastical_domicile_main_02 }
+		capital_county ?= {
+			OR = {
+				any_county_province = {
+					OR = {
+						has_building_or_higher = temple_02
+						has_building_with_flag = holy_building
+						#A wooden church looks wrong here
+						geographical_region = world_middle_east
+						geographical_region = world_africa
+						geographical_region = world_steppe_tarim
+						geographical_region = world_steppe_central
+					}
+				}
+			}
+		}
+		AND = {
+			highest_held_title_tier >= tier_duchy
+			this = rite.head_of_rite
+		}
+		holy_order ?= {
+			OR = {
+				num_leased_titles >= 5
+				holy_order_patron.highest_held_title_tier >= tier_empire
+			}
+		}
+	}
+}
+
+pam_any_christian_holy_site_not_under_christian_control_trigger = {
+	always = no
+}
+
+pam_any_muslim_holy_site_not_under_muslim_control_trigger = {
+	always = no
+}
+
+pam_is_the_christian_church_main_power_trigger = {
+	always = no
+}
+
+pam_ai_can_proclaim_armed_pilgrimages_core_trigger = {
+	always = no
+}
+
+pam_ai_can_proclaim_struggle_submission_core_trigger = {
+	always = no
+}
+
+is_in_same_religious_family_trigger = {
+	trigger_if = {
+		limit = { is_in_family = rf_badlands }
+		$FAITH$ = { is_in_family = rf_badlands }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_cosmos }
+		$FAITH$ = { is_in_family = rf_cosmos }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_crucible }
+		$FAITH$ = { is_in_family = rf_crucible }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_death }
+		$FAITH$ = { is_in_family = rf_death }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_defilement }
+		$FAITH$ = { is_in_family = rf_defilement }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_destined_death }
+		$FAITH$ = { is_in_family = rf_destined_death }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_dragon }
+		$FAITH$ = { is_in_family = rf_dragon }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_fell }
+		$FAITH$ = { is_in_family = rf_fell }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_formless }
+		$FAITH$ = { is_in_family = rf_formless }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_frenzied }
+		$FAITH$ = { is_in_family = rf_frenzied }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_moon }
+		$FAITH$ = { is_in_family = rf_moon }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_order }
+		$FAITH$ = { is_in_family = rf_order }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_reedlands }
+		$FAITH$ = { is_in_family = rf_reedlands }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_rot }
+		$FAITH$ = { is_in_family = rf_rot }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_serpent }
+		$FAITH$ = { is_in_family = rf_serpent }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_shaman }
+		$FAITH$ = { is_in_family = rf_shaman }
+	}
+	trigger_else_if = {
+		limit = { is_in_family = rf_spirits }
+		$FAITH$ = { is_in_family = rf_spirits }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+has_tenet_popularity_trigger = {
+	always = no
+}
+
+has_papacy_trigger = {
+	always = no
+}
+
+valid_holy_war_incited_attacker_trigger = {
+	highest_held_title_tier >= tier_county
+	is_at_war = no
+	is_landed = yes
+	gold > 0
+	is_available_quick = {
+		alive = yes
+		imprisoned = no
+		incapable = no
+	}
+	current_military_strength >= $RECIPIENT$.one_tenth_current_military_strength
+	NOR = {
+		government_has_flag = government_is_landless_adventurer
+		government_has_flag = government_is_nomadic
+		government_has_flag = government_is_celestial
+		government_has_flag = government_is_theocracy
+		this = scope:puppet_or_actor
+		this = $RECIPIENT$
+		is_allied_to = $RECIPIENT$
+		has_truce = $RECIPIENT$
+		is_tributary_of = $RECIPIENT$.top_liege
+		is_tributary_of = $RECIPIENT$
+		top_liege = $RECIPIENT$.top_liege
+		liege = $RECIPIENT$
+		puppet:theological_agent_puppet ?= scope:puppet_or_actor
+		puppet:external_theological_agent_puppet ?= scope:puppet_or_actor
+	}
+	NOT = {
+		any_liege_or_above = {
+			is_at_war_with = $RECIPIENT$
+		}
+	}
+	any_character_to_title_neighboring_and_across_water_county = {
+		OR = {
+			holder = $RECIPIENT$
+			holder.top_liege = $RECIPIENT$
+		}
+	}
+	tgp_japan_offensive_wars_ban_trigger = yes
+	$RECIPIENT$ = {
+		save_temporary_scope_as = defender
+	}
+	save_temporary_scope_as = attacker
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+}
+
+pam_clergy_title_interaction_player_recipient_auto_accept_trigger = {
+	scope:secondary_recipient = { save_temporary_scope_as = cleric }
+	scope:recipient = { save_temporary_scope_as = owner }
+	scope:recipient = {
+		is_ai = no
+		scope:puppet_or_actor = {
+			OR = {
+				puppet:theological_agent_puppet ?= scope:secondary_recipient
+				ai_zeal >= 75
+				has_trait = saint
+				has_trait = herald
+				has_trait = saoshyant_descendant
+				has_trait = order_member
+				has_trait = faith_warrior
+				has_trait = saoshyant
+				has_trait = paragon
+				has_trait = savior
+				has_trait = crusader_king
+				reverse_opinion = {
+					target = scope:secondary_recipient
+					value >= 70
+				}
+				scope:recipient = {
+					reverse_opinion = {
+						target = scope:secondary_recipient
+						value <= -70
+					}
+				}
+				is_close_family_of = scope:secondary_recipient
+				has_perk = sanctioned_loopholes_perk
+				scope:use_hook = yes
+				AND = {
+					scope:offer_hook = yes
+					highest_held_title_tier >= tier_kingdom
+				}
+				AND = {
+					scope:donate_faith = yes
+					medium_gold_value >= scope:secondary_recipient.medium_gold_value
+				}
+				AND = {
+					highest_held_title_tier >= tier_duchy
+					scope:offer_pilgrimage = yes
+				}
+				AND = {
+					scope:threaten_priest = yes
+					scope:puppet_or_actor = {
+						OR = {
+							highest_held_title_tier > scope:secondary_recipient.highest_held_title_tier
+							is_liege_or_above_of = scope:secondary_recipient
+							scope:secondary_recipient = {
+								any_held_title = {
+									is_neighbor_to_realm = scope:puppet_or_actor
+								}
+							}
+							scope:secondary_recipient.capital_county.holder ?= {
+								OR = {
+									this = scope:puppet_or_actor
+									this = scope:recipient
+									any_liege_or_above = {
+										this = scope:puppet_or_actor
+									}
+								}
+							}
+							liege ?= scope:secondary_recipient.liege
+						}
+					}
+				}
+				AND = {
+					exists = scope:target.holder
+					clerical_hesitation_from_target_holder_value <= -2
+				}
+				AND = {
+					scope:recipient = {
+						is_independent_ruler = no
+						NOT = {
+							top_liege = scope:puppet_or_actor.top_liege
+						}
+					}
+					clerical_hesitation_from_potential_defender_value <= -2
+				}
+				scope:secondary_recipient = { has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient } }
+				has_any_good_relationship_with_character_trigger = { CHARACTER = scope:secondary_recipient }
+				scope:secondary_recipient = {
+					has_dread_level_towards = {
+						target = scope:puppet_or_actor
+						level >= 2
+					}
+					highest_held_title_tier <= scope:puppet_or_actor.highest_held_title_tier
+				}
+				scope:recipient = { character_considered_wicked_trigger = { RITE = scope:secondary_recipient.rite } }
+				AND = {
+					rite.head_of_rite ?= scope:actor
+					rite = scope:secondary_recipient.rite
+				}
+			}
+			NOR = {
+				scope:recipient = {
+					reverse_opinion = {
+						target = scope:secondary_recipient
+						value >= 80
+					}
+				}
+				scope:secondary_recipient = {
+					has_dread_level_towards = {
+						target = scope:recipient
+						level >= 2
+					}
+					OR = {
+						top_liege = scope:recipient.top_liege
+						character_is_realm_neighbor = scope:recipient
+					}
+				}
+				scope:secondary_recipient = { has_any_good_relationship_with_character_trigger = { CHARACTER = scope:recipient } }
+				has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:secondary_recipient }
+				AND = {
+					exists = scope:target.holder
+					clerical_hesitation_from_target_holder_value >= 3
+				}
+				AND = {
+					scope:recipient = {
+						is_independent_ruler = no
+						NOT = {
+							top_liege = scope:puppet_or_actor.top_liege
+						}
+					}
+					clerical_hesitation_from_potential_defender_value >= 3
+				}
+				AND = {
+					NOT = { rite = scope:secondary_recipient.rite }
+					any_tenet = {
+						scope:puppet_or_actor.rite = {
+							has_tenet_status = {
+								tenet = prev
+								status = core
+							}
+						}
+						scope:secondary_recipient.rite = {
+							has_tenet_status = {
+								tenet = prev
+								status = prohibited
+							}
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						highest_held_title_tier >= tier_hegemony
+					}
+					sub_realm_size >= 1500
+				}
+				trigger_else_if = {
+					limit = {
+						highest_held_title_tier = tier_empire
+					}
+					sub_realm_size >= 300
+				}
+				trigger_else_if = {
+					limit = {
+						highest_held_title_tier = tier_kingdom
+					}
+					sub_realm_size >= 120
+				}
+				trigger_else_if = {
+					limit = {
+						highest_held_title_tier = tier_duchy
+					}
+					sub_realm_size >= 18
+				}
+				trigger_else = {
+					sub_realm_size >= 10
+				}
+				has_realm_law = uncrowned
+				AND = {
+					exists = scope:target
+					scope:secondary_recipient = {
+						any_claim = {
+							this = scope:target
+						}
+					}
+				}
+				AND = {
+					scope:recipient.rite = scope:secondary_recipient.rite
+					scope:recipient.rite = {
+						rite_counties <= 10
+					}
+				}
+				AND = {
+					exists = scope:secondary_recipient.house
+					scope:recipient.house ?= scope:secondary_recipient.house
+					NOT = { house ?= scope:secondary_recipient.house }
+				}
+				scope:secondary_recipient = {
+					is_allied_to = scope:recipient
+				}
+				#Must be neighboring or overlapping
+				scope:target ?= {
+					NOR = {
+						any_de_jure_county = {
+							is_neighbor_to_realm = scope:actor
+						}
+						any_de_jure_county = {
+							OR = {
+								holder = scope:actor
+								holder.top_liege = scope:actor
+							}
+						}
+						any_in_de_jure_hierarchy = {
+							holder ?= scope:actor
+						}
+						any_this_title_or_de_jure_above = {
+							holder ?= scope:actor
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+pam_valid_excommunication_target_trigger = {
+	age >= 12
+	save_temporary_scope_as = target_char
+	$EXCOMMUNICATOR$ = { save_temporary_scope_as = excommunicator }
+	trigger_if = {
+		limit = {
+			always = no
+		}
+		always = no
+	}
+	trigger_if = {
+		limit = {
+			scope:target_char = { need_hof_for_clergy_interaction_trigger = yes }
+			scope:target_char.faith = {
+				has_doctrine = doctrine_spiritual_head
+				exists = scope:target_char.religious_head_or_challenger
+			}
+		}
+		custom_tooltip = {
+			text = excommunicator_must_be_hof_tt
+			scope:excommunicator = scope:target_char.religious_head_or_challenger
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			scope:target_char.religious_head_or_challenger = scope:excommunicator
+		}
+	}
+	trigger_else = {
+		# If there is no HoF, a clergy HoR can take it
+		trigger_if = {
+			limit = {
+				NOT = { exists = scope:target_char.faith.religious_head }
+				scope:target_char.rite.head_of_rite ?= $EXCOMMUNICATOR$
+			}
+		}
+		#Wanderers and courtiers
+		trigger_else_if = {
+			limit = {
+				is_ruler = no
+			}
+			#Courtiers
+			trigger_if = {
+				limit = {
+					exists = liege
+				}
+				custom_tooltip = {
+					text = bishop_excommunication_target_courtier_tt
+					liege = {
+						OR = {
+							target_is_same_character_or_above = $EXCOMMUNICATOR$
+							AND = {
+								is_landed = yes
+								any_character_to_title_neighboring_county = {
+									holder ?= {
+										target_is_same_character_or_above = $EXCOMMUNICATOR$
+									}
+								}
+							}
+							capital_province.county = {
+								clerical_region_title ?= {
+									holder = $EXCOMMUNICATOR$
+								}
+							}
+							cp:councillor_court_chaplain ?= $EXCOMMUNICATOR$
+							any_liege_or_above = {
+								cp:councillor_court_chaplain ?= $EXCOMMUNICATOR$
+							}
+						}
+					}
+				}
+			}
+			#Wanderers
+			trigger_else = {
+				custom_tooltip = {
+					text = bishop_excommunication_target_wanderer_tt
+					location.county ?= {
+						OR = {
+							holder ?= {
+								target_is_same_character_or_above = $EXCOMMUNICATOR$
+							}
+							any_neighboring_county = {
+								holder ?= {
+									target_is_same_character_or_above = $EXCOMMUNICATOR$
+								}
+							}
+							clerical_region_title ?= {
+								holder = $EXCOMMUNICATOR$
+							}
+							holder.cp:councillor_court_chaplain ?= $EXCOMMUNICATOR$
+							holder = {
+								any_liege_or_above = {
+									cp:councillor_court_chaplain ?= $EXCOMMUNICATOR$
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		#Theocrats/ecclesiasticals
+		trigger_else_if = {
+			limit = {
+				government_has_flag = government_is_theocracy
+			}
+			custom_tooltip = {
+				text = target_char_must_be_clerical_subordinate_tt
+				OR = {
+					$EXCOMMUNICATOR$ = {
+						any_subordinate = {
+							OR = {
+								this = scope:target_char
+								any_subordinate = {
+									OR = {
+										this = scope:target_char
+										any_subordinate = {
+											OR = {
+												this = scope:target_char
+												any_subordinate = {
+													this = scope:target_char
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					target_is_liege_or_above = $EXCOMMUNICATOR$
+				}
+				
+			}
+		}
+		#Secular rulers
+		trigger_else = {
+			custom_tooltip = {
+				text = bishop_excommunication_target_secular_tt
+				OR = {
+					$EXCOMMUNICATOR$ = {
+						exists = scope:target_char.cp:councillor_court_chaplain
+						OR = {
+							AND = {
+								this = scope:target_char.cp:councillor_court_chaplain
+								NOT = {
+									exists = superior
+								}
+							}
+							any_subordinate = {
+								OR = {
+									this = scope:target_char.cp:councillor_court_chaplain
+									any_subordinate = {
+										OR = {
+											this = scope:target_char.cp:councillor_court_chaplain
+											any_subordinate = {
+												OR = {
+													this = scope:target_char.cp:councillor_court_chaplain
+													any_subordinate = {
+														this = scope:target_char.cp:councillor_court_chaplain
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					target_is_liege_or_above = $EXCOMMUNICATOR$
+					AND = {
+						is_landed = yes
+						any_character_to_title_neighboring_county = {
+							holder ?= {
+								target_is_same_character_or_above = $EXCOMMUNICATOR$
+							}
+						}
+					}
+					capital_county ?= {
+						clerical_region_title ?= {
+							holder = $EXCOMMUNICATOR$
+						}
+					}
+					any_liege_or_above = {
+						cp:councillor_court_chaplain ?= $EXCOMMUNICATOR$
+					}
+				}
+			}
+		}
+	}
+}
+
+incite_holy_war_inciter_has_christian_church_discount_trigger = {
+	always = no
+}
+
+pam_request_white_peace_enemy_trigger = {
+	always = no
+}
+
+pam_college_of_cardinals_election_active_trigger = {
+	always = no
+}
+
+pam_leads_college_of_cardinals_trigger = {
+	always = no
+}
+
+pam_pope_is_head_of_faith_or_rite_trigger = {
+	always = no
+}
+
+pam_title_is_church_seat_trigger = {
+	OR = {
+		AND = {
+			exists = faith.religious_head_title
+			$TITLE$ = faith.religious_head_title
+		}
+	}
+}
+
+pam_holds_christian_patriarch_title_trigger = {
+	always = no
+}
+
+pam_holds_church_seat_trigger = {
+	OR = {
+		any_held_title = { is_head_of_faith = yes }
+	}
+}
+
+pam_college_election_title_has_electors_trigger = {
+	trigger_if = {
+		limit = { exists = faith.religious_head_title }
+		# any_elector rather than a bare exists: is_candidate_from_set errors on a title with no election law.
+		faith.religious_head_title = { any_elector = {} }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+pam_college_election_title_is_theocratic_elective_trigger = {
+	trigger_if = {
+		limit = { exists = faith.religious_head_title }
+		faith.religious_head_title.holder ?= { has_realm_law = theocratic_elective_succession_law }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+pam_is_college_election_candidate_trigger = {
+	trigger_if = {
+		limit = { pam_college_election_title_has_electors_trigger = yes }
+		trigger_if = {
+			limit = { exists = faith.religious_head_title }
+			is_candidate_from_set = {
+				title = faith.religious_head_title
+				source = $SOURCE$
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				always = no
+			}
+			always = no
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+	trigger_else = { # Error log suppressing
+		always = no
+	}
+}
+
+pam_personal_syncretism_faith_matches_trigger = {
+	OR = {
+		AND = {
+			root = { has_personal_tenet = tenet_unreformed_syncretism }
+			has_doctrine_parameter = unreformed
+		}
+	}
+}
+
+eligible_for_pam_legacy_trigger = {
+	has_pam_dlc_trigger = yes
+	OR = {
+		game_rule_unrestricted_dynasty_legacies_trigger = yes
+		dynasty = {
+			OR = {
+				has_dynasty_perk = pam_legacy_1
+			}
+		}
+	}
+}
+
+pam_papal_ruling_rite_has_parameter_trigger = {
+	trigger_if = {
+		limit = { exists = faith.religious_head_title }
+		faith.religious_head_title.holder.rite ?= { rite_has_parameter = $PARAMETER$ }
+	}
+	trigger_else = {
+		always = no
+	}
+}

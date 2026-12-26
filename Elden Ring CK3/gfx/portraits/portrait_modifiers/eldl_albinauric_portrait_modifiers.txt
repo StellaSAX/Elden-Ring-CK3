@@ -1,0 +1,125 @@
+﻿# Elden Lords - Albinauric race (Dec 2026)
+eldl_albinauric_no_equipment = {
+	usage = game
+	selection_behavior = max
+	priority = 92
+
+	eldl_albinauric_bare = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0 }
+			accessory = { mode = add gene = beards template = no_beard value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = no_legwear value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+			}
+		}
+	}
+}
+
+eldl_albinauric_body = {
+	usage = game
+	selection_behavior = max
+	priority = 93
+
+	eldl_albinauric_look = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			morph = { mode = add gene = gene_eldl_albinauric template = eldl_albinauric value = 1.0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_head template = eldl_albinauric_head value = 0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_skin_body template = eldl_albinauric_skin_body value = 0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_skin_neck template = eldl_albinauric_skin_neck value = 0 }
+			accessory = { mode = replace gene = eye_accessory template = no_eyes value = 0 }
+			accessory = { mode = replace gene = teeth_accessory template = no_teeth value = 0 }
+			accessory = { mode = replace gene = eyelashes_accessory template = no_eyelashes value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+			}
+		}
+	}
+
+	eldl_albinauric_look_white = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			morph = { mode = add gene = gene_eldl_albinauric template = eldl_albinauric value = 1.0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_head template = eldl_albinauric_head value = 0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_skin_white template = eldl_albinauric_skin_white value = 0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_skin_neck template = eldl_albinauric_skin_neck value = 0 }
+			accessory = { mode = replace gene = eye_accessory template = no_eyes value = 0 }
+			accessory = { mode = replace gene = teeth_accessory template = no_teeth value = 0 }
+			accessory = { mode = replace gene = eyelashes_accessory template = no_eyelashes value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 1999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+				eldl_albinauric_is_white_trigger = yes
+			}
+		}
+	}
+
+	eldl_albinauric_look_red = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			morph = { mode = add gene = gene_eldl_albinauric template = eldl_albinauric value = 1.0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_head template = eldl_albinauric_head value = 0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_skin_red template = eldl_albinauric_skin_red value = 0 }
+			accessory = { mode = add gene = gene_eldl_albinauric_skin_neck template = eldl_albinauric_skin_neck value = 0 }
+			accessory = { mode = replace gene = eye_accessory template = no_eyes value = 0 }
+			accessory = { mode = replace gene = teeth_accessory template = no_teeth value = 0 }
+			accessory = { mode = replace gene = eyelashes_accessory template = no_eyelashes value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 2999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+				eldl_albinauric_is_red_trigger = yes
+			}
+		}
+	}
+}
+
+eldl_albinauric_no_mask = {
+	usage = game
+	selection_behavior = max
+	priority = 94
+
+	eldl_albinauric_no_mask_entry = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = special_headgear_face_mask template = no_mask value = 0 }
+			accessory = { mode = add gene = special_headgear_spectacles template = no_spectacles value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				eldl_looks_albinauric_trigger = yes
+			}
+		}
+	}
+}

@@ -38,6 +38,7 @@
 	}
 	
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:recipient = {
 			NOT = { has_character_flag = heal_wounds_cooldown }
 
@@ -348,6 +349,7 @@ cure_disease_interaction = {
 	}
 	
 	is_valid_showing_failures_only = {
+		er_interaction_barrier_trigger = yes
 		scope:recipient = {
 			NOT = { has_character_flag = cure_disease_cooldown }
 			

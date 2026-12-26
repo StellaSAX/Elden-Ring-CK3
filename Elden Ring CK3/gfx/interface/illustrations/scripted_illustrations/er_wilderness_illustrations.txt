@@ -1,0 +1,111 @@
+﻿### Elden Ring – wilderness background illustrations
+# Paths are relative to gfx/interface/illustrations/.
+# To give a region its own picture: drop er_wilderness_<region>.dds into gfx/interface/illustrations/event_scenes/
+# and add a texture block below. The first matching block wins; the last one is the fallback.
+
+# Province scope (the wilderness province shown in the county view).
+er_wilderness_county_bg = {
+	texture = {
+		reference = "event_scenes/ep2_hunt_foggy_forest.dds"
+		trigger = { geographical_region = world_limgrave }
+	}
+	texture = {
+		reference = "event_scenes/bp1_wetlands.dds"
+		trigger = { geographical_region = world_liurnia }
+	}
+	texture = {
+		reference = "event_scenes/pam_cathedral_construction.dds"
+		trigger = { geographical_region = world_haligtree }
+	}
+	texture = {
+		reference = "event_scenes/ep2_hunt_forest_managed.dds"
+		trigger = { geographical_region = area_leyndell_altus }
+	}
+	texture = {
+		reference = "event_scenes/mountains.dds"
+		trigger = { geographical_region = region_gelmir }
+	}
+	texture = {
+		reference = "event_scenes/bp3_mountain_winter.dds"
+		trigger = { geographical_region = region_gianttops }
+	}
+	texture = {
+		reference = "event_scenes/bp3_plains_winter.dds"
+		trigger = { geographical_region = region_snowfields }
+	}
+	texture = {
+		reference = "event_scenes/drylands.dds"
+		trigger = { geographical_region = area_caelid_mainland }
+	}
+	texture = {
+		reference = "event_scenes/desert.dds"
+		trigger = { geographical_region = area_wailing_dunes }
+	}
+	texture = {
+		reference = "event_scenes/steppe.dds"
+		trigger = { geographical_region = area_gravesite_scadu }
+	}
+	texture = {
+		reference = "event_scenes/bp1_jungle.dds"
+		trigger = { geographical_region = area_rauh_main }
+	}
+	texture = {
+		reference = "event_scenes/forest.dds"
+		trigger = { geographical_region = region_hinterlands }
+	}
+	texture = {
+		reference = "event_scenes/pam_cathedral_construction.dds"
+		trigger = { geographical_region = region_belurat }
+	}
+	texture = {
+		reference = "event_scenes/mpo_steppe_evening.dds"
+		trigger = { geographical_region = region_abyssal_woods }
+	}
+	texture = {
+		reference = "event_scenes/mountains.dds"
+		trigger = { geographical_region = region_jagged_peak }
+	}
+	texture = {
+		reference = "event_scenes/forest_pine.dds"
+		trigger = { geographical_region = region_cerulean_coast }
+	}
+	texture = {
+		reference = "event_scenes/forest_pine.dds"
+		trigger = { geographical_region = region_charo_grave }
+	}
+	texture = {
+		reference = "event_scenes/pam_gothic_cathedral_interior.dds"
+		trigger = { geographical_region = world_farum_azula }
+	}
+	texture = {
+		reference = "event_scenes/underground_forest.dds"
+		trigger = { geographical_region = world_deeproot }
+	}
+	texture = {
+		reference = "event_scenes/underground_forest.dds"
+		trigger = { geographical_region = world_siofra }
+	}
+	texture = {
+		reference = "event_scenes/underground_ant_nests.dds"
+		trigger = { geographical_region = area_ant_nests }
+	}
+	texture = {
+		reference = "event_scenes/eternal_city_background.dds"
+		trigger = { geographical_region = area_eternal_city }
+	}
+	texture = {
+		reference = "event_scenes/scarlet_rot_ainsel.dds"
+		trigger = { geographical_region = area_scarlet_rot_lake }
+	}
+	texture = {
+		reference = "event_scenes/underground_forest.dds"
+		trigger = { geographical_region = area_cavern_ainsel }
+	}
+	texture = "event_scenes/ep2_hunt_foggy_forest.dds"
+}
+
+# Character scope (the wilderness ruler) for the character window and the lobby.
+# One ruler spans every region and the lobby does not expose the clicked county, so this uses the default picture.
+er_wilderness_character_bg = {
+	texture = "event_scenes/ep2_hunt_foggy_forest.dds"
+}

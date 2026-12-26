@@ -1,0 +1,40 @@
+﻿# Elden Lords - Fire Giant (Dec 2026): the one and only Fire Giant, shown only for the character with the trait eldl_fire_giant.
+eldl_fire_giant_appearance = {
+	usage = game
+	selection_behavior = max
+	priority = 95
+
+	eldl_fire_giant_look = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			morph = { mode = add gene = gene_eldl_fire_giant template = eldl_fire_giant value = 1.0 }
+			accessory = { mode = add gene = gene_eldl_fire_giant_model template = eldl_fire_giant_model value = 0 }
+			morph = { mode = replace gene = gene_height template = normal_height value = 0.5 }
+			accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0 }
+			accessory = { mode = add gene = beards template = no_beard value = 0 }
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = secondary_headgears template = no_headgear value = 0 }
+			accessory = { mode = add gene = additive_headgear template = no_additive value = 0 }
+			accessory = { mode = add gene = clothes_hoods template = no_clothes_hood value = 0 }
+			accessory = { mode = add gene = cloaks template = no_cloak value = 0 }
+			accessory = { mode = add gene = clothes template = no_clothes range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = no_legwear value = 0 }
+			accessory = { mode = add gene = props_left template = no_props value = 0 }
+			accessory = { mode = add gene = props_right template = no_props value = 0 }
+			accessory = { mode = add gene = animated_props template = no_props value = 0 }
+			accessory = { mode = add gene = special_headgear_face_mask template = no_mask value = 0 }
+			accessory = { mode = add gene = special_headgear_spectacles template = no_spectacles value = 0 }
+			accessory = { mode = replace gene = eye_accessory template = no_eyes value = 0 }
+			accessory = { mode = replace gene = teeth_accessory template = no_teeth value = 0 }
+			accessory = { mode = replace gene = eyelashes_accessory template = no_eyelashes value = 0 }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				has_trait = eldl_fire_giant
+			}
+		}
+	}
+}

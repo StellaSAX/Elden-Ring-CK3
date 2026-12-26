@@ -1,0 +1,30 @@
+﻿# Doctrine groups of real-world religions: never offered when creating a faith
+doctrine_muhammad_succession = {
+	category = main_group
+
+	is_available_on_create = { always = no }
+}
+
+doctrine_temple_authority = {
+	category = main_group
+
+	is_available_on_create = { always = no }
+}
+
+doctrine_zoroastrian_branches = {
+	category = main_group
+
+	is_available_on_create = { always = no }
+}
+
+is_hostile_to_maitreya = {
+	category = not_creatable
+
+	is_available_on_create = { always = no }
+}
+
+christian_tradition_classification = {
+	category = not_creatable
+
+	is_available_on_create = { always = no }
+}

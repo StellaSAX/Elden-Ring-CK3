@@ -31,6 +31,8 @@
 	same_faith_opinion = 20
 	opinion_of_different_faith = -20
 	
+	flag = immune_to_disease
+	
 	ai_war_chance = -100
 	ai_war_cooldown = -100
 	ai_amenity_spending = -0.25
@@ -39,6 +41,10 @@
 	ai_greed = very_high_positive_ai_value
 	ai_energy = very_high_positive_ai_value
 	ai_boldness = high_positive_ai_value
+	
+	opposites = {
+		incapable
+	}
 }
 
 demigod_tier_4 = {
@@ -66,6 +72,8 @@ demigod_tier_4 = {
 	prowess_mult = 0.4
 	health = 10
 	
+	flag = immune_to_disease
+	
 	ai_greed = very_high_positive_ai_value
 	ai_energy = very_high_positive_ai_value
 	ai_boldness = high_positive_ai_value
@@ -74,6 +82,7 @@ demigod_tier_4 = {
 		demigod_tier_1
 		demigod_tier_2
 		demigod_tier_3
+		incapable
 	}
 }
 
@@ -102,6 +111,8 @@ demigod_tier_3 = {
 	prowess_mult = 0.3
 	health = 8
 	
+	flag = immune_to_disease
+	
 	ai_greed = very_high_positive_ai_value
 	ai_energy = very_high_positive_ai_value
 	ai_boldness = high_positive_ai_value
@@ -110,6 +121,7 @@ demigod_tier_3 = {
 		demigod_tier_1
 		demigod_tier_2
 		demigod_tier_4
+		incapable
 	}
 }
 
@@ -138,6 +150,8 @@ demigod_tier_2 = {
 	prowess_mult = 0.2
 	health = 6
 	
+	flag = immune_to_disease
+	
 	ai_greed = very_high_positive_ai_value
 	ai_energy = very_high_positive_ai_value
 	ai_boldness = high_positive_ai_value
@@ -146,6 +160,7 @@ demigod_tier_2 = {
 		demigod_tier_1
 		demigod_tier_3
 		demigod_tier_4
+		incapable
 	}
 }
 
@@ -174,6 +189,8 @@ demigod_tier_1 = {
 	prowess_mult = 0.1
 	health = 4
 	
+	flag = immune_to_disease
+	
 	ai_greed = very_high_positive_ai_value
 	ai_energy = very_high_positive_ai_value
 	ai_boldness = high_positive_ai_value
@@ -182,6 +199,7 @@ demigod_tier_1 = {
 		demigod_tier_2
 		demigod_tier_3
 		demigod_tier_4
+		incapable
 	}
 }
 
@@ -234,6 +252,8 @@ scarlet_rot_malenia = {
 	fertility = -0.3
 	attraction_opinion = -30
 	
+	flag = immune_to_disease
+	
 	opposites = {
 		scarlet_rot
 	}
@@ -243,16 +263,19 @@ god_serpent = {
 	icon = "god_devouring_serpent.dds"
 	category = fame
 	shown_in_ruler_designer = no
+	
 	diplomacy = -10
 	stewardship = -5
 	martial = 5
 	prowess_mult = 0.5
-	different_faith_opinion = -200
+	different_faith_opinion = -100
 	general_opinion = -10
 	dread_gain_mult = 0.5
 	dread_baseline_add = 50
 	can_have_children = no
+	stress_gain_mult = -1
 	immortal = yes
+	
 	# Dummy flags — just here for loc really.
 	flag = is_immortal
 	flag = immortal_visuals
@@ -260,4 +283,10 @@ god_serpent = {
 	flag = immortal_incapability
 	long_reign_bonus_mult = -1000
 	no_prowess_loss_from_age = yes
+	
+	flag = immune_to_disease
+	
+	opposites = {
+		incapable
+	}
 }

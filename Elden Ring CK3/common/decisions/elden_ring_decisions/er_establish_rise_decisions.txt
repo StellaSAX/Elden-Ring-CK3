@@ -11,10 +11,7 @@ er_establish_rise = {
 	is_shown = {
 		is_landed = yes
 		culture = {
-			OR = {
-				has_cultural_tradition = tradition_carian_royal
-				has_cultural_tradition = tradition_magic_sorcery_carian
-			}
+			has_cultural_tradition = tradition_carian_royal
 		}
 		NOT = { has_variable = er_rise_owned }
 	}
@@ -30,7 +27,7 @@ er_establish_rise = {
 						terrain = narrow_path
 						terrain = scarlet_swamp
 					}
-					has_special_building = no
+					has_special_district_slot = no
 				}
 			}
 			trigger_else = {
@@ -124,7 +121,7 @@ er_establish_rise = {
 					value = scope:founder
 				}
 				title_province = {
-					add_special_building = generic_rise
+					add_special_district_slot = generic_rise_district
 				}
 			}
 			set_variable = {

@@ -236,11 +236,10 @@ scripted_trigger harm_0001_general_requirements_trigger = {
 	# Health checks.
 	age_ranked_health_vulnerability_threshold_trigger = yes
 	
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 }
 
 scripted_effect harm_0001_age_gracefully_or_stress_loss_effect = {
@@ -588,11 +587,10 @@ harm.0003 = {
 ##################################################
 
 scripted_trigger harm_0011_valid_emergency_medic_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	OR = {
 		# Court physician is with the army.
 		has_court_position = court_physician_court_position
@@ -817,11 +815,10 @@ scripted_trigger harm_0012_valid_commander_trigger = {
 	# Mustn't _already_ have a trait granting you this.
 	is_incapable = no
 	
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 }
 
 #	Setup event for harm.0011.
@@ -927,11 +924,10 @@ harm.0501 = {
 		NOT = { has_character_flag = had_event_harm_0501 }
 		has_character_flag = had_event_harm_0502
 		# We don't recheck your inbreeding situation because your genetic heritage can't have changed and you already have a character flag indicating you went through this once, so there's no need.
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -1127,11 +1123,10 @@ harm.0502 = {
 				scope:char_temp_5 = { is_close_or_extended_family_of = scope:char_temp_5 }
 			}
 		}
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -1194,11 +1189,10 @@ scripted_trigger harm_0511_rides_horses_trigger = {
 		culture = { culture_has_archer_cavalry_maa = yes }
 		has_trait = nomadic_philosophy
 	}
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 }
 
 #	You fall from your horse/camel/elephant/donkey.
@@ -1364,7 +1358,7 @@ harm.0512 = {
 	theme = physical_health
 	left_portrait = {
 		character = root
-		animation = jockey_walk
+		scripted_animation = horse_camel_animation
 		camera = camera_event_horse_left
 	}
 	override_background = { reference = wilderness }
@@ -1425,11 +1419,10 @@ harm.0512 = {
 ##################################################
 
 scripted_trigger harm_0521_has_waterside_capital_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	location ?= {
 		OR = {
@@ -1446,21 +1439,20 @@ scripted_trigger harm_0521_has_waterside_capital_trigger = {
 }
 
 scripted_trigger harm_0521_cultural_tradition_encourages_swimming_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	culture = {
 		OR = {
-			has_cultural_parameter = next_level_trade_ports
-			has_cultural_parameter = maritime_mercantilism_coastal_holdings
-			has_cultural_parameter = trade_ports_stationed_maa_bonus
-			has_cultural_parameter = trade_ports_enabled_for_tribals
+			has_cultural_parameter = next_level_port_districts
+			has_cultural_parameter = maritime_mercantilism_coastal_districts
+			has_cultural_parameter = port_district_stationed_maa_bonus
+			has_cultural_parameter = port_district_enabled_for_tribals
 			has_cultural_parameter = coastal_holdings_give_defensive_bonus
-			has_cultural_parameter = trade_ports_give_control_growth
-			has_cultural_parameter = trade_ports_give_levies
+			has_cultural_parameter = seafarers_port_maa_control
+			has_cultural_parameter = seafarers_port_building_slot
 		}
 	}
 }
@@ -1750,11 +1742,10 @@ harm.0531 = {
 			# ... or just age.
 			age_ranked_health_vulnerability_threshold_trigger = yes
 		}
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -1923,11 +1914,10 @@ harm.0532 = {
 			# ... or just age.
 			age_ranked_health_vulnerability_threshold_trigger = yes
 		}
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -1983,11 +1973,10 @@ harm.0532 = {
 
 # Is the winter here bad enough to hurt someone of your age?
 scripted_trigger harm_0541_bad_winter_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	OR = {
 		AND = {
@@ -2019,11 +2008,10 @@ scripted_trigger harm_0541_bad_winter_trigger = {
 
 # Are you paying enough in court amenity costs to have people who'd notice and help whilst there's still time?
 scripted_trigger harm_0541_saved_by_court_amenities_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	has_royal_court = yes
 	# We'll take either lodgings or servants.
 	OR = {
@@ -2296,11 +2284,10 @@ harm.0542 = {
 ##################################################
 
 scripted_trigger harm_0551_child_might_be_outside_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	# Must have sufficient health that they're outside.
 	health >= medium_health
@@ -2309,11 +2296,10 @@ scripted_trigger harm_0551_child_might_be_outside_trigger = {
 }
 
 scripted_trigger harm_0551_child_location_has_trees_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	location = {
 		OR = {
@@ -2596,11 +2582,10 @@ harm.0561 = {
 		age_ranked_health_vulnerability_threshold_trigger = yes
 		# Do you have lots of stairs to walk down?
 		location_has_multi_story_buildings_trigger = { LOCATION = root.location }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -2762,11 +2747,10 @@ harm.0562 = {
 		age_ranked_health_vulnerability_threshold_trigger = yes
 		# Do you have lots of stairs to walk down?
 		location_has_multi_story_buildings_trigger = { LOCATION = root.location }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -2816,11 +2800,10 @@ harm.0562 = {
 ##################################################
 
 scripted_trigger harm_0571_suitable_sparring_partner_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	prowess <= root.prowess
 	calc_true_if = {
@@ -3139,11 +3122,10 @@ harm.0581 = {
 		has_character_flag = had_event_harm_0582
 		# Medieval mores being what they were, some characters are just never going to have a private bath.
 		NOT = { has_trait = gregarious }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -3264,11 +3246,10 @@ harm.0582 = {
 		NOT = { has_character_flag = had_event_harm_0582 }
 		# Medieval mores being what they were, some characters are just never going to have a private bath.
 		NOT = { has_trait = gregarious }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -3333,11 +3314,10 @@ harm.0582 = {
 ##################################################
 
 scripted_trigger harm_0591_likely_to_go_to_town_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	# Shy'n'lazy characters don't bother going out.
 	NOR = {
@@ -3356,7 +3336,7 @@ harm.0591 = {
 	theme = physical_health
 	left_portrait = {
 		character = root
-		animation = jockey_walk
+		scripted_animation = horse_camel_animation
 		camera = camera_event_horse_left
 	}
 	override_background = { reference = alley_day }
@@ -3584,11 +3564,10 @@ harm.0592 = {
 ##################################################
 
 scripted_trigger harm_0601_valid_playmate_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	is_available = yes
 	child_not_infant_trigger = yes
@@ -3870,11 +3849,10 @@ harm.0611 = {
 			has_weak_physical_health_traits_trigger = yes
 			age_ranked_health_vulnerability_threshold_trigger = yes
 		}
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -4037,11 +4015,10 @@ harm.0612 = {
 			has_weak_physical_health_traits_trigger = yes
 			age_ranked_health_vulnerability_threshold_trigger = yes
 		}
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -4091,11 +4068,10 @@ harm.0612 = {
 ##################################################
 
 scripted_trigger harm_0621_alcohol_problem_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	OR = {
 		has_trait = drunkard
@@ -4110,11 +4086,10 @@ scripted_trigger harm_0621_alcohol_problem_trigger = {
 }
 
 scripted_trigger harm_0621_social_drinker_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	NOR = {
 		has_trait = shy
@@ -4363,11 +4338,10 @@ harm.0622 = {
 
 # A few people get auto-filtered immediately.
 scripted_trigger harm_0631_bonk_pre_filter_enthusiasm_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	NOR = {
 		# Asexual characters can still enjoy sex but are less likely to be doing it enough to be in this situation.
@@ -4559,11 +4533,10 @@ harm.0631 = {
 		has_character_flag = had_event_harm_0632
 		# Check that we've got a partner who might cause us some strife.
 		harm_0631_bonk_enthusiast_trigger = yes
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -4817,11 +4790,9 @@ harm.0632 = {
 
 scripted_trigger harm_0641_saved_by_court_amenities_trigger = {
 	OR = {
-		is_god = yes
-		is_demigod = yes
+		is_god_or_demigod = yes
 		has_special_body = yes
 		is_tarnished = yes
-		is_grace_tarnished = yes
 	}
 	
 	has_royal_court = yes
@@ -5118,11 +5089,10 @@ harm.1001 = {
 		# Harm filter checks.
 		NOT = { has_character_flag = had_event_harm_1001 }
 		has_character_flag = had_event_harm_1002
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -5273,11 +5243,10 @@ harm.1002 = {
 		is_available_adult = yes
 		# Harm filter checks.
 		NOT = { has_character_flag = had_event_harm_1002 }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -5353,11 +5322,10 @@ harm.1011 = {
 		harm_0511_rides_horses_trigger = yes
 		# Some characters will never go riding for pleasure.
 		NOT = { has_trait = lazy }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -5528,11 +5496,10 @@ harm.1012 = {
 		harm_0511_rides_horses_trigger = yes
 		# Some characters will never go riding for pleasure.
 		NOT = { has_trait = lazy }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -5878,11 +5845,10 @@ harm.1031 = {
 		has_character_flag = had_event_harm_1032
 		# Must be below a certain level of health to suffer from this.
 		health <= medium_health
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -6055,11 +6021,10 @@ harm.1032 = {
 		NOT = { has_character_flag = had_event_harm_1032 }
 		# Must be below a certain level of health to suffer from this.
 		health <= medium_health
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -6125,11 +6090,10 @@ scripted_trigger harm_1041_characters_to_exclude_trigger = {
 		# And blind characters, though capable of great independence, probably aren't going to dismiss their guards like this.
 		has_trait = blind
 	}
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 }
 
 #	Fall into a body of water.
@@ -6353,11 +6317,10 @@ harm.1051 = {
 			has_trait = paranoid
 			has_trait = diligent
 		}
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -6467,11 +6430,10 @@ harm.1052 = {
 			has_trait = paranoid
 			has_trait = diligent
 		}
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -6533,11 +6495,10 @@ scripted_trigger harm_1061_admires_window_view_trigger = {
 		# Doesn't appreciate beauty.
 		has_trait = callous
 	}
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 }
 
 #	Falling out of a window whilst admiring the view.
@@ -6782,11 +6743,10 @@ scripted_trigger harm_1071_rival_courtiers_trigger = {
 		NOT = { has_trait = forgiving }
 		is_courtier_of = root
 	}
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 }
 
 # Grab two appropriate courtiers.
@@ -7153,11 +7113,10 @@ harm.1072 = {
 ##################################################
 
 scripted_trigger harm_1081_normal_storms_trigger = {
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 	
 	location ?= {
 		OR = {
@@ -7437,11 +7396,10 @@ harm.1091 = {
 		# Harm filter checks.
 		NOT = { has_character_flag = had_event_harm_1091 }
 		has_character_flag = had_event_harm_1092
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -7629,11 +7587,10 @@ harm.1092 = {
 		is_available_adult = yes
 		# Harm filter checks.
 		NOT = { has_character_flag = had_event_harm_1092 }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -7712,11 +7669,10 @@ harm.1101 = {
 		}
 		# And some danger of fast-moving carts.
 		location_has_fast_traffic_trigger = { LOCATION = root.location }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -7880,11 +7836,10 @@ harm.1102 = {
 		}
 		# And some danger of fast-moving carts.
 		location_has_fast_traffic_trigger = { LOCATION = root.location }
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -7938,7 +7893,7 @@ harm.1102 = {
 # 1111 - 1120
 ##################################################
 
-scripted_trigger harm_1111_capital_hates_you_trigger = { capital_county.county_opinion <= -80 }
+scripted_trigger harm_1111_capital_hates_you_trigger = { capital_county.popular_opinion <= -80 }
 
 scripted_trigger harm_1111_saved_by_court_amenities_trigger = {
 	trigger_if = {
@@ -7962,11 +7917,10 @@ scripted_trigger harm_1111_traits_filter_trigger = {
 		# Narrative taste.
 		has_trait = pregnant
 	}
-	is_god = no
-	is_demigod = no
+	is_god_or_demigod = no
 	has_special_body = no
 	is_tarnished = no
-	is_grace_tarnished = no
+	is_dead_temporarily = no
 }
 
 #	Stabbed by a servant in your capital that hates you.
@@ -8000,6 +7954,7 @@ harm.1111 = {
 		harm_1111_saved_by_court_amenities_trigger = yes
 		# Some characters wouldn't be caught near people like this.
 		harm_1111_traits_filter_trigger = yes
+		cannot_be_murdered = no
 	}
 
 	weight_multiplier = {
@@ -8322,11 +8277,10 @@ harm.2001 = {
 		}
 		commander_in_terrain_specialisation = no
 		
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -8513,11 +8467,10 @@ harm.2011 = {
 		}
 		commander_in_terrain_specialisation = no
 		
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -8725,11 +8678,10 @@ harm.2021 = {
 		}
 		commander_in_terrain_specialisation = no
 		
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -8932,11 +8884,10 @@ harm.2031 = {
 		}
 		commander_in_terrain_specialisation = no
 		
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -9130,11 +9081,11 @@ harm.2041 = {
 		}
 		days_of_continuous_war >= 36525
 		
-		is_god = no
-		is_demigod = no
-		has_special_body = no
+		#is_god = no
+		#is_demigod = no
+		#has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		cannot_be_murdered = no
 	}
 
 	weight_multiplier = {
@@ -9327,11 +9278,10 @@ harm.2051 = {
 		# TIT-44620
 		always = no
 		
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -9571,11 +9521,10 @@ harm.2061 = {
 		# TIT-44621
 		always = no
 		
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 	}
 
 	weight_multiplier = {
@@ -9749,11 +9698,10 @@ harm.2071 = {
 		# Standard checks.
 		harm_game_rule_enablement_trigger = yes
 		
-		is_god = no
-		is_demigod = no
+		is_god_or_demigod = no
 		has_special_body = no
 		is_tarnished = no
-		is_grace_tarnished = no
+		is_dead_temporarily = no
 		
 		# Army checks.
 		commanding_army = {
@@ -9959,11 +9907,10 @@ harm.9501 = {
 		is_incapable = no
 		
 		OR = {
-			is_god = no
-			is_demigod = no
+			is_god_or_demigod = no
 			has_special_body = no
 			is_tarnished = no
-			is_grace_tarnished = no
+			is_dead_temporarily = no
 		}
 	}
 

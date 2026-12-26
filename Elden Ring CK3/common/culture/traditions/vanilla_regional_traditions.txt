@@ -1,0 +1,7675 @@
+﻿################################
+# REGIONAL CULTURAL TRADITIONS #
+################################
+
+tradition_byzantine_succession = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = crown.dds
+	}
+
+	is_shown = {
+		always = no
+		#OR = {
+		#	has_cultural_pillar = heritage_byzantine
+		#	scope:character = {
+		#		is_roman_emperor_trigger = yes
+		#	}
+		#}
+		#has_ep3_dlc_trigger = no
+	}
+	can_pick = {
+		always = no
+		#has_cultural_pillar = heritage_byzantine
+		#scope:character = {
+		#	is_roman_emperor_trigger = yes
+		#}
+		#custom_tooltip = {
+		#	text = cannot_have_tradition_court_eunuchs
+		#	NOT = { culture_tradition:tradition_court_eunuchs = { is_in_list = traits } }
+		#}
+		#custom_tooltip = {
+		#	text = cannot_have_tradition_merciful_blindings
+		#	NOT = { culture_tradition:tradition_merciful_blindings = { is_in_list = traits } }
+		#}
+	}
+
+	parameters = {
+		can_blind_prisoners = yes
+		can_castrate_prisoners = yes
+		eunuch_trait_bonuses = yes
+		can_appoint_chief_eunuch = yes
+		physical_disfigurement_blocks_inheritance = yes # Blocks claimant factions, claim wars, and reduce score in elective and acclamation. Also includes infertility for tooltip reasons.
+		children_can_be_born_in_the_purple = yes
+		disloyal_trait_more_common = yes
+		byzantine_faction_differences = yes
+		#byzantine_faction_preffered_claimants = yes
+	}
+	character_modifier = {
+		eligible_child_opinion = 20
+		short_reign_duration_mult = 0.5
+		hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
+		ai_amenity_target_baseline = 0.75
+		ai_amenity_spending = 1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_or_communal_desc
+				}
+			}
+			if = {
+				limit = { always = yes }
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = byzantion_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_byzantine_succession }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 1000 }
+}
+
+tradition_lords_of_the_elephant = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = indian
+		4 = elephant.dds
+	}
+
+	is_shown = {
+		OR = {
+			any_culture_county = {
+				title_province = {
+					geographical_region = region_rauh
+				}
+			}
+			has_innovation = innovation_elephantry
+		}
+	}
+	can_pick = {
+		has_innovation = innovation_elephantry
+	}
+
+	parameters = {
+		can_recruit_jungle_specialist = yes
+		elephant_bonuses_for_rank_4_education = yes
+		lords_of_the_elephant_temple_elephant_control = yes
+		lords_of_the_elephant_elephantry_bonuses = yes
+	}
+	character_modifier = {
+		elephant_cavalry_recruitment_cost_mult = -0.1
+		elephant_cavalry_maintenance_mult = -0.15
+		elephant_cavalry_toughness_mult = 0.2
+		elephant_cavalry_damage_mult = 0.4
+		jungle_travel_danger = jungle_medium_danger_reduction
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_courtly_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							any_county_province = {
+								count >= 3
+								has_building_or_higher = military_elephant_compound_2
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = elephant_pens_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_lords_of_the_elephant }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 1000
+		if = {
+			limit = { always = yes }
+			multiply = 0
+		}
+	}
+}
+
+tradition_african_tolerance = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = mena
+		4 = diplomat.dds
+	}
+
+	is_shown = {
+		has_cultural_pillar = heritage_lands_between
+		NOT = {
+			culture_tradition:tradition_steppe_tolerance = { is_in_list = traits }
+		}
+	}
+	can_pick = {
+	}
+
+	parameters = {
+		less_likely_to_force_conversion = yes
+	}
+	character_modifier = {
+		different_faith_opinion = 5
+		different_faith_popular_opinion_mult = -0.25
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NOT = {
+							any_culture_global = {
+								count >= 5
+								cultural_acceptance = { target = prev value >= 50 }
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = five_accepted_cultures_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_african_tolerance }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				OR = {
+					culture_tradition:tradition_zealous_people = { is_in_list = traits }
+					culture_tradition:tradition_by_the_sword = { is_in_list = traits }
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_the_witenagemot = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = western
+		4 = council.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_shadowlander }
+	}
+	can_pick = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_shadowlander }
+	}
+
+	parameters = {
+		witenagemot_succession_enabled = yes
+	}
+	character_modifier = {
+		monthly_prestige_gain_per_happy_powerful_vassal_mult = 0.04
+		realm_priest_opinion = 15
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_stoic_or_bureaucratic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_councillor = {
+								percent = 1
+								opinion = {
+									target = prev
+									value >= 0
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = councillor_with_negative_opinion_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_the_witenagemot }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					culture_tradition:tradition_things = { is_in_list = traits }
+					culture_tradition:tradition_fp3_jirga = { is_in_list = traits }
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_things = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = western
+		4 = council.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+	}
+	can_pick = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+	}
+
+	parameters = {
+		scandinavian_elective_enabled = yes
+		trait_popular_opinion_modifiers = yes
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_bureaucratic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								popular_opinion < 0
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = counties_with_low_popular_opinion_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_things }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					culture_tradition:tradition_the_witenagemot = { is_in_list = traits }
+					culture_tradition:tradition_fp3_jirga = { is_in_list = traits }
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_caravaneers = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = mena
+		4 = camel.dds
+	}
+
+	is_shown = {
+		has_cultural_pillar = heritage_nomad
+	}
+
+	can_pick = {
+		has_cultural_pillar = heritage_nomad
+	}
+
+	parameters = {
+		wanderers_gain_extra_economic_skills = yes
+		more_likely_to_leave_court = yes
+		caravaneers_caravanserai = yes
+		unlock_voluntary_laampdom = yes
+		unlock_voluntary_mercantilism = yes
+	}
+
+	character_modifier = {
+		movement_speed = 0.05
+		diplomatic_range_mult = 0.2
+		character_travel_safety_mult = 0.2
+		character_travel_speed_mult = 0.2
+		trade_route_length_add = 1
+		trade_capacity_mult = 0.1
+		trait_track_caravaneer_xp_gain_mult = 0.2
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_egalitarian_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_caravaneers }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 600 }
+}
+
+tradition_horse_lords = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = horses.dds
+	}
+	
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+	}
+	can_pick = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_kaiden }
+	}
+
+	parameters = {
+		unlock_maa_horse_archers = yes
+		perk_tactician_archer_cavalry = yes
+		can_recruit_open_specialist = yes
+		unlock_horse_archer_paddocks_building = yes
+		#steppe_hunt_success_chance = yes
+		unlock_voluntary_laampdom = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+
+	character_modifier = {
+		light_cavalry_damage_mult = 0.2
+		light_cavalry_screen_mult = 0.2
+		supply_duration = 1
+		movement_speed = 0.1
+		character_travel_speed_mult = 0.2
+		character_travel_safety_mult = 0.2
+		movement_speed_land_raiding = 0.3
+		hostile_county_attrition_raiding = -0.25
+		provisions_use_mult = -0.25
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_communal_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_horse_lords }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+			#if = {
+			#	limit = {
+			#		NOR = {
+			#			has_cultural_pillar = heritage_turkic
+			#			has_cultural_pillar = heritage_mongolic
+			#		}
+			#	}
+			#	add = {
+			#		value = tradition_unfulfilled_criteria_penalty
+			#		desc = steppe_heritage_reduction_desc
+			#	}
+			#}
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+	}
+}
+
+tradition_saharan_nomads = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = mena
+		4 = desert.dds
+	}
+
+	is_shown = {
+		any_culture_county = {
+			title_province = {
+				geographical_region = region_red_wastes
+			}
+		}
+	}
+	can_pick = {
+		any_culture_county = {
+			title_province = {
+				geographical_region = region_red_wastes
+			}
+		}
+	}
+
+	parameters = {
+		desert_hunt_success_chance = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+	character_modifier = {
+		light_cavalry_maintenance_mult = -0.25
+		light_cavalry_recruitment_cost_mult = -0.15
+		oasis_prosperity_growth_factor = 0.1
+
+		# Nullify the maluses from world_africa_sahara_provisions_usage_multiplier_modifier.
+		desert_provisions_use_mult = -0.66
+		desert_mountains_provisions_use_mult = -0.66
+		desert_supply_limit_mult = 0.5
+		desert_mountains_supply_limit_mult = 0.5
+		oasis_provisions_use_mult = -0.25
+		oasis_supply_limit_mult = 0.25
+		desert_attrition_mult = -0.25
+		desert_cancel_negative_supply = yes
+		desert_fertility_growth_mult = medium_culture_county_fertility_value_mult
+		oasis_fertility_growth_mult = high_culture_county_fertility_value_mult
+	}
+	province_modifier = {
+		desert_construction_gold_cost = -0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_stoic_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							any_county_province = {
+								geographical_region = region_red_wastes
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = sahara_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_saharan_nomads }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 400 }
+}
+
+tradition_visigothic_codes = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = crown.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+	}
+	can_pick = {
+		scope:character = {
+			has_religion = religion:order_religion #The Visigothic code is strongly associated with Christian canon law.
+		}
+	}
+
+	parameters = {
+		can_enact_high_partition_succession_law = yes
+		gender_equal_inheritance = yes
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NAND = {
+							any_ruler = {
+								count >= 3
+								culture_filter = root
+								primary_title.tier >= tier_county
+								is_male = yes
+							}
+							any_ruler = {
+								count >= 3
+								culture_filter = root
+								primary_title.tier >= tier_county
+								is_female = yes
+							}
+						}
+					}
+					trigger_else = {
+						always = yes
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = three_gender_rulers_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_visigothic_codes }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 200 }
+}
+
+tradition_himalayan_settlers = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = indian
+		4 = mountain.dds
+	}
+
+	is_shown = { #Replaces Mountain Homes
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+			any_culture_county = {
+				title_province = {
+					geographical_region = region_gianttops
+				}
+			}
+		}
+		NOR = {
+			has_cultural_tradition = tradition_mountain_homes
+			has_cultural_tradition = tradition_mountaineer_ruralism
+			has_cultural_tradition = tradition_tgp_mountain_island
+		}
+	}
+	can_pick = {
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_northerner }
+			any_culture_county = {
+				title_province = {
+					geographical_region = region_gianttops
+				}
+			}
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_mountain_homes
+			NOT = { culture_tradition:tradition_mountain_homes = { is_in_list = traits } }
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_mountaineer_ruralism
+			NOT = { culture_tradition:tradition_mountaineer_ruralism = { is_in_list = traits } }
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_tgp_mountain_island
+			NOT = { culture_tradition:tradition_tgp_mountain_island = { is_in_list = traits } }
+		}
+	}
+
+	parameters = {
+		unlock_maa_mountaineer = yes
+		perk_tactician_heavy_infantry = yes
+		rough_terrain_expert_trait_more_common = yes
+		mountain_trait_bonuses = yes
+		can_recruit_mountain_specialist = yes
+		resistant_to_mountain_privation = yes
+		mountains_villages_building_slot = yes
+		mountains_villages_stationed_toughness = yes
+		terrace_gardens_mountains = yes
+	}
+
+	character_modifier = {
+		mountains_prosperity_growth_factor = 0.2
+		mountains_travel_danger = mountains_high_danger_reduction
+		movement_speed_land_raiding = 0.15
+		hostile_county_attrition_raiding = -0.2
+		trade_good_wool_sell_price_mult = 0.015
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							title_province = {
+								geographical_region = region_gianttops
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_in_himalaya_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_himalayan_settlers }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.4
+							title_province = {
+								geographical_region = region_gianttops
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_desert_nomads = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = camel.dds
+	}
+
+	is_shown = {
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+			any_parent_culture = {
+				has_cultural_tradition = tradition_desert_nomads
+			}
+		}
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = culture_in_camel_region_desc
+			any_culture_county = {
+				any_county_province = {
+					geographical_region = region_red_wastes
+				}
+			}
+		}
+	}
+
+	parameters = {
+		desert_warrior_trait_is_better = yes
+		resistant_to_desert_privation = yes
+		desert_travelers_camelry_compound_bonuses = yes
+		desert_villages_camel_control = yes
+	}
+	character_modifier = {
+		camel_cavalry_maintenance_mult = -0.2
+		camel_cavalry_recruitment_cost_mult = -0.2
+		movement_speed = 0.1
+		character_travel_speed = 10
+		desert_travel_danger = desert_high_danger_reduction
+		drylands_travel_danger = drylands_high_danger_reduction
+		desert_mountains_travel_danger = desert_mountains_high_danger_reduction
+		movement_speed_land_raiding = 0.2
+		hostile_county_attrition_raiding = -0.3
+	}
+	county_modifier = {
+		military_district_district_build_gold_cost = -0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_stoic_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= camel_percentage_multiplier_value
+							any_county_province = {
+								geographical_region = region_red_wastes
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_in_camel_region_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_desert_nomads }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.5
+							any_county_province = {
+								geographical_region = region_red_wastes
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_mountaineer_ruralism = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = mountain.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
+		NOR = {
+			has_cultural_tradition = tradition_himalayan_settlers
+			has_cultural_tradition = tradition_mountain_homes
+			has_cultural_tradition = tradition_tgp_mountain_island
+		}
+	}
+
+	can_pick = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_gelmir }
+		NOT = {
+			has_cultural_tradition = tradition_mountain_homes
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_himalayan_settlers
+			NOT = { culture_tradition:tradition_himalayan_settlers = { is_in_list = traits } }
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_tgp_mountain_island
+			NOT = { culture_tradition:tradition_tgp_mountain_island = { is_in_list = traits } }
+		}
+		custom_description = {
+			text = culture_in_mountains_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+	}
+
+	parameters = {
+		unlock_maa_zbrojnosh = yes
+		perk_tactician_heavy_infantry = yes
+		rough_terrain_expert_trait_more_common = yes
+		mountain_trait_bonuses = yes
+		can_recruit_mountain_specialist = yes
+		mountaineer_ruralism_mountain_production = yes
+		mountaineer_ruralism_castle_defender = yes
+	}
+
+	character_modifier = {
+		mountains_travel_danger = mountains_high_danger_reduction
+		hills_travel_danger = hills_high_danger_reduction
+		trade_good_silver_buy_price_mult = -0.0075
+	}
+
+	county_modifier = {
+		hills_prosperity_growth_factor = 0.1
+		mountains_prosperity_growth_factor = 0.1
+	}
+	province_modifier = {
+		mining_tax_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_stoic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = mountains
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = mountain_true_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_mountaineer_ruralism }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = mountains
+								terrain = hills
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					percent >= 0.6
+					county_has_province_with_terrain = {
+						terrain = mountains
+						terrain = hills
+					}
+				}
+			}
+			multiply = 8
+		}
+	}
+}
+
+tradition_steppe_tolerance = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = mena
+		4 = greeting.dds
+	}
+
+	is_shown = {
+		NOR = {
+			culture_tradition:tradition_african_tolerance = { is_in_list = traits }
+			culture_tradition:tradition_religion_blending = { is_in_list = traits }
+		}
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_limgrave }
+	}
+	can_pick = {
+		NOT = { culture_pillar:ethos_bellicose = { is_in_list = traits } }
+		custom_tooltip = {
+			text = culture_in_steppe_desc
+			any_culture_county = {
+				percent >= 0.4
+				any_county_province = {
+					geographical_region = region_stormveil
+				}
+			}
+		}
+	}
+
+	parameters = { #easily convert and don't force conversion
+		more_easily_converted = yes
+		less_likely_to_force_conversion = yes
+	}
+
+	character_modifier = { # easier to self-convert and create or reform faith
+		rite_creation_piety_cost_mult = -0.1
+		faith_conversion_piety_cost_mult = -0.3
+		different_faith_opinion = 5
+		different_faith_popular_opinion_mult = -0.25 # reduced penalty for different faiths (note this appears confusing in the UI right now)
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_egalitarian_or_communal_desc
+				}
+			}
+			# No extra cost here, since we have a fairly restrictive can_pick block.
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_steppe_tolerance }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				culture_pillar:ethos_spiritual = { is_in_list = traits }
+			}
+			multiply = 0.25
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					percent >= 0.6
+					any_county_province = {
+						geographical_region = region_stormveil
+					}
+				}
+			}
+			multiply = 8
+		}
+	}
+}
+
+tradition_nubian_warrior_queens = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = crown.dds
+	}
+
+	is_shown = {
+		NOT = { has_game_rule = inversed_gender_equality }
+		has_cultural_pillar = heritage_nightfolk
+	}
+
+	parameters = {
+		gender_equal_inheritance = yes
+		female_only_inheritance = yes
+		female_preference_inheritance = yes
+		prowess_from_martial_education = yes
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NAND = {
+							any_ruler = {
+								count >= 3
+								culture_filter = root
+								primary_title.tier > tier_barony
+								is_male = yes
+							}
+							any_ruler = {
+								count >= 3
+								culture_filter = root
+								primary_title.tier > tier_barony
+								is_female = yes
+							}
+						}
+					}
+					trigger_else = {
+						always = yes
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = three_gender_rulers_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_nubian_warrior_queens }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 200 }
+}
+
+tradition_nubian_warrior_kings = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = crown.dds
+	}
+
+	is_shown = {
+		has_game_rule = inversed_gender_equality
+		has_cultural_pillar = heritage_nightfolk
+	}
+
+	parameters = {
+		gender_equal_inheritance = yes
+		male_only_inheritance = yes
+		male_preference_inheritance = yes
+		prowess_from_martial_education = yes
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NAND = {
+							any_ruler = {
+								count >= 3
+								culture_filter = root
+								primary_title.tier > tier_barony
+								is_male = yes
+							}
+							any_ruler = {
+								count >= 3
+								culture_filter = root
+								primary_title.tier > tier_barony
+								is_female = yes
+							}
+						}
+					}
+					trigger_else = {
+						always = yes
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = three_gender_rulers_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_nubian_warrior_kings }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 200 }
+}
+
+tradition_fp3_frontier_warriors = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = dismounted_warrior.dds
+	}
+	
+	is_shown = {
+		# DLC check.
+		has_fp3_dlc_trigger = yes
+		
+		# Any culture present in the given area can pick this
+		any_culture_county = {
+			any_county_province = {
+				OR = {
+					geographical_region = region_scadu_altus
+					geographical_region = region_gravesite
+				}
+			}
+		}
+	}
+
+	can_pick = {
+		culture_not_pacifistic_trigger = yes
+		# Must have a significant cultural presence in the general Turanian area, i.e. the "frontier"
+		custom_tooltip = {
+			text = culture_on_eastern_frontier_desc
+			any_culture_county = {
+				percent >= 0.2
+				any_county_province = {
+					OR = {
+						geographical_region = region_scadu_altus
+						geographical_region = region_gravesite
+					}
+				}
+			}
+		}	
+	}
+	
+	parameters = {
+		unlock_maa_tarkhan = yes
+		perk_tactician_heavy_cavalry = yes
+		faith_warrior_traits_more_valued = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+	province_modifier = {
+		hostile_raid_time = 0.5
+	}
+	character_modifier = {
+		mercenary_hire_cost_mult = -0.10
+		movement_speed = 0.05
+	}
+	
+	cost = {
+		prestige = {
+			# Base cost.
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_stoic_desc
+				}
+			}
+			
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_fp3_frontier_warriors }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = { 
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = plains
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_fp3_jirga = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = indian
+		4 = jirga.dds
+	}
+	
+	is_shown = {
+		# DLC check.
+		has_fp3_dlc_trigger = yes
+		has_cultural_pillar = heritage_badlands
+	}
+	
+	can_pick = {
+		scope:character = {
+			government_has_flag = government_is_tribal #This tradition is really a holdover from tribal culture, and though the Afghanis might have it despite having changed government forms, others cannot pick it now.
+		}
+	}
+	
+	parameters = {
+		tribal_elective_enabled = yes
+		just_trait_gives_bonuses = yes
+		pardoning_gives_prestige = yes
+	}
+	character_modifier = {
+		owned_personal_scheme_success_chance_add = 10
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								popular_opinion < 0
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = counties_with_low_popular_opinion_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_fp3_jirga }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				OR = {
+					culture_tradition:tradition_things = { is_in_list = traits }
+					culture_tradition:tradition_the_witenagemot = { is_in_list = traits }
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_fp3_pragmatic_creed = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = mena
+		4 = pragmatic_creed.dds
+	}
+	
+	is_shown = {
+		# DLC check.
+		has_fp3_dlc_trigger = yes
+		has_cultural_pillar = heritage_draconian
+	}
+	
+	can_pick = {
+		culture_not_pacifistic_trigger = yes
+		custom_description = {
+			text = culture_in_mountains_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		unlock_maa_zupin_warrior = yes
+		perk_tactician_pikemen = yes
+		diligent_trait_more_common = yes
+		pragmatic_traits_popular_opinion_modifiers = yes
+		commanders_likelier_to_gain_commander_traits = yes
+	}
+	character_modifier = {
+		skirmishers_toughness_mult = 0.10
+		skirmishers_maintenance_mult = -0.15
+  		heavy_cavalry_maintenance_mult = 0.15
+  		light_cavalry_maintenance_mult = 0.15
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bureaucratic_courtly_or_spiritual_desc
+				}
+			}
+			# Gotta be a mountain-heavy culture not to get a surcharge.
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = mountains
+								terrain = desert_mountains
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = mountain_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_fp3_pragmatic_creed }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				OR = { # Don't pick this if the culture have Light Cavalry or Heavy Cavalry MaAs
+					culture_has_heavy_cavalry_maa = yes
+					culture_has_light_cavalry_maa = yes
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_fp3_fierce_independence = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = fierce_independence.dds
+	}
+	
+	is_shown = {
+		has_fp3_dlc_trigger = yes
+		has_cultural_pillar = heritage_hornsent
+	}
+
+	can_pick = {
+		NOT = {
+			has_cultural_tradition = tradition_staunch_traditionalists
+		}
+	}
+	
+	parameters = {
+		unlock_maa_tawashi = yes
+		perk_tactician_light_cavalry = yes
+		harder_to_hybridize = yes
+		harder_to_convert_county_culture = yes
+	}
+
+	character_modifier = {
+		controlled_province_advantage = 5
+		same_culture_opinion = 5
+		opinion_of_liege = -10
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture != scope:character.culture
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = has_other_cultures_in_realm_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_fp3_fierce_independence }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOR = {
+					culture_pillar:ethos_stoic = { is_in_list = traits }
+					culture_pillar:ethos_communal = { is_in_list = traits }
+				}
+			}
+			multiply = 0.5
+		}
+	}
+}
+
+tradition_ep3_indomitable_azatani = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = indomitable_azatani.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_stormhill }
+		# DLC check.
+		has_ep3_dlc_trigger = yes
+		NOT = {
+			has_cultural_tradition = tradition_horse_breeder
+		}
+	}
+	can_pick = {
+		culture_not_pacifistic_trigger = yes
+		trigger_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:replacing }
+					NOT = { scope:replacing = culture_tradition:tradition_horse_breeder }
+				}
+			}
+			NOT = { has_cultural_tradition = tradition_horse_breeder } #To prevent stacking after hybridization
+		}
+	}
+
+	parameters = {
+		unlock_maa_ayrudzi = yes
+		perk_tactician_light_cavalry = yes
+		house_hostility_more_common = yes
+		vassals_more_likely_to_refuse_demands = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+	character_modifier = {
+		light_cavalry_maintenance_mult = -0.15
+		heavy_cavalry_maintenance_mult = -0.15
+		archer_cavalry_maintenance_mult = -0.15
+		light_cavalry_damage_mult = 0.2
+		heavy_cavalry_damage_mult = 0.2
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					scope:character = {
+						NOR = { # Culture Head need to have a 8 sized regiment of either Light/Heavy/Archer Cavalry
+							number_maa_soldiers_of_base_type = {
+								type = light_cavalry
+								value >= 800
+							}
+							number_maa_soldiers_of_base_type = {
+								type = heavy_cavalry
+								value >= 400
+							}
+							number_maa_soldiers_of_base_type = {
+								type = archer_cavalry
+								value >= 800
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_cavalry_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_ep3_indomitable_azatani }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = { # Reduce chance slightly if the culture has access to other "cavalry" types
+				OR = {
+					has_innovation = innovation_war_camels
+					has_innovation = innovation_elephantry
+				}
+			}
+			multiply = 0.4
+		}
+		else_if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_ep3_audacious_cadets = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = audacious_cadets.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caelid }
+		# DLC check.
+		has_ep3_dlc_trigger = yes
+		NOT = {
+			has_cultural_tradition = tradition_swords_for_hire
+		}
+	}
+	can_pick = {
+		culture_not_pacifistic_trigger = yes
+		trigger_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:replacing }
+					NOT = { scope:replacing = culture_tradition:tradition_swords_for_hire }
+				}
+			}
+			NOT = { has_cultural_tradition = tradition_swords_for_hire } #To prevent stacking after hybridization
+		}
+	}
+
+	parameters = {
+		unlock_maa_conrois = yes
+		perk_tactician_heavy_cavalry = yes
+		unlock_voluntary_laampdom = yes
+		much_more_likely_to_be_laamps = yes
+		ambitious_trait_more_common = yes
+		wanderers_gain_extra_combat_skills = yes
+		mercenary_courtiers_gain_extra_skills = yes
+		more_likely_to_leave_court = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+	character_modifier = {
+		heavy_cavalry_damage_mult = 0.2
+		heavy_cavalry_pursuit_mult = 0.2
+		heavy_cavalry_max_size_add = 2
+		siege_phase_time = -0.1
+		ai_honor = -20
+		ai_war_chance = 0.5
+		ai_war_cooldown = -0.25
+		same_culture_mercenary_hire_cost_mult = -0.15
+		character_travel_speed_mult = 0.1
+		character_travel_safety_mult = 0.1
+	}
+	province_modifier = {
+		stationed_heavy_cavalry_control_value_add = 1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_desc
+				}
+			}
+			if = {
+				limit = {
+					scope:character = {
+						NOR = { # Culture Head need to have a 8 sized regiment of either Light/Heavy/Archer Cavalry
+							number_maa_soldiers_of_base_type = {
+								type = heavy_cavalry
+								value >= 400
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_heavy_cavalry_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_ep3_audacious_cadets }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					culture_has_heavy_cavalry_maa = yes
+				}
+			}
+			multiply = 0.25
+		}
+		else_if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_ep3_imperial_tagmata = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mediterranean
+		4 = imperial_tagmata.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+
+	parameters = {
+		unlock_maa_cataphract = yes
+		perk_tactician_heavy_cavalry = yes
+		unlock_maa_akritai = yes
+		perk_tactician_skirmishers = yes
+		unlock_maa_ballistrai = yes
+		perk_tactician_archers = yes
+		unlock_maa_skoutatoi = yes
+		perk_tactician_pikemen = yes
+		frontier_themes_borrow_neighbor_troops = yes
+	}
+	character_modifier = {
+		heavy_cavalry_max_size_add = 2
+		counter_efficiency = 0.1
+		knight_effectiveness_mult = -0.25
+		men_at_arms_title_limit = 1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_bureaucratic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_held_title = {
+								tier = tier_county
+								count >= 8
+								any_county_province = {
+									has_building_or_higher = cavalry_stables_1
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = domain_counties_with_stables_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_ep3_imperial_tagmata }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = { # Admin should be more into this
+				scope:character = {
+					government_has_mechanic = administrative
+				}
+			}
+			multiply = 2
+		}
+		else_if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_ep3_roman_ceremonies = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = mediterranean
+		4 = roman_ceremonies.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+
+	parameters = {
+		holds_triumphs = yes
+		hosts_chariot_races = yes
+		children_can_be_born_in_the_purple = yes
+		# We use the co-emperors parameter for most things...
+		unlock_co_emperors = yes
+		# ... which means the junior emperor parameter is _mostly_ just here for the loc.
+		unlock_junior_emperors = yes
+		#byzantine_faction_preffered_claimants = yes
+	}
+	county_modifier = {
+		popular_opinion_add = -10
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bureaucratic_courtly_or_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							count >= 50
+							any_county_province = {
+								geographical_region = custom_eastern_roman_empire
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_in_roman_empire_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_ep3_roman_ceremonies }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = { # Admin should be more into this
+				scope:character = {
+					government_has_mechanic = administrative
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+tradition_ep3_palace_politics = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = palace_politics.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+
+	parameters = {
+		unlock_maa_varangian_guards = yes
+		perk_tactician_heavy_infantry = yes
+		unlock_akolouthos = yes
+		reduced_bodyguard_aptitude = yes
+		can_blind_prisoners = yes
+		can_castrate_prisoners = yes
+		eunuch_trait_bonuses = yes
+		can_appoint_chief_eunuch = yes
+		family_castration = yes
+		ambitious_trait_more_common = yes
+		physical_disfigurement_blocks_inheritance = yes # Blocks claimant factions, claim wars, and reduce score in elective and acclamation. Also includes infertility for tooltip reasons.
+		cultrad_unlocks_t2_countermeasures = yes
+		palace_politics_trait_bonuses = yes
+		palace_politics_trait_maluses = yes
+		palace_politics_patrician_building_slot = yes
+	}
+	character_modifier = {
+		monthly_court_grandeur_change_mult = 0.2
+		political_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+		personal_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bureaucratic_courtly_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					has_dlc_feature = royal_court
+					OR = {
+						scope:character = { has_royal_court = no }
+						NOT = {
+							scope:character = {
+								court_grandeur_current_level >= very_high_court_grandeur_level
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_court_grandeur_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_ep3_palace_politics }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = { # Admin should be more into this
+				scope:character = {
+					government_has_mechanic = administrative
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+oath_mend_the_fracture_tradition = {
+    category = regional
+
+    is_shown = { #only added from decision
+        always = no
+    }
+
+    parameters = {
+		synergy_cultures_counties_prosperity = yes
+        synergy_cultures_maa_spawn = yes
+        synergy_cultures_opinion_gain = yes
+        synergy_cultures_positive_chance_desc = yes
+	}
+
+	character_modifier = {
+		prosperity_growth_factor = 0.2
+        diplomacy = 1
+	}
+
+	layers = {
+		0 = steward
+		1 = mediterranean
+		4 = hostages.dds
+	}
+}
+
+tradition_mpo_iron_cavalry = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = steppe
+		4 = iron_cavalry.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		always = no
+	}
+	
+	parameters = {
+		unlock_maa_cataphract_archers = yes
+		martial_traits_give_out_hcav_bonus = yes
+		metalworkers_internal_yurt_unlock = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+	character_modifier = {
+		heavy_cavalry_toughness_mult = 0.2
+		archer_cavalry_toughness_mult = 0.2
+		light_cavalry_toughness_mult = 0.1
+		herd_conversion = -0.01
+		trade_good_iron_buy_price_mult = -0.01
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				multiply = 4
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_mpo_iron_cavalry }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = { # Reduce chance slightly if the culture has access to other "cavalry" types
+				OR = {
+					has_innovation = innovation_war_camels
+					has_innovation = innovation_elephantry
+				}
+			}
+			multiply = 0.4
+		}
+		else_if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_mpo_wolves_of_the_deep_steppe = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = steppe
+		4 = wolves_of_the_deep_steppe.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		always = no	
+	}
+	
+	parameters = {
+		unlock_maa_mangudai = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+	character_modifier = {
+		prowess = 4
+		herd_capacity_mult = 0.2
+		herd_conversion = 0.01
+		nomadic_horde_damage_mult = 0.1
+		nomadic_horde_pursuit_mult = 0.1
+		archer_cavalry_damage_mult = 0.15
+		archer_cavalry_pursuit_mult = 0.2
+		mountains_fertility_growth_mult = medium_culture_county_fertility_value_mult
+		mountains_travel_danger = mountains_medium_danger_reduction
+		hills_travel_danger = hills_medium_danger_reduction
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				multiply = 4
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_mpo_wolves_of_the_deep_steppe }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = { # Reduce chance slightly if the culture has access to other "cavalry" types
+				OR = {
+					has_innovation = innovation_war_camels
+					has_innovation = innovation_elephantry
+				}
+			}
+			multiply = 0.4
+		}
+		else_if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_devoted_horsemanship = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = steppe
+		4 = horses.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		always = no
+	}
+
+	parameters = {
+		unlock_maa_horse_archers = yes
+		can_recruit_open_specialist = yes
+		unlock_horse_archer_paddocks_building = yes
+		unlock_voluntary_laampdom = yes
+		stewardship_traits_give_out_cav_bonus = yes
+		unlock_maa_tarkhan = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+
+	character_modifier = {
+		movement_speed = 0.1
+		character_travel_speed_mult = 0.2
+		movement_speed_land_raiding = 0.2
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				multiply = 2
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_communal_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_devoted_horsemanship }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+	}
+}
+
+tradition_mpo_northern_tribes = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = steppe
+		4 = northern_tribes.dds
+	}
+
+	can_pick_for_hybridization = {
+		custom_tooltip = {
+			text = cannot_hybridize_northern_tribes
+			has_cultural_tradition = tradition_mpo_northern_tribes
+		}	
+	}
+
+	is_shown = {
+		has_mpo_dlc_trigger = yes
+		any_culture_county = {
+			OR = {
+				has_county_modifier = mpo_siberian_permafrost_modifier	
+				has_county_modifier = mpo_siberian_permafrost_modifier_bad
+			}
+		}
+	}
+	can_pick = {
+		any_culture_county = {
+			percent >= 0.2
+			has_county_modifier = mpo_siberian_permafrost_modifier_bad
+		}
+	}
+	
+	parameters = {
+		unlock_maa_maturkan_warriors = yes
+		permafrost_modifier_mechanic = yes
+		permafrost_modifier_removal_condition = yes
+		permafrost_unlock_tribal_building = yes
+		permafrost_cannot_become_feudal = yes	
+	}
+	character_modifier = {
+		taiga_advantage = 4
+		winter_advantage = 4
+		taiga_travel_danger = taiga_medium_danger_reduction
+		hills_travel_danger = hills_medium_danger_reduction
+		taiga_construction_gold_cost = -0.2
+		forest_construction_gold_cost = -0.2
+		trade_good_furs_sell_price_mult = 0.01
+		trade_good_iron_sell_price_mult = 0.01
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				multiply = 2
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_mpo_northern_tribes }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.5
+							OR = {
+								has_county_modifier = mpo_siberian_permafrost_modifier
+								has_county_modifier = mpo_siberian_permafrost_modifier_bad
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = mpo_northern_tribes_percentage_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 0 #ai either has it on game start or should not pursue it
+	}
+}
+
+tradition_saharan_traders = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mena
+		4 = saharan_traders.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		has_cultural_pillar = heritage_nomad
+		any_culture_county = {
+			title_province = {
+				geographical_region = region_red_wastes
+			}
+		}
+	}
+
+	can_pick = {
+		custom_description = {
+			text = culture_in_oasis_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = drylands
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:replacing }
+					NOR = {
+						scope:replacing = culture_tradition:tradition_caravaneers
+						scope:replacing = culture_tradition:tradition_silk_road_traders
+					}
+				}
+			}
+			NOR = {
+				has_cultural_tradition = tradition_caravaneers
+				has_cultural_tradition = tradition_silk_road_traders
+			}
+		}
+	}
+
+	can_pick_for_hybridization = {
+		custom_tooltip = {
+			text = only_one_caravan_trade_tradition
+			NOT = {
+				culture_tradition:tradition_silk_road_traders = { is_in_list = traits }
+			}
+		}
+	}
+
+	parameters = {
+		oasis_villages_building_slot = yes
+		caravaneers_caravanserai = yes
+		unlock_voluntary_mercantilism = yes
+		saharan_seasoned_traveler_route_length = yes
+		saharan_merchant_domicile_buildings = yes
+		caravan_escort_compound_domicile_building = yes
+	}
+	character_modifier = {
+		trade_category_precious_metals_xp_gain_mult = 0.2
+		trade_category_salt_xp_gain_mult = 0.2
+		trade_route_length_add = 3
+		trait_track_caravaneer_xp_gain_mult = 0.2
+		trade_capacity_mult = 0.1
+		trade_good_salt_sell_price_mult = 0.01
+		trade_good_gold_sell_price_mult = 0.0075
+	}
+	county_modifier = {
+		trade_good_gold_production_mult = 0.15
+		trade_good_salt_production_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_stoic_or_spiritual_desc
+				}
+			}
+			# Oasis requirement.
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							count >= 2
+							county_has_province_with_terrain = {
+								terrain = drylands
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = oasis_count_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_saharan_traders }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							county_has_province_with_terrain = {
+								terrain = drylands
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					count >= 3
+					county_has_province_with_terrain = {
+						terrain = drylands
+					}
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_silk_road_traders = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = asian
+		4 = silk_road_traders.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		custom_description = {
+			text = culture_in_silk_road_region_desc
+			any_culture_county = {
+				title_province = {
+					geographical_region = tgp_silk_road_region
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:replacing }
+					NOR = {
+						scope:replacing = culture_tradition:tradition_caravaneers
+						scope:replacing = culture_tradition:tradition_saharan_traders
+					}
+				}
+			}
+			NOR = {
+				has_cultural_tradition = tradition_caravaneers
+				has_cultural_tradition = tradition_saharan_traders
+			}
+		}
+	}
+
+	parameters = {
+		caravaneers_caravanserai = yes
+		caravanserai_hospitality = yes
+		stewardship_gain_from_foreign_poi = yes
+		silk_road_market_expertise = yes
+		unlock_voluntary_mercantilism = yes
+		silk_road_oasis_urban_building_slots = yes
+		silk_road_market_owner_bonuses = yes
+		silk_road_merchant_domicile_buildings = yes
+		caravan_escort_compound_domicile_building = yes
+	}
+	character_modifier = {
+		trade_category_luxury_items_xp_gain_mult = 0.2
+		trade_category_fabrics_xp_gain_mult = 0.15
+		trade_route_length_add = 3
+		trade_good_jade_sell_price_mult = 0.0125
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bureaucratic_courtly_or_egalitarian_desc
+				}
+			}
+			# Silk Road requirement.
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							title_province = {
+								geographical_region = tgp_silk_road_region
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = silk_road_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_silk_road_traders }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							title_province = {
+								geographical_region = tgp_silk_road_region
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					percent >= 0.5
+					title_province = {
+						geographical_region = tgp_silk_road_region
+					}
+				}
+			}
+			multiply = 4
+		}
+	}
+}
+
+tradition_monsoon_traders = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = indian
+		4 = monsoon_traders.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		custom_description = {
+			text = culture_on_monsoon_coast_desc
+			any_culture_county = {
+				has_coastal_province = yes
+				title_province = {
+					OR = {
+						geographical_region = world_india
+						geographical_region = world_africa_east
+						geographical_region = world_middle_east
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:replacing }
+					NOT = { scope:replacing = culture_tradition:tradition_maritime_mercantilism }
+				}
+			}
+			NOT = {
+				has_cultural_tradition = tradition_maritime_mercantilism
+			}
+		}
+	}
+
+	can_pick_for_hybridization = {
+		custom_tooltip = {
+			text = only_one_seaborne_trade_tradition
+			NOT = {
+				culture_tradition:tradition_maritime_mercantilism = { is_in_list = traits }
+			}
+		}
+	}
+
+	parameters = {
+		stewardship_gain_from_foreign_poi = yes
+		unlock_voluntary_mercantilism = yes
+		next_level_port_districts = yes
+		maritime_mercantilism_coastal_districts = yes
+		monsoon_traveler_trade_bonuses = yes
+		monsoon_port_buildings_settlement_size = yes
+		monsoon_merchant_domicile_buildings = yes
+	}
+	character_modifier = {
+		trade_category_luxury_consumption_xp_gain_mult = 0.2
+		trade_category_incense_xp_gain_mult = 0.15
+		trade_category_luxury_items_xp_gain_mult = 0.1
+		trade_route_length_add = 4
+		max_trade_goods_on_route = 1
+		sea_travel_danger = low_sea_danger_reduction
+		maritime_tax_mult = 0.15
+		trade_good_spices_sell_price_mult = 0.0075
+		trade_good_textiles_sell_price_mult = 0.0075
+	}
+	county_modifier = {
+		trade_good_spices_production_mult = 0.15
+		trade_good_incense_production_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_egalitarian_stoic_or_bureaucratic_desc
+				}
+			}
+			# Coastal requirement.
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							has_coastal_province = yes
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = coastal_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_monsoon_traders }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.3
+							has_coastal_province = yes
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					percent >= 0.6
+					has_coastal_province = yes
+				}
+			}
+			multiply = 3
+		}
+	}
+}
+
+tradition_roman_law = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mediterranean
+		4 = roman_law_tradition.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_leyndell }
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		custom_description = {
+			text = culture_has_university_desc
+			any_culture_county = {
+				any_county_province = {
+					has_university_building_trigger = yes
+				}
+			}
+		}
+	}
+
+	parameters = {
+		cheaper_to_change_laws = yes
+
+		roman_law_legal_buildings_in_guild_district = yes
+		roman_law_legal_buildings_popular_opinion = yes
+		roman_law_notariate_domicile_building = yes
+
+		roman_law_cheaper_university = yes
+		roman_law_university_bonuses = yes
+
+		just_trait_gives_bonuses = yes
+		roman_law_education_bonuses = yes
+	}
+	county_modifier = {
+		trade_good_books_paper_production_mult = 0.25
+	}
+	character_modifier = {
+		monthly_prestige_gain_per_dread_mult = -0.01
+		tyranny_gain_mult = 0.25
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_egalitarian_or_courtly_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									has_holding_type = city_holding
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_roman_law }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								has_holding_type = city_holding
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+tradition_civic_religion = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = mediterranean
+		4 = communal_liberties.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+			has_cultural_pillar = heritage_astrologer
+		}
+		NOT = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria } }
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		custom_tooltip = {
+			text = cannot_have_artisans_and_civic_religion
+			trigger_if = {
+				limit = {
+					OR = {
+						NOT = { exists = scope:replacing }
+						NOT = { scope:replacing = culture_tradition:tradition_artisans }
+					}
+				}
+				NOT = { culture_tradition:tradition_artisans = { is_in_list = traits } }
+			}
+		}
+	}
+	can_pick_for_hybridization = {
+		custom_tooltip = {
+			text = cannot_have_artisans_and_civic_religion
+			NOT = { culture_tradition:tradition_artisans = { is_in_list = traits } }
+		}
+	}
+
+	parameters = {
+		civic_religion_guild_building_slots = yes
+		civic_religion_guild_charity_buildings = yes
+		civic_religion_basilica = yes
+
+		civic_religion_temple_district_restriction = yes
+		civic_religion_cathedral_civic_tax = yes
+
+		unlock_improved_republic_militia = yes
+		unlock_carnival_activity = yes
+
+		civic_religion_reduced_tenet_change_stress = yes
+		civic_religion_education_piety_bonuses = yes
+		civic_religion_trait_piety_bonuses = yes
+	}
+	character_modifier = {
+		character_spiritual_fulfillment_loss_mult = -0.15
+		character_spiritual_fulfillment_gain_mult = 0.15
+		clergy_opinion = -10
+
+		religious_tax_mult = -0.25
+		civic_tax_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_egalitarian_or_bureaucratic_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									has_holding_type = city_holding
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_civic_religion }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								has_holding_type = city_holding
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+tradition_contado = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mediterranean
+		4 = urban_patriciate.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+	}
+
+	parameters = {
+		contado_castello_buildings = yes
+		contado_borghi_buildings = yes
+		contado_towers_domicile_building = yes
+	}
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.05
+	}
+	county_modifier = {
+		agricultural_tax_mult = 0.1
+		villages_district_district_build_gold_cost = -0.15
+		trade_good_cheese_production_mult = 0.15
+		trade_good_meat_production_mult = 0.15
+		trade_good_wine_production_mult = 0.15
+		trade_good_oil_production_mult = 0.15
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_courtly_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									has_holding_type = city_holding
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_contado }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+tradition_contract_warfare = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mediterranean
+		4 = knight.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_republic_government_type
+			scope:character = {
+				government_has_flag = government_is_republic
+			}
+		}
+		scope:character = {
+			has_realm_law = republic_army_organization_4_merc
+		}
+		custom_tooltip = {
+			text = cultrad_has_military_district
+			scope:character = {
+				any_directly_owned_province = {
+					province_has_district = military_district
+				}
+			}
+		}
+	}
+
+	parameters = {
+		martial_education_more_valued = yes
+		prowess_traits_more_valued = yes
+		mercenary_courtiers_gain_extra_skills = yes
+		unlock_voluntary_laampdom = yes
+		knights_slightly_more_prone_to_injury = yes
+		unlock_innovation_condottieri = yes
+		contract_warfare_single_combat = yes
+	}
+	character_modifier = {
+		mercenary_hire_limit = 2
+		knight_limit = 2
+		same_culture_mercenary_hire_cost_mult = -0.15
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_egalitarian_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									has_holding_type = city_holding
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_contract_warfare }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								has_holding_type = city_holding
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+tradition_tgp_bushido = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = asian
+		4 = samurai.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		culture_head ?= {
+			top_liege = { has_character_flag = shogun_flag }
+			has_government = japan_feudal_government
+		}
+		# Mutually exclusive with Imperial Peace and other Horse Archer MaA
+		NOR = {
+			culture_tradition:tradition_horse_lords = { is_in_list = traits }
+			culture_tradition:tradition_devoted_horsemanship = { is_in_list = traits }
+			culture_tradition:tradition_tgp_imperial_peace = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		unlock_mounted_samurai_units = yes
+		unlock_infantry_samurai_units = yes
+		must_pledge_loyalty_to_liege = yes
+		honorable_trait_bonuses = yes
+		prowess_from_martial_education = yes
+		stalwart_leader_non_admin_duels = yes
+		non_admin_close_family_non_martial_gender_knights_in_defensive_wars = yes
+	}
+
+	character_modifier = {
+		character_opinion_from_high_prowess_add = 2
+		character_opinion_from_low_prowess_add = -1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 1000 # AI should always try to pick this when they can
+	}
+}
+
+tradition_tgp_imperial_peace = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = asian
+		4 = samurai.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		# Mutually exclusive with Bushido and other Horse Archer MaA
+		NOR = {
+			culture_tradition:tradition_horse_lords = { is_in_list = traits }
+			culture_tradition:tradition_devoted_horsemanship = { is_in_list = traits }
+			culture_tradition:tradition_tgp_bushido = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		unlock_mounted_samurai_units = yes
+		prowess_from_martial_education = yes
+		non_admin_close_family_non_martial_gender_knights_in_defensive_wars = yes
+		stalwart_leader_non_admin_duels = yes
+	}
+
+	character_modifier = {
+		defender_holding_advantage = 2
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+		if = {
+			# Only Courtly cultures should pick this
+			limit = { NOT = { culture_pillar:ethos_courtly = { is_in_list = traits } } }
+			multiply = 0
+		}
+		if = {
+		 	# AI should avoid stacking traditions for courtly court positions
+			limit = { culture_tradition:tradition_music_theory = { is_in_list = traits } }
+			multiply = 0.25
+		}
+	}
+}
+
+tradition_tgp_defiant_ambushers = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = asian
+		4 = samurai.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		# Mutually exclusive with other Horse Archer MaA
+		NOR = {
+			culture_tradition:tradition_horse_lords = { is_in_list = traits }
+			culture_tradition:tradition_devoted_horsemanship = { is_in_list = traits }
+			culture_tradition:tradition_tgp_imperial_peace = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		unlock_emishi_horse_archers_units = yes
+		harder_to_convert_county_culture = yes
+		county_peasant_and_populist_factions_more_common = yes
+	}
+
+	character_modifier = {
+		movement_speed_land_raiding = 0.2
+		raid_speed = 0.1
+		levy_reinforcement_rate_even_if_baron = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+		if = {
+			# Only Courtly cultures should pick this
+			limit = { NOT = { culture_pillar:ethos_courtly = { is_in_list = traits } } }
+			multiply = 0
+		}
+		if = {
+		 	# AI should avoid stacking traditions for courtly court positions
+			limit = { culture_tradition:tradition_music_theory = { is_in_list = traits } }
+			multiply = 0.25
+		}
+	}
+}
+
+tradition_tgp_warrior_monks = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = asian
+		4 = warrior_monk.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		# Mutually exclusive with other Warrior Monk
+		NOT = {
+			culture_tradition:tradition_warrior_monks = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		monastery_prowess_martial_bonus = yes
+		unlock_warrior_monk_units = yes
+		prowess_from_religious_traits = yes
+		culture_clergy_can_fight = yes
+		warrior_monks_temple_martial_prowess = yes
+		warrior_monks_religious_community_pikemen = yes
+	}
+	character_modifier = {
+		prowess_per_piety_level = 1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+		if = {
+			# Only Courtly cultures should pick this
+			limit = { NOT = { culture_pillar:ethos_courtly = { is_in_list = traits } } }
+			multiply = 0
+		}
+		if = {
+		 	# AI should avoid stacking traditions for courtly court positions
+			limit = { culture_tradition:tradition_music_theory = { is_in_list = traits } }
+			multiply = 0.25
+		}
+	}
+}
+
+tradition_tgp_ephemeral_grace = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = asian
+		4 = calligraphy.dds
+	}
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		has_cultural_pillar = heritage_ranah
+	}
+
+	can_pick = {
+		# Mutually exclusive with Poetry and Gardening
+		NOT = { culture_tradition:tradition_poetry = { is_in_list = traits } }
+		NOT = { culture_tradition:tradition_gardening = { is_in_list = traits } }
+	}
+
+	parameters = {
+		stress_loss_bonus_from_harmonious_traits = yes
+		poet_trait_gives_bonuses = yes
+		poet_trait_more_common = yes
+		can_appoint_court_gardener = yes
+		can_recruit_gardeners = yes
+		ai_romance_scheme_increase = yes
+		poet_trait_romance_bonuses = yes
+		unlock_patrician_garden_calligraphy_houses = yes
+	}
+
+	character_modifier = {
+		trade_good_lacquerware_sell_price_mult = 0.0125
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NOT = {
+							any_ruler = {
+								count >= 3
+								culture_filter = root
+								primary_title.tier >= tier_county
+								has_trait = lifestyle_poet
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = rulers_with_poet_desc
+				}
+			}
+
+			if = {
+				limit = {
+					scope:character = {
+						has_variable = tradition_poetry_travel_discount
+					}
+				}
+
+				add = {
+					value = tradition_travel_discount
+					desc = tradition_travel_discount_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+		if = {
+			# Only Courtly cultures should pick this
+			limit = { NOT = { culture_pillar:ethos_courtly = { is_in_list = traits } } }
+			multiply = 0
+		}
+		if = {
+		 	# AI should avoid stacking traditions for courtly court positions
+			limit = { culture_tradition:tradition_music_theory = { is_in_list = traits } }
+			multiply = 0.25
+		}
+	}
+}
+
+tradition_tgp_inward_perfection = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = asian
+		4 = instrument.dds
+	}
+
+	is_shown = {
+		#has_tgp_dlc_trigger = yes
+		has_cultural_pillar = heritage_nightfolk
+	}
+
+	can_pick = {
+		# Mutually exclusive with other Isolationist
+		NOR = {
+			culture_tradition:tradition_isolationist = { is_in_list = traits }
+			culture_tradition:tradition_cultural_primacy = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		reduced_marriage_acceptance_outside_culture = yes
+		reduced_marriage_acceptance_distant_realms = yes
+		ai_doesnt_marry_outside_culture = yes
+		harder_to_hybridize = yes
+		#may_challenge_to_board_games = yes
+	}
+
+	culture_modifier = {
+		culture_innovation_progress_chance_from_spread_add = -20
+	}
+
+	character_modifier = {
+		character_innovation_progress_chance_from_fascination_add = 10
+		monthly_lifestyle_xp_gain_mult = 0.05
+		diplomatic_range_mult = -0.25
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_spiritual_communal_or_stoic_desc
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+	}
+}
+
+tradition_cultural_primacy = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = asian
+		4 = instrument.dds
+	}
+
+	is_shown = {
+		#has_tgp_dlc_trigger = yes
+		has_cultural_pillar = heritage_hornsent
+	}
+
+	can_pick = {
+		# Mutually exclusive with other Isolationist
+		NOR = {
+			culture_tradition:tradition_isolationist = { is_in_list = traits }
+			culture_tradition:tradition_tgp_inward_perfection = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		innovation_from_learning_traits = yes
+		courtiers_less_likely_to_leave_same_culture_court = yes
+		less_likely_to_culture_convert = yes
+
+		reduced_marriage_acceptance_outside_culture = yes
+		reduced_marriage_acceptance_distant_realms = yes
+		ai_doesnt_marry_outside_culture = yes
+		harder_to_hybridize = yes
+		may_challenge_to_board_games = yes
+	}
+
+	character_modifier = {
+		monthly_piety_gain_per_legitimacy_level_add = 0.15
+		court_grandeur_baseline_add = 5
+
+		monthly_lifestyle_xp_gain_mult = 0.05
+		opinion_of_different_culture = -15
+		different_culture_opinion = -15
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_spiritual_communal_or_stoic_desc
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+	}
+}
+
+tradition_maritime_way_of_life = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = asian
+		4 = boat.dds
+	}
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+		}
+	}
+
+	can_pick = {
+		OR = {
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia }
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_caria }
+		}
+		custom_description = {
+			text = percentage_of_culture_on_coast_desc
+			any_culture_county = {
+				percent >= 0.5
+				any_county_province = {
+					is_coastal = yes
+				}
+			}
+		}
+		# Shouldn't be combined with the following traditions:
+		custom_tooltip = {
+			text = cannot_have_tradition_seafaring
+			NOT = { culture_tradition:tradition_seafaring = { is_in_list = traits } }
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_fp1_coastal_warriors
+			NOT = { culture_tradition:tradition_fp1_coastal_warriors = { is_in_list = traits } }
+		}
+	}
+
+	parameters = {
+		#can_travel_along_rivers = yes
+		#coastal_tribe_bonuses = yes #Maa bonuses for coastal tribal
+		#unlock_maa_pesilat = yes
+		maritime_way_of_life_port_maa_maintenance = yes
+	}
+	character_modifier = {
+		embarkation_cost_mult = -0.85
+		naval_movement_speed_mult = 0.25
+		coastal_sea_travel_danger = medium_sea_danger_reduction
+		sea_travel_danger = medium_sea_danger_reduction
+		trade_route_length_add = 2
+		trade_good_fish_buy_price_mult = -0.01
+	}
+	county_modifier = {
+		trade_good_fish_production_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_bureaucratic_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.7
+							any_county_province = {
+								is_coastal = yes
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = high_coastal_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					scope:character = {
+						has_variable = tradition_seafaring_travel_discount
+					}
+
+				}
+
+				add = {
+					value = tradition_travel_discount
+					desc = tradition_travel_discount_desc
+				}
+			}
+
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = { # Make stacking more less common
+			limit = {
+				OR = {
+					culture_tradition:tradition_maritime_mercantilism = { is_in_list = traits }
+					culture_tradition:tradition_fishermen = { is_in_list = traits }
+				}
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.3
+							any_county_province = {
+								is_coastal = yes
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					percent >= 0.6
+					any_county_province = {
+						is_coastal = yes
+					}
+				}
+			}
+			multiply = 8
+		}
+	}
+}
+
+tradition_tgp_hydraulic_builders = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = asian
+		4 = wat.dds
+	}
+
+	can_pick = {
+		scope:character = { government_has_flag = government_is_mandala }
+	}
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		scope:character = { government_has_flag = government_is_mandala }
+		OR = {
+			has_cultural_pillar = heritage_rauh
+			scope:character = {
+				any_sub_realm_county = {
+					culture = {	has_cultural_pillar = heritage_rauh }
+				}
+			}
+		}
+	}
+
+	parameters = {
+		hydraulic_builders_sacred_pool = yes
+		hydraulic_builders_monsoon_bonuses = yes
+		hydraulic_builders_religious_building_slot = yes
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_or_spiritual_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_hydraulic_builders }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							count >= 2
+							culture = scope:character.culture
+							any_county_province = {
+								has_holding_type = temple_citadel_holding
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_tgp_fortified_strongholds = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = asian
+		4 = wall.dds
+	}
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		scope:character = { government_has_flag = government_is_mandala }
+		OR = {
+			has_cultural_pillar = heritage_rauh
+			scope:character = {
+				any_sub_realm_county = {
+					culture = {
+						OR = {
+							has_cultural_pillar = heritage_rauh
+						}
+					}
+				}
+			}
+		}
+	}
+
+	parameters = {
+		founding_temple_citadels_gives_more_piety = yes
+		temple_citadel_fort_level_bonus = yes
+		temple_citadel_building_slot = yes
+		temple_citadel_control_baseline_bonus = yes
+	}
+
+	character_modifier = {
+		trade_good_stone_buy_price_mult = -0.015
+	}
+	county_modifier = {
+		temple_citadel_holding_holding_build_gold_cost = -0.2
+		temple_citadel_holding_holding_build_speed = -0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_courtly_spiritual_or_stoic_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_fortified_strongholds }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+	}
+}
+
+tradition_tgp_religious_hospitality = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = asian
+		4 = wat.dds
+	}
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		scope:character = { government_has_flag = government_is_mandala }
+	}
+
+	parameters = {
+		invite_courtiers_reasons = yes
+		less_cost_to_invite_religious_exiles = yes
+		prosperity_gain_from_religious_exiles_is_doubled = yes
+		ai_uses_religious_exiles = yes
+	}
+
+	character_modifier = {
+		different_faith_opinion = 20
+		faith_conversion_piety_cost_mult = -0.25
+		different_faith_popular_opinion_mult = -0.5
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_egalitarian_or_spiritual_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_religious_hospitality }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = { # Avoid stacking similar traditions
+				culture_tradition:tradition_culture_blending = { is_in_list = traits }
+				culture_tradition:tradition_xenophilic = { is_in_list = traits }
+				culture_tradition:tradition_religion_blending = { is_in_list = traits }
+			}
+			multiply = 0.25
+		}
+	}
+}
+
+tradition_tgp_esoteric_power = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = asian
+		4 = kris.dds
+	}
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		scope:character = { government_has_flag = government_is_mandala }
+		OR = {
+			has_cultural_pillar = heritage_rauh
+			scope:character = {
+				any_sub_realm_county = {
+					culture = {
+						has_cultural_pillar = heritage_rauh
+					}
+				}
+			}
+		}
+	}
+
+	parameters = {
+		increases_effect_of_mandala_realm_contracts = yes
+		#may_commission_kris = yes
+		piety_level_affect_artifact_quality = yes
+		#unlock_maa_pesilat = yes
+		esoteric_power_stationed_skirmisher_control = yes
+	}
+	character_modifier = {
+		jungle_travel_danger = jungle_medium_danger_reduction
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_esoteric_power }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400 # Good tradition for Mandalas
+	}
+}
+
+tradition_tgp_barangay_confederations = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = asian
+		4 = wall.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	parameters = {
+		forming_confederations_is_easier = yes
+		invite_to_confederation_extra_reasons = yes
+		confederation_tribal_authority = yes
+		mandala_tributaries = yes
+		religious_relations_is_empowered = yes
+	}
+	character_modifier = {
+		fellow_confederation_member_opinion = 5
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_egalitarian_or_stoic_desc
+				}
+			}
+
+			if = {
+				limit = {
+					any_culture_county = {
+						percent <= 0.5
+						is_coastal_county = yes
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = not_a_coastal_culture
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_barangay_confederations }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	ai_will_do = {
+		value = 300
+		if = {
+			limit = {
+				scope:character.primary_title ?= {
+					tier = tier_duchy
+				}
+			}
+			multiply = 0.5
+		}
+		if = {
+			limit = {
+				scope:character.primary_title ?= {
+					tier >= tier_kingdom
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_tgp_mountain_island = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = asian
+		4 = mountain.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		custom_description = {
+			text = culture_in_mountains_desc
+			any_culture_county = {
+				any_county_province = {
+					OR = {
+						terrain = mountains
+						terrain = desert_mountains
+					}
+				}
+			}
+		}
+		# Mutually exclusive with other Mountaineers
+		NOT = {
+			culture_tradition:tradition_mountaineers = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		prestige_gain_on_building_complete_in_mountains_forest = yes
+		mountain_herding_castle_skirmisher_control = yes
+	}
+	character_modifier = {
+		coastal_sea_travel_danger = medium_sea_danger_reduction
+		mountains_travel_danger = mountains_medium_danger_reduction
+		hills_travel_danger = hills_medium_danger_reduction
+		forest_travel_danger = forest_medium_danger_reduction
+	}
+	county_modifier = {
+		hills_prosperity_growth_factor = 0.05
+		mountains_prosperity_growth_factor = 0.2
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					culture_pillar:ethos_bellicose = { is_in_list = traits }
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = culture_not_bellicose
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							any_county_province = {
+								OR = {
+									terrain = mountains
+									terrain = desert_mountains
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = mountain_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_mountain_island }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.2
+							culture = scope:character.culture
+							any_county_province = { terrain = mountains }
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					percent >= 0.6
+					any_county_province = { terrain = mountains }
+				}
+			}
+			multiply = 8
+		}
+	}
+}
+
+tradition_stratified_society = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = asian
+		4 = officials.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	parameters = {
+		family_shares_merit = yes
+		family_skips_exams = yes
+		marrying_into_the_ruling_family_gives_influence = yes
+	}
+
+	county_modifier = {
+	}
+
+	character_modifier = {
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_spiritual_or_stoic_desc
+				}
+			}
+		}
+	}
+	
+	ai_will_do = {
+		value = 50
+	}
+}
+
+tradition_fortress_mastery = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = asian
+		4 = marching_soldiers.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	parameters = {
+		unlock_maa_gakgung_archers = yes
+		castle_fortifications_increase = yes
+		governor_trait_gives_counter_resistance = yes
+	}
+
+	county_modifier = {
+	}
+
+	character_modifier = {
+		archers_recruitment_cost_mult = -0.1
+		same_heritage_county_advantage_add = 4
+		prowess_per_merit_level = 1
+		archers_max_size_add = 1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_spiritual_or_stoic_desc
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+	}
+}
+
+tradition_tgp_art_of_war = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = asian
+		4 = marching_soldiers.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+	}
+
+	parameters = {
+		unlock_shenbigong_innovation = yes
+		unlock_zhanmadao = yes
+		unlock_burenjia = yes
+		unlock_maa_black_armor_cavalry = yes
+		guardians_can_transfer_commander_traits = yes
+		prowess_from_martial_education = yes
+		military_governor_appointment_score = yes
+	}
+
+	character_modifier = {
+		martial_per_merit_level = 0.35 #Formal Military Education
+		monthly_merit_per_title_maa_value = 0.002
+		heavy_infantry_max_size_add = 2
+		counter_efficiency = 0.1
+		men_at_arms_maintenance = 0.2
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_bureaucratic_desc
+				}
+			}
+			if = { #Teaching a military Curriculum
+				limit = {
+					NOT = {
+						any_culture_county = {
+							count >= 5
+							any_county_province = {
+								has_building_or_higher = examination_hall_01
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = duchies_with_examination_halls_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_art_of_war }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = { # Admin should be more into this
+				scope:character = {
+					government_has_mechanic = administrative
+				}
+			}
+			multiply = 2
+		}
+		else_if = {
+			limit = {
+				scope:character ?= {
+					ai_has_warlike_personality = yes
+				}
+			}
+			multiply = 4
+		}
+	}
+
+}
+
+tradition_tgp_court_machinations = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = asian
+		4 = officials.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = only_one_marriage_tradition_allowed
+			trigger_if = {
+				limit = {
+					OR = {
+						NOT = { exists = scope:replacing }
+						NOR = {
+							scope:replacing = culture_tradition:tradition_monogamous
+							scope:replacing = culture_tradition:tradition_polygamous
+							scope:replacing = culture_tradition:tradition_concubines
+							scope:replacing = culture_tradition:tradition_court_eunuchs
+						}
+					}
+				}
+				NOR = {
+					culture_tradition:tradition_monogamous = { is_in_list = traits }
+					culture_tradition:tradition_polygamous = { is_in_list = traits }
+					culture_tradition:tradition_concubines = { is_in_list = traits }
+					culture_tradition:tradition_court_eunuchs = { is_in_list = traits }
+				}
+			}
+		}
+
+	}
+
+	can_pick_for_hybridization = {
+		custom_tooltip = {
+			text = only_one_marriage_tradition_allowed
+			NOT = { # Only blocks monogamous to avoid duplicate warnings, but is blocked by polygamous
+				culture_tradition:tradition_monogamous = { is_in_list = traits }
+			}
+		}
+	}
+
+	partners = {
+		number_of_spouses = 1
+		number_of_consorts = 3
+
+		number_of_consorts_by_tier = {
+			hegemony = 20
+		}
+	}
+
+	parameters = {
+		can_appoint_chief_eunuch = yes
+		court_machinations_eunuch_trait_bonuses = yes
+		courtiers_more_likely_to_join_hostile_schemes_in_court = yes
+		eunuch_powerful_scheme_agents = yes
+		can_castrate_prisoners = yes
+		cultrad_unlocks_t4_bounties_for_whispers = yes
+		palace_politics_patrician_building_slot = yes
+	}
+
+	character_modifier = {
+		owned_political_scheme_success_chance_add = 10
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_double_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bureaucratic_courtly_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					has_dlc_feature = royal_court
+					OR = {
+						scope:character = { has_royal_court = no }
+						NOT = {
+							scope:character = {
+								court_grandeur_current_level >= very_high_court_grandeur_level
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_court_grandeur_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character.rite = {
+							OR = {
+								rite_has_doctrine = doctrine_polygamy
+								rite_has_doctrine = doctrine_concubines
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = cheaper_tradition_from_faith
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = { # Admin should be more into this
+				scope:character = {
+					government_has_mechanic = administrative
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+tradition_scholar_officials = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = asian
+		4 = confucius.dds
+	}
+
+	is_shown = { #Available to Chinese cultures and to cultures influenced by China
+		always = no
+	}
+
+	can_pick = {
+		custom_description = {
+			text = culture_not_bellicose
+			NOT = {
+				culture_pillar:ethos_bellicose = { is_in_list = traits }
+			}
+		}
+		NOT = { has_cultural_tradition = tradition_warrior_culture }
+	}
+
+	parameters = {
+		can_always_convert_to_confucianism = yes
+		can_author_books = yes
+
+
+		wants_to_learn_chinese = yes
+		learn_language_success_chance_for_others = yes
+
+		scholar_official_trait_bonuses = yes #Values loyal and confucian education
+		loyal_trait_more_common = yes
+		doesnt_care_about_culture_faith_in_factions = yes
+		unlock_patrician_garden_calligraphy_houses = yes
+		scholar_officials_bureaucratic_building_slot = yes
+	}
+
+	character_modifier = {
+		monthly_learning_lifestyle_xp_gain_mult = 0.2
+		trade_category_books_xp_gain_mult = 0.15
+		trade_good_books_paper_sell_price_mult = 0.01
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bureaucratic_courtly_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					scope:character = {
+						has_trait = erudite
+					}
+				}
+				multiply = {
+					value = 0.75
+					#desc =
+				}
+			}
+			if = {
+				limit = {
+					scope:character = {
+						has_trait = confucian_education
+					}
+				}
+				multiply = {
+					value = 0.5
+					#desc =
+				}
+			}
+		}
+	}
+}
+
+tradition_sinophilic = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = asian
+		4 = calligraphy.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	parameters = {
+		more_successful_kowtows = yes
+		may_adopt_silk_road_innovations = yes
+	}
+
+	character_modifier = {
+		artifact_decay_reduction_mult = -0.15
+		trade_good_tea_buy_price_mult = -0.01
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bureaucratic_courtly_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NOT = {
+							any_ruler = {
+								count >= 5
+								culture_filter = root
+								primary_title.tier >= tier_county
+								has_trait = erudite
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = rulers_with_erudite_desc
+				}
+			}
+		}
+	}
+}
+
+tradition_tgp_japanese_houses = {
+	category = regional
+
+	layers = {
+		0 = diplo
+		1 = asian
+		4 = fan.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+
+	can_pick = {
+		# Mutually exclusive with other Adopters
+		NOT = {
+			culture_tradition:tradition_noble_adoption = { is_in_list = traits }
+			culture_tradition:tradition_ep3_cultivated_sophistication = { is_in_list = traits }
+		}
+	}
+
+	parameters = {
+		adultery_always_accepted = yes
+		allows_noble_family_adoption = yes
+		free_adoption = yes
+		wider_adoption = yes
+		better_ward_education = yes
+	}
+
+	partners = {
+		number_of_spouses = 4
+	}
+
+	character_modifier = {
+		house_relation_change_mult = 0.25
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_tgp_japanese_houses }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+}
+
+tradition_cultivation = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = asian
+		4 = calligraphy.dds
+	}
+
+	is_shown = { #Available to Chinese cultures and to cultures influenced by China
+		always = no
+	}
+
+	can_pick = {
+		custom_description = {
+			text = culture_not_bellicose
+			NOT = {
+				culture_pillar:ethos_bellicose = { is_in_list = traits }
+			}
+		}
+		NOT = { has_cultural_tradition = tradition_warrior_culture }
+	}
+
+	parameters = {
+		can_always_convert_to_taoism = yes
+		mystic_trait_from_education = yes
+		mystic_trait_more_common = yes
+		less_likely_to_gain_elder_health_traits = yes
+	}
+	character_modifier = {
+		life_expectancy = 5
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NOT = {
+							any_ruler = {
+								count >= 5
+								culture_filter = root
+								primary_title.tier >= tier_county
+								has_trait = erudite
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = rulers_with_erudite_desc
+				}
+			}
+
+			if = {
+				limit = {
+					scope:character = {
+						has_variable = tradition_philosopher_culture_travel_discount
+					}
+				}
+
+				add = {
+					value = tradition_travel_discount
+					desc = tradition_travel_discount_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_philosopher_culture }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				NOR = {
+					culture_pillar:ethos_communal = { is_in_list = traits }
+					culture_pillar:ethos_courtly = { is_in_list = traits }
+					culture_pillar:ethos_spiritual = { is_in_list = traits }
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_intensive_farming = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = asian
+		4 = svamp.dds
+	}
+
+	is_shown = {
+		#has_tgp_dlc_trigger = yes
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_altus }
+		NOR = {
+			culture_tradition:tradition_agrarian = { is_in_list = traits }
+			culture_tradition:tradition_tgp_rice_cultivators = { is_in_list = traits }
+		}
+	}
+
+	can_pick = {
+		custom_tooltip = {
+			text = culture_in_farmlands_or_floodplains_terrain_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = farmlands
+					terrain = floodplains
+				}
+			}
+		}
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+	}
+
+	parameters = {
+		content_trait_more_common = yes
+		martial_education_worse_outcomes = yes
+		hard_working_traits_more_valued = yes
+		rice_cultivators_next_level_paddy_fields = yes
+		rice_cultivators_rice_district_bonuses = yes
+		agrarian_villages_building_slot = yes
+	}
+	character_modifier = {
+		men_at_arms_recruitment_cost = 0.25
+		levy_maintenance = 0.025
+		trade_category_cereals_xp_gain_mult = 0.1
+		trade_category_cereals_buy_price_mult = -0.01
+	}
+	county_modifier = {
+		agricultural_tax_mult = 0.15
+		terraced_hills_prosperity_growth_factor = 0.3
+		terraced_hills_tax_mult = 0.05
+		terraced_hills_levy_size = 0.1
+		trade_category_cereals_production_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					culture_pillar:ethos_bellicose = { is_in_list = traits }
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = culture_not_bellicose
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							count >= 5
+							county_has_province_with_terrain = {
+								terrain = farmlands
+								terrain = floodplains
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_in_farmlands_or_floodplains_terrain_count_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_agrarian }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							count >= 2
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = farmlands
+								terrain = floodplains
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					government_has_flag = government_is_tribal
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_republican_legacy = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mediterranean
+		4 = laurel.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_nomad }
+		NOT = { has_cultural_tradition = tradition_parochialism }
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		can_make_republican_vassals = yes
+		more_willing_to_create_republics = yes
+		republican_vassals_pay_more = yes
+		more_parochial_vassals = yes
+		city_buildings_more_powerful = yes
+		next_level_cities = yes
+		unlock_innovation_pike_columns = yes
+		trade_league_cohesion_bonus = yes
+		county_tier_trade_league_founding = yes
+	}
+	character_modifier = {
+		city_holding_build_gold_cost = -0.05
+		city_holding_holding_build_gold_cost = -0.05
+		barons_and_minor_landholders_opinion = -20
+		parochial_opinion = -20
+		parochial_tax_contribution_mult = 0.1
+		parochial_levy_contribution_mult = 0.1
+		republic_government_vassal_opinion = -10
+		artisan_tax_mult = 0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									has_holding_type = city_holding
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_republican_legacy }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								has_holding_type = city_holding
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_vassal = {
+							primary_title.tier > tier_county
+							government_has_flag = government_is_republic
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+#below are some unique maa related traditions which for some reason were in the maa_traditions txt file but are categorized as regional get your spaghetti bullshit together paradox pls
+
+tradition_futuwaa = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = soldiers.dds
+	}
+	
+	is_shown = {
+		always = no
+		NOR = { #Replaces Martial Admiration
+			has_cultural_tradition = tradition_chanson_de_geste
+			has_cultural_tradition = tradition_druzhina
+			has_cultural_tradition = tradition_martial_admiration
+		}
+	}
+	can_pick = {
+		always = no
+		NOR = { #Replaces Martial Admiration
+			has_cultural_tradition = tradition_chanson_de_geste
+			has_cultural_tradition = tradition_druzhina
+			has_cultural_tradition = tradition_martial_admiration
+		}
+	}
+	
+	parameters = {
+		unlock_maa_ayyar = yes
+		perk_tactician_heavy_infantry = yes
+		can_use_sparring_duel = yes
+		martial_education_more_valued = yes
+		prowess_traits_more_valued = yes
+		blademaster_trait_bonuses = yes
+		craven_and_content_traits_looked_down_upon = yes
+		knights_slightly_more_prone_to_injury = yes
+		unlock_voluntary_laampdom = yes
+	}
+	character_modifier = {
+		knight_limit = 2
+		negate_prowess_penalty_add = 5
+		accolade_glory_gain_mult = 0.2
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_courtly_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_knight = {
+								count >= 6
+								prowess >= 12
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = knights_with_prowess_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_futuwaa }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 400 }
+}
+
+tradition_mubarizuns = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = soldiers.dds
+	}
+	
+	#Can pick this if you have arabic heritage.
+	is_shown = { #Replaces Warriors of the Dry
+		always = no
+	}
+	can_pick = {
+		culture_not_pacifistic_trigger = yes
+		trigger_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:replacing }
+					NOT = { scope:replacing = culture_tradition:tradition_warriors_of_the_dry }
+				}
+			}
+			NOT = { has_cultural_tradition = tradition_warriors_of_the_dry } #To prevent stacking after hybridization
+		}
+	}
+	
+	parameters = {
+		unlock_maa_mubarizun = yes
+		perk_tactician_heavy_infantry = yes
+		desert_warrior_trait_more_common = yes
+		dry_trait_bonuses = yes
+		can_recruit_dry_specialist = yes
+	}
+	character_modifier = {
+		drylands_levy_size = 0.1
+		desert_levy_size = 0.1
+		drylands_supply_limit_mult = 0.25
+		desert_supply_limit_mult = 0.25
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = drylands
+								terrain = desert
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = dry_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_mubarizuns }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = drylands
+								terrain = desert
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_desert_ribat = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = city2.dds
+	}
+	
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		culture_not_pacifistic_trigger = yes
+		custom_description = {
+			text = culture_in_dryland_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = drylands
+					terrain = desert
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		unlock_maa_mulaththamun = yes #Mulaththamun
+		perk_tactician_light_cavalry = yes
+		desert_ribats_ribat_buildings = yes
+		desert_warrior_trait_more_common = yes
+		dry_trait_bonuses = yes
+		can_recruit_dry_specialist = yes
+		mystic_trait_more_common = yes
+	}
+	character_modifier = {
+		prowess_per_piety_level = 1
+		desert_travel_danger = desert_low_danger_reduction
+		drylands_travel_danger = drylands_low_danger_reduction
+		desert_mountains_travel_danger = desert_mountains_low_danger_reduction
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_spiritual_or_stoic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = drylands
+								terrain = desert
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = dry_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_desert_ribat }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = drylands
+								terrain = desert
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_land_of_the_bow = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = bow.dds
+	}
+	
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+	
+	parameters = {
+		unlock_maa_archers_of_the_nile = yes
+		perk_tactician_archers = yes
+		village_hunter_riverside = yes
+	}
+	county_modifier = {
+		floodplains_levy_size = 0.1
+	}
+	province_modifier = {
+		garrison_size = 0.25
+	}
+	character_modifier = {
+		defender_advantage = 5
+		archers_damage_mult = 0.2
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							number_maa_soldiers_of_base_type = {
+								type = archers
+								value >= 800
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_archers_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_land_of_the_bow }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = floodplains
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_druzhina = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = shield.dds
+	}
+
+	#East Slavic
+	#This replaces Martial Admiration
+	is_shown = {
+		always = no
+		NOR = { #Replaces Martial Admiration
+			has_cultural_tradition = tradition_futuwaa
+			has_cultural_tradition = tradition_chanson_de_geste
+			has_cultural_tradition = tradition_martial_admiration
+		}
+	}
+	can_pick = {
+		always = no
+		NOR = { #Replaces Martial Admiration
+			has_cultural_tradition = tradition_futuwaa
+			has_cultural_tradition = tradition_chanson_de_geste
+			has_cultural_tradition = tradition_martial_admiration
+		}
+	}
+	
+	parameters = {
+		unlock_maa_druzhina = yes
+		perk_tactician_heavy_infantry = yes
+		martial_education_more_valued = yes
+		prowess_traits_more_valued = yes
+		blademaster_trait_bonuses = yes
+		craven_and_content_traits_looked_down_upon = yes
+		knights_slightly_more_prone_to_injury = yes
+		can_duel_rivals = yes
+	}
+	character_modifier = {
+		knight_limit = 2
+		negate_prowess_penalty_add = 5
+		accolade_glory_gain_mult = 0.2
+		heavy_infantry_toughness_mult = 0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_stoic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_knight = {
+								count >= 6
+								prowess >= 12
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = knights_with_prowess_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_druzhina }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 400 }
+}
+
+tradition_hussar = { #Konni Raids
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = rider.dds
+	}
+
+	#This replaces Hit and Run
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		trigger_if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:replacing }
+					NOT = { scope:replacing = culture_tradition:tradition_hit_and_run }
+				}
+			}
+			NOT = { has_cultural_tradition = tradition_hit_and_run } #To prevent stacking after hybridization
+		}
+	}
+	
+	parameters = {
+		unlock_maa_hussar = yes
+		perk_tactician_light_cavalry = yes
+		training_grounds_cavalry_horse_need = yes
+	}
+	character_modifier = {
+		skirmishers_screen_mult = 0.2
+		light_cavalry_damage_mult = 0.2
+		light_cavalry_screen_mult = 0.2
+		retreat_losses = -0.1
+		hard_casualty_modifier = -0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_stoic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							number_maa_soldiers_of_base_type = {
+								type = light_cavalry
+								value >= 500
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_light_cavalry_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_hussar }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = { value = 400 }
+}
+
+tradition_horn_mountain_skirmishing = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mena
+		4 = desert_mountains.dds
+	}
+
+	#In the Horn of Africa this replaces the Mountaineers tradition
+	is_shown = {
+		always = no
+		NOR = {
+			has_cultural_tradition = tradition_mountaineers
+			has_cultural_tradition = tradition_caucasian_wolves
+		}
+	}
+	can_pick = {
+		custom_description = {
+			text = culture_in_mountains_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		unlock_maa_horn_warrior = yes
+		perk_tactician_skirmishers = yes
+		rough_terrain_expert_trait_more_common = yes
+		mountain_trait_bonuses = yes
+		can_recruit_mountain_specialist = yes
+		mountain_skirmishing_castle_skirmisher_control = yes
+	}
+	province_modifier = {
+		mountains_levy_size = 0.1
+		desert_mountains_levy_size = 0.1
+		mountains_supply_limit_mult = 0.25
+		desert_mountains_supply_limit_mult = 0.25
+	}
+	character_modifier = {
+		mountains_travel_danger = mountains_medium_danger_reduction
+		desert_mountains_travel_danger = desert_mountains_medium_danger_reduction
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_spiritual_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = mountains
+								terrain = desert_mountains
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = mountain_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_horn_mountain_skirmishing }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = mountains
+								terrain = desert_mountains
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_bush_hunting = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = jungle.dds
+	}
+	
+	#Replaces Jungle Warriors
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+	
+	parameters = {
+		unlock_maa_bush_hunter = yes
+		perk_tactician_archers = yes
+		jungle_trait_bonuses = yes
+		dry_trait_bonuses = yes
+		can_recruit_jungle_specialist = yes
+		village_hunter_jungle = yes
+	}
+	character_modifier = {
+		archers_damage_mult = 0.2
+		jungle_supply_limit_mult = 0.25
+		jungle_travel_danger = jungle_medium_danger_reduction
+		trade_good_ivory_buy_price_mult = -0.015
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = jungle
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = jungle_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_bush_hunting }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = jungle
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_mobile_guards = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = forest.dds
+	}
+
+	#Replaces Stand and Fight
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+	
+	parameters = {
+		unlock_maa_shomer = yes
+		perk_tactician_skirmishers = yes
+	}
+	character_modifier = {
+		maa_toughness_mult = 0.1
+		heavy_infantry_toughness_mult = 0.2
+		heavy_infantry_maintenance_mult = 0.1
+		heavy_cavalry_toughness_mult = 0.2
+		heavy_cavalry_maintenance_mult = 0.1
+		pikemen_toughness_mult = 0.2
+		pikemen_maintenance_mult = 0.1
+		hard_casualty_modifier = 0.25
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							number_maa_soldiers_of_base_type = {
+								type = skirmishers
+								value >= 800
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_skirmishers_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_mobile_guards }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOR = {
+					culture_has_heavy_infantry_maa = yes
+					culture_has_heavy_cavalry_maa = yes
+					culture_has_pikemen_maa = yes
+				}
+				OR = {
+					culture_has_skirmisher_maa = yes
+					culture_has_archer_maa = yes
+					culture_has_light_cavalry_maa = yes
+					culture_has_archer_cavalry_maa = yes
+					scope:character = {
+						mpo_can_recruit_nomad_maa_trigger = yes
+					}
+				}
+			}
+			multiply = 0.25
+		}
+	}
+}
+
+tradition_khadga_puja = {
+	category = regional
+	
+	layers = {
+		0 = martial
+		1 = mena
+		4 = soldiers2.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		custom_description = {
+			text = culture_not_egalitarian
+			NOT = {
+				culture_pillar:ethos_egalitarian = { is_in_list = traits }
+			}
+		}
+	}
+	
+	parameters = {
+		martial_education_more_valued = yes
+		unlock_maa_khandayat = yes
+		perk_tactician_heavy_infantry = yes
+		blademaster_trait_bonuses = yes
+		craven_and_content_traits_looked_down_upon = yes
+	}
+	province_modifier = {
+	}
+	character_modifier = {
+		knight_effectiveness_mult = 0.1
+		accolade_glory_gain_mult = 0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_stoic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_knight = {
+								count >= 6
+								prowess >= 12
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = knights_with_prowess_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_khadga_puja }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+	}
+}
+
+tradition_garuda_warriors = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = indian
+		4 = soldiers2.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+	
+	parameters = {
+		unlock_maa_garudas = yes
+		perk_tactician_heavy_infantry = yes
+		unlock_garuda_warrior_title = yes
+		martial_education_more_valued = yes
+		prowess_traits_more_valued = yes
+		craven_and_content_traits_looked_down_upon = yes
+		loyal_trait_more_valued = yes
+	}
+	character_modifier = {
+		accolade_glory_gain_mult = 0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_or_stoic_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_knight = {
+								count >= 6
+								prowess >= 12
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = knights_with_prowess_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_garuda_warriors }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+	}
+}
+
+tradition_burman_royal_army = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = indian
+		4 = elephant.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+	
+	parameters = {
+		unlock_maa_palace_guards = yes
+		perk_tactician_heavy_infantry = yes
+		jungle_stalker_trait_more_common = yes
+		jungle_trait_bonuses = yes
+		can_recruit_jungle_specialist = yes
+	}
+	character_modifier = {
+		elephant_cavalry_damage_mult = 0.2
+		elephant_cavalry_toughness_mult = 0.2
+		jungle_travel_danger = jungle_medium_danger_reduction
+		accolade_glory_gain_mult = 0.1
+	}
+	province_modifier = {
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							number_maa_soldiers_of_base_type = {
+								type = elephant_cavalry
+								value >= 5
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = culture_head_has_elephants_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_burman_royal_army }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 400
+	}
+}
+
+tradition_mountain_herding = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mena
+		4 = desert_mountains.dds
+	}
+
+	#Replaces Mountain Homes
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+		culture_not_pacifistic_trigger = yes
+		custom_description = {
+			text = culture_in_mountains_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = mountains
+					terrain = desert_mountains
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		unlock_maa_abudrar = yes
+		perk_tactician_skirmishers = yes
+		rough_terrain_expert_trait_more_common = yes
+		desert_warrior_trait_more_common = yes
+		mountain_trait_bonuses = yes
+		can_recruit_mountain_specialist = yes
+		mountain_herding_castle_skirmisher_control = yes
+	}
+	character_modifier = {
+		mountains_travel_danger = mountains_high_danger_reduction
+		desert_mountains_travel_danger = desert_mountains_high_danger_reduction
+		trade_good_wool_sell_price_mult = 0.015
+	}
+	county_modifier = {
+		desert_mountains_prosperity_growth_factor = 0.35
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = desert_mountains
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = mountain_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_mountain_herding }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = desert_mountains
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_forest_wardens = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = forest.dds
+	}
+
+	#Replaces Forest Folk
+	is_shown = {
+		always = no
+		NOT = { has_cultural_tradition = tradition_forest_folk }
+	}
+	can_pick = {
+		always = no
+		custom_description = {
+			text = culture_in_forest_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = forest
+					terrain = taiga
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		unlock_maa_metsanvartija = yes
+		perk_tactician_archers = yes
+		can_recruit_forest_specialist = yes
+		forest_fighter_trait_more_common = yes
+		forest_hunt_success_chance = yes
+		forest_villages_building_slot = yes
+		village_hunter_forest_taiga = yes
+	}
+	character_modifier = {
+		forest_travel_danger = forest_high_danger_reduction
+		taiga_travel_danger = taiga_high_danger_reduction
+		trade_category_carpentry_supplies_xp_gain_mult = 0.15
+		trade_good_wood_buy_price_mult = -0.015
+	}
+	county_modifier = {
+		forest_prosperity_growth_factor = 0.15
+		taiga_prosperity_growth_factor = 0.15
+	}
+	province_modifier = {
+		woodland_tax_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = forest
+								terrain = taiga
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = forest_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_forest_wardens }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = forest
+								terrain = taiga
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_upland_skirmishing = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = forest.dds
+	}
+
+	#Replaces Highland Warriors
+	is_shown = {
+		always = no
+		NOT = { has_cultural_tradition = tradition_highland_warriors }
+	}
+	can_pick = {
+		always = no
+		custom_description = {
+			text = culture_in_hills_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = hills
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		unlock_maa_guinea_warrior = yes
+		perk_tactician_skirmishers = yes
+		upland_skirmishing_militia_camps_bonuses = yes
+
+		rough_terrain_expert_trait_more_common = yes
+		hill_trait_bonuses = yes
+		can_recruit_hill_specialist = yes
+	}
+	character_modifier = {
+		hills_travel_danger = hills_medium_danger_reduction
+		forest_travel_danger = forest_medium_danger_reduction
+	}
+	province_modifier = {
+		hills_levy_size = 0.1
+		hills_supply_limit_mult = 0.25
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = hills
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = hill_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_upland_skirmishing }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 400
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							county_has_province_with_terrain = {
+								terrain = hills
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+tradition_strong_kinship = { #There can be only one!
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = western
+		4 = conversation.dds
+	}
+
+	is_shown = {
+		always = no
+	}
+	
+	parameters = {
+		unlock_schiltron_innovation = yes
+		bonuses_from_patriarch_matriarch_trait = yes
+		cultural_house_personal_scheme_success_chance = yes
+		landing_house_members_give_prestige = yes
+		penalty_for_revoking_titles_from_house_members = yes
+		loyal_trait_more_common = yes
+	}
+	character_modifier = {
+		dynasty_house_opinion = 10
+		opinion_of_liege = -10
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_bureaucratic_desc
+				}
+			}
+			if = {
+				limit = {
+					exists = scope:character.house
+					NOT = {
+						scope:character.house = {
+							any_house_member = {
+								count >= 3
+								has_relation_friend = scope:character
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = house_friends_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_strong_kinship }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 400
+	}
+}

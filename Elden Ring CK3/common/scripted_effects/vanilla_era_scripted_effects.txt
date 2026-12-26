@@ -1,0 +1,1229 @@
+﻿# Vanilla scripted effects with the medieval eras swapped for the mod's eras
+# early medieval = eight millenium late, high = ninth early, late = ninth late, tribal = eight early
+
+### From 00_activity_effects.txt
+
+disburse_tournament_activity_rewards = {
+	# for the loc
+	save_scope_as = root_scope
+
+	# Rewards based on amount of Contests
+	if = {
+		limit = {
+			scope:activity = {
+				num_phases > 5
+			}
+		}
+
+		# Host Rewards
+		# Prestige Gain
+		if = {
+			limit = {
+				culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			}
+			add_prestige = 1800
+		}
+		else = {
+			add_prestige = 1500
+		}
+		dynasty ?= { add_dynasty_prestige = massive_dynasty_prestige_value }
+
+		# Glory Hound Vassal Opinion
+		every_vassal_or_below = {
+			vassal_stance = glory_hound
+			limit = {
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_glory_hound_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 25
+			}
+		}
+		# Belligerent Vassal Opinion
+		every_vassal_or_below = {
+			limit = {
+				has_vassal_stance = belligerent
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_belligerent_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 25
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				num_phases = 5
+			}
+		}
+		# Host Rewards
+		# Prestige Gain
+		if = {
+			limit = {
+				culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			}
+			add_prestige = 1500
+		}
+		else = {
+			add_prestige = 1200
+		}
+		dynasty ?= { add_dynasty_prestige = major_dynasty_prestige_value }
+
+		# Glory Hound Vassal Opinion
+		every_vassal_or_below = {
+			vassal_stance = glory_hound
+			limit = {
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_glory_hound_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 20
+			}
+		}
+		# Belligerent Vassal Opinion
+		every_vassal_or_below = {
+			limit = {
+				has_vassal_stance = belligerent
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_belligerent_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 20
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				num_phases = 4
+			}
+		}
+		dynasty = { add_dynasty_prestige = medium_dynasty_prestige_value }
+
+		# Host Rewards
+		# Prestige Gain
+		if = {
+			limit = {
+				culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			}
+			add_prestige = 1200
+		}
+		else = {
+			add_prestige = 1000
+		}
+
+		# Glory Hound Vassal Opinion
+		every_vassal_or_below = {
+			vassal_stance = glory_hound
+			limit = {
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_glory_hound_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 15
+			}
+		}
+		# Belligerent Vassal Opinion
+		every_vassal_or_below = {
+			limit = {
+				has_vassal_stance = belligerent
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_belligerent_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 15
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				num_phases = 3
+			}
+		}
+
+		# Host Rewards
+		# Prestige Gain
+		if = {
+			limit = {
+				culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			}
+			add_prestige = 1000
+		}
+		else = {
+			add_prestige = 800
+		}
+
+		# Glory Hound Vassal Opinion
+		every_vassal_or_below = {
+			vassal_stance = glory_hound
+			limit = {
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_glory_hound_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 10
+			}
+		}
+		# Belligerent Vassal Opinion
+		every_vassal_or_below = {
+			limit = {
+				has_vassal_stance = belligerent
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_belligerent_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 10
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				num_phases = 2
+				OR = {
+					has_activity_option = {
+						category = tournament_option_accommodations
+						option = tournament_accommodations_good
+					}
+					has_activity_option = {
+						category = tournament_option_accommodations
+						option = tournament_accommodations_normal
+					}
+				}
+			}
+		}
+
+		# Host Rewards
+		# Prestige Gain
+		if = {
+			limit = {
+				culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			}
+			add_prestige = 800
+		}
+		else = {
+			add_prestige = 600
+		}
+
+		# Glory Hound Vassal Opinion
+		every_vassal_or_below = {
+			vassal_stance = glory_hound
+			limit = {
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_glory_hound_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 5
+			}
+		}
+		# Belligerent Vassal Opinion
+		every_vassal_or_below = {
+			limit = {
+				has_vassal_stance = belligerent
+				is_participant_in_activity = scope:activity
+			}
+			custom = every_participating_belligerent_vassal
+			add_opinion = {
+				modifier = hosted_tournament_opinion
+				target = root
+				opinion = 5
+			}
+		}
+	}
+	else = { # 2 phases, bad accommodation
+		# Host Rewards
+		# Prestige Gain
+		if = {
+			limit = {
+				culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+			}
+			add_prestige = 600
+		}
+		else = {
+			add_prestige = 400
+		}
+	}
+	# Add some bonuses from accolades.
+	accolades_prosperity_growth_for_least_developed_county_effect = yes
+
+	scope:activity = {
+		if = {
+			limit = {
+				scope:activity = {
+					num_phases > 2
+				}
+			}
+			activity_location = {
+				add_province_modifier = {
+					modifier = tournament_men_at_arms_reward_modifier
+					years = 10
+				}
+			}
+		}
+		## Distribute glory to our _lucky winners_.
+		every_guest_subset = {
+			name = winner
+			limit = {
+				NOT = { scope:melee_winner ?= this }	
+				is_acclaimed = yes
+			}
+			custom = tournament_accolade_winner_tt
+			accolade = {
+				# For a bit of nuance, we want glory to be relative to how big the Tourney is. A less magnificent tourney is less glorious to win, after all.
+				## Great stonking gads of glory.
+				## High glory.
+				if = {
+					limit = {
+						scope:activity = {
+							num_phases > 4
+						}
+					}
+					add_glory = monumental_glory_gain
+				}
+				## Moderate glory.
+				else_if = {
+					limit = {
+						scope:activity = {
+							num_phases > 3
+						}
+					}
+					add_glory = massive_glory_gain
+				}
+				## Low glory.
+				else_if = {
+					limit = {
+						scope:activity = {
+							num_phases > 2
+						}
+					}
+					add_glory = major_glory_gain
+				}
+				## Otherwise... well otherwise I don't even know how this qualified as *grand*.
+				else = { add_glory = medium_glory_gain }
+			}
+		}
+		## Plus, some consolation glory for every participant.
+		every_guest_subset = {
+			name = qualified
+			limit = {
+				save_temporary_scope_as = new_list_member_temp
+				NOT = {
+					scope:activity = {
+						any_guest_subset = {
+							name = winner
+							this = scope:new_list_member_temp
+						}
+					}
+				}
+				is_acclaimed = yes
+			}
+			custom = tournament_accolade_qualified_tt
+			accolade = { add_glory = minor_glory_gain }
+		}
+		# accolade bonus xp for the Contender
+		every_attending_character = {
+			limit = {
+				is_acclaimed = yes
+				accolade = {
+					OR = {
+						has_accolade_parameter = accolade_tournament_xp_gain_contender_only_low
+						has_accolade_parameter = accolade_tournament_xp_gain_contender_only
+						has_accolade_parameter = accolade_tournament_xp_gain_contender_only_high
+					}
+				}
+			}
+			save_scope_as = contender
+			accolades_contender_tournament_xp_gain_effect = yes
+		}
+		# accolade trait xp for all knights who hang with a Contender
+		every_attending_character = {
+			limit = {
+				# Does the knight have a comrade with this bonus?
+				exists = liege
+				is_knight = yes
+				liege = {
+					any_active_accolade = {
+						OR = {
+							has_accolade_parameter = accolade_tournament_xp_gain_all_knights
+							has_accolade_parameter = accolade_tournament_xp_gain_all_knights_high
+						}
+					}
+				}
+				# Can the knight get it? Or get it the self-training one?
+				NAND = {
+					is_acclaimed = yes
+					accolade = {
+						has_accolade_type = contender_attribute
+					}
+				}
+			}
+			custom = tournament_accolade_attendees_tt
+			accolades_all_knights_liege_tournament_xp_gain_effect = yes
+		}
+	}
+
+	# If character had the reduce stress intent, give them stress loss
+	disburse_activity_stress_loss = yes
+	pam_vows_of_poverty_host_completion_piety_effect = yes
+}
+
+### From 10_ach_effects.txt
+
+coronation_set_oath_alternatives_effect = {
+	# Find up to 11 fitting oaths the ruler might choose from
+	random_list = {
+		pick = 11
+		unique = yes
+		## Diplomacy
+		# Alliances
+		1 = {
+			trigger = {
+				is_ai = no
+				NOR = { 
+					has_variable = diplomacy_oath_1 
+					has_character_modifier = oath_of_alliances
+				}
+				any_ally = {
+					count <= 1
+				}
+			}
+			coronation_set_oath_effect = { OATH = diplomacy_oath_1 }
+		}
+		# Children 
+		1 = {
+			trigger = {
+				NOR = { 
+					has_variable = diplomacy_oath_2 
+					has_character_modifier = oath_of_children
+				}
+				fertility >= 0.5
+				trigger_if = {
+					limit = {
+						is_ai = yes
+					}
+					OR = {
+						is_married = no
+						any_spouse = {
+							fertility >= 0.5
+						}
+					}
+				}
+				age <= 30
+				any_child = {
+					count <= 2
+				}
+			}
+			coronation_set_oath_effect = { OATH = diplomacy_oath_2 }
+		}
+		## Martial
+		# Reconquering Lands in your De Jure
+		1 = {
+			trigger = {
+				OR = {
+					is_ai = no
+					ai_has_conqueror_personality = yes
+				}
+				NOR = { 
+					has_variable = martial_oath_1 
+					has_character_modifier = oath_of_reconquest
+					government_has_flag = government_is_mandala
+				}
+				primary_title ?= {
+					any_de_jure_county = {
+						percent >= 0.35
+						holder = {
+							NOR = { 
+								target_is_liege_or_above = root 
+								this = root
+							}
+						}
+					}
+				}
+			}
+			coronation_set_oath_effect = { OATH = martial_oath_1 }
+		}
+		# General Conquer lands Oath
+		1 = {
+			trigger = {
+				OR = {
+					is_ai = no
+					ai_has_conqueror_personality = yes
+					ai_has_warlike_personality = yes
+				}
+				NOR = { 
+					has_variable = martial_oath_2 
+					has_character_modifier = oath_of_conquest
+					government_has_flag = government_is_mandala
+				}
+			}
+			coronation_set_oath_effect = { OATH = martial_oath_2 }
+		}
+		## Stewardship
+		# Peace Oath
+		1 = {
+			trigger = {
+				NOR = { 
+					has_variable = stewardship_oath_1 
+					has_character_modifier = oath_of_peace
+				}
+				days_of_continuous_peace <= 365
+			}
+			coronation_set_oath_effect = { OATH = stewardship_oath_1 }
+		}
+		# Building Oath
+		1 = {
+			trigger = {
+				OR = {
+					is_ai = no
+					ai_has_economical_boom_personality = yes
+				}
+				NOR = { 
+					has_variable = stewardship_oath_2 
+					has_character_modifier = oath_of_buildings
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+			}
+			coronation_set_oath_effect = { OATH = stewardship_oath_2 }
+		}
+		## Intrigue
+		## Learning
+		# University Oath
+		50 = {
+			trigger = {
+				is_ai = no
+				NOT = { has_variable = learning_oath_1 }
+				any_realm_county = {
+					title_province = { has_special_district = no }
+					prosperity_level >= 25
+				}
+			}
+			coronation_set_oath_effect = { OATH = learning_oath_1 }
+		}
+		# Purge Pretenders
+		1 = {
+			trigger = {
+				is_ai = no
+				NOR = {
+					has_variable = purge_pretenders_oath
+					has_character_modifier = oath_of_purge_pretenders
+					has_realm_law = single_heir_succession_law
+					has_realm_law = clan_harmonious_partition_succession_law
+					has_realm_law = single_heir_succession_law_youngest
+					has_realm_law = single_heir_dynasty_house
+					government_has_flag = government_is_mandala
+				}
+				trigger_if = {
+					limit = {
+						culture = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
+						}
+					}
+					primary_title ?= {
+						any_claimant = {
+							count >= 12
+							NOT = {
+								is_child_of = root
+							}
+						}
+					}
+				}
+				trigger_else_if = {
+					limit = {
+						culture = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
+						}
+					}
+					primary_title ?= {
+						any_claimant = {
+							count >= 10
+							NOT = {
+								is_child_of = root
+							}
+						}
+					}
+				}
+				trigger_else_if = {
+					limit = {
+						culture = {
+							has_cultural_era_or_later = culture_era_eight_millenium_late
+						}
+					}
+					primary_title ?= {
+						any_claimant = {
+							count >= 8
+							NOT = {
+								is_child_of = root
+							}
+						}
+					}
+				}
+				trigger_else = {
+					primary_title ?= {
+						any_claimant = {
+							count >= 6
+							NOT = {
+								is_child_of = root
+							}
+						}
+					}
+				}
+			}
+			coronation_set_oath_effect = { OATH = purge_pretenders_oath }
+		}
+
+		# End the struggle
+		100 = {
+			trigger = {
+				is_ai = no
+				NOR = { 
+					has_variable = end_the_struggle_oath 
+					has_character_modifier = oath_of_end_the_struggle
+				}
+				OR = {
+					exists = struggle:iberian_struggle
+					exists = struggle:persian_struggle
+				}
+				OR = {
+					any_character_struggle = { is_struggle_type = iberian_struggle }
+					any_character_struggle = { is_struggle_type = persian_struggle }
+				}
+			}
+			coronation_set_oath_effect = { OATH = end_the_struggle_oath }
+		}
+
+		## Greatest Hunter
+		1 = {
+			trigger = {
+				is_ai = no
+				NOR = {
+					has_variable = greatest_hunter_oath
+					has_character_modifier = oath_greatest_hunter
+					culture ?= { has_cultural_tradition = tradition_vegetarianism }
+				}
+			}
+			coronation_set_oath_effect = { OATH = greatest_hunter_oath }
+		}
+
+		## Heir Preparation
+		1 = {
+			trigger = {
+				is_ai = no
+				age >= 50
+				NOR = {
+					has_variable = heir_preparation_oath
+					has_character_modifier = oath_heir_preparation
+					primary_heir ?= {
+						is_child_of = prev
+					}
+				}
+			}
+			coronation_set_oath_effect = { OATH = heir_preparation_oath }
+		}
+
+		## Install Claimants
+		1 = {
+			trigger = {
+				is_ai = no
+				NOR = { 
+					has_variable = install_claimants_oath 
+					has_character_modifier = oath_install_claimants
+					government_has_flag = government_is_mandala
+				}
+			}
+			coronation_set_oath_effect = { OATH = install_claimants_oath }
+		}
+
+		## Mend the Fracture
+		1 = {
+			trigger = {
+				always = no
+				NOR = { 
+					has_variable = mend_the_fracture_oath 
+					has_character_modifier = oath_mend_the_fracture
+				}
+				any_sub_realm_county = {
+					percent >= 0.4
+					culture != root.culture
+					culture = {
+						cultural_acceptance = {
+							target = root.culture
+							value <= 20
+						}
+						any_culture_county = {
+							count >= 6
+							holder = {
+								target_is_liege_or_above = root
+							}
+						}
+						any_culture_county = {
+							percent >= 0.6
+							holder = {
+								target_is_liege_or_above = root
+							}
+						}
+					}
+				}
+			}
+			coronation_set_oath_effect = { OATH = mend_the_fracture_oath }
+		}
+
+		## Provide for Warriors
+		1 = {
+			trigger = {
+				OR = {
+					is_ai = no
+					ai_has_economical_boom_personality = yes
+				}
+				NOR = { 
+					has_variable = provide_for_the_warriors_oath 
+					has_character_modifier = oath_provide_for_the_warriors
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+				any_directly_owned_province = {
+					count >= 3
+					holding_district ?= {
+						free_building_slots >= 1
+					}
+					NOT = {
+						has_building_or_higher = oath_warriors_building_01
+					}
+				}
+			}
+			coronation_set_oath_effect = { OATH = provide_for_the_warriors_oath }
+		}
+
+		## Provide for the Faithful
+		1 = {
+			trigger = {
+				OR = {
+					is_ai = no
+					ai_has_economical_boom_personality = yes
+				}
+				NOR = { 
+					has_variable = provide_for_the_faithful_oath 
+					has_character_modifier = oath_provide_for_the_faithful
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+				any_directly_owned_province = {
+					count >= 3
+					holding_district ?= {
+						free_building_slots >= 1
+					}
+					NOT = {
+						has_building_or_higher = oath_faithful_building_01
+					}
+				}
+			}
+			coronation_set_oath_effect = { OATH = provide_for_the_faithful_oath }
+		}
+
+		## Provide for the Poor
+		1 = {
+			trigger = {
+				OR = {
+					is_ai = no
+					ai_has_economical_boom_personality = yes
+				}
+				NOR = { 
+					has_variable = provide_for_the_poor_oath 
+					has_character_modifier = oath_provide_for_the_poor
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+				any_directly_owned_province = {
+					count >= 3
+					holding_district ?= {
+						free_building_slots >= 1
+					}
+					NOT = {
+						has_building_or_higher = oath_poor_building_01
+					}
+				}
+			}
+			coronation_set_oath_effect = { OATH = provide_for_the_poor_oath }
+		}
+
+		## Repent
+		1 = {
+			trigger = {
+				is_ai = no
+				NOR = { 
+					has_variable = repent_oath 
+					has_character_modifier = oath_repent
+				}
+				num_sinful_traits >= 1
+			}
+			coronation_set_oath_effect = { OATH = repent_oath }
+		}
+	}
+}
+
+coronation_broken_oath_punishment_effect = {
+
+	set_variable = {
+		name = scale_of_oath_failure
+		value = 0
+	}
+
+	every_vassal = {
+		add_to_list = disappointed_vassals
+		root = {
+			change_variable = {
+				name = scale_of_oath_failure
+				add = prev.sub_realm_size
+			}
+		}
+	}
+
+	every_courtier_or_guest = {
+		add_to_list = disappointed_vassals
+	}
+
+	change_variable = {
+		name = scale_of_oath_failure
+		add = sub_realm_size
+	}
+
+	if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_late }
+		}
+		change_variable = {
+			name = scale_of_oath_failure
+			multiply = 2
+		}
+	}
+	else_if	= {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_ninth_millenium_early }
+		}
+		change_variable = {
+			name = scale_of_oath_failure
+			multiply = 1.6
+		}
+	}
+	else_if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_eight_millenium_late }
+		}
+		change_variable = {
+			name = scale_of_oath_failure
+			multiply = 1.2
+		}
+	}
+	else = {
+		change_variable = {
+			name = scale_of_oath_failure
+			multiply = 0.8
+		}
+	}
+
+	if = {
+		limit = {
+			has_trait = ambitious
+		}
+		change_variable = {
+			name = scale_of_oath_failure
+			multiply = 1.2
+		}
+	}
+
+	if = {
+		limit = {
+			is_ai = no
+		}
+		if = {
+			limit = {
+				has_game_rule = very_hard_difficulty
+			}
+			add_prestige_level = -3
+			change_variable = {
+				name = scale_of_oath_failure
+				multiply = 2
+			}
+			save_scope_value_as = {
+				name = failure_opinion_value
+				value = -60
+			}
+			if = {
+				limit = {
+					has_trait = ambitious
+				}
+				add_stress = 200
+			}
+			else = {
+				add_stress = 100
+			}
+		}
+		else_if = {
+			limit = {
+				has_game_rule = hard_difficulty
+			}
+			add_prestige_level = -2
+			change_variable = {
+				name = scale_of_oath_failure
+				multiply = 1.5
+			}
+			save_scope_value_as = {
+				name = failure_opinion_value
+				value = -40
+			}
+			if = {
+				limit = {
+					has_trait = ambitious
+				}
+				add_stress = 150
+			}
+			else = {
+				add_stress = 75
+			}
+		}
+		else_if = {
+			limit = {
+				has_game_rule = easy_difficulty
+			}
+			change_variable = {
+				name = scale_of_oath_failure
+				multiply = 0.7
+			}
+			save_scope_value_as = {
+				name = failure_opinion_value
+				value = -10
+			}
+			if = {
+				limit = {
+					has_trait = ambitious
+				}
+				add_stress = medium_stress_gain
+			}
+			else = {
+				add_stress = minor_stress_gain
+			}
+		}
+		else_if = {
+			limit = {
+				has_game_rule = very_easy_difficulty
+			}
+			change_variable = {
+				name = scale_of_oath_failure
+				multiply = 0.7
+			}
+			save_scope_value_as = {
+				name = failure_opinion_value
+				value = -5
+			}
+			if = {
+				limit = {
+					has_trait = ambitious
+				}
+				add_stress = minor_stress_gain
+			}
+			else = {
+				add_stress = miniscule_stress_gain
+			}
+		}
+		else = {
+			add_prestige_level = -1
+			save_scope_value_as = {
+				name = failure_opinion_value
+				value = -15
+			}
+			if = {
+				limit = {
+					has_trait = ambitious
+				}
+				add_stress = massive_stress_gain
+			}
+			else = {
+				add_stress = major_stress_gain
+			}
+		}
+	}
+	else = {
+		set_variable = {
+			name = scale_of_oath_failure
+			value = 1
+		}
+		save_scope_value_as = {
+			name = failure_opinion_value
+			value = -1
+		}
+	}
+
+	save_scope_value_as = {
+		name = scale_of_oath_failure_scope
+		value = var:scale_of_oath_failure
+	}
+
+	every_in_list = {
+		list = disappointed_vassals
+		custom = coronation_events.150.custom_list_tooltip
+		add_opinion = {
+			modifier = disappointed_opinion
+			target = root
+			opinion = scope:failure_opinion_value
+		}
+	}
+}
+
+### From 04_dlc_ep2_tournament_effects.txt
+
+### From 09_mpo_greatest_of_khans_effects.txt
+
+gok_upgrade_realm_and_government_effect = {
+	if = {
+		limit = {
+			exists = scope:realm_culture_1
+		}
+		culture = {
+			get_random_innovation_from = scope:realm_culture_1
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:realm_culture_2
+		}
+		culture = {
+			get_random_innovation_from = scope:realm_culture_2
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:realm_culture_3
+		}
+		culture = {
+			get_random_innovation_from = scope:realm_culture_3
+		}
+	}
+
+	capital_county = {
+		if = {
+			limit = {
+				any_county_province = {
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+			}
+			add_county_modifier = {
+				modifier = great_khans_capital_modifier
+				years = 30
+			}
+		}
+		custom_tooltip = gok_capital_holdings_switch_tt
+
+		hidden_effect = {
+			every_county_province = {
+				limit = {
+					has_holding = yes
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+				holding_pre_feudalize_effect = yes
+				set_holding_type = castle_holding
+				upgrade_holding_primary_building_effect = yes
+				if = {
+					limit = {
+						any_culture_global = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
+						}
+					}
+					upgrade_holding_primary_building_effect = yes
+				}
+				if = {
+					limit = {
+						any_culture_global = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
+						}
+					}
+					upgrade_holding_primary_building_effect = yes
+				}
+			}
+			random_county_province = {
+				limit = {
+					has_holding = no
+				}
+				save_scope_as = capital_prov_1
+				set_holding_type = church_holding
+				remove_preserved_wilderness_effect = yes
+
+				if = {
+					limit = {
+						any_culture_global = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
+						}
+					}
+					upgrade_holding_primary_building_effect = yes
+				}
+				if = {
+					limit = {
+						any_culture_global = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
+						}
+					}
+					upgrade_holding_primary_building_effect = yes
+				}
+			}
+			random_county_province = {
+				limit = {
+					exists = scope:capital_prov_1
+					has_holding = no
+					NOT = {
+						this = scope:capital_prov_1
+					}
+				}
+				set_holding_type = city_holding
+				remove_preserved_wilderness_effect = yes
+
+				if = {
+					limit = {
+						any_culture_global = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_early
+						}
+					}
+					upgrade_holding_primary_building_effect = yes
+				}
+				if = {
+					limit = {
+						any_culture_global = {
+							has_cultural_era_or_later = culture_era_ninth_millenium_late
+						}
+					}
+					upgrade_holding_primary_building_effect = yes
+				}
+			}
+		}
+	}
+	custom_tooltip = gok_every_held_title_gains_castles
+	custom_tooltip = gok_some_nomad_vassals_holdings_switch
+	hidden_effect = {
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				any_county_province = {
+					is_county_capital = yes
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+			}
+			every_county_province = {
+				limit = {
+					is_county_capital = yes
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+				holding_pre_feudalize_effect = yes
+				set_holding_type = castle_holding
+			}
+		}
+		every_realm_county = {
+			limit = {
+				any_county_province = {
+					is_county_capital = yes
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+				holder = {
+					is_in_list = switching_vassals
+				}
+			}
+			every_county_province = {
+				limit = {
+					is_county_capital = yes
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+				holding_pre_feudalize_effect = yes
+				set_holding_type = castle_holding
+				#holder is a high lord, upgrade their castle a bit
+				if = {
+					limit = {
+						county.holder = {
+							highest_held_title_tier >= tier_duchy
+						}
+						this = county.holder.capital_province
+					}
+					if = {
+						limit = {
+							any_culture_global = {
+								has_cultural_era_or_later = culture_era_ninth_millenium_early
+							}
+						}
+						upgrade_holding_primary_building_effect = yes
+					}
+					if = {
+						limit = {
+							any_culture_global = {
+								has_cultural_era_or_later = culture_era_ninth_millenium_late
+							}
+						}
+						upgrade_holding_primary_building_effect = yes
+					}
+				}
+			}
+			#Holder is a king, give capital some extra holdings
+			if = {
+				limit = {
+					holder = {
+						highest_held_title_tier >= tier_kingdom
+					}
+					this = holder.capital_county
+				}
+				random_county_province = {
+					limit = {
+						has_holding = no
+					}
+					save_scope_as = capital_prov_1
+					begin_create_holding = church_holding
+				}
+				random_county_province = {
+					limit = {
+						exists = scope:capital_prov_1
+						has_holding = no
+						NOT = {
+							this = scope:capital_prov_1
+						}
+					}
+					begin_create_holding = city_holding
+				}
+			}
+		}
+	}
+}
+
+### From pam_effects.txt
+

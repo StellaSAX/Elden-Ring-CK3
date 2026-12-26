@@ -1,0 +1,29 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+pdxmesh = {
+	name = "eldl_demihuman_f_hair_mesh"
+	file = "eldl_demihuman_f_hair.mesh"
+
+	meshsettings = {
+		name = "eldl_demihuman_f_hairShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_f_hair_diffuse.dds"
+		texture_normal = "eldl_demihuman_f_hair_normal.dds"
+		texture_specular = "eldl_demihuman_f_hair_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_f_hair_entity"
+	pdxmesh = "eldl_demihuman_f_hair_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

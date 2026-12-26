@@ -214,6 +214,7 @@ on_action_children_born_during_death_bound = {
 		if = {
 			limit = {
 				global_var:rune_of_death_bound = yes
+				can_receive_eternal_gift = yes
 			}
 			add_character_modifier = gift_from_the_eternal
 		}
@@ -225,6 +226,7 @@ on_action_become_immortal_becouse_death_bound = {
 		if = {
 			limit = {
 				global_var:rune_of_death_bound = yes
+				can_receive_eternal_gift = yes
 				NOT = {
 					has_character_modifier = gift_from_the_eternal
 				}

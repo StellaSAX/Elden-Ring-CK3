@@ -1,4 +1,4 @@
-﻿elden_ring_greatrune_godrick_effect = {
+﻿er_greatrune_godrick_effect = {
 	$OWNER$ = {
 		save_scope_as = owner
 	}
@@ -15,7 +15,7 @@
 			type = created
 			date = 7213.2.13
 			recipient = character:godrick
-			location = scope:location
+			location = scope:owner.location
 			actor = character:godrick
 		}
 		modifier = artifact_diplomacy_5_modifier
@@ -40,7 +40,7 @@
 	}
 }
 
-elden_ring_eldenrune_death_effect = {
+er_eldenrune_death_effect = {
 	$OWNER$ = {
 		save_scope_as = owner
 	}
@@ -56,6 +56,7 @@ elden_ring_eldenrune_death_effect = {
 		history = {
 			type = created
 			date = 1.1.1
+			recipient = scope:owner
 		}
 		modifier = artifact_diplomacy_5_modifier
 		save_scope_as = newly_created_artifact

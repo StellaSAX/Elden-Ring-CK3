@@ -1,0 +1,41 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+pdxmesh = {
+	name = "eldl_demihuman_m_outfit_mesh"
+	file = "eldl_demihuman_m_outfit.mesh"
+
+	blend_shape = { id = "eldl_demihuman_m_outfit_bs_fat_1"	type = "eldl_demihuman_m_outfit_bs_fat_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_m_outfit_bs_gaunt_1"	type = "eldl_demihuman_m_outfit_bs_gaunt_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_m_outfit_bs_muscular_1"	type = "eldl_demihuman_m_outfit_bs_muscular_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_m_outfit_bs_old_1"	type = "eldl_demihuman_m_outfit_bs_old_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_m_outfit_bs_dwarf_1"	type = "eldl_demihuman_m_outfit_bs_dwarf_1.mesh" }
+
+	meshsettings = {
+		name = "eldl_demihuman_m_ragsShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_m_rags_diffuse.dds"
+		texture_normal = "eldl_demihuman_m_rags_normal.dds"
+		texture_specular = "eldl_demihuman_m_rags_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "eldl_demihuman_beltShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_belt_diffuse.dds"
+		texture_normal = "eldl_demihuman_belt_normal.dds"
+		texture_specular = "eldl_demihuman_belt_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_m_outfit_entity"
+	pdxmesh = "eldl_demihuman_m_outfit_mesh"
+
+	attribute = { name = "bs_body_fat_1"	blend_shape = "eldl_demihuman_m_outfit_bs_fat_1" }
+	attribute = { name = "bs_body_gaunt_1"	blend_shape = "eldl_demihuman_m_outfit_bs_gaunt_1" }
+	attribute = { name = "bs_body_muscular_1"	blend_shape = "eldl_demihuman_m_outfit_bs_muscular_1" }
+	attribute = { name = "bs_body_old_1"	blend_shape = "eldl_demihuman_m_outfit_bs_old_1" }
+	attribute = { name = "bs_body_dwarf_1"	blend_shape = "eldl_demihuman_m_outfit_bs_dwarf_1" }
+}

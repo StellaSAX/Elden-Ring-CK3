@@ -1,0 +1,42 @@
+﻿# Elden Lords - Table of the Supreme Will: the hall around the table (floor, dais, columns).
+# Internal mesh names (...Shape) are stored in the .mesh files: do not rename them.
+pdxmesh = {
+	name = "elden_lords_will_hall_mesh"
+	file = "elden_lords_will_hall.mesh"
+	cull_distance = 100000
+
+	meshsettings = {
+		name = "elden_volonte_floorShape"
+		index = 0
+		texture_diffuse = "elden_will_hall_diffuse.dds"
+		texture_normal = "elden_will_hall_normal.dds"
+		texture_specular = "elden_will_hall_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_daisShape"
+		index = 0
+		texture_diffuse = "elden_will_hall_diffuse.dds"
+		texture_normal = "elden_will_hall_normal.dds"
+		texture_specular = "elden_will_hall_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "elden_volonte_columnsShape"
+		index = 0
+		texture_diffuse = "elden_props_diffuse.dds"
+		texture_normal = "elden_props_normal.dds"
+		texture_specular = "elden_props_properties.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "elden_lords_will_hall_entity"
+	pdxmesh = "elden_lords_will_hall_mesh"
+}

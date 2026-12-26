@@ -1,0 +1,89 @@
+﻿### Elden Ring – Wilderness events (all hidden)
+
+namespace = er_wilderness
+
+# The wilderness ruler lost a title other than by colonization: take it back.
+# root = the wilderness ruler, scope:er_lost_title = the title
+er_wilderness.0001 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		er_is_wilderness_ruler = yes
+		exists = scope:er_lost_title
+		scope:er_lost_title = {
+			exists = holder
+			holder = { er_is_wilderness_ruler = no }
+			# Colonized counties (and their baronies) are left alone
+			NOT = { has_variable = er_being_colonized }
+			NOT = { title_province.county ?= { has_variable = er_being_colonized } }
+		}
+	}
+
+	immediate = {
+		save_scope_as = er_wild
+		scope:er_lost_title.holder = { save_scope_as = er_former_holder }
+		if = {
+			# A non-capital barony of a wilderness county: remove its holding instead of taking it back
+			# (the wilderness ruler cannot keep these; reclaiming them caused an endless daily loop)
+			limit = {
+				scope:er_lost_title = {
+					tier = tier_barony
+					title_province ?= {
+						is_county_capital = no
+						county ?= { has_county_modifier = er_untamed_wilds }
+					}
+				}
+			}
+			scope:er_lost_title.title_province = {
+				if = {
+					limit = { has_holding = yes }
+					remove_holding = yes
+				}
+			}
+		}
+		else = {
+			scope:er_lost_title = {
+				er_wilderness_reclaim_title_effect = { WILD = scope:er_wild }
+			}
+		}
+		# If the game generated someone to hold this land, send them out of the wilderness
+		scope:er_former_holder ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_ai = yes
+					er_needs_wilderness_rehome = yes
+				}
+				er_wilderness_rehome_character_effect = yes
+			}
+		}
+	}
+}
+
+# A day after a wilderness ruler died: make sure nothing of the wilderness was lost to succession.
+# root = the new wilderness ruler
+er_wilderness.0002 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		er_wilderness_repair_effect = yes
+	}
+}
+
+# A war involving the wilderness ruler was started anyway (by script): end it.
+# root = the wilderness ruler, scope:er_war = the war
+er_wilderness.0003 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		exists = scope:er_war
+	}
+
+	immediate = {
+		scope:er_war = { end_war = white_peace }
+	}
+}

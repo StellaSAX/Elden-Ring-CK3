@@ -1,0 +1,49 @@
+﻿# Elden Lords - Demi-human race (Dec 2026)
+pdxmesh = {
+	name = "eldl_demihuman_f_rags_mesh"
+	file = "eldl_demihuman_f_rags.mesh"
+
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_fat_1"	type = "eldl_demihuman_f_rags_bs_fat_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_gaunt_1"	type = "eldl_demihuman_f_rags_bs_gaunt_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_muscular_1"	type = "eldl_demihuman_f_rags_bs_muscular_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_old_1"	type = "eldl_demihuman_f_rags_bs_old_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_pregnant_1"	type = "eldl_demihuman_f_rags_bs_pregnant_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_breast_size_min"	type = "eldl_demihuman_f_rags_bs_breast_size_min.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_breast_size_max"	type = "eldl_demihuman_f_rags_bs_breast_size_max.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_breast_size_2_max"	type = "eldl_demihuman_f_rags_bs_breast_size_2_max.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_breast_shape_1"	type = "eldl_demihuman_f_rags_bs_breast_shape_1.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_breast_shape_2"	type = "eldl_demihuman_f_rags_bs_breast_shape_2.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_breast_shape_3"	type = "eldl_demihuman_f_rags_bs_breast_shape_3.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_breast_shape_4"	type = "eldl_demihuman_f_rags_bs_breast_shape_4.mesh" }
+	blend_shape = { id = "eldl_demihuman_f_rags_bs_dwarf_1"	type = "eldl_demihuman_f_rags_bs_dwarf_1.mesh" }
+
+	meshsettings = {
+		name = "eldl_demihuman_f_ragsShape"
+		index = 0
+		texture_diffuse = "eldl_demihuman_f_rags_diffuse.dds"
+		texture_normal = "eldl_demihuman_f_rags_normal.dds"
+		texture_specular = "eldl_demihuman_f_rags_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "eldl_demihuman_f_rags_entity"
+	pdxmesh = "eldl_demihuman_f_rags_mesh"
+
+	attribute = { name = "bs_body_fat_1"	blend_shape = "eldl_demihuman_f_rags_bs_fat_1" }
+	attribute = { name = "bs_body_gaunt_1"	blend_shape = "eldl_demihuman_f_rags_bs_gaunt_1" }
+	attribute = { name = "bs_body_muscular_1"	blend_shape = "eldl_demihuman_f_rags_bs_muscular_1" }
+	attribute = { name = "bs_body_old_1"	blend_shape = "eldl_demihuman_f_rags_bs_old_1" }
+	attribute = { name = "bs_body_pregnant_1"	blend_shape = "eldl_demihuman_f_rags_bs_pregnant_1" }
+	attribute = { name = "bs_body_breast_size_min"	blend_shape = "eldl_demihuman_f_rags_bs_breast_size_min" }
+	attribute = { name = "bs_body_breast_size_max"	blend_shape = "eldl_demihuman_f_rags_bs_breast_size_max" }
+	attribute = { name = "bs_body_breast_size_2_min"	blend_shape = "eldl_demihuman_f_rags_bs_breast_size_min" }
+	attribute = { name = "bs_body_breast_size_2_max"	blend_shape = "eldl_demihuman_f_rags_bs_breast_size_2_max" }
+	attribute = { name = "bs_body_breast_shape_1"	blend_shape = "eldl_demihuman_f_rags_bs_breast_shape_1" }
+	attribute = { name = "bs_body_breast_shape_2"	blend_shape = "eldl_demihuman_f_rags_bs_breast_shape_2" }
+	attribute = { name = "bs_body_breast_shape_3"	blend_shape = "eldl_demihuman_f_rags_bs_breast_shape_3" }
+	attribute = { name = "bs_body_breast_shape_4"	blend_shape = "eldl_demihuman_f_rags_bs_breast_shape_4" }
+	attribute = { name = "bs_body_dwarf_1"	blend_shape = "eldl_demihuman_f_rags_bs_dwarf_1" }
+}

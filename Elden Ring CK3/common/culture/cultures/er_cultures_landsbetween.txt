@@ -1,39 +1,9 @@
 ﻿#Many of these have too many traditions, keep it at 5-6, leave some space for the players to change their culture however they want
-cul_landsbetween = {
-	color = { 0.89 0.88 0.1 }
-
-	ethos = ethos_communal
-	heritage = heritage_lands_between
-	language = language_lands_between
-	martial_custom = martial_custom_male_only
-	head_determination = head_determination_domain
-	traditions = {
-		tradition_hard_working
-		tradition_storytellers
-		tradition_life_is_just_a_joke
-	}
-
-	name_list = name_list_frankish
-
-	coa_gfx = { german_group_coa_gfx }
-	building_gfx = { western_building_gfx }
-	clothing_gfx = { western_clothing_gfx }
-	unit_gfx = { western_unit_gfx }
-	house_coa_frame = house_frame_03
-
-	ethnicities = {
-		30 = caucasian_blond
-		30 = caucasian_ginger
-		30 = caucasian_brown_hair
-		30 = caucasian_dark_hair
-	}
-}
 
 ### LIMGRAVE REGION ###
 
 cul_limgrave = {
 	color = { 0.61 0.86 0.12 }
-	parents = { cul_landsbetween }
 	created = 576.11.4
 	history_loc_override = created_long_ago_loc
 	ethos = ethos_communal
@@ -117,10 +87,9 @@ cul_stormhill = {
 		tradition_ruling_caste
 		tradition_stand_and_fight
 		tradition_reverence_for_veterans
-		#8 tradotions is too much
-		# tradition_eye_for_an_eye
-		# tradition_loyal_soldiers
-		# tradition_fp2_strategy_gamers
+		#tradition_eye_for_an_eye
+		#tradition_loyal_soldiers
+		#tradition_fp2_strategy_gamers
 	}
 
 	name_list = name_list_limgrave
@@ -178,13 +147,13 @@ cul_weeping_peninsula = {
 
 cul_liurnia = {
 	color = { 0.22 0.39 0.73 }
-	parents = { cul_astrologer cul_landsbetween }
+	parents = { cul_astrologer }
 	history_loc_override = created_long_ago_loc
 	created = 676.10.4
 	ethos = ethos_bureaucratic
 	heritage = heritage_lands_between
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_liurnian_scholarship
@@ -216,13 +185,13 @@ cul_liurnia = {
 
 cul_caria = {
 	color = { 0.06 0.62 0.82 }
-	parents = { cul_astrologer cul_landsbetween }
+	parents = { cul_astrologer }
 	history_loc_override = created_long_ago_loc
 	created = 676.10.4
 	ethos = ethos_courtly
 	heritage = heritage_astrologer
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_carian_royal
@@ -254,7 +223,6 @@ cul_caria = {
 
 cul_caelid = {
 	color = { 0.82 0.7 0.49 }
-	parents = { cul_landsbetween }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_bellicose
@@ -266,7 +234,6 @@ cul_caelid = {
 		tradition_dryland_dwellers
 		#tradition_pastoralists
 		#tradition_warriors_of_the_dry
-		
 		tradition_warriors_by_merit
 		tradition_warrior_culture
 		tradition_festivities
@@ -291,7 +258,6 @@ cul_caelid = {
 
 cul_dragonbarrow = {
 	color = { 0.55 0.41 0.22 }
-	parents = { cul_landsbetween }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_communal
@@ -305,7 +271,6 @@ cul_dragonbarrow = {
 		tradition_hill_dwellers
 		tradition_battlefield_looters
 		tradition_sacred_mountains
-		#too many traditions
 		#tradition_warriors_of_the_dry
 		#tradition_xenophilic
 	}
@@ -334,7 +299,7 @@ cul_sellia = {
 	ethos = ethos_courtly
 	heritage = heritage_lands_between
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_carian_royal
@@ -366,11 +331,11 @@ cul_sellia = {
 
 cul_leyndell = {
 	color = { 0.92 0.93 0.04 }
-	parents = { cul_numen cul_landsbetween }
+	#parents = { cul_numen }
 	history_loc_override = created_long_ago_loc
 	created = 739.11.4
 	ethos = ethos_courtly
-	heritage = heritage_numen
+	heritage = heritage_lands_between
 	language = language_lands_between
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
@@ -403,7 +368,6 @@ cul_leyndell = {
 
 cul_altus = {
 	color = { 0.86 0.72 0.09 }
-	parents = { cul_landsbetween cul_badlands }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_egalitarian
@@ -413,7 +377,7 @@ cul_altus = {
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_golden_order
-		tradition_agrarian
+		tradition_intensive_farming
 		tradition_metal_craftsmanship
 		tradition_stalwart_defenders
 		tradition_welcoming
@@ -452,7 +416,8 @@ cul_gelmir = {
 		tradition_staunch_traditionalists
 		tradition_battlefield_looters
 		tradition_highland_warriors
-		tradition_mt_gelmir #modified tradition_mountaineers
+		tradition_mt_gelmir
+		tradition_mountaineer_ruralism
 		#tradition_eye_for_an_eye
 		#tradition_by_the_sword
 	}
@@ -477,7 +442,7 @@ cul_gelmir = {
 
 cul_northerner = {
 	color = { 0.36 0.6 0.66 }
-	parents = { cul_giant cul_landsbetween }
+	parents = { cul_giant }
 	history_loc_override = created_long_ago_loc
 	created = 576.11.4
 	ethos = ethos_communal
@@ -487,6 +452,7 @@ cul_northerner = {
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_giants_fire
+		tradition_himalayan_settlers
 		#tradition_mountain_homes
 		tradition_isolationist
 		tradition_winter_warriors
@@ -547,9 +513,73 @@ cul_low_northerner = {
 	}
 }
 
+cul_kaiden = {
+	color = { 0.6 0.55 0.47 }
+	parents = { cul_northerner }
+	history_loc_override = created_long_ago_loc
+	created = 1483.10.2
+	ethos = ethos_bellicose
+	heritage = heritage_lands_between
+	language = language_lands_between
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_staunch_traditionalists
+		tradition_warrior_culture
+		tradition_horse_lords
+		tradition_battlefield_looters
+		tradition_swords_for_hire
+	}
+
+	name_list = name_list_northerner
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_21
+
+	ethnicities = {
+		30 = caucasian_blond
+		30 = caucasian_ginger
+		30 = caucasian_brown_hair
+		30 = caucasian_dark_hair
+	}
+}
+
 cul_giant = {
 	color = { 0.77 0.38 0.0 }
-	created = 476.11.4
+	created = 396.11.4
+	ethos = ethos_spiritual
+	heritage = heritage_giant
+	language = language_giant
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_giants_fire
+		tradition_mountain_homes
+		tradition_isolationist
+		tradition_mountaineers
+		tradition_highland_warriors
+	}
+
+	name_list = name_list_giant
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_04
+
+	ethnicities = {
+		30 = caucasian_ginger
+		30 = caucasian_brown_hair
+	}
+}
+
+cul_fire_giant = {
+	color = { 0.77 0.38 0.0 }
+	created = 402.2.18
 	ethos = ethos_spiritual
 	heritage = heritage_giant
 	language = language_giant
@@ -579,7 +609,6 @@ cul_giant = {
 
 cul_zamor = {
 	color = { 0.52 0.56 0.57 }
-	parents = { cul_landsbetween }
 	history_loc_override = created_long_ago_loc
 	created = 476.11.4
 	ethos = ethos_stoic
@@ -620,7 +649,7 @@ cul_haligtree = {
 	ethos = ethos_egalitarian
 	heritage = heritage_lands_between
 	language = language_lands_between
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_golden_order
@@ -655,13 +684,14 @@ cul_nox = {
 	ethos = ethos_courtly
 	heritage = heritage_nightfolk
 	language = language_nightfolk
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_female_only
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_sorcerous_metallurgy
-		tradition_philosopher_culture
+		tradition_tgp_inward_perfection
 		tradition_adaptive_skirmishing
 		tradition_city_keepers
+		tradition_only_the_strong
 		tradition_nox
 	}
 
@@ -669,7 +699,7 @@ cul_nox = {
 
 	coa_gfx = { german_group_coa_gfx }
 	building_gfx = { western_building_gfx }
-	clothing_gfx = { western_clothing_gfx }
+	clothing_gfx = { nox_clothing_gfx }
 	unit_gfx = { western_unit_gfx }
 	house_coa_frame = house_frame_05
 
@@ -710,7 +740,7 @@ cul_astrologer = {
 	ethos = ethos_bureaucratic
 	heritage = heritage_astrologer
 	language = language_astrologer
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_sorcerous_metallurgy
@@ -740,7 +770,7 @@ cul_ancestral_follower = {
 	ethos = ethos_spiritual
 	heritage = heritage_ancestral_follower
 	language = language_ancestral_follower
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_equal
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_tribe_unity
@@ -767,7 +797,7 @@ cul_albinauric = {
 	ethos = ethos_communal
 	heritage = heritage_albinauric
 	language = language_albinauric
-	martial_custom = martial_custom_male_only
+	martial_custom = martial_custom_female_only
 	head_determination = head_determination_domain
 	traditions = {
 		tradition_sorcerous_metallurgy
@@ -782,6 +812,65 @@ cul_albinauric = {
 	clothing_gfx = { western_clothing_gfx }
 	unit_gfx = { western_unit_gfx }
 	house_coa_frame = house_frame_24
+
+	ethnicities = {
+		30 = albinauric
+	}
+}
+
+cul_albinauric_secondgen = {
+	color = { 0.56 0.57 0.58 }
+	ethos = ethos_communal
+	heritage = heritage_albinauric_secondgen
+	language = language_albinauric_secondgen
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_sorcerous_metallurgy
+		tradition_city_keepers
+		tradition_artisans
+	}
+
+	name_list = name_list_albinauric_secondgen
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_24
+
+	ethnicities = {
+		30 = caucasian_blond
+		30 = caucasian_ginger
+		30 = caucasian_brown_hair
+		30 = caucasian_dark_hair
+	}
+}
+
+cul_nomad = {
+	color = { 0.93 0.8 0.46 }
+	created = 508.7.13
+	ethos = ethos_communal
+	heritage = heritage_nomad
+	language = language_lands_between
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_family_entrepreneurship
+		tradition_caravaneers
+		tradition_religion_blending
+		tradition_fortune_seekers
+		tradition_pacifism
+		tradition_binding_oaths
+	}
+
+	name_list = name_list_nomad
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_16
 
 	ethnicities = {
 		30 = caucasian_blond
