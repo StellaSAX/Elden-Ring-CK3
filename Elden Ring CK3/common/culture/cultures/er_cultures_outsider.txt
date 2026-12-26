@@ -177,3 +177,53 @@ cul_ranah = {
 		30 = caucasian_dark_hair
 	}
 }
+
+cul_onyx_lord = {
+	color = { 0.77 0.28 0.0 }
+	ethos = ethos_bellicose
+	heritage = heritage_meteorim
+	language = language_meteorim
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_sorcerous_metallurgy
+		tradition_isolationist
+	}
+
+	name_list = name_list_onyx_lord
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_29
+
+	ethnicities = {
+		30 = onyx_lord
+	}
+}
+
+cul_alabaster_lord = {
+	color = { 0.77 0.28 0.0 }
+	ethos = ethos_spiritual
+	heritage = heritage_meteorim
+	language = language_meteorim
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_sorcerous_metallurgy
+		tradition_isolationist
+	}
+
+	name_list = name_list_alabaster_lord
+
+	coa_gfx = { german_group_coa_gfx }
+	building_gfx = { western_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
+	house_coa_frame = house_frame_29
+
+	ethnicities = {
+		30 = alabaster_lord
+	}
+}

@@ -1,0 +1,57 @@
+﻿#Lunar Prince/Princess
+
+lunar_prince = {
+	type = character
+	gender = male
+	special = ruler_child
+	tier = kingdom
+	#governments = { feudal_government administrative_government mandala_government clan_government }
+	religions = { moon_religion }
+	priority = 40
+	flavourization_rules = {
+		top_liege = no
+		target_character = yes
+	}
+}
+
+lunar_princess = {
+	type = character
+	gender = female
+	special = ruler_child
+	tier = kingdom
+	#governments = { feudal_government administrative_government mandala_government clan_government }
+	religions = { moon_religion }
+	priority = 40
+	flavourization_rules = {
+		top_liege = no
+		target_character = yes
+	}
+}
+
+lunar_prince_empire = {
+	type = character
+	gender = male
+	special = ruler_child
+	tier = empire
+	#governments = { feudal_government administrative_government mandala_government clan_government }
+	religions = { moon_religion }
+	priority = 40
+	flavourization_rules = {
+		top_liege = no
+		target_character = yes
+	}
+}
+
+lunar_princess_empire = {
+	type = character
+	gender = female
+	special = ruler_child
+	tier = empire
+	#governments = { feudal_government administrative_government mandala_government clan_government }
+	religions = { moon_religion }
+	priority = 40
+	flavourization_rules = {
+		top_liege = no
+		target_character = yes
+	}
+}

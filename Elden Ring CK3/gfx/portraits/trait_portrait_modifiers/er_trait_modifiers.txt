@@ -60,3 +60,48 @@
 		}
 	}
 }
+
+beauty = {
+	no_visuals_for_dolls = {
+		trigger = {
+			has_doll_body = yes
+		}
+	}
+	
+	beauty = {
+		traits = {
+			beauty_good_1
+			beauty_good_2
+			beauty_good_3
+		}
+
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = replace
+					gene = complexion
+					template = complexion_beauty_1
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	ugly = {
+		traits = {
+			beauty_bad_1
+			beauty_bad_2
+			beauty_bad_3
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = replace
+					gene = complexion
+					template = complexion_ugly_1
+					value = 1.0
+				}
+			}
+		}
+	}
+}

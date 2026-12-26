@@ -370,6 +370,23 @@ heritage_badlands = {
 	audio_parameter = european
 }
 
+heritage_meteorim = {
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_meteorim
+		}
+	}
+	parameters = {
+		fur_trimmed_finery = yes
+		silver_ingot_currency = yes
+		ivory_carving_patronage = yes
+		votive_gems_demand = yes
+		war_paint_dyes_demand = yes
+	}
+	audio_parameter = european
+}
+
 heritage_er_wilderness = {
 	type = heritage
 	is_shown = { always = no }

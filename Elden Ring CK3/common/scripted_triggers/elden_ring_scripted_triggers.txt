@@ -76,6 +76,10 @@ has_special_body = {
 	}
 }
 
+has_doll_body = {
+	has_trait = ranni_doll_body
+}
+
 can_be_injured = {
 	OR = {
 		has_trait = god
