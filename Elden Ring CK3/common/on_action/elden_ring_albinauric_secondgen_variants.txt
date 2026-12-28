@@ -3,7 +3,7 @@
 }
 
 on_game_start_after_lobby = {
-	on_actions = { eldl_albinauric_variant_game_start }	# second pass, after the characters generated at game start
+	on_actions = { eldl_albinauric_variant_game_start }
 }
 
 on_birth_child = {

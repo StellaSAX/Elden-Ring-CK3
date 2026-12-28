@@ -133,12 +133,21 @@ er_wilderness_rehome_character_effect = {
 		if = {
 			limit = {
 				is_landed = no
+				is_ruler = no # never landless rulers (adventurers, merchant companies)
 				OR = {
 					location ?= { county ?= { er_is_wilderness_county = yes } }
 					employer ?= { er_is_wilderness_ruler = yes }
 				}
 			}
-			move_to_pool_at = scope:er_rehome_province
+			# move_to_pool_at only works on courtiers; anyone else (pool characters) is just relocated
+			if = {
+				limit = { is_courtier = yes }
+				move_to_pool_at = scope:er_rehome_province
+			}
+			else_if = {
+				limit = { is_pool_character = yes }
+				set_location = scope:er_rehome_province
+			}
 		}
 		clear_saved_scope = er_rehome_province
 	}

@@ -4,6 +4,7 @@
 can_command_troops = {
 	can_be_commander_basic_trigger = { ARMY_OWNER = scope:army_owner }
 	er_is_wilderness_ruler = no
+	forbidden_from_gaming = no # Cut off from the world
 }
 
 # Determines who can command troops; will still show up in the list, with a breakdown explaining why they can't command
@@ -12,6 +13,7 @@ can_command_troops = {
 can_command_troops_now = {
 	can_be_commander_now_trigger = { ARMY_OWNER = scope:army_owner }
 	er_is_wilderness_ruler = no
+	forbidden_from_gaming = no # Cut off from the world
 }
 
 # Determines if a barony should be handed to a GHW beneficiary, or instead have a baron generated. If true, goes to a beneficiary
@@ -165,6 +167,7 @@ should_mother_give_house_to_bastard = {
 # Determines if a character may be appointed as a knight. Checked during automatic knight assignment
 # Root is the potential knight
 can_be_knight = {
+	forbidden_from_gaming = no # Cut off from the world
 	trigger_if = {
 		limit = {
 			exists = liege
@@ -315,6 +318,11 @@ passes_faction_hard_block = {
 		root != scope:target
 	}
 
+	custom_tooltip = { # Cut off from the world
+		text = er_you_are_cut_off_tt
+		forbidden_from_gaming = no
+	}
+
 	# Elden Ring wilderness: no factions against the wilderness realm, and the wilderness ruler joins none
 	custom_description = {
 		text = "er_wilderness_no_factions"
@@ -416,6 +424,9 @@ is_alliance_valid = {
 	# Elden Ring wilderness: nobody can be allied to the wilderness ruler
 	er_is_wilderness_ruler = no
 	scope:second = { er_is_wilderness_ruler = no }
+	# Nor to characters who are cut off from the world
+	forbidden_from_gaming = no
+	scope:second = { forbidden_from_gaming = no }
 	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
 	er_can_contact_across_barrier_trigger = { TARGET = scope:second }
 	#NOT = { has_title = title:h_china }
@@ -614,6 +625,7 @@ is_hard_blocked_from_schemes = {
 	OR = {
 		is_incapable = yes
 		er_is_wilderness_ruler = yes # Elden Ring wilderness: can't back schemes
+		forbidden_from_gaming = yes # Cut off from the world
 	}
 }
 
@@ -1022,6 +1034,7 @@ ai_should_repair_artifact = {
 can_be_activity_guest = {
 	# Elden Ring wilderness: the wilderness ruler neither attends nor hosts activities
 	er_is_wilderness_ruler = no
+	forbidden_from_gaming = no # Cut off from the world
 	scope:host ?= { er_is_wilderness_ruler = no }
 	# Elden Ring: the barrier between the Lands Between and the Realm of Shadow
 	# (the guest has to make the journey, so it is the guest who needs the passage)
@@ -1097,6 +1110,10 @@ is_diarch_valid = { is_diarch_valid_trigger = yes }
 # root - the liege who is tested for diarchy
 should_have_diarchy = {
 	er_is_wilderness_ruler = no # Elden Ring wilderness: the (incapable) wilderness ruler never gets a regent
+	NAND = { # Nobody rules in the name of the crucified Marika. Only affects her
+		is_marika = yes
+		has_trait = crucified_erdtree
+	}
 	basic_eligible_for_diarchy_trigger = yes
 	entrenched_regency_for_personal_reasons_trigger = yes
 }
@@ -1741,5 +1758,6 @@ can_hire_holy_orders = {
 # Rule is checked from code by every court position's valid_character (see _court_positions.info).
 # root = the candidate; scope:liege = the employer (the ?= keeps it harmless if that scope is not provided).
 is_eligible_for_court_positions = {
+	forbidden_from_gaming = no # Cut off from the world
 	NOT = { scope:liege ?= { er_is_wilderness_ruler = yes } }
 }

@@ -2980,7 +2980,7 @@ tgp_japan_single_heir_succession_override_trigger = {
 }
 
 tgp_blocked_action_against_tenno_trigger = {
-	always = no
+	always = yes # Despite the name, this has to be true for the action to be allowed
 	$ACTOR$ = $ACTOR$
 	$TARGET$ = $TARGET$
 }

@@ -15,6 +15,7 @@
 	ai_frequency = 12
 
 	is_shown = {
+		er_interaction_lockout_trigger = yes
 		scope:actor = {
 			has_trait = god
 		}
@@ -70,6 +71,7 @@ god_heal_disease_interaction = {
 	ai_frequency = 60
 
 	is_shown = {
+		er_interaction_lockout_trigger = yes
 		scope:actor = {
 			has_trait = god
 		}
@@ -128,6 +130,7 @@ god_cure_wounds_interaction = {
 	ai_frequency = 12
 
 	is_shown = {
+		er_interaction_lockout_trigger = yes
 		scope:actor = {
 			has_trait = god
 		}
@@ -176,6 +179,7 @@ god_regrow_limbs_interaction = {
 	ai_frequency = 12
 
 	is_shown = {
+		er_interaction_lockout_trigger = yes
 		scope:actor = {
 			has_trait = god
 		}
@@ -225,6 +229,7 @@ immortal_serpent_absorption_interaction = {
 	}
 	
 	is_shown = {
+		er_interaction_lockout_trigger = yes
 		NOT = {
 			scope:recipient = scope:actor
 		}

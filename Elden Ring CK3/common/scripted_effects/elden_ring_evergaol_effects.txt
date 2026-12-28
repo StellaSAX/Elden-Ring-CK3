@@ -1,0 +1,238 @@
+﻿
+# Character scope: spends a single key
+use_stonesword_key_effect = {
+	random_character_artifact = {
+		limit = { has_variable = stonesword_key }
+		destroy_artifact = this
+	}
+}
+
+# Character scope: ties this character to an evergaol and moves them there. PROVINCE is the barony it stands in
+register_evergaol_prisoner_effect = {
+	save_scope_as = evergaol_registered
+	set_variable = {
+		name = evergaol_county
+		value = title:$COUNTY$
+	}
+	if = {
+		limit = {
+			NOT = { has_character_flag = imprisoned_$NAME$_evergaol }
+		}
+		add_character_flag = imprisoned_$NAME$_evergaol
+	}
+	title:$COUNTY$ = {
+		set_variable = {
+			name = evergaol_occupant
+			value = scope:evergaol_registered
+		}
+	}
+	# Out of whatever court they are in and into the evergaol
+	if = {
+		limit = { is_ruler = no }
+		move_to_pool_at = province:$PROVINCE$
+	}
+	er_lock_character_in_place_effect = { PROVINCE = province:$PROVINCE$ }
+}
+
+# Character scope: the evergaol forgets this character
+unregister_evergaol_prisoner_effect = {
+	save_scope_as = evergaol_unregistered
+	er_unlock_character_effect = yes
+	if = {
+		limit = { has_variable = evergaol_county }
+		var:evergaol_county = {
+			if = {
+				limit = { var:evergaol_occupant ?= scope:evergaol_unregistered }
+				remove_variable = evergaol_occupant
+			}
+		}
+		remove_variable = evergaol_county
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_limgrave_evergaol }
+		remove_character_flag = imprisoned_limgrave_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_weeping_evergaol }
+		remove_character_flag = imprisoned_weeping_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_stormhill_evergaol }
+		remove_character_flag = imprisoned_stormhill_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_sellia_evergaol }
+		remove_character_flag = imprisoned_sellia_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_malefactor_evergaol }
+		remove_character_flag = imprisoned_malefactor_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_moonlight_evergaol }
+		remove_character_flag = imprisoned_moonlight_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_cuckoo_evergaol }
+		remove_character_flag = imprisoned_cuckoo_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_royal_evergaol }
+		remove_character_flag = imprisoned_royal_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_altus_evergaol }
+		remove_character_flag = imprisoned_altus_evergaol
+	}
+	if = {
+		limit = { has_character_flag = imprisoned_mountaintop_evergaol }
+		remove_character_flag = imprisoned_mountaintop_evergaol
+	}
+}
+
+# scope:recipient loses every title. They pass to the heirs as if the character had died
+# Uses plain depose instead of depose_effect, since that one can turn the character into an adventurer
+lose_all_titles_to_evergaol_effect = {
+	if = {
+		limit = { is_landless_adventurer = yes }
+		destroy_laamp_effect = { ADVENTURER = scope:recipient }
+	}
+	else_if = {
+		limit = { is_ruler = yes }
+		depose = yes
+	}
+	# Leftover landless titles that nobody could inherit go too
+	hidden_effect = {
+		every_held_title = {
+			limit = { is_landless_type_title = yes }
+			prev = { destroy_title = prev }
+		}
+	}
+}
+
+# Seals scope:recipient in the evergaol of COUNTY on behalf of scope:actor. PROVINCE is the barony it stands in
+send_to_evergaol_effect = {
+	scope:recipient = {
+		lose_all_titles_to_evergaol_effect = yes
+		release_from_prison = yes
+		add_trait = imprisoned_evergaol
+		hidden_effect = {
+			register_evergaol_prisoner_effect = { COUNTY = $COUNTY$ NAME = $NAME$ PROVINCE = $PROVINCE$ }
+		}
+		add_opinion = {
+			target = scope:actor
+			modifier = sealed_me_in_evergaol_opinion
+		}
+	}
+	scope:actor = {
+		elden_ring_stonesword_key_effect = { OWNER = scope:actor }
+	}
+}
+
+# Breaks the seal but keeps the evergaol tied to scope:evergaol_prisoner until the matter is settled
+unseal_evergaol_prisoner_effect = {
+	scope:evergaol_prisoner = {
+		if = {
+			limit = { has_trait = imprisoned_evergaol }
+			remove_trait = imprisoned_evergaol
+		}
+	}
+}
+
+# scope:evergaol_prisoner walks away for good
+free_evergaol_prisoner_effect = {
+	unseal_evergaol_prisoner_effect = yes
+	scope:evergaol_prisoner = {
+		hidden_effect = { unregister_evergaol_prisoner_effect = yes }
+	}
+}
+
+# scope:evergaol_opener lets scope:evergaol_prisoner go willingly
+release_evergaol_prisoner_effect = {
+	free_evergaol_prisoner_effect = yes
+	scope:evergaol_prisoner = {
+		add_opinion = {
+			target = scope:evergaol_opener
+			modifier = freed_me_from_evergaol_opinion
+		}
+	}
+	# Adventurers can gain a grateful follower
+	if = {
+		limit = {
+			scope:evergaol_opener = { is_landless_adventurer = yes }
+			scope:evergaol_prisoner = {
+				is_ruler = no
+				opinion = {
+					target = scope:evergaol_opener
+					value >= 50
+				}
+			}
+		}
+		scope:evergaol_opener = { add_courtier = scope:evergaol_prisoner }
+	}
+}
+
+# WINNER gets every artifact PRISONER owns. Has to run while PRISONER is still alive, or their heirs get them first
+take_evergaol_prisoner_artifacts_effect = {
+	$PRISONER$ = {
+		every_character_artifact = {
+			set_owner = $WINNER$
+		}
+	}
+}
+
+# scope:evergaol_opener kills scope:evergaol_prisoner outright
+execute_evergaol_prisoner_effect = {
+	unseal_evergaol_prisoner_effect = yes
+	take_evergaol_prisoner_artifacts_effect = { WINNER = scope:evergaol_opener PRISONER = scope:evergaol_prisoner }
+	scope:evergaol_opener = {
+		add_dread = medium_dread_gain
+		add_kinslayer_trait_or_nothing_effect = { VICTIM = scope:evergaol_prisoner }
+	}
+	scope:evergaol_prisoner = {
+		death = {
+			death_reason = death_execution
+			killer = scope:evergaol_opener
+		}
+	}
+}
+
+# scope:evergaol_opener spends a key. The owner of the land dislikes a stranger breaking in
+open_evergaol_seal_effect = {
+	scope:evergaol_opener = { use_stonesword_key_effect = yes }
+	if = {
+		limit = {
+			scope:evergaol_opener = { is_landless_adventurer = yes }
+			exists = scope:evergaol_county.holder
+			scope:evergaol_county.holder = {
+				this != scope:evergaol_opener
+				er_is_wilderness_ruler = no
+			}
+		}
+		scope:evergaol_county.holder = {
+			add_opinion = {
+				target = scope:evergaol_opener
+				modifier = broke_into_my_evergaol_opinion
+			}
+		}
+	}
+}
+
+# Breaks the seal and starts the duel a day later, once the prisoner is no longer incapacitated
+start_evergaol_duel_effect = {
+	open_evergaol_seal_effect = yes
+	unseal_evergaol_prisoner_effect = yes
+	hidden_effect = {
+		scope:evergaol_opener = {
+			# If the opener dies before the matter is settled, the prisoner goes free (see the death on_action)
+			set_variable = {
+				name = evergaol_duel_opponent
+				value = scope:evergaol_prisoner
+			}
+			trigger_event = {
+				id = er_evergaol.0002
+				days = 1
+			}
+		}
+	}
+}

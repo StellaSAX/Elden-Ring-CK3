@@ -1,0 +1,351 @@
+﻿send_to_evergaol_interaction = {
+	icon = send_to_evergaol
+	category = interaction_category_prison
+	desc = evergaol_interaction_desc
+	
+	ai_targets = {
+		ai_recipients = prisoners
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
+	
+	is_shown = {
+		NOT = {
+			scope:recipient = scope:actor
+		}
+		scope:actor = {
+			has_evergaol_access = yes
+			controls_any_evergaol = yes
+		}
+		scope:recipient = {
+			is_imprisoned_by = scope:actor
+			can_be_sent_to_evergaol = yes
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		scope:recipient = { is_imprisoned_by = scope:actor }
+		custom_tooltip = {
+			text = evergaol_at_war_tt
+			scope:actor = {
+				NOT = { is_at_war_with = scope:recipient }
+			}
+		}
+		custom_tooltip = {
+			text = evergaol_none_vacant_tt
+			scope:actor = { controls_any_vacant_evergaol = yes }
+		}
+		scope:recipient = {
+			custom_description = {
+				text = "currently_being_tortured"
+				NOT = { has_character_flag = is_being_tortured }
+			}
+		}
+	}
+	
+	options_heading = evergaol_options_heading
+	
+	send_option = {
+		flag = evergaol_limgrave
+		localization = EVERGAOL_OPTION_LIMGRAVE
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R130G23B61 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R130G23B61 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_weeping
+		localization = EVERGAOL_OPTION_WEEPING
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_weeping_coast_north } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_weeping_coast_north = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_stormhill
+		localization = EVERGAOL_OPTION_STORMHILL
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R120G65B103 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R120G65B103 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_sellia
+		localization = EVERGAOL_OPTION_SELLIA
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R26G116B111 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R26G116B111 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_malefactor
+		localization = EVERGAOL_OPTION_MALEFACTOR
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R139G227B57 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R139G227B57 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_moonlight
+		localization = EVERGAOL_OPTION_MOONLIGHT
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R135G64B126 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R135G64B126 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_cuckoo
+		localization = EVERGAOL_OPTION_CUCKOO
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R53G162B180 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R53G162B180 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_royal
+		localization = EVERGAOL_OPTION_ROYAL
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R69G80B222 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R69G80B222 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_altus
+		localization = EVERGAOL_OPTION_ALTUS
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_R84G25B254 } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_R84G25B254 = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	send_option = {
+		flag = evergaol_mountaintop
+		localization = EVERGAOL_OPTION_MOUNTAINTOP
+		is_shown = {
+			scope:actor = { controls_evergaol_county = { COUNTY = c_edgus_snowus } }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = evergaol_occupied_tt
+				title:c_edgus_snowus = { evergaol_is_vacant = yes }
+			}
+		}
+	}
+	
+	send_options_exclusive = yes
+	
+	on_accept = {
+		if = {
+			limit = { scope:evergaol_limgrave ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R130G23B61 NAME = limgrave PROVINCE = 2147 }
+		}
+		else_if = {
+			limit = { scope:evergaol_weeping ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_weeping_coast_north NAME = weeping PROVINCE = 1033 }
+		}
+		else_if = {
+			limit = { scope:evergaol_stormhill ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R120G65B103 NAME = stormhill PROVINCE = 1593 }
+		}
+		else_if = {
+			limit = { scope:evergaol_sellia ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R26G116B111 NAME = sellia PROVINCE = 1802 }
+		}
+		else_if = {
+			limit = { scope:evergaol_malefactor ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R139G227B57 NAME = malefactor PROVINCE = 1587 }
+		}
+		else_if = {
+			limit = { scope:evergaol_moonlight ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R135G64B126 NAME = moonlight PROVINCE = 149 }
+		}
+		else_if = {
+			limit = { scope:evergaol_cuckoo ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R53G162B180 NAME = cuckoo PROVINCE = 2222 }
+		}
+		else_if = {
+			limit = { scope:evergaol_royal ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R69G80B222 NAME = royal PROVINCE = 97 }
+		}
+		else_if = {
+			limit = { scope:evergaol_altus ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_R84G25B254 NAME = altus PROVINCE = 207 }
+		}
+		else_if = {
+			limit = { scope:evergaol_mountaintop ?= yes }
+			send_to_evergaol_effect = { COUNTY = c_edgus_snowus NAME = mountaintop PROVINCE = 1380 }
+		}
+		# If no option was picked (mainly the AI), use the first vacant evergaol they control
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R130G23B61 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R130G23B61 NAME = limgrave PROVINCE = 2147 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_weeping_coast_north }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_weeping_coast_north NAME = weeping PROVINCE = 1033 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R120G65B103 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R120G65B103 NAME = stormhill PROVINCE = 1593 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R26G116B111 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R26G116B111 NAME = sellia PROVINCE = 1802 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R139G227B57 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R139G227B57 NAME = malefactor PROVINCE = 1587 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R135G64B126 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R135G64B126 NAME = moonlight PROVINCE = 149 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R53G162B180 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R53G162B180 NAME = cuckoo PROVINCE = 2222 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R69G80B222 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R69G80B222 NAME = royal PROVINCE = 97 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_R84G25B254 }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_R84G25B254 NAME = altus PROVINCE = 207 }
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					controls_vacant_evergaol_county = { COUNTY = c_edgus_snowus }
+				}
+			}
+			send_to_evergaol_effect = { COUNTY = c_edgus_snowus NAME = mountaintop PROVINCE = 1380 }
+		}
+	}
+	
+	auto_accept = yes
+	
+	ai_will_do = {
+		base = -20
+		
+		opinion_modifier = {
+			opinion_target = scope:recipient
+			multiplier = -0.5
+		}
+		ai_value_modifier = {
+			ai_vengefulness = 0.25
+			ai_compassion = -0.25
+		}
+		modifier = {
+			add = 50
+			scope:actor = { has_relation_rival = scope:recipient }
+		}
+		# Evergaols are for the dangerous
+		modifier = {
+			add = 25
+			scope:recipient = { prowess >= 20 }
+		}
+		modifier = {
+			add = 25
+			scope:recipient = { is_demigod = yes }
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = {
+				OR = {
+					# An evergaol would end the game for a player
+					is_ai = no
+					is_adult = no
+					is_close_family_of = scope:actor
+					has_relation_friend = scope:actor
+					has_relation_lover = scope:actor
+				}
+			}
+		}
+	}
+}

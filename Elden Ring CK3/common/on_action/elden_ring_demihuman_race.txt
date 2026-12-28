@@ -3,7 +3,11 @@
 }
 
 on_game_start_after_lobby = {
-	on_actions = { eldl_demihuman_race_game_start }	# second pass, after the characters generated at game start
+	on_actions = { eldl_demihuman_race_game_start }
+}
+
+on_character_created = {
+	on_actions = { eldl_demihuman_race_generation }
 }
 
 on_birth_child = {
@@ -18,11 +22,23 @@ eldl_demihuman_race_game_start = {
 	effect = {
 		every_living_character = {
 			limit = {
-				culture = culture:cul_demihuman
+				exists = culture
+				culture = { has_cultural_pillar = heritage_demihuman }
 				NOT = { has_trait = eldl_demihuman_race }
 			}
 			add_trait = eldl_demihuman_race
 		}
+	}
+}
+
+eldl_demihuman_race_generation = {
+	effect = {
+		limit = {
+			exists = culture
+			culture = { has_cultural_pillar = heritage_demihuman }
+			NOT = { has_trait = eldl_demihuman_race }
+		}
+		add_trait = eldl_demihuman_race
 	}
 }
 
@@ -47,7 +63,8 @@ eldl_demihuman_race_birth = {
 
 eldl_demihuman_race_birthday = {
 	trigger = {
-		culture = culture:cul_demihuman
+		exists = culture
+		culture = { has_cultural_pillar = heritage_demihuman }
 		NOT = { has_trait = eldl_demihuman_race }
 	}
 	effect = {

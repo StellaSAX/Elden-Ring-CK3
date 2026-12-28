@@ -1231,7 +1231,16 @@
 1593 = {
 	culture = cul_stormhill
 	rite = golden_rite
-	holding = none
+	holding = castle_holding
+	special_district_slot = evergaol_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = evergaol_district
+				level = 1
+			}
+		}
+	}
 }
 # limgrave_barony_92
 2414 = {

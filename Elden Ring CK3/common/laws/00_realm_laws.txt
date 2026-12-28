@@ -97,7 +97,6 @@ crown_authority_1 = {
 				text = "has_crown_authority_cooldown"
 				NAND = {
 					has_variable = crown_authority_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -186,7 +185,6 @@ crown_authority_2 = {
 				text = "has_crown_authority_cooldown"
 				NAND = {
 					has_variable = crown_authority_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -271,7 +269,6 @@ crown_authority_3 = {
 				text = "has_crown_authority_cooldown"
 				NAND = {
 					has_variable = crown_authority_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -365,7 +362,6 @@ tribal_authority_1 = {
 				text = "has_tribal_authority_cooldown"
 				NAND = {
 					has_variable = tribal_authority_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -457,7 +453,6 @@ tribal_authority_2 = {
 				text = "has_tribal_authority_cooldown"
 				NAND = {
 					has_variable = tribal_authority_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -545,7 +540,6 @@ tribal_authority_3 = {
 			text = "has_tribal_authority_cooldown"
 			NAND = {
 				has_variable = tribal_authority_cooldown
-				NOT = { always = yes }
 			}
 		}
 	}
@@ -1674,7 +1668,6 @@ imperial_bureaucracy_1 = {
 				text = "has_imperial_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -1773,7 +1766,6 @@ imperial_bureaucracy_2 = {
 				text = "has_imperial_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -1867,7 +1859,6 @@ imperial_bureaucracy_3 = {
 				text = "has_imperial_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -1996,7 +1987,6 @@ nomadic_authority_2 = {
 			text = "has_nomadic_authority_cooldown"
 			NAND = {
 				has_variable = nomadic_authority_cooldown
-				NOT = { always = yes }
 			}
 		}
 		domicile.herd >= nomadic_authority_level_2_requirement
@@ -2095,7 +2085,6 @@ nomadic_authority_3 = {
 			text = "has_nomadic_authority_cooldown"
 			NAND = {
 				has_variable = nomadic_authority_cooldown
-				NOT = { always = yes }
 			}
 		}
 		domicile.herd >= nomadic_authority_level_3_requirement
@@ -2192,7 +2181,6 @@ nomadic_authority_4 = {
 			text = "has_nomadic_authority_cooldown"
 			NAND = {
 				has_variable = nomadic_authority_cooldown
-				NOT = { always = yes }
 			}
 		}
 		domicile.herd >= nomadic_authority_level_4_requirement
@@ -2303,7 +2291,6 @@ nomadic_authority_5 = {
 			text = "has_nomadic_authority_cooldown"
 			NAND = {
 				has_variable = nomadic_authority_cooldown
-				NOT = { always = yes }
 			}
 		}
 		domicile.herd >= nomadic_authority_level_5_requirement
@@ -2445,7 +2432,6 @@ celestial_bureaucracy_1 = {
 				text = "has_celestial_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -2546,7 +2532,6 @@ celestial_bureaucracy_2 = {
 				text = "has_celestial_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -2648,7 +2633,6 @@ celestial_bureaucracy_3 = {
 				text = "has_celestial_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -3025,7 +3009,6 @@ meritocratic_bureaucracy_1 = {
 				text = "has_meritocratic_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -3132,7 +3115,6 @@ meritocratic_bureaucracy_2 = {
 				text = "has_meritocratic_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -3228,7 +3210,6 @@ meritocratic_bureaucracy_3 = {
 				text = "has_meritocratic_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -3363,7 +3344,6 @@ japanese_bureaucracy_1 = {
 				text = "has_japanese_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -3471,7 +3451,6 @@ japanese_bureaucracy_2 = {
 				text = "has_japanese_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -3568,7 +3547,6 @@ japanese_bureaucracy_3 = {
 				text = "has_japanese_bureaucracy_cooldown"
 				NAND = {
 					has_variable = imperial_bureaucracy_cooldown
-					NOT = { always = yes }
 				}
 			}
 		}
@@ -3659,7 +3637,6 @@ company_size_medium = {
 			text = "has_company_size_cooldown"
 			NAND = {
 				has_variable = company_size_cooldown
-				NOT = { always = yes }
 			}
 		}
 		domicile ?= {
@@ -3724,7 +3701,6 @@ company_size_large = {
 			text = "has_company_size_cooldown"
 			NAND = {
 				has_variable = company_size_cooldown
-				NOT = { always = yes }
 			}
 		}
 		domicile ?= {
@@ -3789,7 +3765,6 @@ company_size_huge = {
 			text = "has_company_size_cooldown"
 			NAND = {
 				has_variable = company_size_cooldown
-				NOT = { always = yes }
 			}
 		}
 		domicile ?= {

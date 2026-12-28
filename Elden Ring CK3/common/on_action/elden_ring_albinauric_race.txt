@@ -1,0 +1,60 @@
+﻿on_game_start = {
+	on_actions = { er_albinauric_game_start }
+}
+
+on_game_start_after_lobby = {
+	on_actions = { er_albinauric_game_start }
+}
+
+on_character_created = {
+	on_actions = { er_albinauric_generation }
+}
+
+on_birth_child = {
+	on_actions = { er_albinauric_birth }
+}
+
+er_albinauric_game_start = {
+	effect = {
+		every_living_character = {
+			limit = {
+				exists = culture
+				culture = { has_cultural_pillar = heritage_albinauric }
+				NOT = { has_trait = albinauric }
+			}
+			add_trait = albinauric
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+}
+
+er_albinauric_generation = {
+	effect = {
+		limit = {
+			exists = culture
+			culture = { has_cultural_pillar = heritage_albinauric }
+			NOT = { has_trait = albinauric }
+		}
+		add_trait = albinauric
+		add_character_flag = do_not_generate_starting_family
+	}
+}
+
+er_albinauric_birth = {
+	trigger = {
+		NOT = { has_trait = albinauric }
+		OR = {
+			AND = {
+				exists = mother
+				mother = { has_trait = albinauric }
+			}
+			AND = {
+				exists = real_father
+				real_father = { has_trait = albinauric }
+			}
+		}
+	}
+	effect = {
+		add_trait = albinauric
+	}
+}

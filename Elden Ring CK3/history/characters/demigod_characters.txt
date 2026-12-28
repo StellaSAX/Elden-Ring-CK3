@@ -214,7 +214,7 @@ messmer = {
 	trait = callous
 	trait = diligent
 	trait = zealous
-	trait = education_martial_5
+	trait = education_martial_4
 	trait = fire_affinity
 	trait = no_marry
 	
@@ -315,11 +315,11 @@ godwyn = {
 	sexuality = heterosexual
 	dynasty = dynn_erdtree
 	
-	diplomacy = 25
-	martial = 18
-	stewardship = 17
-	intrigue = 16
-	learning = 21
+	diplomacy = 20
+	martial = 20
+	stewardship = 16
+	intrigue = 15
+	learning = 19
 	prowess = 48
 	health = 10
 	
@@ -329,7 +329,7 @@ godwyn = {
 	trait = brave
 	trait = gregarious
 	trait = forgiving
-	trait = education_martial_5
+	trait = education_diplomacy_5
 	trait = physique_good_2
 	trait = beauty_good_3
 	trait = intellect_good_1
@@ -584,6 +584,8 @@ radahn = {
 			remove_trait = just
 			remove_trait = diligent
 			remove_trait = brave
+			remove_trait = no_marry
+			add_trait = rabid
 		}
 	}
 }
@@ -609,7 +611,7 @@ rykard = {
 	trait = ambitious
 	trait = sadistic
 	trait = arbitrary
-	trait = education_intrigue_5
+	trait = education_intrigue_4
 	trait = intellect_good_2 
 	trait = carian_affinity
 	#trait = fire_affinity
@@ -673,7 +675,7 @@ rykard = {
 	7241.1.1 = {
 		give_nickname = nick_lordlady_of_blasphemy
 		add_trait = god_serpent
-		add_trait = disinherited
+		#add_trait = disinherited
 	}
 }
 
@@ -780,7 +782,7 @@ merian = {
 	trait = compassionate
 	trait = temperate
 	trait = generous
-	trait = education_diplomacy_4
+	trait = education_diplomacy_3
 	trait = beauty_good_2
 	trait = weak
 	trait = order_affinity
@@ -971,7 +973,7 @@ malenia = {
 	trait = trusting
 	trait = patient
 	trait = calm
-	trait = education_martial_5
+	trait = education_martial_4
 	trait = nugget
 	trait = erdtree_affinity
 	trait = rot_affinity
@@ -1306,7 +1308,10 @@ godefroy = {
 		}
 	}
 	7240.4.14 = {
-		death = yes
+		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_altus_evergaol
+		}
 	}
 }
 

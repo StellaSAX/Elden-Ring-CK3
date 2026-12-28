@@ -1,0 +1,219 @@
+﻿### Evergaol system
+# How it is stored:
+#	county title	var:evergaol_occupant	the character sealed in that county's evergaol
+#	character		var:evergaol_county		the county whose evergaol holds them
+#	character		the imprisoned_evergaol trait and the imprisoned_X_evergaol flag
+# has_evergaol_access and can_be_sent_to_evergaol are in elden_ring_scripted_triggers.txt
+
+# County scope: is somebody sealed in here?
+evergaol_has_prisoner = {
+	var:evergaol_occupant ?= {
+		is_alive = yes
+		has_trait = imprisoned_evergaol
+	}
+}
+
+# County scope: can somebody be put in here?
+evergaol_is_vacant = {
+	NOT = { var:evergaol_occupant ?= { is_alive = yes } }
+}
+
+# Province scope: the exact barony where an evergaol stands, same places as evergaol_district in history/provinces
+is_evergaol_location = {
+	OR = {
+		this = province:2147 # Limgrave Evergaol
+		this = province:1033 # Weeping Evergaol
+		this = province:1593 # Stormhill Evergaol
+		this = province:1802 # Sellia Evergaol
+		this = province:1587 # Malefactor's Evergaol
+		this = province:149 # Moonlight Evergaol
+		this = province:2222 # Cuckoo's Evergaol
+		this = province:97 # Royal Grave Evergaol
+		this = province:207 # Altus Evergaol
+		this = province:1380 # Mountaintop Evergaol
+	}
+}
+
+# Character scope: does this character control the evergaol in COUNTY?
+# Players need it anywhere in their realm, the AI has to hold the county personally
+controls_evergaol_county = {
+	er_is_wilderness_ruler = no
+	save_temporary_scope_as = evergaol_controller
+	title:$COUNTY$.holder ?= {
+		OR = {
+			this = scope:evergaol_controller
+			AND = {
+				scope:evergaol_controller = { is_ai = no }
+				is_vassal_or_below_of = scope:evergaol_controller
+			}
+		}
+	}
+}
+
+controls_vacant_evergaol_county = {
+	controls_evergaol_county = { COUNTY = $COUNTY$ }
+	title:$COUNTY$ = { evergaol_is_vacant = yes }
+}
+
+# Character scope
+controls_any_evergaol = {
+	OR = {
+		controls_evergaol_county = { COUNTY = c_R130G23B61 }
+		controls_evergaol_county = { COUNTY = c_weeping_coast_north }
+		controls_evergaol_county = { COUNTY = c_R120G65B103 }
+		controls_evergaol_county = { COUNTY = c_R26G116B111 }
+		controls_evergaol_county = { COUNTY = c_R139G227B57 }
+		controls_evergaol_county = { COUNTY = c_R135G64B126 }
+		controls_evergaol_county = { COUNTY = c_R53G162B180 }
+		controls_evergaol_county = { COUNTY = c_R69G80B222 }
+		controls_evergaol_county = { COUNTY = c_R84G25B254 }
+		controls_evergaol_county = { COUNTY = c_edgus_snowus }
+	}
+}
+
+controls_any_vacant_evergaol = {
+	OR = {
+		controls_vacant_evergaol_county = { COUNTY = c_R130G23B61 }
+		controls_vacant_evergaol_county = { COUNTY = c_weeping_coast_north }
+		controls_vacant_evergaol_county = { COUNTY = c_R120G65B103 }
+		controls_vacant_evergaol_county = { COUNTY = c_R26G116B111 }
+		controls_vacant_evergaol_county = { COUNTY = c_R139G227B57 }
+		controls_vacant_evergaol_county = { COUNTY = c_R135G64B126 }
+		controls_vacant_evergaol_county = { COUNTY = c_R53G162B180 }
+		controls_vacant_evergaol_county = { COUNTY = c_R69G80B222 }
+		controls_vacant_evergaol_county = { COUNTY = c_R84G25B254 }
+		controls_vacant_evergaol_county = { COUNTY = c_edgus_snowus }
+	}
+}
+
+# Character scope: is there an occupied evergaol this character could open?
+# Player adventurers need their camp in the very barony of the evergaol, AI adventurers never open one
+can_reach_occupied_evergaol = {
+	er_is_wilderness_ruler = no
+	trigger_if = {
+		limit = { is_landless_adventurer = yes }
+		is_ai = no
+		exists = domicile
+		exists = domicile.domicile_location
+		domicile.domicile_location = {
+			is_evergaol_location = yes
+			county = { evergaol_has_prisoner = yes }
+		}
+	}
+	trigger_else_if = {
+		limit = { is_ai = yes }
+		any_held_title = {
+			tier = tier_county
+			evergaol_has_prisoner = yes
+		}
+	}
+	trigger_else = {
+		any_sub_realm_county = { evergaol_has_prisoner = yes }
+	}
+}
+
+has_stonesword_key = {
+	any_character_artifact = { has_variable = stonesword_key }
+}
+
+### Which fight does scope:evergaol_opener get against scope:evergaol_prisoner?
+#	Opener		vs ordinary		vs demigod
+#	ordinary	to the death	to the death
+#	demigod		non-lethal		to the death
+#	god			instant kill	non-lethal
+# is_god is always checked first, since a god can also have a demigod trait (Radagon)
+evergaol_duel_is_lethal = {
+	$OPENER$ = { is_god = no }
+	OR = {
+		$OPENER$ = { is_demigod = no }
+		$PRISONER$ = { is_demigod = yes }
+	}
+}
+
+evergaol_duel_is_nonlethal = {
+	OR = {
+		AND = {
+			$OPENER$ = { is_god = yes }
+			$PRISONER$ = { is_demigod = yes }
+		}
+		AND = {
+			$OPENER$ = {
+				is_god = no
+				is_demigod = yes
+			}
+			$PRISONER$ = { is_demigod = no }
+		}
+	}
+}
+
+### AI (character scope is the AI ruler)
+# Gods never bother, and only demigods meddle with demigods
+ai_may_meddle_with_evergaol_prisoner = {
+	is_god = no
+	OR = {
+		is_demigod = yes
+		$PRISONER$ = { is_god_or_demigod = no }
+	}
+}
+
+ai_would_free_evergaol_prisoner = {
+	ai_may_meddle_with_evergaol_prisoner = { PRISONER = $PRISONER$ }
+	NOT = { has_relation_rival = $PRISONER$ }
+	OR = {
+		is_close_family_of = $PRISONER$
+		opinion = { target = $PRISONER$ value >= 80 }
+	}
+}
+
+ai_would_duel_evergaol_prisoner = {
+	ai_may_meddle_with_evergaol_prisoner = { PRISONER = $PRISONER$ }
+	NOT = { ai_would_free_evergaol_prisoner = { PRISONER = $PRISONER$ } }
+	$PRISONER$ = { is_adult = yes }
+	NOT = { has_trait = craven }
+	is_wounded = no
+	can_start_single_combat_trigger = yes
+	# Better all round
+	evergaol_total_skill_value >= $PRISONER$.evergaol_total_skill_value
+	# And clearly the better fighter, with a bigger lead wanted when death is on the line
+	trigger_if = {
+		limit = {
+			OR = {
+				has_trait = brave
+				has_relation_rival = $PRISONER$
+			}
+		}
+		evergaol_prowess_value >= $PRISONER$.evergaol_prowess_small_lead_value
+	}
+	trigger_else_if = {
+		limit = {
+			evergaol_duel_is_lethal = { OPENER = this PRISONER = $PRISONER$ }
+		}
+		evergaol_prowess_value >= $PRISONER$.evergaol_prowess_large_lead_value
+	}
+	trigger_else = {
+		evergaol_prowess_value >= $PRISONER$.evergaol_prowess_small_lead_value
+	}
+}
+
+ai_would_open_evergaol_of = {
+	OR = {
+		ai_would_free_evergaol_prisoner = { PRISONER = $PRISONER$ }
+		ai_would_duel_evergaol_prisoner = { PRISONER = $PRISONER$ }
+	}
+}
+
+ai_wants_to_open_an_evergaol = {
+	is_landless_adventurer = no
+	is_god = no
+	save_temporary_scope_as = evergaol_ai
+	any_held_title = {
+		tier = tier_county
+		evergaol_has_prisoner = yes
+		var:evergaol_occupant = {
+			save_temporary_scope_as = evergaol_ai_prisoner
+		}
+		scope:evergaol_ai = {
+			ai_would_open_evergaol_of = { PRISONER = scope:evergaol_ai_prisoner }
+		}
+	}
+}

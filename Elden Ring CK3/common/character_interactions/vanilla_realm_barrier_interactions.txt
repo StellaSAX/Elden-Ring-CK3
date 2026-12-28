@@ -18278,7 +18278,6 @@ study_faith_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		er_interaction_barrier_trigger = yes
 		trigger_if = {
 			limit = {
 				scope:is_puppet_action ?= yes

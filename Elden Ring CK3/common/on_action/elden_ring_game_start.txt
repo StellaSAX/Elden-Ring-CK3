@@ -245,7 +245,7 @@ er_on_game_start = {
 			limit = { game_start_date >= 8301 }
 			character:trina = {
 				#these currently dont work since trina isnt functionally immortal, ill keep them here in case we figure out trina's situation further -Lester
-				set_immortal_age = 13
+				#set_immortal_age = 13
 			}
 		}
 		
@@ -290,7 +290,6 @@ on_game_start_after_lobby = {
 		on_action_make_everyone_immortal_at_start
 		on_action_give_splendor_and_remove_points
 		on_action_scarlet_rot_caelid
-		
 	}
 }
 
@@ -357,7 +356,7 @@ on_action_put_regents_in_charge = {
 			}
 		}
 	}
-} 
+}
 
 on_action_make_everyone_immortal_at_start = {
 	effect = {
@@ -374,7 +373,7 @@ on_action_make_everyone_immortal_at_start = {
 			}
 		}
 	}
-} 
+}
 
 on_action_give_splendor_and_remove_points = {
 	effect = {
@@ -395,7 +394,7 @@ on_action_give_splendor_and_remove_points = {
 			add_dynasty_prestige = -49446
 		}
 	}
-} 
+}
 
 on_action_scarlet_rot_caelid = {
 	effect = {

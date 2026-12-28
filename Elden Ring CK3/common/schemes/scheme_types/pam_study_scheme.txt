@@ -24,6 +24,7 @@
 
 	# Core Triggers
 	allow = {
+		er_scheme_lockout_trigger = { TARGET = scope:target } # Nobody schemes with characters who are cut off from the world
 		# Elden Ring: no schemes across the barrier without passage
 		custom_tooltip = {
 			text = er_realm_barrier_tt

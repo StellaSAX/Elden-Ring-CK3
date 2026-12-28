@@ -413,6 +413,15 @@
 	culture = cul_weeping_peninsula
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = evergaol_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = evergaol_district
+				level = 1
+			}
+		}
+	}
 }
 # DELETE_8
 2522 = {

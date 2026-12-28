@@ -1,0 +1,71 @@
+﻿er_lock_character_in_place_effect = {
+	save_scope_as = er_locked_temp
+	set_variable = {
+		name = er_locked_province
+		value = $PROVINCE$
+	}
+	if = {
+		limit = {
+			NOT = {
+				is_target_in_global_variable_list = {
+					name = er_locked_characters
+					target = scope:er_locked_temp
+				}
+			}
+		}
+		add_to_global_variable_list = {
+			name = er_locked_characters
+			target = scope:er_locked_temp
+		}
+	}
+}
+
+er_unlock_character_effect = {
+	save_scope_as = er_unlocked_temp
+	if = {
+		limit = {
+			is_alive = yes
+			has_variable = er_locked_province
+		}
+		remove_variable = er_locked_province
+	}
+	if = {
+		limit = {
+			is_target_in_global_variable_list = {
+				name = er_locked_characters
+				target = scope:er_unlocked_temp
+			}
+		}
+		remove_list_global_variable = {
+			name = er_locked_characters
+			target = scope:er_unlocked_temp
+		}
+	}
+}
+
+er_return_to_locked_province_effect = {
+	if = {
+		limit = {
+			is_ruler = no
+			exists = var:er_locked_province
+			NOT = { location ?= var:er_locked_province }
+		}
+		move_to_pool_at = var:er_locked_province
+	}
+}
+
+# For the later return of dormant characters such as Hoarah Loux. Example:
+#	er_awaken_character_effect = { CHARACTER = character:hoarah_loux TRAIT = death_nonpermanent PROVINCE = title:c_elden_throne.title_province }
+er_awaken_character_effect = {
+	$CHARACTER$ = {
+		if = {
+			limit = { has_trait = $TRAIT$ }
+			remove_trait = $TRAIT$
+		}
+		er_unlock_character_effect = yes
+		if = {
+			limit = { is_ruler = no }
+			move_to_pool_at = $PROVINCE$
+		}
+	}
+}

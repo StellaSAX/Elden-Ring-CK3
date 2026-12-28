@@ -244,7 +244,16 @@
 1380 = {
 	culture = cul_northerner
 	rite = golden_rite
-	holding = none
+	holding = castle_holding
+	special_district_slot = evergaol_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = evergaol_district
+				level = 1
+			}
+		}
+	}
 }
 ## c_whiteridge
 # R76G254B92

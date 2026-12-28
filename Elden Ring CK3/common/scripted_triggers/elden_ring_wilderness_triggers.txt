@@ -263,6 +263,7 @@ er_is_starting_wilderness_county = {
 		this = title:c_runforrest
 		this = title:c_bounty_bower
 		this = title:c_R116G161B150
+		this = title:c_R69G80B222
 		
 		#LAND OF SHADOWS
 		
@@ -362,7 +363,9 @@ er_county_borders_realm_of = {
 # wilderness culture or faith, standing in a wilderness county, or serving the wilderness ruler
 er_needs_wilderness_rehome = {
 	er_is_wilderness_ruler = no
+	forbidden_from_gaming = no # Evergaol prisoners, Radahn and the like stay where they are
 	is_landed = no
+	is_ruler = no # landless rulers (adventurers, merchant companies) are never sent to the pool
 	OR = {
 		culture = culture:cul_er_wilderness
 		faith = faith:faith_er_wilderness

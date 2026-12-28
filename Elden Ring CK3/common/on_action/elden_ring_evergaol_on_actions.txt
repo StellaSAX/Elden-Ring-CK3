@@ -1,0 +1,93 @@
+﻿on_game_start_after_lobby = {
+	on_actions = { on_action_register_evergaol_prisoners }
+}
+
+on_death = {
+	on_actions = { on_action_evergaol_death }
+}
+
+on_action_register_evergaol_prisoners = {
+	effect = {
+		every_living_character = {
+			limit = { has_trait = imprisoned_evergaol }
+			if = {
+				limit = { has_character_flag = imprisoned_limgrave_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R130G23B61 NAME = limgrave PROVINCE = 2147 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_weeping_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_weeping_coast_north NAME = weeping PROVINCE = 1033 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_stormhill_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R120G65B103 NAME = stormhill PROVINCE = 1593 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_sellia_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R26G116B111 NAME = sellia PROVINCE = 1802 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_malefactor_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R139G227B57 NAME = malefactor PROVINCE = 1587 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_moonlight_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R135G64B126 NAME = moonlight PROVINCE = 149 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_cuckoo_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R53G162B180 NAME = cuckoo PROVINCE = 2222 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_royal_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R69G80B222 NAME = royal PROVINCE = 97 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_altus_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_R84G25B254 NAME = altus PROVINCE = 207 }
+			}
+			else_if = {
+				limit = { has_character_flag = imprisoned_mountaintop_evergaol }
+				register_evergaol_prisoner_effect = { COUNTY = c_edgus_snowus NAME = mountaintop PROVINCE = 1380 }
+			}
+		}
+	}
+}
+
+on_action_evergaol_death = {
+	effect = {
+		# Killed in a duel to the death by whoever opened the evergaol: the winner takes their artifacts before any heir does
+		if = {
+			limit = {
+				has_variable = evergaol_county
+				any_character_artifact = { count >= 1 }
+				scope:killer ?= {
+					is_alive = yes
+					var:evergaol_duel_opponent ?= root
+				}
+			}
+			take_evergaol_prisoner_artifacts_effect = { WINNER = scope:killer PRISONER = root }
+			scope:killer = {
+				set_variable = {
+					name = evergaol_took_artifacts
+					value = yes
+				}
+			}
+		}
+		# A dead prisoner leaves the evergaol vacant
+		if = {
+			limit = { has_variable = evergaol_county }
+			unregister_evergaol_prisoner_effect = yes
+		}
+		# Whoever broke the seal died before settling things, so the prisoner walks free
+		if = {
+			limit = {
+				var:evergaol_duel_opponent ?= {
+					is_alive = yes
+					NOT = { has_trait = imprisoned_evergaol }
+				}
+			}
+			var:evergaol_duel_opponent = { unregister_evergaol_prisoner_effect = yes }
+		}
+	}
+}

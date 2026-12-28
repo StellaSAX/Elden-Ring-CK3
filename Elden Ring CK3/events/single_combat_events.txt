@@ -5856,6 +5856,14 @@ single_combat.0001 = {
 
 	# Background Logic
 	override_background = {
+		trigger = { scope:locale = flag:wailing_dunes }
+		reference = wailing_dunes
+	}
+	override_background = {
+		trigger = { scope:locale = flag:evergaol_arena }
+		reference = evergaol_arena
+	}
+	override_background = {
 		trigger = { scope:locale = flag:terrain_scope }
 		reference = terrain_scope
 	}
@@ -9564,6 +9572,14 @@ single_combat.0031 = {
 	}
 	# Background Logic
 	override_background = {
+		trigger = { scope:locale = flag:wailing_dunes }
+		reference = wailing_dunes
+	}
+	override_background = {
+		trigger = { scope:locale = flag:evergaol_arena }
+		reference = evergaol_arena
+	}
+	override_background = {
 		trigger = { scope:locale = flag:terrain_scope }
 		reference = terrain_scope
 	}
@@ -11201,6 +11217,14 @@ single_combat.0041 = {
 		animation = sword_yield_start
 	}
 	# Background Logic
+	override_background = {
+		trigger = { scope:locale = flag:wailing_dunes }
+		reference = wailing_dunes
+	}
+	override_background = {
+		trigger = { scope:locale = flag:evergaol_arena }
+		reference = evergaol_arena
+	}
 	override_background = {
 		trigger = { scope:locale = flag:terrain_scope }
 		reference = terrain_scope

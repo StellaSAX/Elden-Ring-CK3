@@ -1622,7 +1622,6 @@ adan = {
 	trait = greedy
 	trait = gluttonous
 	trait = education_martial_4
-	trait = imprisoned_evergaol
 	
 	disallow_random_traits = yes
 	
@@ -1640,6 +1639,9 @@ adan = {
 	}
 	3970.7.19 = {
 		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_malefactor_evergaol
+		}
 	}
 }
 
@@ -1691,6 +1693,9 @@ alecto = {
 	}
 	7211.2.9 = {
 		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_moonlight_evergaol
+		}
 	}
 }
 
@@ -1941,11 +1946,14 @@ hugues = {
 	5968.2.15 = {
 		add_trait = sorcery_glintstone
 		effect = {
-			add_trait_xp = { trait = lifestyle_blademaster value=80 }
+			add_trait_xp = { trait = sorcery_glintstone value=80 }
 		}
 	}
 	6101.8.27 = {
 		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_sellia_evergaol
+		}
 	}
 }
 
@@ -2045,6 +2053,9 @@ darriwil = {
 	}
 	8298.11.26 = {
 		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_limgrave_evergaol
+		}
 	}
 }
 
@@ -2137,6 +2148,9 @@ bols = {
 	}
 	1803.8.26 = {
 		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_cuckoo_evergaol
+		}
 	}
 }
 
@@ -4473,6 +4487,147 @@ ansbach = {
 	2893.4.25 = {
 		effect = {
 			add_trait_xp = { trait = lifestyle_blademaster value=100 }
+		}
+	}
+}
+
+ancient_zamor_hero = {
+	name = "Rakhays"
+	#dna = zamor_hero_dna
+	sexuality = heterosexual
+	dynasty = dynn_zasiel
+	
+	diplomacy = 12
+	martial = 19
+	stewardship = 9
+	intrigue = 10
+	learning = 13
+	prowess = 30
+	health = 10
+	
+	rite = golden_rite
+	culture = cul_zamor
+	
+	trait = brave
+	trait = calm
+	trait = zealous
+	trait = education_martial_4
+	trait = ice_affinity
+	
+	disallow_random_traits = yes
+	
+	713.12.21 = {
+		birth = yes
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	758.1.19 = {
+		add_trait = sorcery_ice
+		effect = {
+			add_trait_xp = { trait = sorcery_ice value=80 }
+		}
+	}
+	2175.11.8 = {
+		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_weeping_evergaol
+		}
+	}
+}
+
+evergaol_onyx_lord = {
+	name = "Vordin"
+	#dna = evergaol_onyx_lord_dna
+	sexuality = heterosexual
+	dynasty = dynn_koh
+	
+	diplomacy = 8
+	martial = 16
+	stewardship = 10
+	intrigue = 14
+	learning = 12
+	prowess = 27
+	health = 10
+	
+	rite = gravity_rite
+	culture = cul_onyx_lord
+	
+	trait = wrathful
+	trait = vengeful
+	trait = stubborn
+	trait = education_martial_3
+	trait = gravity_affinity
+	
+	disallow_random_traits = yes
+	
+	5390.4.4 = {
+		birth = yes
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	5443.2.18 = {
+		add_trait = sorcery_gravity
+		effect = {
+			add_trait_xp = { trait = sorcery_gravity value=60 }
+		}
+	}
+	5702.5.21 = {
+		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_royal_evergaol
+		}
+	}
+}
+
+evergaol_crucible_knight = {
+	name = "Ulivis"
+	#dna = evergaol_crucible_knight_dna
+	sexuality = asexual
+	dynasty = dynn_solii
+	
+	diplomacy = 7
+	martial = 18
+	stewardship = 8
+	intrigue = 10
+	learning = 11
+	prowess = 32
+	health = 10
+	
+	rite = golden_rite
+	culture = cul_leyndell
+	
+	trait = fickle
+	trait = callous
+	trait = impatient
+	trait = education_martial_4
+	trait = erdtree_affinity
+	trait = lifestyle_blademaster
+	trait = crucible_knight
+	trait = reckless
+	trait = reaver
+	trait = logistician
+	
+	disallow_random_traits = yes
+	
+	4996.8.9 = {
+		birth = yes
+		effect = {
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	5206.4.13 = {
+		add_trait = incantation_erdtree
+		effect = {
+			add_trait_xp = { trait = incantation_erdtree value=20 }
+			add_trait_xp = { trait = lifestyle_blademaster value=100 }
+		}
+	}
+	7260.10.7 = {
+		add_trait = imprisoned_evergaol
+		effect = {
+			add_character_flag = imprisoned_stormhill_evergaol
 		}
 	}
 }

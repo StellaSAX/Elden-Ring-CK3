@@ -23,3 +23,19 @@ unalloyed_gold_needle_broken_template = {
 		value = 100
 	}
 }
+
+stonesword_key_template = {
+	can_equip = {
+		custom_tooltip = {
+			text = stonesword_key_cannot_equip_tt
+			always = no
+		}
+	}
+	can_benefit = {
+		always = no
+	}
+	unique = yes
+	ai_score = {
+		value = 0
+	}
+}

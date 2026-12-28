@@ -1930,12 +1930,6 @@ execute_prisoner_interaction = {
 			cannot_be_imprisoned = no
 		}
 
-		# Blocked by current struggle phase
-		custom_tooltip = {
-			text = struggle_parameter_struggle_cannot_execute_involved_prisoners
-			NOT = { always = yes }
-		}
-
 		custom_tooltip = {
 			text = is_currently_being_purged_tt
 			scope:recipient = {

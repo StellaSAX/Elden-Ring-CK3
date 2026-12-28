@@ -1,0 +1,27 @@
+﻿# Used by the AI to compare itself with an evergaol prisoner
+evergaol_total_skill_value = {
+	value = diplomacy
+	add = martial
+	add = stewardship
+	add = intrigue
+	add = learning
+	add = prowess
+}
+
+evergaol_prowess_value = {
+	value = prowess
+}
+
+evergaol_prowess_small_lead_value = {
+	value = prowess
+	add = 5
+}
+
+evergaol_prowess_large_lead_value = {
+	value = prowess
+	add = 10
+}
+
+stonesword_key_gold_cost = {
+	value = 300
+}

@@ -1,6 +1,35 @@
 ﻿### Character interior background
 character_view_bg = {
 
+	#Evergaol Background
+	texture = {
+		reference = "character_view/eldl_imprisoned_evergaol.dds"
+		trigger = {
+			#is_alive = yes
+			#is_imprisoned = no
+			#is_travelling = no
+			
+			has_trait = imprisoned_evergaol
+		}
+	}
+	
+	#Radahn in the Wailing Dunes
+	texture = {
+		reference = "character_view/eldl_wailing_dunes.dds"
+		trigger = {
+			#is_alive = yes
+			#is_imprisoned = no
+			#is_travelling = no
+			
+			exists = character:radahn
+			this = character:radahn
+			
+			character:radahn ?= {
+				has_trait = rabid
+			}
+		}
+	}
+
 	texture = {
 		reference = "character_view/eldl_erdtree_interior.dds"
 		trigger = {

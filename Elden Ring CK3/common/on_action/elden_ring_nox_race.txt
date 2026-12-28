@@ -3,7 +3,11 @@
 }
 
 on_game_start_after_lobby = {
-	on_actions = { eldl_nox_race_game_start }	# second pass, after the characters generated at game start
+	on_actions = { eldl_nox_race_game_start }
+}
+
+on_character_created = {
+	on_actions = { eldl_nox_race_generation }
 }
 
 on_birth_child = {
@@ -24,6 +28,17 @@ eldl_nox_race_game_start = {
 			}
 			add_trait = eldl_nox_race
 		}
+	}
+}
+
+eldl_nox_race_generation = {
+	effect = {
+		limit = {
+			exists = culture
+			culture = { has_cultural_pillar = heritage_nightfolk }
+			NOT = { has_trait = eldl_nox_race }
+		}
+		add_trait = eldl_nox_race
 	}
 }
 

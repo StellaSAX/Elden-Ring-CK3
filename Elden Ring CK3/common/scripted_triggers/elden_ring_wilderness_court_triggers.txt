@@ -12,6 +12,7 @@ guest_allowed_to_arrive_trigger = {
 		NOT = { host = $HOST$ }
 	}
 	NOT = { has_trait_with_flag = epidemic_disease }
+	forbidden_from_gaming = no # Cut off from the world
 	NOT = { has_relation_rival = $HOST$ }
 	#Compatible faiths
 	faith = {
@@ -93,6 +94,11 @@ can_recruit_character_to_court_trigger = {
 		}
 		NOR = {
 			is_imprisoned = yes
+			custom_tooltip = { # Cut off from the world. Interactions already check this in er_interaction_barrier_trigger, so this is only for events
+				text = evergaol_cannot_recruit_tt
+				NOT = { exists = scope:actor }
+				forbidden_from_gaming = yes
+			}
 			is_theocratic_lessee = yes
 			is_diarch = yes
 			trigger_if = {

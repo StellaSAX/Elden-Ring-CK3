@@ -355,3 +355,47 @@ restore_raya_lucaria_decision = {
 		}
 	}
 }
+
+challenge_radahn_elden_ring = {
+	ai_check_interval = 0
+	
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_challenge_radahn.dds"
+	}
+	sort_order = 10
+	decision_group_type = major
+	desc = challenge_radahn_elden_ring_desc
+	selection_tooltip = challenge_radahn_elden_ring_tooltip
+
+	is_shown = {
+		radahn_can_be_challenged = yes
+		is_near_radahn = yes
+		NOT = { this = character:radahn }
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		can_start_single_combat_trigger = yes
+		character:radahn = {
+			is_incapable = no
+			is_imprisoned = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = challenge_radahn_elden_ring_effect_tt
+		hidden_effect = {
+			save_scope_as = radahn_challenger
+			character:radahn = { save_scope_as = radahn }
+			trigger_event = { id = er_radahn.0001 }
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

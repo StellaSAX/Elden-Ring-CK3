@@ -1,0 +1,77 @@
+﻿namespace = er_radahn
+
+#Challenge Radahn
+er_radahn.0001 = {
+	type = character_event
+	title = er_radahn.0001.t
+	desc = er_radahn.0001.desc
+	theme = radahn_dunes
+	left_portrait = {
+		character = scope:radahn_challenger
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:radahn
+		animation = rage
+	}
+
+	trigger = {
+		radahn_can_be_challenged = yes
+	}
+
+	option = {
+		name = er_radahn.0001.a
+		custom_tooltip = er_radahn.0001.a.tt
+		configure_start_single_combat_effect = {
+			SC_INITIATOR = root
+			SC_ATTACKER = root
+			SC_DEFENDER = scope:radahn
+			FATALITY = always
+			FIXED = no
+			LOCALE = wailing_dunes
+			OUTPUT_EVENT = er_radahn.0002
+			INVALIDATION_EVENT = er_radahn.0004
+		}
+	}
+
+	option = {
+		name = er_radahn.0001.b
+	}
+}
+
+#Hidden: sorts out the result of the duel
+er_radahn.0002 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				scope:sc_victor = scope:radahn_challenger
+				scope:radahn_challenger = { is_alive = yes }
+			}
+			scope:radahn_challenger = { trigger_event = { id = er_radahn.0003 } }
+		}
+	}
+}
+
+#Radahn is slain
+er_radahn.0003 = {
+	type = character_event
+	title = er_radahn.0003.t
+	desc = er_radahn.0003.desc
+	theme = radahn_dunes
+	left_portrait = {
+		character = scope:radahn_challenger
+		animation = personality_bold
+	}
+
+	option = {
+		name = er_radahn.0003.a
+		add_prestige = massive_prestige_gain
+	}
+}
+
+#Hidden: the duel could not happen, nothing changes
+er_radahn.0004 = {
+	hidden = yes
+}

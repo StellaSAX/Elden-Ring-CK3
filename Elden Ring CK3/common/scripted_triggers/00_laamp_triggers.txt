@@ -418,6 +418,7 @@ valid_laamp_basic_trigger = {
 	# Elden Ring wilderness: no contracts from the wilderness ruler, or from anyone located in the untamed wilds
 	$EMPLOYER$ = {
 		er_is_wilderness_ruler = no
+		forbidden_from_gaming = no # Cut off from the world
 		NOT = { location ?= { er_province_is_wilderness = yes } }
 	}
 	# Laamps shouldn't offer contracts in their local area, ever.

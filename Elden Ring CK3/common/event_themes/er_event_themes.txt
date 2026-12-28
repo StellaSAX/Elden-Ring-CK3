@@ -1,0 +1,31 @@
+﻿#Radahn Themes
+radahn_dunes = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_war.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_red.dds"
+	}
+	sound = {
+		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_war"
+	}
+	background = {
+		reference = wailing_dunes
+	}
+}
+
+#Evergaol
+evergaol_theme = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/type_war.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_red.dds"
+	}
+	sound = {
+		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_war"
+	}
+	background = {
+		reference = evergaol_arena
+	}
+}

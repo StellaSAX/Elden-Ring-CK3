@@ -123,6 +123,35 @@ messmer_crusade_active = {
 	global_var:messmers_crusade_active ?= yes
 }
 
+has_evergaol_access = {
+	any_sub_realm_county = {
+		OR = {
+			this = title:c_R130G23B61 #Limgrave Evergaol
+			this = title:c_weeping_coast_north #Weeping Peninsula Evergaol
+			this = title:c_R120G65B103 #Stormhill Evergaol
+			this = title:c_R26G116B111 #Sellia Evergaol
+			this = title:c_R139G227B57 #Malefactors Evergaol
+			this = title:c_R135G64B126 #Moonlight Evergaol
+			this = title:c_R53G162B180 #Cuckoo Evergaol
+			this = title:c_R69G80B222 #Royal Evergaol
+			this = title:c_R84G25B254 #Altus Evergaol
+			this = title:c_edgus_snowus #Mountaintop Evergaol
+		}
+	}
+}
+
+can_be_sent_to_evergaol = {
+	NOR = {
+		has_trait = god_serpent
+		has_trait = crucified_erdtree
+		has_trait = god
+		has_trait = imprisoned_evergaol
+		has_trait = bodiless
+		has_trait = ranni_doll_body
+		has_trait = death_nonpermanent
+	}
+}
+
 can_receive_eternal_gift = {
 	culture = {
 		NOR = {
@@ -218,6 +247,7 @@ forbidden_from_gaming = {
 		has_trait = death_nonpermanent
 		has_trait = crucified_erdtree
 		has_trait = imprisoned_evergaol
+		has_trait = rabid
 	}
 }
 

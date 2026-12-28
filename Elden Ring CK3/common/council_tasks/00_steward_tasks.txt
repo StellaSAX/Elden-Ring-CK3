@@ -1270,7 +1270,6 @@ task_promote_culture = {
 					scope:county.culture = { OR = { culture_is_or_has_ancestor_trigger = { CULTURE = culture:cul_liurnia } has_cultural_pillar = heritage_astrologer } }
 				}
 			}
-			NOT = { always = yes }
 			scope:councillor_liege = {
 				OR = {
 					NOT = {

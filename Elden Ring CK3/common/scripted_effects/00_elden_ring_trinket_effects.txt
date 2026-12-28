@@ -50,3 +50,26 @@ er_ugn_broken_effect = {
 		set_variable = { name = gold_needle_broken value = yes }
 	}
 }
+
+elden_ring_stonesword_key_effect = {
+	$OWNER$ = {
+		save_scope_as = owner
+	}
+	set_artifact_rarity_famed = yes
+	create_artifact = {
+		name = stonesword_key_name
+		visuals = stonesword_key_visual
+		description = stonesword_key_description
+		type = miscellaneous
+		wealth = scope:wealth
+		quality = scope:quality
+		template = stonesword_key_template
+		
+		modifier = artifact_owned_hostile_scheme_success_chance_add_1_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+	scope:newly_created_artifact ?= {
+		set_variable = { name = stonesword_key value = yes }
+	}
+}

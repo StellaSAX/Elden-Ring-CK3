@@ -177,6 +177,10 @@ death_nonpermanent = {
 	icon = "death_nonpermanent.dds"
 	category = health
 
+	# Already as dead as they will get
+	immortal = yes
+	health = 10
+
 	incapacitating = yes
 	can_have_children = no
 	disables_combat_leadership = yes

@@ -1,0 +1,153 @@
+﻿create_stonesword_key_elden_ring = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_smith.dds"
+	}
+	sort_order = 10
+	decision_group_type = decisions
+	desc = create_stonesword_key_elden_ring_desc
+	selection_tooltip = create_stonesword_key_elden_ring_tooltip
+
+	ai_check_interval = 60
+
+	is_shown = {
+		employs_court_position = antiquarian_court_position
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = {
+		gold = stonesword_key_gold_cost
+	}
+
+	cooldown = { years = 5 }
+
+	effect = {
+		elden_ring_stonesword_key_effect = { OWNER = root }
+	}
+
+	ai_potential = {
+		has_stonesword_key = no
+		ai_wants_to_open_an_evergaol = yes
+	}
+
+	ai_will_do = {
+		base = 50
+	}
+}
+
+open_evergaol_elden_ring = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_open_evergaol.dds"
+	}
+	sort_order = 10
+	decision_group_type = decisions
+	desc = open_evergaol_elden_ring_desc
+	selection_tooltip = open_evergaol_elden_ring_tooltip
+
+	ai_check_interval = 60
+
+	is_shown = {
+		can_reach_occupied_evergaol = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = needs_stonesword_key_tt
+			has_stonesword_key = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				if = {
+					limit = { is_landless_adventurer = yes }
+					domicile.domicile_location.county = {
+						if = {
+							limit = { evergaol_has_prisoner = yes }
+							var:evergaol_occupant = { add_to_list = item_list }
+						}
+					}
+				}
+				else = {
+					every_sub_realm_county = {
+						limit = { evergaol_has_prisoner = yes }
+						var:evergaol_occupant = { add_to_list = item_list }
+					}
+				}
+			}
+		}
+
+		default_item = {
+			scope:actor = {
+				if = {
+					limit = { is_landless_adventurer = yes }
+					domicile.domicile_location.county = {
+						if = {
+							limit = { evergaol_has_prisoner = yes }
+							var:evergaol_occupant = { save_scope_as = selected_item }
+						}
+					}
+				}
+				else = {
+					random_sub_realm_county = {
+						limit = { evergaol_has_prisoner = yes }
+						var:evergaol_occupant = { save_scope_as = selected_item }
+					}
+				}
+			}
+		}
+
+		ai_select_item = {
+			scope:actor = {
+				random_held_title = {
+					limit = {
+						tier = tier_county
+						evergaol_has_prisoner = yes
+						var:evergaol_occupant = { save_temporary_scope_as = evergaol_ai_prisoner }
+						scope:actor = {
+							ai_would_open_evergaol_of = { PRISONER = scope:evergaol_ai_prisoner }
+						}
+					}
+					var:evergaol_occupant = { save_scope_as = selected_item }
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = open_evergaol_elden_ring_effect_tt
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:selected_item }
+				save_scope_as = evergaol_opener
+				scope:selected_item = {
+					save_scope_as = evergaol_prisoner
+					var:evergaol_county = { save_scope_as = evergaol_county }
+				}
+				trigger_event = { id = er_evergaol.0001 }
+			}
+		}
+	}
+
+	ai_potential = {
+		has_stonesword_key = yes
+		is_at_war = no
+		ai_wants_to_open_an_evergaol = yes
+	}
+
+	ai_will_do = {
+		base = 50
+	}
+}

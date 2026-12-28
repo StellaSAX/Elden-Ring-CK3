@@ -79,6 +79,7 @@ er_can_reach_province_trigger = {
 
 # For character interactions: used in is_valid_showing_failures_only
 er_interaction_barrier_trigger = {
+	er_interaction_lockout_trigger = yes # Nobody deals with characters who are cut off from the world
 	trigger_if = {
 		limit = {
 			exists = scope:actor

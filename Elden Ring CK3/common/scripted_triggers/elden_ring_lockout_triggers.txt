@@ -1,0 +1,66 @@
+﻿### Characters who are cut off from the world
+# Who they are is decided by forbidden_from_gaming (elden_ring_scripted_triggers.txt).
+# It only looks at traits, so removing the trait lifts the lockout.
+# To make another system respect it, check forbidden_from_gaming = no there.
+
+# For character interactions, called by er_interaction_barrier_trigger
+er_interaction_lockout_trigger = {
+	trigger_if = {
+		limit = { exists = scope:actor }
+		custom_tooltip = {
+			text = er_you_are_cut_off_tt
+			scope:actor = { forbidden_from_gaming = no }
+		}
+	}
+	trigger_if = {
+		limit = { exists = scope:recipient }
+		custom_tooltip = {
+			text = er_they_are_cut_off_tt
+			scope:recipient = { forbidden_from_gaming = no }
+		}
+	}
+	trigger_if = {
+		limit = { exists = scope:secondary_recipient }
+		custom_tooltip = {
+			text = er_they_are_cut_off_tt
+			scope:secondary_recipient = { forbidden_from_gaming = no }
+		}
+	}
+}
+
+# For the allow block of schemes. Character scope is the schemer
+er_scheme_lockout_trigger = {
+	custom_tooltip = {
+		text = er_you_are_cut_off_tt
+		forbidden_from_gaming = no
+	}
+	custom_tooltip = {
+		text = er_they_are_cut_off_tt
+		$TARGET$ = { forbidden_from_gaming = no }
+	}
+}
+
+### Radahn
+radahn_can_be_challenged = {
+	character:radahn ?= {
+		is_alive = yes
+		has_trait = rabid
+	}
+}
+
+# Character scope: close enough to the Wailing Dunes?
+# Adventurers need their camp there, landed rulers need to hold Castellan's Rock or Redmane Castle
+is_near_radahn = {
+	OR = {
+		AND = {
+			is_landless_adventurer = yes
+			exists = domicile
+			exists = domicile.domicile_location
+			domicile.domicile_location.county = {
+				target_is_de_jure_liege_or_above = title:d_wailing_dunes
+			}
+		}
+		has_title = title:c_castellans_rock
+		has_title = title:d_redmane_castle
+	}
+}

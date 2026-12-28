@@ -1,0 +1,325 @@
+﻿namespace = er_evergaol
+
+# er_evergaol.0001	The evergaol is about to be opened: fight, release or leave sealed
+# er_evergaol.0002	Hidden: starts the duel
+# er_evergaol.0003	Hidden: sorts out the result of the duel
+# er_evergaol.0004	Hidden: the duel could not happen
+# er_evergaol.0005	Won the duel to the death
+# er_evergaol.0006	Won the non-lethal duel: execute, release or seal again
+# er_evergaol.0007	The prisoner got away
+
+er_evergaol.0001 = {
+	type = character_event
+	title = er_evergaol.0001.t
+	desc = {
+		desc = er_evergaol.0001.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:evergaol_prisoner = { is_demigod = yes } }
+				desc = er_evergaol.0001.desc_demigod
+			}
+			desc = er_evergaol.0001.desc_normal
+		}
+	}
+	theme = evergaol_theme
+	#override_background = { reference = wilderness }
+	left_portrait = {
+		character = scope:evergaol_opener
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:evergaol_prisoner
+		animation = prisondungeon
+	}
+
+	trigger = {
+		has_stonesword_key = yes
+		scope:evergaol_prisoner = {
+			is_alive = yes
+			has_trait = imprisoned_evergaol
+		}
+	}
+
+	#Duel to the death
+	option = {
+		name = er_evergaol.0001.a
+		trigger = {
+			can_start_single_combat_trigger = yes
+			scope:evergaol_prisoner = { is_adult = yes }
+			evergaol_duel_is_lethal = { OPENER = root PRISONER = scope:evergaol_prisoner }
+		}
+		custom_tooltip = er_evergaol.0001.a.tt
+		start_evergaol_duel_effect = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				ai_would_duel_evergaol_prisoner = { PRISONER = scope:evergaol_prisoner }
+			}
+		}
+	}
+
+	#Non-lethal duel
+	option = {
+		name = er_evergaol.0001.b
+		trigger = {
+			can_start_single_combat_trigger = yes
+			scope:evergaol_prisoner = { is_adult = yes }
+			evergaol_duel_is_nonlethal = { OPENER = root PRISONER = scope:evergaol_prisoner }
+		}
+		custom_tooltip = er_evergaol.0001.b.tt
+		start_evergaol_duel_effect = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				ai_would_duel_evergaol_prisoner = { PRISONER = scope:evergaol_prisoner }
+			}
+		}
+	}
+
+	#Gods can thanos snap their opponent with the exception of demigods
+	option = {
+		name = er_evergaol.0001.c
+		trigger = {
+			is_god = yes
+			scope:evergaol_prisoner = { is_demigod = no }
+		}
+		open_evergaol_seal_effect = yes
+		execute_evergaol_prisoner_effect = yes
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	#Free them
+	option = {
+		name = er_evergaol.0001.d
+		open_evergaol_seal_effect = yes
+		release_evergaol_prisoner_effect = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				ai_would_free_evergaol_prisoner = { PRISONER = scope:evergaol_prisoner }
+			}
+		}
+	}
+
+	#Decide to do nothing
+	option = {
+		name = er_evergaol.0001.e
+		custom_tooltip = er_evergaol.0001.e.tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+#The evergaol duel
+er_evergaol.0002 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				can_start_single_combat_trigger = yes
+				scope:evergaol_prisoner ?= {
+					is_alive = yes
+					is_incapable = no
+					is_imprisoned = no
+				}
+			}
+			if = {
+				limit = {
+					evergaol_duel_is_lethal = { OPENER = root PRISONER = scope:evergaol_prisoner }
+				}
+				configure_start_single_combat_effect = {
+					SC_INITIATOR = root
+					SC_ATTACKER = root
+					SC_DEFENDER = scope:evergaol_prisoner
+					FATALITY = always
+					FIXED = no
+					LOCALE = evergaol_arena
+					OUTPUT_EVENT = er_evergaol.0003
+					INVALIDATION_EVENT = er_evergaol.0004
+				}
+			}
+			else = {
+				configure_start_single_combat_effect = {
+					SC_INITIATOR = root
+					SC_ATTACKER = root
+					SC_DEFENDER = scope:evergaol_prisoner
+					FATALITY = no
+					FIXED = no
+					LOCALE = evergaol_arena
+					OUTPUT_EVENT = er_evergaol.0003
+					INVALIDATION_EVENT = er_evergaol.0004
+				}
+			}
+		}
+		else = {
+			trigger_event = { id = er_evergaol.0004 }
+		}
+	}
+}
+
+#Root is whichever duellist is still alive, so everything goes through the saved scopes
+er_evergaol.0003 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { scope:sc_victor = scope:evergaol_opener }
+			if = {
+				limit = { scope:evergaol_prisoner = { is_alive = yes } }
+				scope:evergaol_opener = { trigger_event = { id = er_evergaol.0006 } }
+			}
+			else = {
+				scope:evergaol_opener = {
+					remove_variable = evergaol_duel_opponent
+					trigger_event = { id = er_evergaol.0005 }
+				}
+			}
+		}
+		else = {
+			free_evergaol_prisoner_effect = yes
+			if = {
+				limit = { scope:evergaol_opener = { is_alive = yes } }
+				scope:evergaol_opener = {
+					remove_variable = evergaol_duel_opponent
+					trigger_event = { id = er_evergaol.0007 }
+				}
+			}
+		}
+	}
+}
+
+er_evergaol.0004 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				scope:evergaol_prisoner ?= { is_alive = yes }
+			}
+			free_evergaol_prisoner_effect = yes
+			if = {
+				limit = { scope:evergaol_opener ?= { is_alive = yes } }
+				scope:evergaol_opener = { trigger_event = { id = er_evergaol.0007 } }
+			}
+		}
+		scope:evergaol_opener ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					has_variable = evergaol_duel_opponent
+				}
+				remove_variable = evergaol_duel_opponent
+			}
+		}
+	}
+}
+
+er_evergaol.0005 = {
+	type = character_event
+	title = er_evergaol.0005.t
+	desc = er_evergaol.0005.desc
+	theme = evergaol_theme
+	#override_background = { reference = wilderness }
+	left_portrait = {
+		character = scope:evergaol_opener
+		animation = personality_bold
+	}
+
+	option = {
+		name = er_evergaol.0005.a
+		# They were already handed over at the moment of death, see the death on_action
+		if = {
+			limit = { has_variable = evergaol_took_artifacts }
+			custom_tooltip = er_evergaol.0005.a.artifacts_tt
+			hidden_effect = { remove_variable = evergaol_took_artifacts }
+		}
+		add_prestige = medium_prestige_gain
+	}
+}
+
+er_evergaol.0006 = {
+	type = character_event
+	title = er_evergaol.0006.t
+	desc = er_evergaol.0006.desc
+	theme = evergaol_theme
+	#override_background = { reference = wilderness }
+	left_portrait = {
+		character = scope:evergaol_opener
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:evergaol_prisoner
+		animation = pain
+	}
+
+	immediate = {
+		take_evergaol_prisoner_artifacts_effect = { WINNER = scope:evergaol_opener PRISONER = scope:evergaol_prisoner }
+	}
+
+	#Kill them
+	option = {
+		name = er_evergaol.0006.a
+		execute_evergaol_prisoner_effect = yes
+		ai_chance = {
+			base = 30
+			ai_value_modifier = {
+				ai_vengefulness = 0.5
+				ai_compassion = -0.5
+			}
+		}
+	}
+
+	#Let them go
+	option = {
+		name = er_evergaol.0006.b
+		add_prestige = minor_prestige_gain
+		release_evergaol_prisoner_effect = yes
+		ai_chance = {
+			base = 20
+			ai_value_modifier = {
+				ai_compassion = 0.5
+				ai_honor = 0.25
+			}
+		}
+	}
+
+	#Put them back in the evergaol
+	option = {
+		name = er_evergaol.0006.c
+		add_prestige = minor_prestige_gain
+		scope:evergaol_prisoner = { add_trait = imprisoned_evergaol }
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	after = {
+		if = {
+			limit = { has_variable = evergaol_duel_opponent }
+			remove_variable = evergaol_duel_opponent
+		}
+	}
+}
+
+er_evergaol.0007 = {
+	type = character_event
+	title = er_evergaol.0007.t
+	desc = er_evergaol.0007.desc
+	theme = evergaol_theme
+	#override_background = { reference = wilderness }
+	left_portrait = {
+		character = scope:evergaol_opener
+		animation = worry
+	}
+
+	option = {
+		name = er_evergaol.0007.a
+	}
+}

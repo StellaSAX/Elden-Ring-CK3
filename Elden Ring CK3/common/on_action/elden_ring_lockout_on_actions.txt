@@ -1,0 +1,63 @@
+﻿on_game_start_after_lobby = {
+	on_actions = { on_action_er_lockout_setup }
+}
+
+yearly_global_pulse = {
+	on_actions = { on_action_er_lockout_yearly }
+}
+
+on_action_er_lockout_setup = {
+	effect = {
+		character:radahn ?= {
+			if = {
+				limit = { radahn_can_be_challenged = yes }
+				if = {
+					limit = {
+						is_landed = no
+					}
+				}
+				if = {
+					limit = { is_ruler = no }
+					move_to_pool_at = title:d_wailing_dunes.title_capital_county.title_province
+				}
+				er_lock_character_in_place_effect = { PROVINCE = title:d_wailing_dunes.title_capital_county.title_province }
+			}
+		}
+		# The dormant and the crucified stay wherever they are. Evergaol prisoners have their own on_action
+		every_living_character = {
+			limit = {
+				OR = {
+					has_trait = death_nonpermanent
+					has_trait = crucified_erdtree
+				}
+				exists = location
+			}
+			er_lock_character_in_place_effect = { PROVINCE = location }
+		}
+	}
+}
+
+on_action_er_lockout_yearly = {
+	effect = {
+		every_in_global_list = {
+			variable = er_locked_characters
+			if = {
+				limit = {
+					is_alive = yes
+					forbidden_from_gaming = yes
+				}
+				er_return_to_locked_province_effect = yes
+			}
+			# Dead or free again. Evergaol prisoners in the middle of a duel are left alone
+			else_if = {
+				limit = {
+					NAND = {
+						is_alive = yes
+						has_variable = evergaol_county
+					}
+				}
+				er_unlock_character_effect = yes
+			}
+		}
+	}
+}

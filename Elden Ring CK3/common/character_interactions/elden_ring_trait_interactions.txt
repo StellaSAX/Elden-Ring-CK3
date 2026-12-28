@@ -9,6 +9,7 @@
 	auto_accept = yes
 	
 	is_shown = {
+		er_interaction_lockout_trigger = yes
 		scope:recipient = {
 			AND = {
 				has_trait = omen_horned
@@ -56,6 +57,7 @@ grafting_interaction = {
 	}
 	
 	is_shown = {
+		er_interaction_lockout_trigger = yes
 		NOT = {
 			scope:recipient = scope:actor
 		}
@@ -140,7 +142,6 @@ grafting_interaction = {
 	auto_accept = yes
 	ai_accept = {
 		base = 50
-
 	}
 	ai_will_do = {
 		base = 100
