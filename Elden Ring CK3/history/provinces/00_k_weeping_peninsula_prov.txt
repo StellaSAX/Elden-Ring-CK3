@@ -400,6 +400,15 @@
 	culture = cul_weeping_peninsula
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = church_of_marika_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = church_of_marika_district
+				level = 1
+			}
+		}
+	}
 }
 # wp_barony_41
 1075 = {

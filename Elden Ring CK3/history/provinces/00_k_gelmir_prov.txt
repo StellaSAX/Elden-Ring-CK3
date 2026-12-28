@@ -172,7 +172,16 @@
 758 = {
 	culture = cul_gelmir
 	rite = god_snake_rite
-	holding = none
+	holding = castle_holding
+	special_district_slot = minor_erdtree_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = minor_erdtree_district
+				level = 1
+			}
+		}
+	}
 }
 # R88G175B44
 1996 = {
@@ -236,6 +245,15 @@
 	culture = cul_gelmir
 	rite = god_snake_rite
 	holding = castle_holding
+	special_district_slot = fort_laiedd_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = fort_laiedd_district
+				level = 1
+			}
+		}
+	}
 }
 # LAKE
 3134 = {
@@ -312,6 +330,15 @@
 	culture = cul_gelmir
 	rite = god_snake_rite
 	holding = castle_holding
+	special_district_slot = volcano_manor_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = volcano_manor_district
+				level = 1
+			}
+		}
+	}
 }
 # R145G172B201
 990 = {

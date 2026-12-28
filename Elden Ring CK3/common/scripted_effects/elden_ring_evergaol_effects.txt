@@ -114,6 +114,13 @@ lose_all_titles_to_evergaol_effect = {
 send_to_evergaol_effect = {
 	scope:recipient = {
 		lose_all_titles_to_evergaol_effect = yes
+		hidden_effect = {
+			# Stops the vanilla "released from prison" memory, they only go from one prison to another
+			add_character_flag = {
+				flag = escaped_from_prison_flag
+				days = 1
+			}
+		}
 		release_from_prison = yes
 		add_trait = imprisoned_evergaol
 		hidden_effect = {
@@ -124,8 +131,27 @@ send_to_evergaol_effect = {
 			modifier = sealed_me_in_evergaol_opinion
 		}
 	}
+	evergaol_imprisonment_memories_effect = { IMPRISONER = scope:actor PRISONER = scope:recipient }
 	scope:actor = {
 		elden_ring_stonesword_key_effect = { OWNER = scope:actor }
+	}
+}
+
+# Both sides remember the imprisonment
+evergaol_imprisonment_memories_effect = {
+	hidden_effect = {
+		$PRISONER$ = {
+			create_character_memory = {
+				type = locked_in_evergaol
+				participants = { imprisoner = $IMPRISONER$ }
+			}
+		}
+		$IMPRISONER$ = {
+			create_character_memory = {
+				type = locked_other_in_evergaol
+				participants = { imprisoned = $PRISONER$ }
+			}
+		}
 	}
 }
 
@@ -143,7 +169,17 @@ unseal_evergaol_prisoner_effect = {
 free_evergaol_prisoner_effect = {
 	unseal_evergaol_prisoner_effect = yes
 	scope:evergaol_prisoner = {
-		hidden_effect = { unregister_evergaol_prisoner_effect = yes }
+		hidden_effect = {
+			# Only while they still belong to an evergaol, so it is never remembered twice
+			if = {
+				limit = { has_variable = evergaol_county }
+				create_character_memory = {
+					type = freed_from_evergaol
+					participants = { liberator = scope:evergaol_opener }
+				}
+			}
+			unregister_evergaol_prisoner_effect = yes
+		}
 	}
 }
 

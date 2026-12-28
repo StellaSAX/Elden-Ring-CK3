@@ -20,6 +20,15 @@
 	culture = cul_limgrave
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = limgrave_tunnel_mines_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = limgrave_tunnel_mines_district
+				level = 1
+			}
+		}
+	}
 }
 # limgrave_barony_69
 1832 = {

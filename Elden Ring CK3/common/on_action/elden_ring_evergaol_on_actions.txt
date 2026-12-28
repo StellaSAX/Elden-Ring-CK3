@@ -87,7 +87,16 @@ on_action_evergaol_death = {
 					NOT = { has_trait = imprisoned_evergaol }
 				}
 			}
-			var:evergaol_duel_opponent = { unregister_evergaol_prisoner_effect = yes }
+			var:evergaol_duel_opponent = {
+				if = {
+					limit = { has_variable = evergaol_county }
+					create_character_memory = {
+						type = freed_from_evergaol
+						participants = { liberator = root }
+					}
+				}
+				unregister_evergaol_prisoner_effect = yes
+			}
 		}
 	}
 }

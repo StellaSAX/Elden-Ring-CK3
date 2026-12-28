@@ -64,3 +64,17 @@
  er_evergaol.0007.t:0 "The Prisoner is Freed"
  er_evergaol.0007.desc:0 "The evergaol is now empty. [evergaol_prisoner.GetFirstName] has been allowed to leave this place, and who knows what they might get up to now that they walk the earth once more."
  er_evergaol.0007.a:0 "I'm sure it will be fine."
+
+ #Memories
+ locked_in_evergaol:0 "sealed in an evergaol"
+ locked_in_evergaol_desc:0 "I was sealed in an evergaol by [imprisoner.GetName]"
+ locked_in_evergaol_desc_second_perspective:0 "you were sealed in an evergaol by [imprisoner.GetName]"
+ locked_in_evergaol_desc_third_perspective:0 "[owner.GetName] was sealed in an evergaol by [imprisoner.GetName]"
+ locked_other_in_evergaol:0 "sealed someone in an evergaol"
+ locked_other_in_evergaol_desc:0 "I sealed [imprisoned.GetFullName] in an evergaol"
+ locked_other_in_evergaol_desc_second_perspective:0 "you sealed [imprisoned.GetFullName] in an evergaol"
+ locked_other_in_evergaol_desc_third_perspective:0 "[owner.GetName] sealed [imprisoned.GetFullName] in an evergaol"
+ freed_from_evergaol:0 "freed from an evergaol"
+ freed_from_evergaol_desc:0 "I was freed from an evergaol when [liberator.GetName] broke its seal"
+ freed_from_evergaol_desc_second_perspective:0 "you were freed from an evergaol when [liberator.GetName] broke its seal"
+ freed_from_evergaol_desc_third_perspective:0 "[owner.GetName] was freed from an evergaol when [liberator.GetName] broke its seal"

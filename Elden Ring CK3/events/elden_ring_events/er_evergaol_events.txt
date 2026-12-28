@@ -295,6 +295,7 @@ er_evergaol.0006 = {
 		name = er_evergaol.0006.c
 		add_prestige = minor_prestige_gain
 		scope:evergaol_prisoner = { add_trait = imprisoned_evergaol }
+		evergaol_imprisonment_memories_effect = { IMPRISONER = scope:evergaol_opener PRISONER = scope:evergaol_prisoner }
 		ai_chance = {
 			base = 30
 		}

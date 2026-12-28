@@ -450,6 +450,15 @@
 	culture = cul_caelid
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = minor_erdtree_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = minor_erdtree_district
+				level = 1
+			}
+		}
+	}
 }
 # R134G38B235
 929 = {
@@ -506,6 +515,15 @@
 	culture = cul_caelid
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = fort_gael_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = fort_gael_district
+				level = 1
+			}
+		}
+	}
 }
 # R245G185B244
 1521 = {
@@ -576,6 +594,15 @@
 	culture = cul_caelid
 	rite = rot_rite
 	holding = castle_holding
+	special_district_slot = caelid_colosseum_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = caelid_colosseum_district
+				level = 1
+			}
+		}
+	}
 }
 # R180G127B176
 911 = {
@@ -620,6 +647,15 @@
 	culture = cul_caelid
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = redmane_castle_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = redmane_castle_district
+				level = 1
+			}
+		}
+	}
 }
 # R96G179B120
 1441 = {
@@ -753,7 +789,16 @@
 1941 = {
 	culture = cul_caelid
 	rite = rot_rite
-	holding = none
+	holding = castle_holding
+	special_district_slot = sellia_gateway_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = sellia_gateway_district
+				level = 1
+			}
+		}
+	}
 }
 # LAKE
 3102 = {
@@ -935,7 +980,16 @@
 26 = {
 	culture = cul_sellia
 	rite = rot_rite
-	holding = none
+	holding = castle_holding
+	special_district_slot = sellia_crystal_mines_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = sellia_crystal_mines_district
+				level = 1
+			}
+		}
+	}
 }
 # R202G138B63
 1225 = {

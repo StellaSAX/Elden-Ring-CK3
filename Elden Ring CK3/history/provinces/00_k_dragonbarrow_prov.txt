@@ -89,6 +89,15 @@
 	culture = cul_dragonbarrow
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = bestial_sanctum_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = bestial_sanctum_district
+				level = 1
+			}
+		}
+	}
 }
 # R221G164B116
 1389 = {
@@ -189,7 +198,16 @@
 1403 = {
 	culture = cul_dragonbarrow
 	rite = rot_rite
-	holding = none
+	holding = castle_holding
+	special_district_slot = minor_erdtree_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = minor_erdtree_district
+				level = 1
+			}
+		}
+	}
 }
 # R204G219B136
 1879 = {
@@ -417,6 +435,15 @@
 	culture = cul_dragonbarrow
 	rite = godslayer_rite
 	holding = castle_holding
+	special_district_slot = divine_tower_caelid_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = divine_tower_caelid_district
+				level = 1
+			}
+		}
+	}
 }
 ## c_dragonlake
 # R93G215B223

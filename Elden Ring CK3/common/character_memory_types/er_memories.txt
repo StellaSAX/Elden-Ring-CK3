@@ -1,0 +1,56 @@
+﻿#Character is imprisoned in an evergaol
+locked_in_evergaol = {
+	categories = { negative prison intimidation } 
+	icon = "prison.dds"
+	description = {
+		desc = locked_in_evergaol_desc
+	}
+	second_perspective_description = {
+		desc = locked_in_evergaol_desc_second_perspective
+	}
+	third_perspective_description = {
+		desc = locked_in_evergaol_desc_third_perspective
+	}
+	participants = { imprisoner }
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+#You imprison someone in an evergaol
+locked_other_in_evergaol = {
+	categories = { prison intimidation } 
+	icon = "prison.dds"
+	description = {
+		desc = locked_other_in_evergaol_desc
+	}
+	second_perspective_description = {
+		desc = locked_other_in_evergaol_desc_second_perspective
+	}
+	third_perspective_description = {
+		desc = locked_other_in_evergaol_desc_third_perspective
+	}
+	participants = { imprisoned }
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+#Character is freed from an evergaol
+freed_from_evergaol = {
+	categories = { positive prison } 
+	icon = "prison.dds"
+	description = {
+		desc = freed_from_evergaol_desc
+	}
+	second_perspective_description = {
+		desc = freed_from_evergaol_desc_second_perspective
+	}
+	third_perspective_description = {
+		desc = freed_from_evergaol_desc_third_perspective
+	}
+	participants = { liberator }
+	duration = {
+		years = memory_default_duration
+	}
+}

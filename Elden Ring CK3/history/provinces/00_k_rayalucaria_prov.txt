@@ -1360,6 +1360,15 @@
 	culture = cul_liurnia
 	rite = golden_rite
 	holding = castle_holding
+	special_district_slot = minor_erdtree_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = minor_erdtree_district
+				level = 1
+			}
+		}
+	}
 }
 # R98G196B175
 1330 = {
@@ -1392,6 +1401,15 @@
 	culture = cul_liurnia
 	rite = academy_rite
 	holding = castle_holding
+	special_district_slot = raya_lucaria_crystal_mines_district
+	1000.1.1 = {
+		districts = {
+			district = {
+				type = raya_lucaria_crystal_mines_district
+				level = 1
+			}
+		}
+	}
 }
 # R205G109B66
 1351 = {
