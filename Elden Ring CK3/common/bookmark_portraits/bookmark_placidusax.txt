@@ -4,7 +4,7 @@ bookmark_placidusax={
 	type=male
 	id=2
 	random_seed=2062172915
-	age=0.268511
+	age=0.287014
 	genes={ 		hair_color={ 10 0 198 248 }
  		skin_color={ 0 10 34 88 }
  		eye_color={ 0 32 245 160 }
@@ -109,6 +109,19 @@ bookmark_placidusax={
  		eye_accessory={ "normal_eyes" 127 "normal_eyes" 127 }
  		teeth_accessory={ "normal_teeth" 0 "normal_teeth" 0 }
  		eyelashes_accessory={ "normal_eyelashes" 164 "normal_eyelashes" 164 }
+ 		gene_eldl_demihuman={ "eldl_human" 127 "eldl_human" 127 }
+ 		gene_eldl_dh_snout={ "eldl_dh_snout_none" 127 "eldl_dh_snout_none" 127 }
+ 		gene_eldl_dh_brow={ "eldl_dh_brow_none" 127 "eldl_dh_brow_none" 127 }
+ 		gene_eldl_dh_skull={ "eldl_dh_skull_none" 127 "eldl_dh_skull_none" 127 }
+ 		gene_eldl_dh_nose={ "eldl_dh_nose_none" 127 "eldl_dh_nose_none" 127 }
+ 		gene_eldl_dh_skin={ "eldl_dh_skin_grey" 127 "eldl_dh_skin_grey" 127 }
+ 		gene_eldl_dh_ears={ "gene_eldl_dh_ears_none" 127 "gene_eldl_dh_ears_none" 127 }
+ 		gene_eldl_dh_face={ "gene_eldl_dh_face_none" 127 "gene_eldl_dh_face_none" 127 }
+ 		gene_eldl_dh_marks={ "gene_eldl_dh_marks_none" 127 "gene_eldl_dh_marks_none" 127 }
+ 		gene_eldl_dh_grime={ "gene_eldl_dh_grime_none" 127 "gene_eldl_dh_grime_none" 127 }
+ 		gene_eldl_demihuman_hair={ "eldl_no_extra_hair" 0 "eldl_no_extra_hair" 0 }
+ 		gene_eldl_demihuman_teeth={ "eldl_teeth_none" 0 "eldl_teeth_none" 0 }
+ 		gene_eldl_demihuman_crown={ "eldl_no_crown" 0 "eldl_no_crown" 0 }
  		skin_color_hue_mhec={ "vanilla_skin_color_hue_mhec" 127 "vanilla_skin_color_hue_mhec" 127 }
  		skin_color_saturation_mhec={ "skin_color_saturation_mhec" 127 "vanilla_skin_color_saturation_mhec" 127 }
  		skin_color_value_mhec={ "vanilla_skin_color_value_mhec" 127 "vanilla_skin_color_value_mhec" 127 }
@@ -119,28 +132,21 @@ bookmark_placidusax={
  		hair_color_saturation_mhec={ "vanilla_hair_color_saturation_mhec" 127 "vanilla_hair_color_saturation_mhec" 127 }
  		hair_color_value_mhec={ "vanilla_hair_color_value_mhec" 127 "vanilla_hair_color_value_mhec" 127 }
  		gene_maimed_left_arm={ "maimed_left_arm" 255 "maimed_left_arm" 0 }
- 		beards={ "no_beard" 255 "no_beard" 0 }
- 		hairstyles={ "tgp_southeast_hairstyles" 127 "all_hairstyles" 0 }
+ 		beards={ "no_beard" 0 "no_beard" 0 }
+ 		hairstyles={ "all_hairstyles" 86 "all_hairstyles" 0 }
  		legwear={ "western_common_legwear" 158 "all_legwear" 0 }
  		gene_shrink_body={ "shrink_all" 255 "" 0 }
  		gene_ear_stretch={ "ear_stretch" 255 "ear_stretch" 0 }
- 		gene_bs_additive_headgears={ "additive_headgears" 255 "" 0 }
+ 		gene_bs_additive_headgears={ "additive_headgears" 255 "additive_headgears" 0 }
  		gene_bs_cloak_offset={ "cloak_offset" 255 "" 0 }
  		gene_bs_long_beard={ "long_beard" 255 "" 0 }
  		gene_enclosed_helmet={ "enclosed_helmet" 255 "enclosed_helmet" 0 }
+ 		clothes_hoods={ "hoods" 72 "no_clothes_hood" 0 }
  		clothes={ "ep2_western_era1_high_nobility_clothes" 177 "most_clothes" 0 }
  		headgear={ "ep2_western_era1_imperial" 81 "no_headgear" 0 }
  		additive_headgear={ "ep2_western_era1_veils" 72 "no_additive" 0 }
- 		clothes_hoods={ "hoods" 72 "no_clothes_hood" 0 }
- 		gene_balding_hair_effect={ "no_baldness" 255 "no_baldness" 0 }
+ 		gene_balding_hair_effect={ "baldness_stage_2" 255 "no_baldness" 0 }
  }
-	override={
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=male_hair_indian_02
-		}
-	}
-
 	entity={ 1903276529 1903276529 }
 	tags={ {
 			hash=2125534279
@@ -156,6 +162,10 @@ bookmark_placidusax={
 		}
  {
 			hash=2670398845
+			invert=no
+		}
+ {
+			hash=2951898311
 			invert=no
 		}
  {

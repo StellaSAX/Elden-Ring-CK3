@@ -2,7 +2,7 @@
 # History database id:elemer
 bookmark_elemer={
 	type=male
-	id=170
+	id=174
 	random_seed=92099550
 	age=0.250072
 	genes={ 		hair_color={ 92 242 229 181 }
@@ -97,8 +97,8 @@ bookmark_elemer={
  		expression_other={ "cheek_wrinkles_both_01" 37 "cheek_wrinkles_both_01" 0 }
  		complexion={ "complexion_6" 0 "complexion_5" 135 }
  		gene_height={ "normal_height" 140 "normal_height" 119 }
- 		gene_bs_body_type={ "body_fat_head_fat_low" 63 "body_fat_head_fat_full" 119 }
- 		gene_bs_body_shape={ "body_shape_pear_full" 103 "body_shape_pear_full" 0 }
+ 		gene_bs_body_type={ "body_fat_head_fat_low" 65 "body_fat_head_fat_full" 119 }
+ 		gene_bs_body_shape={ "body_shape_pear_full" 106 "body_shape_pear_full" 0 }
  		gene_bs_bust={ "bust_clothes" 93 "bust_shape_2_full" 173 }
  		gene_age={ "old_1" 60 "old_1" 60 }
  		gene_eyebrows_shape={ "far_spacing_lower_thickness" 198 "far_spacing_lower_thickness" 198 }
@@ -109,6 +109,19 @@ bookmark_elemer={
  		eye_accessory={ "normal_eyes" 71 "normal_eyes" 71 }
  		teeth_accessory={ "normal_teeth" 0 "normal_teeth" 0 }
  		eyelashes_accessory={ "normal_eyelashes" 203 "normal_eyelashes" 203 }
+ 		gene_eldl_demihuman={ "eldl_human" 127 "eldl_human" 127 }
+ 		gene_eldl_dh_snout={ "eldl_dh_snout_none" 127 "eldl_dh_snout_none" 127 }
+ 		gene_eldl_dh_brow={ "eldl_dh_brow_none" 127 "eldl_dh_brow_none" 127 }
+ 		gene_eldl_dh_skull={ "eldl_dh_skull_none" 127 "eldl_dh_skull_none" 127 }
+ 		gene_eldl_dh_nose={ "eldl_dh_nose_none" 127 "eldl_dh_nose_none" 127 }
+ 		gene_eldl_dh_skin={ "eldl_dh_skin_grey" 127 "eldl_dh_skin_grey" 127 }
+ 		gene_eldl_dh_ears={ "gene_eldl_dh_ears_none" 127 "gene_eldl_dh_ears_none" 127 }
+ 		gene_eldl_dh_face={ "gene_eldl_dh_face_none" 127 "gene_eldl_dh_face_none" 127 }
+ 		gene_eldl_dh_marks={ "gene_eldl_dh_marks_none" 127 "gene_eldl_dh_marks_none" 127 }
+ 		gene_eldl_dh_grime={ "gene_eldl_dh_grime_none" 127 "gene_eldl_dh_grime_none" 127 }
+ 		gene_eldl_demihuman_hair={ "eldl_no_extra_hair" 0 "eldl_no_extra_hair" 0 }
+ 		gene_eldl_demihuman_teeth={ "eldl_teeth_none" 0 "eldl_teeth_none" 0 }
+ 		gene_eldl_demihuman_crown={ "eldl_no_crown" 0 "eldl_no_crown" 0 }
  		skin_color_hue_mhec={ "vanilla_skin_color_hue_mhec" 127 "vanilla_skin_color_hue_mhec" 127 }
  		skin_color_saturation_mhec={ "vanilla_skin_color_saturation_mhec" 127 "vanilla_skin_color_saturation_mhec" 127 }
  		skin_color_value_mhec={ "vanilla_skin_color_value_mhec" 127 "vanilla_skin_color_value_mhec" 127 }
@@ -119,38 +132,23 @@ bookmark_elemer={
  		hair_color_saturation_mhec={ "vanilla_hair_color_saturation_mhec" 127 "vanilla_hair_color_saturation_mhec" 127 }
  		hair_color_value_mhec={ "vanilla_hair_color_value_mhec" 127 "vanilla_hair_color_value_mhec" 127 }
  		gene_scars_battle={ "scars_battle" 255 "scars_battle" 0 }
- 		beards={ "no_beard" 255 "no_beard" 0 }
- 		cloaks={ "ep1_cloak_adventurer" 255 "no_cloak" 0 }
- 		hairstyles={ "sp4_mena_hairstyles" 255 "all_hairstyles" 0 }
- 		legwear={ "ep3_byzantine_war_nobility_legwear" 127 "all_legwear" 0 }
+ 		beards={ "no_beard" 0 "no_beard" 0 }
+ 		hairstyles={ "all_hairstyles" 206 "all_hairstyles" 0 }
+ 		legwear={ "ep3_byzantine_war_nobility_legwear" 126 "all_legwear" 0 }
  		gene_shrink_body={ "shrink_all" 255 "" 0 }
  		gene_ear_stretch={ "ear_stretch" 255 "ear_stretch" 0 }
- 		gene_bs_additive_headgears={ "additive_headgears" 255 "" 0 }
+ 		gene_bs_additive_headgears={ "additive_headgears" 255 "additive_headgears" 0 }
  		gene_bs_cloak_offset={ "cloak_offset" 255 "" 0 }
  		gene_bs_long_beard={ "long_beard" 255 "" 0 }
  		gene_enclosed_helmet={ "enclosed_helmet" 255 "enclosed_helmet" 0 }
- 		clothes={ "byzantine_war_nobility_clothes" 255 "most_clothes" 0 }
- 		headgear={ "ep2_western_era4_war_nobility" 191 "no_headgear" 0 }
  		clothes_hoods={ "hoods" 7 "no_clothes_hood" 0 }
+ 		cloaks={ "all_cloaks" 71 "no_cloak" 0 }
+ 		clothes={ "most_clothes" 38 "most_clothes" 0 }
+ 		headgear={ "all_headgear" 149 "no_headgear" 0 }
  		gene_balding_hair_effect={ "no_baldness" 255 "no_baldness" 0 }
  }
-	override={
-		portrait_modifier_overrides={
-			custom_hair=m_hair_sp4_mena_01
-			custom_beards=male_empty
-			custom_headgear=m_headgear_sec_ep2_western_era4_war_nob_02
-			custom_clothes=m_clothes_sec_byzantine_war_nob_01_roy
-			custom_legwear=m_legwear_sec_ep3_byzantine_war_nobility_01_lo
-			custom_cloaks=male_cloaks_secular_ep1_adventurer_01
-		}
-	}
-
 	entity={ 2268070609 2268070609 }
 	tags={ {
-			hash=930879859
-			invert=no
-		}
- {
 			hash=2125534279
 			invert=no
 		}
@@ -172,6 +170,10 @@ bookmark_elemer={
 		}
  {
 			hash=2670398845
+			invert=no
+		}
+ {
+			hash=1219709797
 			invert=no
 		}
  {

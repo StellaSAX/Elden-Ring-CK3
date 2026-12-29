@@ -313,20 +313,20 @@
 		}
 		weight = {
 			base = 0
-			modifier = {
-				add = 120
-				OR = {
-					AND = {
-						portrait_religious_head_no_poverty_trigger = yes
-						portrait_religious_catholic_trigger = yes
-					}
-				}
-				NOT = {
-					faith = {
-						has_doctrine_parameter = vows_of_poverty_active
-					}
-				}
-			}	
+			#modifier = {
+			#	add = 120
+			#	OR = {
+			#		AND = {
+			#			portrait_religious_head_no_poverty_trigger = yes
+			#			portrait_religious_catholic_trigger = yes
+			#		}
+			#	}
+			#	NOT = {
+			#		faith = {
+			#			has_doctrine_parameter = vows_of_poverty_active
+			#		}
+			#	}
+			#}	
 		}
 	}
 
@@ -726,10 +726,10 @@
 		}
 		weight = {
 			base = 0
-			modifier = {
-				add = 140
-				portrait_religious_head_popes_trigger = yes
-			}
+			#modifier = {
+			#	add = 140
+			#	portrait_religious_head_popes_trigger = yes
+			#}
 		}
 	}
 
