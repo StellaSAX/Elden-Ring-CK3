@@ -30,16 +30,6 @@
 
 	mother = malenia
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=f_hair_sp4_mena_01
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-			custom_special_crowns_crests=female_empty
-		}
-	}
-	
 	7748.1.1 = {
 		birth = yes
 		effect = {
@@ -79,16 +69,6 @@ polyanna = {
 	disallow_random_traits = yes
 	
 	mother = malenia
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=f_hair_ep3_byzantine_02_common
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-			custom_special_crowns_crests=female_empty
-		}
-	}
 	
 	7748.1.15 = {
 		birth = yes
@@ -130,16 +110,6 @@ amy = {
 	
 	mother = malenia
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp1_06
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-			custom_special_crowns_crests=female_empty
-		}
-	}
-	
 	7748.1.10 = {
 		birth = yes
 		effect = {
@@ -180,16 +150,6 @@ maureen = {
 	
 	mother = malenia
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_rtt_02
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-			custom_special_crowns_crests=female_empty
-		}
-	}
-	
 	7748.1.5 = {
 		birth = yes
 		effect = {
@@ -229,16 +189,6 @@ mary = {
 	disallow_random_traits = yes
 	
 	mother = malenia
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp2_iberian_christian_02
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-			custom_special_crowns_crests=female_empty
-		}
-	}
 	
 	7748.1.1 = {
 		birth = yes
@@ -316,13 +266,6 @@ haight = {
 	
 	disallow_random_traits = yes
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=m_beard_mpo_mongol_03
-			custom_hair=m_hair_ep3_byzantine_01
-		}
-	}
-	
 	7531.1.1 = {
 		birth = yes
 		effect = {
@@ -363,13 +306,6 @@ edgar = {
 	trait = education_martial_4
 	
 	disallow_random_traits = yes
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=male_hair_fp2_iberian_christian_01
-			custom_beards=m_beard_ep3_byzantine_04
-		}
-	}
 	
 	8250.1.1 = {
 		birth = yes
@@ -446,18 +382,6 @@ elemer = {
 	
 	disallow_random_traits = yes
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=m_hair_sp4_mena_01
-			custom_beards=male_empty
-			
-			custom_headgear=m_headgear_sec_ep2_western_era4_war_nob_02
-			custom_clothes=m_clothes_sec_byzantine_war_nob_01_roy
-			custom_legwear=m_legwear_sec_ep3_byzantine_war_nobility_01_lo
-			custom_cloaks=male_cloaks_secular_ep1_adventurer_01
-		}
-	}
-	
 	8260.1.1 = {
 		birth = yes
 		effect = {
@@ -494,13 +418,6 @@ maleigh = {
 	trait = wheezing
 	
 	disallow_random_traits = yes
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=male_hair_western_02
-		}
-	}
 	
 	8180.1.1 = {
 		birth = yes
@@ -545,13 +462,6 @@ gostoc = {
 	
 	disallow_random_traits = yes
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=m_hair_fp3_iranian_01
-		}
-	}
-	
 	8260.1.1 = {
 		birth = yes
 		effect = {
@@ -591,13 +501,6 @@ jerren = {
 	trait = no_marry
 	
 	disallow_random_traits = yes
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=m_beard_ep3_byzantine_02
-			custom_hair=no_hair
-		}
-	}
 	
 	1130.1.1 = {
 		birth = yes
@@ -648,12 +551,6 @@ sellen = {
 	trait = no_marry
 	
 	disallow_random_traits = yes
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp2_iberian_muslim_01_common
-		}
-	}
 	
 	783.5.7 = {
 		birth = yes
@@ -709,13 +606,6 @@ anna = {
 	trait = no_marry
 	
 	disallow_random_traits = yes
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=female_empty
-			custom_hair=f_hair_sp4_mena_01
-		}
-	}
 	
 	658.6.3 = {
 		birth = yes
@@ -815,13 +705,6 @@ loretta = {
 	give_nickname = nick_knight_of_the_haligtree
 	
 	disallow_random_traits = yes
-	
-	portrait_override={
-		portrait_modifier_overrides={
-			custom_hair=f_hair_sp4_western_01
-			custom_beards=female_empty
-		}
-	}
 	
 	934.1.1 = {
 		birth = yes

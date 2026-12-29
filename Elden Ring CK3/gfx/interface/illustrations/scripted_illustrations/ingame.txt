@@ -29,6 +29,18 @@ character_view_bg = {
 			}
 		}
 	}
+	
+	#Nonpermanent Death Background
+	texture = {
+		reference = "event_scenes/fp4_catacombs.dds"
+		trigger = {
+			is_alive = yes
+			#is_imprisoned = no
+			#is_travelling = no
+			
+			has_trait = death_nonpermanent
+		}
+	}
 
 	texture = {
 		reference = "character_view/eldl_erdtree_interior.dds"

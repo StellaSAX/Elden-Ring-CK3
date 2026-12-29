@@ -205,4 +205,1831 @@
 			}
 		}
 	}
+	
+	Marika_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_mena_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = no_mask
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_spectacles
+				template = no_spectacles
+				value = 0
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:marika
+				this = character:marika
+			}
+		}
+	}
+	
+	Radagon_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_05
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = no_mask
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_spectacles
+				template = no_spectacles
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:radagon
+				this = character:radagon
+			}
+		}
+	}
+	
+	Godfrey_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_08
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_04
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_face_mask
+				template = no_mask
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = special_headgear_spectacles
+				template = no_spectacles
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:hoarah_loux
+				this = character:hoarah_loux
+			}
+		}
+	}
+	
+	Messmer_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_05
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = all_legwear
+				accessory = m_legwear_sec_tgp_chinese_war_nob_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = all_cloaks
+				accessory = m_cloaks_ep3_byzantine_era2_nob_01
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:messmer
+				this = character:messmer
+			}
+		}
+	}
+	
+	Melina_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_christian_03
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:melina
+				this = character:melina
+			}
+		}
+	}
+	
+	Godwyn_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_northern_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:godwyn
+				this = character:godwyn
+			}
+		}
+	}
+	
+	Morgott_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_fp3_iranian_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = tgp_chinese_beards
+				accessory = m_beard_tgp_chinese_09
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_ministers
+				accessory = m_clothes_sec_tgp_chinese_roy_01_m1
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = all_cloaks
+				accessory = male_cloaks_secular_ep1_adventurer_01
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:morgott
+				this = character:morgott
+			}
+		}
+	}
+	
+	Mohg_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_fp3_iranian_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_ep3_byzantine_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = sp3_western_royalty_clothes
+				accessory = m_clothes_sec_sp3_western_roy_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = ep3_byzantine_era2_roy_01_loros
+				accessory = m_cloaks_sec_ep3_byzantine_era2_roy_01_loros
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:mohg
+				this = character:mohg
+			}
+		}
+	}
+	
+	Radahn_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_northern_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:radahn
+				this = character:radahn
+			}
+		}
+	}
+	
+	Rykard_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_07
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_ep3_byzantine_03
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dde_hre_high_nobility
+				accessory = male_headgear_secular_dde_hre_high_nobility_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = most_clothes
+				accessory = male_clothes_secular_dde_hre_nobility_01_high
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = all_cloaks
+				accessory = m_cloaks_sec_fp4_western_era3_nob_02_a
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:rykard
+				this = character:rykard
+			}
+		}
+	}
+	
+	Ranni_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_muslim_01_common
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fp4_western_era2_high_nobility_clothes
+				accessory = f_clothes_sec_fp4_western_era2_nob_01_hi
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = all_cloaks
+				accessory = female_furs_secular_fp1_nobility_03
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:ranni
+				this = character:ranni
+			}
+		}
+	}
+	
+	Miquella_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_fp3_iranian_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_chinese_royalty_clothes
+				accessory = m_clothes_sec_tgp_chinese_roy_01
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:miquella
+				this = character:miquella
+			}
+		}
+	}
+	
+	Trina_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_western_02
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = most_clothes
+				accessory = f_clothes_rel_tgp_taoist_priest_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:trina
+				this = character:trina
+			}
+		}
+	}
+	
+	Godwald_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp2_iberian_muslim_03
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:godwald
+				this = character:godwald
+			}
+		}
+	}
+	
+	Godefroy_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_08
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_mena_04
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:godefroy
+				this = character:godefroy
+			}
+		}
+	}
+	
+	Godrick_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_rtt_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = ep3_byzantine_era1_imperial
+				accessory = m_headgear_sec_ep3_byzantine_era1_imp_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = most_clothes
+				accessory = m_clothes_sec_pol_low_nob_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = all_cloaks
+				accessory = m_cloaks_sec_ep2_western_era1_nob_01_hi
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:godrick
+				this = character:godrick
+			}
+		}
+	}
+	
+	Placidusax_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_indian_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:placidusax
+				this = character:placidusax
+			}
+		}
+	}
+	
+	Bayle_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_04
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:bayle
+				this = character:bayle
+			}
+		}
+	}
+	
+	Morko_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp2_iberian_christian_03
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_tgp_japanese_02
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:morko
+				this = character:morko
+			}
+		}
+	}
+	
+	Gaiser_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_08
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_fp3_iranian_03
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:gaiser_stormlord
+				this = character:gaiser_stormlord
+			}
+		}
+	}
+	
+	Alanin_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_fp3_iranian_03
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp2_iberian_christian_03
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:alanin_goldsworn
+				this = character:alanin_goldsworn
+			}
+		}
+	}
+	
+	Millicent_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_sp4_mena_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:millicent
+				this = character:millicent
+			}
+		}
+	}
+	
+	Polyanna_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_ep3_byzantine_02_common
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:polyanna
+				this = character:polyanna
+			}
+		}
+	}
+	
+	Amy_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp1_06
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:amy
+				this = character:amy
+			}
+		}
+	}
+	
+	Maureen_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_rtt_02
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:maureen
+				this = character:maureen
+			}
+		}
+	}
+	
+	Mary_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_christian_02
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:mary
+				this = character:mary
+			}
+		}
+	}
+	
+	Haight_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_ep3_byzantine_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_mpo_mongol_03
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:haight
+				this = character:haight
+			}
+		}
+	}
+	
+	Edgar_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp2_iberian_christian_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_ep3_byzantine_04
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:edgar
+				this = character:edgar
+			}
+		}
+	}
+	
+	Elemer_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_sp4_mena_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = all_headgear
+				accessory = m_headgear_sec_ep2_western_era4_war_nob_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = most_clothes
+				accessory = m_clothes_sec_byzantine_war_nob_01_roy
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = ep3_byzantine_war_nobility_legwear
+				accessory = m_legwear_sec_ep3_byzantine_war_nobility_01_lo
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = all_cloaks
+				accessory = male_cloaks_secular_ep1_adventurer_01
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:elemer
+				this = character:elemer
+			}
+		}
+	}
+	
+	Maleigh_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:maleigh
+				this = character:maleigh
+			}
+		}
+	}
+	
+	Gostoc_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_fp3_iranian_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:gostoc
+				this = character:gostoc
+			}
+		}
+	}
+	
+	Jerren_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_ep3_byzantine_02
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:jerren
+				this = character:jerren
+			}
+		}
+	}
+	
+	Sellen_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_muslim_01_common
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:sellen
+				this = character:sellen
+			}
+		}
+	}
+	
+	Anna_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_sp4_mena_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:anna
+				this = character:anna
+			}
+		}
+	}
+	
+	Loretta_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_sp4_western_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:loretta
+				this = character:loretta
+			}
+		}
+	}
+	
+	Rennala_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_ep3_byzantine_01_common
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = sp3_western_royalty
+				accessory = f_headgear_sec_sp3_western_roy_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = most_clothes
+				accessory = f_clothes_sec_ep2_western_era1_nob_01_hi
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = all_legwear
+				accessory = female_legwear_secular_mena_nobility_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:rennala
+				this = character:rennala
+			}
+		}
+	}
+	
+	Rellana_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_sp4_mena_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:rellana
+				this = character:rellana
+			}
+		}
+	}
+	
+	Patches_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:patches
+				this = character:patches
+			}
+		}
+	}
+	
+	Gideon_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_fp3_iranian_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:gideon
+				this = character:gideon
+			}
+		}
+	}
+	
+	Eleonora_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_christian_02
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:eleonora
+				this = character:eleonora
+			}
+		}
+	}
+	
+	Nerijus_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:nerijus
+				this = character:nerijus
+			}
+		}
+	}
+	
+	Vyke_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_ep3_byzantine_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:vyke
+				this = character:vyke
+			}
+		}
+	}
+	
+	Dungeater_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_rtt_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_western_10
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = additive_headgear
+				template = no_additive
+				range = { 0 1 }
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:dungeater
+				this = character:dungeater
+			}
+		}
+	}
+	
+	Bigjeffepic_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				value = 0
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_western_07
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:bigjeffepic
+				this = character:bigjeffepic
+			}
+		}
+	}
+	
+	Chiptooth_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:chiptooth
+				this = character:chiptooth
+			}
+		}
+	}
+	
+	Zarion_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_northern_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = rtt_beards
+				accessory = male_beard_rtt_01
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:zarion
+				this = character:zarion
+			}
+		}
+	}
+	
+	Tructa_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_fp3_iranian_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = m_beard_ep3_byzantine_03
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:tructa
+				this = character:tructa
+			}
+		}
+	}
+	
+	Grace_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp2_iberian_christian_03
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:grace
+				this = character:grace
+			}
+		}
+	}
+	
+	Judith_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_fp1_02
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:judith
+				this = character:judith
+			}
+		}
+	}
+	
+	Hyrumar_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_08
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:hyrumar
+				this = character:hyrumar
+			}
+		}
+	}
+	
+	Elizabeth_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = female_hair_western_08
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:elizabeth
+				this = character:elizabeth
+			}
+		}
+	}
+	
+	Caius_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				value = 0
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:caius
+				this = character:caius
+			}
+		}
+	}
+	
+	Samuel_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_northern_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_indian_02
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:samuel
+				this = character:samuel
+			}
+		}
+	}
+	
+	Saerys_Default = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_sp4_mena_01
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				exists = character:saerys
+				this = character:saerys
+			}
+		}
+	}
 }

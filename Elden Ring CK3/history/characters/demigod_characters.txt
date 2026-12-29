@@ -29,17 +29,6 @@
 	
 	disallow_random_traits = yes
 	
-	#mother = shaman_line
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_mena_01
-			custom_beards=female_empty
-			
-			custom_headgear=female_empty
-		}
-	}
-	
 	688.9.28 = {
 		birth = yes
 		effect = {
@@ -105,15 +94,6 @@ radagon = {
 	
 	disallow_random_traits = yes
 	
-	#mother = shaman_line
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=male_hair_fp1_05
-		}
-	}
-	
 	688.9.28 = {
 		birth = yes
 		effect = {
@@ -163,13 +143,6 @@ hoarah_loux = {
 	trait = strong
 	
 	disallow_random_traits = yes
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_beard_fp1_04
-			custom_hair=male_hair_fp1_08
-		}
-	}
 	
 	682.11.8 = {
 		birth = yes
@@ -221,17 +194,6 @@ messmer = {
 	disallow_random_traits = yes
 	
 	mother = marika
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=male_hair_fp1_05
-			
-			custom_headgear=m_headgear_sec_northern_war_nob_01_lo
-			custom_cloaks=m_cloaks_ep3_byzantine_era2_nob_01
-			custom_legwear=m_legwear_sec_tgp_chinese_war_nob_02
-		}
-	}
 	
 	728.7.14 = {
 		birth = yes
@@ -292,13 +254,6 @@ melina = {
 	
 	mother = marika
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp2_iberian_christian_03
-			custom_beards=female_empty
-		}
-	}
-	
 	728.7.14 = {
 		birth = yes
 		effect = {
@@ -343,13 +298,6 @@ godwyn = {
 	
 	father = hoarah_loux
 	mother = marika
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=male_hair_northern_01
-		}
-	}
 	
 	793.2.9 = {
 		birth = yes
@@ -407,17 +355,6 @@ morgott = {
 	father = hoarah_loux
 	mother = marika
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=m_hair_fp3_iranian_01
-			custom_beards=m_beard_tgp_chinese_09
-			
-			custom_headgear=male_empty
-			custom_clothes=m_clothes_sec_tgp_chinese_roy_01_m1
-			custom_cloaks=male_cloaks_secular_ep1_adventurer_01
-		}
-	}
-	
 	912.9.4 = {
 		birth = yes
 		effect = {
@@ -468,17 +405,6 @@ mohg = {
 	
 	father = hoarah_loux
 	mother = marika
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=m_beard_ep3_byzantine_02
-			custom_hair=m_hair_fp3_iranian_01
-			
-			custom_headgear=male_empty
-			custom_clothes=m_clothes_sec_sp3_western_roy_01
-			custom_cloaks=m_cloaks_sec_ep3_byzantine_era2_roy_01_loros
-		}
-	}
 	
 	912.9.4 = {
 		birth = yes
@@ -536,13 +462,6 @@ radahn = {
 	
 	father = radagon
 	mother = rennala
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=male_hair_northern_02
-			custom_beards=male_empty
-		}
-	}
 	
 	993.5.19 = {
 		birth = yes
@@ -622,17 +541,6 @@ rykard = {
 	father = radagon
 	mother = rennala
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=male_hair_western_07
-			custom_beards=m_beard_ep3_byzantine_03
-			
-			custom_headgear=male_headgear_secular_dde_hre_high_nobility_02
-			custom_cloaks=m_cloaks_sec_fp4_western_era3_nob_02_a
-			custom_clothes=male_clothes_secular_dde_hre_nobility_01_high
-		}
-	}
-	
 	1081.3.12 = {
 		birth = yes
 		effect = {
@@ -711,18 +619,6 @@ ranni = {
 	
 	father = radagon
 	mother = rennala
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=female_hair_fp2_iberian_muslim_01_common
-			custom_beards=female_empty
-			
-			custom_special_crowns_crests=female_empty
-			custom_headgear=female_empty
-			custom_clothes=f_clothes_sec_fp4_western_era2_nob_01_hi
-			custom_cloaks=female_furs_secular_fp1_nobility_03
-		}
-	}
 	
 	1165.12.6 = {
 		birth = yes
@@ -840,15 +736,6 @@ miquella = {
 	mother = marika
 	father = radagon
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=m_hair_fp3_iranian_01
-			
-			custom_clothes=m_clothes_sec_tgp_chinese_roy_01
-		}
-	}
-	
 	2020.8.23 = {
 		birth = yes
 		effect = {
@@ -926,17 +813,6 @@ trina = {
 	
 	mother = marika
 	father = radagon
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=female_empty
-			custom_hair=female_hair_western_02
-			
-			custom_headgear=female_empty
-			custom_special_crowns_crests=female_empty
-			custom_clothes=f_clothes_rel_tgp_taoist_priest_01
-		}
-	}
 	
 	2020.8.23 = {
 		birth = yes
@@ -1140,13 +1016,6 @@ godwald = {
 	
 	father = godwyn
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_empty
-			custom_hair=male_hair_fp2_iberian_muslim_03
-		}
-	}
-	
 	4258.4.17 = {
 		birth = yes
 		effect = {
@@ -1286,13 +1155,6 @@ godefroy = {
 	
 	father = godwald
 	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_beards=male_beard_mena_04
-			custom_hair=male_hair_fp1_08
-		}
-	}
-	
 	5977.10.2 = {
 		birth = yes
 		effect = {
@@ -1387,17 +1249,6 @@ godrick = {
 	disallow_random_traits = yes
 	
 	father = godefroy
-	
-	portrait_override = {
-		portrait_modifier_overrides={
-			custom_hair=male_hair_rtt_01
-			custom_beards=male_empty
-			
-			custom_headgear=m_headgear_sec_ep3_byzantine_era1_imp_01
-			custom_clothes=m_clothes_sec_pol_low_nob_01
-			custom_cloaks=m_cloaks_sec_ep2_western_era1_nob_01_hi
-		}
-	}
 	
 	7140.10.22 = {
 		birth = yes
