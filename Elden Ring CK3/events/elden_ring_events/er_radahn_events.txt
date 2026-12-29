@@ -22,6 +22,12 @@ er_radahn.0001 = {
 	option = {
 		name = er_radahn.0001.a
 		custom_tooltip = er_radahn.0001.a.tt
+		hidden_effect = {
+			set_variable = {
+				name = radahn_duel
+				value = yes
+			}
+		}
 		configure_start_single_combat_effect = {
 			SC_INITIATOR = root
 			SC_ATTACKER = root
@@ -44,6 +50,15 @@ er_radahn.0002 = {
 	hidden = yes
 
 	immediate = {
+		scope:radahn_challenger = {
+			if = {
+				limit = {
+					is_alive = yes
+					has_variable = radahn_duel
+				}
+				remove_variable = radahn_duel
+			}
+		}
 		if = {
 			limit = {
 				scope:sc_victor = scope:radahn_challenger
@@ -67,6 +82,11 @@ er_radahn.0003 = {
 
 	option = {
 		name = er_radahn.0003.a
+		if = {
+			limit = { has_variable = radahn_took_artifacts }
+			custom_tooltip = er_radahn.0003.a.artifacts_tt
+			hidden_effect = { remove_variable = radahn_took_artifacts }
+		}
 		add_prestige = massive_prestige_gain
 	}
 }
@@ -74,4 +94,16 @@ er_radahn.0003 = {
 #Hidden: the duel could not happen, nothing changes
 er_radahn.0004 = {
 	hidden = yes
+
+	immediate = {
+		scope:radahn_challenger ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					has_variable = radahn_duel
+				}
+				remove_variable = radahn_duel
+			}
+		}
+	}
 }

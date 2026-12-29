@@ -20,7 +20,35 @@
 
 greatrune_godrick_template = {
 	can_equip = {
+		custom_tooltip = {
+			text = great_rune_equip_tt
+			OR = {
+				is_god_or_demigod = yes
+				is_tarnished = yes
+			}
+		}
+	}
+	can_benefit = {
 		always = yes
+	}
+	fallback = {
+		#always = yes
+	}
+	unique = yes
+	ai_score = {
+		value = 100
+	}
+}
+
+greatrune_radahn_template = {
+	can_equip = {
+		custom_tooltip = {
+			text = great_rune_equip_tt
+			OR = {
+				is_god_or_demigod = yes
+				is_tarnished = yes
+			}
+		}
 	}
 	can_benefit = {
 		always = yes

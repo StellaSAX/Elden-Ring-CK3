@@ -35,6 +35,15 @@ er_historical_artifacts.0001 = {
 		
 		if = {
 			limit = {
+				current_date > 7213.1.1
+			}
+			character:radahn ?= {
+				er_greatrune_radahn_effect = { OWNER = this }
+			}
+		}
+		
+		if = {
+			limit = {
 				current_date > 810.1.1
 			}
 			character:maliketh ?= {

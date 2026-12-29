@@ -2,8 +2,32 @@
 	on_actions = { on_action_er_lockout_setup }
 }
 
+on_death = {
+	on_actions = { on_action_radahn_death }
+}
+
 yearly_global_pulse = {
 	on_actions = { on_action_er_lockout_yearly }
+}
+
+on_action_radahn_death = {
+	trigger = {
+		this = character:radahn
+		any_character_artifact = { count >= 1 }
+		scope:killer ?= {
+			is_alive = yes
+			has_variable = radahn_duel
+		}
+	}
+	effect = {
+		take_evergaol_prisoner_artifacts_effect = { WINNER = scope:killer PRISONER = root }
+		scope:killer = {
+			set_variable = {
+				name = radahn_took_artifacts
+				value = yes
+			}
+		}
+	}
 }
 
 on_action_er_lockout_setup = {

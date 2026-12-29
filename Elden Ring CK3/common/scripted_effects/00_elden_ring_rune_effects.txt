@@ -40,6 +40,45 @@
 	}
 }
 
+er_greatrune_radahn_effect = {
+	$OWNER$ = {
+		save_scope_as = owner
+	}
+	set_artifact_rarity_illustrious = yes
+	create_artifact = {
+		name = greatrune_radahn_name
+		visuals = greatrune_radahn_visual
+		description = greatrune_radahn_description
+		type = journal
+		wealth = scope:wealth
+		quality = scope:quality
+		template = greatrune_radahn_template
+		history = {
+			type = created
+			date = 7213.2.13
+			recipient = character:radahn
+			location = scope:owner.location
+			actor = character:radahn
+		}
+		modifier = artifact_health_gain_radahn_modifier
+		modifier = artifact_negate_health_penalty_radahn_modifier
+		modifier = artifact_epidemic_resistance_8_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+	scope:newly_created_artifact ?= {
+		equip_artifact_to_owner_replace = yes
+		set_variable = {
+			name = historical_unique_artifact
+			value = yes
+		}
+		set_variable = {
+			name = great_rune_variable
+			value = yes
+		}
+	}
+}
+
 er_eldenrune_death_effect = {
 	$OWNER$ = {
 		save_scope_as = owner
