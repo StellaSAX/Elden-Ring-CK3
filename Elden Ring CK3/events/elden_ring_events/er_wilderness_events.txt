@@ -1,4 +1,4 @@
-﻿### Elden Ring – Wilderness events (all hidden)
+﻿### Elden Ring – Wilderness events
 
 namespace = er_wilderness
 
@@ -85,5 +85,43 @@ er_wilderness.0003 = {
 
 	immediate = {
 		scope:er_war = { end_war = white_peace }
+	}
+}
+
+# Radahn destroys a player's colony in the Wailing Dunes. The county goes back to the wilderness.
+# root = the colonizer, scope:er_radahn_colony = the county
+er_wilderness.0004 = {
+	type = character_event
+	title = er_wilderness.0004.t
+	desc = er_wilderness.0004.desc
+	theme = radahn_dunes
+	left_portrait = {
+		character = scope:er_radahn
+		animation = rage
+	}
+
+	trigger = {
+		exists = scope:er_radahn_colony
+		scope:er_radahn_colony = {
+			NOT = { has_county_modifier = er_untamed_wilds }
+		}
+	}
+
+	immediate = {
+		character:radahn ?= { save_scope_as = er_radahn }
+		custom_tooltip = {
+			text = radahn_destroys_colony_tt
+			scope:er_radahn_colony = {
+				remove_variable = er_being_colonized
+				remove_county_modifier = er_newly_settled
+				er_wilderness_mark_county_effect = yes
+			}
+			er_wilderness_repair_effect = yes
+		}
+	}
+
+	option = {
+		name = er_wilderness.0004.a
+		#custom_tooltip = er_wilderness.0004.a.tt
 	}
 }

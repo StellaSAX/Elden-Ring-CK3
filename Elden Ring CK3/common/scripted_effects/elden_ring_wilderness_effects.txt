@@ -474,6 +474,18 @@ er_colonize_county_effect = {
 			right_icon = scope:county
 			custom_tooltip = er_colonize_toast_desc
 		}
+		#Rabid Radahn does not tolerate settlers in the Wailing Dunes: a colony there is destroyed the next day
+		if = {
+			limit = {
+				scope:county = { de_jure_liege = title:d_wailing_dunes }
+				er_radahn_guards_the_dunes_trigger = yes
+			}
+			scope:county = { save_scope_as = er_radahn_colony }
+			trigger_event = {
+				id = er_wilderness.0004
+				days = 1
+			}
+		}
 		#If no more wilderness counties are left on the map, the wilderness ruler can finally die in peace
 		er_wilderness_retire_if_empty_effect = yes
 	}

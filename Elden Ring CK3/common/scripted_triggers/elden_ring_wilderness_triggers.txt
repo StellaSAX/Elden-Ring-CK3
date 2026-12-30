@@ -430,6 +430,11 @@ er_ai_may_consider_colonizing_trigger = {
 er_ai_colonize_candidate_trigger = {
 	# Cheapest checks first; the neighbour search is the expensive one, so it runs last
 	er_is_wilderness_county = yes
+	# AI does not colonize the wailing dunes as long as Radahn is alive or has the rabid trait
+	NOT = {
+		de_jure_liege = title:d_wailing_dunes
+		er_radahn_guards_the_dunes_trigger = yes
+	}
 	root = { gold >= prev.er_ai_colonize_gold_needed }
 	er_county_borders_realm_of = { CHARACTER = root }
 }
@@ -452,4 +457,13 @@ er_needs_wilderness_regional_identity = {
 		NOT = { this = global_var:er_wilderness_ruler }
 	}
 	location ?= { county ?= { er_is_wilderness_county = yes } }
+}
+
+# Radahn is alive and rabid: the Wailing Dunes cannot be settled (AI avoids them, player colonies are destroyed)
+er_radahn_guards_the_dunes_trigger = {
+	exists = character:radahn
+	character:radahn = {
+		is_alive = yes
+		has_trait = rabid
+	}
 }

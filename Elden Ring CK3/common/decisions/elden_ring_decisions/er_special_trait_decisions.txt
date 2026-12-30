@@ -196,6 +196,10 @@ gain_trait_fire_monk = {
 	
 	ai_will_do = {
 		base = 100
+		modifier = {
+			add = -100
+			has_trait = incantation_messmers_flame
+		}
 	}
 }
 

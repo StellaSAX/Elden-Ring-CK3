@@ -15148,93 +15148,15 @@ select_random_saint_effect = {
 }
 
 create_artifact_badge_santiago_effect = {
-	$ACQUIRER$ = { save_scope_as = badge_acquirer }
-	if = {
-		limit = {
-			NOT = { exists = scope:badge_location }
-		}
-	}
-	set_artifact_rarity_masterwork = yes
-	hidden_effect_new_object = {
-		scope:badge_acquirer = {
-			create_artifact = {
-				name = santiago_badge_name
-				description = santiago_badge_description
-				type = badge
-				template = pilgrim_badge_template
-				visuals = badge
-				rarity = illustrious
-				modifier = artifact_monthly_piety_gain_mult_3_modifier
-				modifier = artifact_zealot_vassal_opinion_3_modifier
-				modifier = artifact_clergy_opinion_4_modifier
-				wealth = scope:wealth
-				quality = scope:quality
-				save_scope_as = newly_created_artifact
-				generate_history = no
-			}
-		}
-	}
-	setup_unique_pilgrim_badge_vars_effect = { HOLY_SITE = santiago }
+	create_artifact_badge_generic_effect = { ACQUIRER = $ACQUIRER$ }
 }
 
 create_artifact_badge_jerusalem_effect = {
-	$ACQUIRER$ = { save_scope_as = badge_acquirer }
-	if = {
-		limit = {
-			NOT = { exists = scope:badge_location }
-		}
-	}
-	set_artifact_rarity_masterwork = yes
-	hidden_effect_new_object = {
-		scope:badge_acquirer = {
-			create_artifact = {
-				name = jerusalem_badge_name
-				description = jerusalem_badge_description
-				type = badge
-				template = pilgrim_badge_template
-				visuals = badge
-				rarity = illustrious
-				modifier = artifact_monthly_piety_gain_mult_2_modifier
-				modifier = artifact_monthly_prestige_2_modifier
-				modifier = artifact_epidemic_resistance_3_modifier
-				wealth = scope:wealth
-				quality = scope:quality
-				save_scope_as = newly_created_artifact
-				generate_history = no
-			}
-		}
-	}
-	setup_unique_pilgrim_badge_vars_effect = { HOLY_SITE = jerusalem }
+	create_artifact_badge_generic_effect = { ACQUIRER = $ACQUIRER$ }
 }
 
 create_artifact_badge_rome_effect = {
-	$ACQUIRER$ = { save_scope_as = badge_acquirer }
-	if = {
-		limit = {
-			NOT = { exists = scope:badge_location }
-		}
-	}
-	set_artifact_rarity_masterwork = yes
-	hidden_effect_new_object = {
-		scope:badge_acquirer = {
-			create_artifact = {
-				name = rome_badge_name
-				description = rome_badge_description
-				type = badge
-				template = pilgrim_badge_template
-				visuals = badge
-				rarity = illustrious
-				modifier = artifact_monthly_piety_gain_mult_2_modifier
-				modifier = artifact_monthly_piety_from_buildings_mult_2_modifier
-				modifier = artifact_zealot_tax_contribution_mult_3_modifier
-				wealth = scope:wealth
-				quality = scope:quality
-				save_scope_as = newly_created_artifact
-				generate_history = no
-			}
-		}
-	}
-	setup_unique_pilgrim_badge_vars_effect = { HOLY_SITE = rome }
+	create_artifact_badge_generic_effect = { ACQUIRER = $ACQUIRER$ }
 }
 
 create_artifact_badge_effect = {
