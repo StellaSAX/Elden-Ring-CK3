@@ -32,12 +32,12 @@ eldl_nox_race_game_start = {
 }
 
 eldl_nox_race_generation = {
+	trigger = {
+		exists = culture
+		culture = { has_cultural_pillar = heritage_nightfolk }
+		NOT = { has_trait = eldl_nox_race }
+	}
 	effect = {
-		limit = {
-			exists = culture
-			culture = { has_cultural_pillar = heritage_nightfolk }
-			NOT = { has_trait = eldl_nox_race }
-		}
 		add_trait = eldl_nox_race
 	}
 }

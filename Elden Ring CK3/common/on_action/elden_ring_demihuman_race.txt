@@ -32,12 +32,12 @@ eldl_demihuman_race_game_start = {
 }
 
 eldl_demihuman_race_generation = {
+	trigger = {
+		exists = culture
+		culture = { has_cultural_pillar = heritage_demihuman }
+		NOT = { has_trait = eldl_demihuman_race }
+	}
 	effect = {
-		limit = {
-			exists = culture
-			culture = { has_cultural_pillar = heritage_demihuman }
-			NOT = { has_trait = eldl_demihuman_race }
-		}
 		add_trait = eldl_demihuman_race
 	}
 }

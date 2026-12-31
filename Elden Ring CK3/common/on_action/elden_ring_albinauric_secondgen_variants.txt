@@ -6,6 +6,10 @@ on_game_start_after_lobby = {
 	on_actions = { eldl_albinauric_variant_game_start }
 }
 
+on_character_created = {
+	on_actions = { eldl_albinauric_variant_birthday }
+}
+
 on_birth_child = {
 	on_actions = { eldl_albinauric_variant_birth }
 }

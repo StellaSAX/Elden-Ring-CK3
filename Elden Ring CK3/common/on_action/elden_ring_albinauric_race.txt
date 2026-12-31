@@ -29,12 +29,12 @@ er_albinauric_game_start = {
 }
 
 er_albinauric_generation = {
+	trigger = {
+		exists = culture
+		culture = { has_cultural_pillar = heritage_albinauric }
+		NOT = { has_trait = albinauric }
+	}
 	effect = {
-		limit = {
-			exists = culture
-			culture = { has_cultural_pillar = heritage_albinauric }
-			NOT = { has_trait = albinauric }
-		}
 		add_trait = albinauric
 		add_character_flag = do_not_generate_starting_family
 	}

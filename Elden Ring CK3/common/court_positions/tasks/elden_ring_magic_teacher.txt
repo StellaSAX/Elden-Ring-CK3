@@ -6,11 +6,11 @@ court_magic_teacher_teach_culture = {
 	# Monthly cost for the task
 	cost = {
 		round = no
-		prestige = 5
+		gold = 1.2
 	}
 
 	employee_modifier = {
-		stress_gain_mult = 0.25
+		stress_gain_mult = 0.15
 	}
 
 	on_start = {
@@ -33,11 +33,11 @@ court_magic_teacher_teach_faith = {
 	# Monthly cost for the task
 	cost = {
 		round = no
-		piety = 5
+		gold = 1.2
 	}
 
 	employee_modifier = {
-		stress_gain_mult = 0.25
+		stress_gain_mult = 0.15
 	}
 
 	on_start = {
@@ -60,11 +60,11 @@ court_magic_teacher_own = {
 	# Monthly cost for the task
 	cost = {
 		round = no
-		gold = 5
+		gold = 1.2
 	}
 
 	employee_modifier = {
-		stress_gain_mult = 0.25
+		stress_gain_mult = 0.15
 	}
 	
 	is_valid_showing_failures_only = {

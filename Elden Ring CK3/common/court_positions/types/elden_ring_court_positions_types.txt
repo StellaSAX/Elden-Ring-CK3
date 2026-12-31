@@ -5,7 +5,7 @@
 
 	court_position_asset = {
 		animation = happy_teacher
-		background = "gfx/interface/illustrations/event_scenes/bp2_university.dds"
+		background = "gfx/interface/illustrations/event_scenes/magic_background.dds"
 	}
 
 	opinion = {
@@ -305,7 +305,7 @@
 						has_treasury = no
 					}
 				}
-				add = 1
+				add = 0.5
 			}
 		}
 		treasury = {
@@ -316,10 +316,10 @@
 						has_treasury = yes
 					}
 				}
-				add = 1
+				add = 0.5
 			}
 		}
-		prestige = 2.5
+		prestige = 0.6
 		round = no
 	}
 

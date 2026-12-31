@@ -457,6 +457,8 @@ er_needs_wilderness_regional_identity = {
 		NOT = { this = global_var:er_wilderness_ruler }
 	}
 	location ?= { county ?= { er_is_wilderness_county = yes } }
+	NOT = { has_trait = albinauric }
+	NOT = { has_trait = albinauric_second_gen }
 }
 
 # Radahn is alive and rabid: the Wailing Dunes cannot be settled (AI avoids them, player colonies are destroyed)
