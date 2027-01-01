@@ -1,9 +1,9 @@
 l_english:
 
- magic_education_visit_arrival_desc:0 "The guest of honor dismounts at the gates to the sound of chanting. The robed scholars hurry between the towers with books under their arms, and in the cloister a row of hooded penitents murmur the same line of a prayer over and over, while their teacher stops them each time at the same word.\n\nThe teacher leaves them to it and crosses the yard to the gate. 'You have come a long way to learn what little we have to teach,' the teacher says. 'You may leave us a sorcerer or a caster of incantations, or you may leave us with nothing but a sore throat. The evening lesson is about to begin, so come inside.'"
+ magic_education_visit_arrival_desc:0 "The guest of honor has arrived at a place devoted to study. Its halls are home to robed scholars as well as hooded penitents, all of them striving to master their craft under the watch of their teachers.\n\n'You have come a long way to learn what little we have to teach,' says one of the teachers, stepping forward to greet the new arrival. 'The season ahead will not be easy. Whether you leave this place a sorcerer or a caster of incantations will depend on how well you listen.'"
  scarlet_rot:0 "Scarlet Rot"
  er_roundtable_hold.0001.t:0 "The Roundtable Hold"
- er_roundtable_hold.0001.desc:0 "The doors of the Roundtable Hold close behind me, and I take my hand from my weapon for the first time in days. A blacksmith's hammer is ringing somewhere down the hall, and a candle burns outside the chamber of the Two Fingers. The Tarnished at the great table break off their quarrel over which of them will be Elden Lord, look me up and down, and go back to it."
+ er_roundtable_hold.0001.desc:0 "The Roundtable Hold has long been a haven for the Tarnished who seek to become Elden Lord. Those who have claimed a Great Rune may receive the guidance of the Two Fingers, while the blacksmith keeps their weapons ready for battle.\n\nI have reached the Hold safely. How should I spend my time here?"
  er_roundtable_hold.0001.a:0 "I should speak with the other Tarnished."
  er_roundtable_hold.0001.b:0 "I will pay the blacksmith a visit."
  er_roundtable_hold.0001.c:0 "I would speak of the Two Fingers."
@@ -14,7 +14,7 @@ l_english:
  er_roundtable_hold.0001.c.tt:0 "Change your Rite to one related to the Golden Order"
  er_roundtable_hold.0001.d.tt:0 "There is nothing more to do here" 
  
- er_roundtable_hold.0002.desc:0 "I find the leader of the Roundtable Hold in a study stacked to the ceiling with books and letters. I ask how I might best continue my duty, and I have to wait until the page is finished before I receive an answer. 'You may begin by telling me what it is that you lack.'"
+ er_roundtable_hold.0002.desc:0 "The leader of the Roundtable Hold has spent years gathering knowledge of the Lands Between. If anyone can tell me how best to continue my duty, it is surely them.\n\n'I can spare you a moment,' I am told. 'What is it that you wish to know?'"
  er_roundtable_hold.0002.a:0 "I ask for your counsel."
  er_roundtable_hold.0002.b:0 "I wish to recruit one of the Tarnished."
  er_roundtable_hold.0002.c:0 "I seek a claim on the surrounding lands."
@@ -23,18 +23,18 @@ l_english:
  er_roundtable_hold.0002.cooldown.norune:0 "Has a Great Rune"
  
  er_roundtable_hold.0003.t:0 "The Blacksmith of the Hold"
- er_roundtable_hold.0003.desc:0 "The blacksmith sits hunched over the anvil and does not look up as I approach. The hammer falls a few more times before I am spoken to. 'If you have come for smithing, then lay out your arms. If you have come to buy, then be quick about it.'"
+ er_roundtable_hold.0003.desc:0 "The blacksmith of the Roundtable Hold has weapons and armor for sale. I could also have one of my own weapons improved, provided that I can pay for it.\n\n'What do you want?' the blacksmith grunts."
  er_roundtable_hold.0003.a:0 "I wish to buy an Artifact."
  er_roundtable_hold.0003.b:0 "I wish to upgrade an Artifact."
  
  er_roundtable_hold.0004.t:0 "The Faith of the Lands Between"
- er_roundtable_hold.0004.desc:0 "The Finger Reader sits at the foot of the Two Fingers with her head bowed. Now and then one of the great fingers stirs, and she murmurs a word in reply. I ask her what I should believe, and she is a long time in looking up. 'You will hear a different answer from every one of the faithful. Whose did you want?'"
+ er_roundtable_hold.0004.desc:0 "The Two Fingers are envoys of the Greater Will, yet their words can only be understood by a Finger Reader. I have come here for guidance in matters of faith, as the Golden Order is not understood the same way everywhere.\n\nWhose interpretation should I follow?"
  er_roundtable_hold.0004.a:0 "I want to hear the common understanding of the faith."
  er_roundtable_hold.0004.b:0 "What is believed in Leyndell?"
  er_roundtable_hold.0004.c:0 "Perhaps I should ask for the truth."
  
  er_roundtable_hold.0005.t:0 "Buying an Artifact"
- er_roundtable_hold.0005.desc:0 "The blacksmith has laid out a few weapons and suits of armor for me to look over. 'They will hold up well enough in battle,' I am told, 'provided that you do.'"
+ er_roundtable_hold.0005.desc:0 "The blacksmith shows me some of the weapons and armor forged in the Roundtable Hold. They are well made, if not exactly cheap. Which of them should I buy?"
  er_roundtable_hold.0005.a:0 "Banished Knight's Greatsword"
  er_roundtable_hold.0005.b:0 "Noble's Slender Sword"
  er_roundtable_hold.0005.c:0 "Knight's Greatsword"
@@ -43,7 +43,7 @@ l_english:
  er_roundtable_hold.1000.i:0 "I need nothing for now."
  
  er_roundtable_hold.0006.t:0 "Selecting the Weapon"
- er_roundtable_hold.0006.desc:0 "The blacksmith holds out a hand and waits for me to choose. Which of my weapons should I have upgraded?\n\n(For now, only the weapon you have equipped will be upgraded. The list shows the weapons that can be.)"
+ er_roundtable_hold.0006.desc:0 "The blacksmith has agreed to work on one of my weapons. Which of them should be upgraded?\n\n(For now, only the weapon you have equipped will be upgraded. The list shows the weapons that can be.)"
  er_roundtable_hold.0006.a:0 "This one will do."
  
  er_roundtable_hold.0006.mar:0 "Increase Martial"
@@ -58,7 +58,7 @@ l_english:
  artifact_upgrade_stewardship_modifier:0 "Increase Stewardship"
  artifact_upgrade_learning_modifier:0 "Increase Learning"
  
- er_knights.0001.desc:0 "I have put three sparring partners on their backs this morning, and the fourth has found a reason to be elsewhere. The old master-at-arms takes the practice sword out of my hand. 'You are wasted on this. You should be training as a knight. There are many kinds, and your affinities and skills will decide which of them you can become.'"
+ er_knights.0001.desc:0 "I have great potential beyond that of my peers. With some special training, I could become a knight to be feared on every battlefield in the Lands Between.\n\nThere are many kinds of knights, each with their own way of fighting. What should my specialty be? My options depend on the affinities and skills that I possess."
  er_knights.0001.a:0 "I will become a Knight of Order"
  er_knights.0001.b:0 "I will become a Mounted Knight"
  er_knights.0001.c:0 "I will become a Crucible Knight"
@@ -76,7 +76,7 @@ l_english:
  er_knights.0001.i:0 "Maybe it is better to leave it for later."
  er_knights.0001.title:0 "Training to Become a Knight"
  
- er_artifacts.0001.desc:0 "I have laid out every rune I collected on the floor of my chamber, and they give off enough light to read by. The time has come to restore a Great Rune with them, by which I may one day mend the Elden Ring or become the god of my own order. What blessing should it hold?"
+ er_artifacts.0001.desc:0 "I have gathered enough runes to attempt what few others would dare. By restoring a Great Rune, I can make my power known to all the Lands Between.\n\nIt is also the first step on a much longer road. Only with a Great Rune can I hope to mend the Elden Ring or become the god of my own order."
  er_artifacts.0001.title:0 "Restoring a Great Rune"
  er_artifacts.0001.a:0 "A rune to help me in the wars to come."
  er_artifacts.0001.b:0 "A rune to help me oversee my realm."
@@ -87,17 +87,17 @@ l_english:
  er_artifacts.0001.g:0 "Maybe it is better to wait until I am ready."
  
  er_artifacts.0002.title:0 "Mending the Elden Ring"
- er_artifacts.0002.desc:0 "I can no longer look straight at my Great Rune when it shines, and in its light I have begun to make out the arcs that are missing. I am ready. With this rune as the base, I will mend the Elden Ring and take hold of the key to godhood."
+ er_artifacts.0002.desc:0 "Ever since the Elden Ring was shattered, the Lands Between have been torn apart by war. Many have fought over its shards, yet none of them could make it whole.\n\nI am ready to succeed where they failed. With my Great Rune as a base, I will mend the Elden Ring and claim the godhood that comes with it."
  er_artifacts.0002.a:0 "Prepare the ritual!"
  
  er_major.0001.t:0 "The Restoration of the Academy of Raya Lucaria"
- er_major.0001.desc:0 "I lit the first lamp in the debate parlor of Raya Lucaria myself, and by nightfall there was a light in every window of the academy. The students have been arriving ever since with their staves and bedrolls, and the lecture halls are so crowded that latecomers must listen from the stairs. Two of the scholars have already come to blows over the movement of the stars.\n\nA glintstone crown is to be bestowed tomorrow, and the masters have asked me to say a few words."
- er_major.0001.a:0 "I have been practicing my speech."
+ er_major.0001.desc:0 "Ever since the Shattering, the Academy of Raya Lucaria has kept its gates sealed to the outside world. Even some of its own sorcerers found themselves locked out, left to study the stars as best they could.\n\nThose days are over. Under my patronage, the seals have been lifted and the academy has opened its doors once more. Scholars who prove themselves worthy will again be granted a glintstone crown."
+ er_major.0001.a:0 "The stars are ours to study once more!"
  er_major.0002.t:0 "The Restoration of the Academy of Raya Lucaria"
- er_major.0002.desc:0 "Travelers from Liurnia speak of lights in the windows of the Academy of Raya Lucaria, and of lectures that can be heard from the lake. The sorcerers who have spent years alone in their towers are packing up their books and taking to the road. One of them knocked at my gate last night, soaked to the skin, to ask how far it was to Liurnia."
+ er_major.0002.desc:0 "The Academy of Raya Lucaria has opened its gates for the first time since the Shattering. Sorcerers from all over the Lands Between are already making their way to Liurnia, eager to study glintstone under its masters.\n\nIt remains to be seen whether the academy will be content to study the stars, or whether it will now take an interest in the wars of its neighbors."
  
  er_tarnished.0001.title:0 "A Moment to Rest"
- er_tarnished.0001.desc:0 "I sit down beside a site of grace, and my mind begins to wander. I have come through many hardships to reach this point and felled many enemies, some more easily than others. My pack is full of runes, yet I still have no notion of how to turn them into strength, and one fellow even went so far as to call me maidenless.\n\nA rustling comes from the bushes, and out steps a man in the armor of a Carian Knight with a Lazuli Glintstone Crown upon his head. 'It has been another hard day in the Lands Between, my friend. Give me a moment to fill my flask, and I shall be on my way.' He fills his Flask of Wondrous Physick and turns to leave, then stops and looks me over. 'Forgive me for saying so, but you look maidenless. I could help you with those runes of yours, if you will let me get into character first.'\n\n'I can play the role of maiden, turning runes into strength,' he says in a high, wavering voice, with one gauntlet pressed to his breastplate. He clears his throat and raises a finger. 'Wait, I think I have it now. Let my hand rest upon you, for but a moment.' A crow takes flight from the tree above us.\n\n'Well, never mind the voice,' he sighs. 'What is it that you want to strengthen?'"
+ er_tarnished.0001.desc:0 "I sit down beside a site of grace and let my mind wander. It has taken many hardships to get this far, with many enemies felled along the way, some easier than others. I have plenty of runes, yet I still do not know how to turn them into strength. Some fellow even called me maidenless.\n\nSuddenly, I hear something in the bushes. 'It has been another hard day in the Lands Between, has it not?' asks a man wearing most of a Carian Knight's armor with a Lazuli Glintstone Crown. 'Just give me a moment to fill my flask. I will be on my way soon enough.'\n\nHe fills his Flask of Wondrous Physick, prepares to leave, then hesitates. 'You look maidenless, my friend. Do you want some help with those runes? Let me just get into character.'\n\n'I can play the role of maiden, turning runes into strength,' he says in what I can only assume is meant to be a woman's voice. 'Wait, I think I have it now. Let my hand rest upon you, for but a moment.' It is still terrible.\n\n'Anyway, what do you want to strengthen?'"
  
  er_tarnished.0001.a:0 "Martial"
  er_tarnished.0001.b:0 "Stewardship"
@@ -112,36 +112,36 @@ l_english:
  er_tarnished.0002.a:0 "I will get better, surely."
  
  er_gelmir.0001.t:0 "The Coffin Lake Is Ours!"
- er_gelmir.0001.desc:0 "The first carts of grain came up the mountain from the Coffin Lake this morning, and I had to post guards on them to keep my own soldiers out of the sacks. The drivers say that the soil down there is black and soft, and that a spade goes into it without striking rock. There was fresh bread at my table tonight, and the whole hall fell silent to eat it."
+ er_gelmir.0001.desc:0 "The Coffin Lake is ours! For generations, the people of Mt. Gelmir have had to make do with barren cliffs and boiling rivers. The shores of the lake are fertile by comparison, with enough farmland to fill every granary on the mountain.\n\nThe fighting has left its mark on the land, however. It will take a good deal of coin to make it flourish."
  er_gelmir.0001.a:0 "We should invest in these new territories of ours."
  er_gelmir.0001.b:0 "Excellent work."
  
  er_gelmir.0002.t:0 "The Empire of Gelmir"
- er_gelmir.0002.desc:0 "The lords of our new lands climbed the mountain to kneel before me, and the word they used in their oaths was empire. When the last of them had gone, I went out onto the terrace and looked east, where the Erdtree stands over the walls of [GetTitleByKey('k_leyndell').GetNameNoTier]. My scouts tell me that new watchfires have been lit along the road between us."
+ er_gelmir.0002.desc:0 "For too long, the lords of the Lands Between have dismissed Mt. Gelmir as a den of blasphemers. They can no longer afford to do so. Our borders now stretch far beyond the mountain, uniting many lands under the banner of a new empire. I doubt that [GetTitleByKey('k_leyndell').GetNameNoTier] will stand idly by while Gelmir encroaches on their doorstep."
  er_gelmir.0002.a:0 "We should tread carefully."
  
  er_gelmir.0003.t:0 "The Empire of Gelmir"
- er_gelmir.0003.desc:0 "The Empire of Gelmir was proclaimed from the summit of the mountain, and the cheering could be heard down on the banks of the Seethewater. Envoys have been climbing up to us ever since. Lords who would not open their gates to our merchants last year have sent horses, wine, and letters addressed to their dear friends in Gelmir."
+ er_gelmir.0003.desc:0 "We have done it! The lords who once called us blasphemers have been humbled, one after another, until all of their lands answered to Mt. Gelmir.\n\nThere is no one left with the strength to challenge us. The Empire of Gelmir has risen, and the Lands Between will have to learn to live with it."
  er_gelmir.0003.a:0 "None can stop us now!"
  
  er_gelmir.0004.t:0 "Leyndell Seeks to Destroy Us!"
- er_gelmir.0004.desc:0 "Only half of our outriders came back. They tell of horns on the eastern road and of a golden host on the march from Leyndell, so long that its vanguard had made camp before the last of its banners left the gates. A herald rode ahead of it to read out our sentence. The Empire of Gelmir is to be torn down in the name of the Erdtree."
+ er_gelmir.0004.desc:0 "The rise of our empire has drawn the wrath of Leyndell. Its armies have been called upon to destroy the Empire of Gelmir, whose people are denounced as blasphemers and enemies of the Erdtree.\n\nTheir host is already on the march. If we cannot hold the mountain, everything that we have built will be lost."
  er_gelmir.0004.a:0 "They will find our mountain hard to climb!"
  
  er_gelmir.0005.t:0 "Our Empire Has Been Destroyed!"
- er_gelmir.0005.desc:0 "The soldiers of Leyndell pulled down our banners and burned them in the courtyard. I was made to stand and listen while a herald read out, in the name of the Erdtree, that there is no Empire of Gelmir and that there never was. When I returned to my hall, the seats of my vassals were empty."
+ er_gelmir.0005.desc:0 "It is over. The armies of Leyndell have broken through our defenses, and the Empire of Gelmir is no more. The lands that we fought so hard to unite have been torn apart once again.\n\nThe capital may believe that we have been dealt with for good. We will not forget what was taken from us."
  er_gelmir.0005.a:0 "Curse you, [GetTitleByKey('k_leyndell').GetNameNoTier]!"
  
  er_leyndell.0001.t:0 "Gelmir Is Expanding"
- er_leyndell.0001.desc:0 "A messenger from the west was brought before the court with ash still on his cloak. The blasphemers of Gelmir have come down from their mountain, he told us, and they have raised their banners within sight of our walls and proclaimed an empire. The oldest of my advisors, who has urged patience on me for as long as I have known him, sent a servant to fetch his armor."
+ er_leyndell.0001.desc:0 "The blasphemers of Mt. Gelmir have grown bold. Not content with their barren mountain, they have conquered one neighbor after another and now dare to call their realm an empire.\n\nTheir borders have come far too close to the capital for my liking. If they are left unchecked, they will soon set their sights on the Erdtree."
  er_leyndell.0001.a:0 "We will put an end to this so-called empire!"
  
  er_leyndell.0002.t:0 "Gelmir Has Been Destroyed!"
- er_leyndell.0002.desc:0 "The banners of Gelmir were carried through the streets of the capital, torn and black with soot, and thrown down before the Erdtree. The crowd followed the soldiers all the way from the gate, and by evening the taverns had run out of wine. Our sentries are already walking back to their posts."
+ er_leyndell.0002.desc:0 "The so-called Empire of Gelmir has met its end at the hands of our armies. Its banners have been cast down, while what remains of its soldiers have fled back to their mountain.\n\nThis should be a lesson to all who would threaten the Erdtree."
  er_leyndell.0002.a:0 "It is back to standing in front of the Erdtree, then..."
  
  er_stormveil.0001.t:0 "A Pretender to My Realm"
- er_stormveil.0001.desc:0 "Some fool lays claim to [GetTitleByKey('k_stormveil').GetNameNoTier]! A herald came to my gate this morning with a long scroll of ancestors, half of whom I have never heard of, and shouted every last name into a gale that carried most of them off the cliff. I am told that I may surrender my throne peacefully and with honor. My guards wish to know whether the herald should leave by the gate or by the wall."
+ er_stormveil.0001.desc:0 "Some fool lays claim to [GetTitleByKey('k_stormveil').GetNameNoTier]! They have gone so far as to declare themselves the rightful ruler of my lands, as if the throne had been sitting empty all this time.\n\nIt would be easy enough to march out and crush them before they can gather their strength. Then again, the walls of my castle have held against better armies than theirs."
  er_stormveil.0001.a:0 "None but I may rule [GetTitleByKey('k_stormveil').GetNameNoTier]! I will teach this upstart a lesson!"
  er_stormveil.0001.b:0 "Let them come! The walls of [GetTitleByKey('d_stormveil').GetNameNoTier] will hold against any opponent!"
  
@@ -151,28 +151,28 @@ l_english:
  er_haight.0001.b:0 "More money never hurt anybody."
  
  er_haight.0002.t:0 "The Realm Grows Larger"
- er_haight.0002.desc:0 "More of the country has come under the banner of Haight, and not a moment too soon! My new subjects have begun to bow before I have even finished telling them that I am Kenneth Haight, next in line as the rightful ruler of Limgrave. One old shepherd bowed to my horse as well, which I thought a handsome touch.\n\nMy feet, however, have not known a day's rest in weeks, and there is a most comfortable chair at Fort Haight that has seen far too little of me."
+ er_haight.0002.desc:0 "The domain of Haight grows larger by the day, as well it should! I have always maintained that I, Kenneth Haight, am next in line as the rightful ruler of Limgrave. It seems that the rest of the realm is finally beginning to agree.\n\nThe throne of Stormveil is nearly within my grasp. Ruling is exhausting work, however, and my chair at Fort Haight is most comfortable."
  er_haight.0002.a:0 "[GetTitleByKey('k_stormveil').GetNameNoTier], and by extension [GetTitleByKey('e_limgrave').GetNameNoTier], is my birthright!"
  er_haight.0002.b:0 "I should take it easy and have a nap in my chair."
  
  er_haight.0003.t:0 "The Kingdom of Stormveil"
- er_haight.0003.desc:0 "I rule! The great Kenneth Haight sits upon the throne of Stormveil, just as I always said he would! It is a draughty seat, and there are rooms in this castle in which I would not ask a demi-human to sleep, but I have already sent for brooms.\n\nA line has formed in the courtyard, made up of all those to whom I promised a knighthood along the way. I cannot see the end of it from here."
+ er_haight.0003.desc:0 "I rule! After suffering for so long under unworthy lords, Stormveil is finally in proper hands. They are mine, of course!\n\nThere is much to be done. The castle must be restored to its former dignity, while the people of Limgrave must be brought back under the true Order. Who better for the task than the great Kenneth Haight?"
  er_haight.0003.a:0 "None can stop me now!"
  
  er_haight.0004.t:0 "The Empire of Limgrave"
- er_haight.0004.desc:0 "I rule even more! The lords of Limgrave came one after another to kneel before the great Kenneth Haight, and the last of them had waited so long that he had to be woken. I had the demi-humans invited to the feast as well, for under the true Order there is a place for noble and common alike. They were most courteous guests, and only the tablecloth was eaten.\n\nIt is past midnight now, and the servants are putting out the candles."
+ er_haight.0004.desc:0 "I rule even more! All of Limgrave is now united under the great Kenneth Haight, just as I always said it would be. Those who laughed at my claim have grown remarkably quiet of late.\n\nThere will be a place in my empire for noble, commoner and demi-human alike, as the true Order intended. Naturally, a ruler of my stature deserves some rest first."
  er_haight.0004.a:0 "Now I can truly rest."
  
  er_albinauric.0006.t:0 "My Legs Are Beginning to Fade"
- er_albinauric.0006.desc:0 "I stumbled twice on the stairs this morning, and when I looked down, I could see the stone through my feet. It began the same way in the elders of my people, and I helped to carry them when they could no longer stand. I have not told anyone. In the afternoon I bought a bow, for which I have no use, and shot at a fence post until it was too dark to see it."
+ er_albinauric.0006.desc:0 "I am only halfway through my life, yet my legs have already begun to fade. I always knew that this day would come. It is the fate of all Albinaurics, and no physician has ever found a cure for it.\n\nI can still walk for now. How many years do I have left before I am forced to crawl?"
  er_albinauric.0006.a:0 "I had better start praying..."
  
  er_albinauric.0007.t:0 "My Legs Have Mostly Faded"
- er_albinauric.0007.desc:0 "My legs have all but vanished below the knee, and I go about the house on my hands. The young ones slow down when they are beside me and pretend to be looking at the flowers. One of our archers rode past the window on her wolf today, and I watched her until she was out of sight."
+ er_albinauric.0007.desc:0 "It has been years since my legs first began to fade, and there is now very little left of them. I can hardly cross a room without help. Some of my courtiers have started to speak of me as if I were already gone.\n\nI refuse to be carried around like an infant. The archers of our people fight from the backs of wolves when their legs fail them, so why should I be any different?"
  er_albinauric.0007.a:0 "Someone bring me a wolf!"
  
  er_albinauric.0008.t:0 "My Life Nears Its End"
- er_albinauric.0008.desc:0 "My legs are gone. The physician has promised me a few more years, but he busied himself with his bag when I spoke of next winter. I sat at the window until evening and watched the road, which my people say leads to the land that was promised to us. A family went by with bundles on their backs, and they waved to me."
+ er_albinauric.0008.desc:0 "My legs are gone. For an Albinauric, this means that death is close behind. I may have a few more years left in me, or I may not live to see the next.\n\nMy people have long dreamed of a chosen land that awaits us. I had hoped to see it for myself, but it seems that I have run out of time."
  er_albinauric.0008.a:0 "I just want to crawl to my bed..."
  
  health.1115.t:1 "[SCOPE.Custom('EventTitleDisease')]: Against All Odds"
@@ -182,16 +182,16 @@ l_english:
  disease_scarlet_rot:0 "the Scarlet Rot"
  
  er_radahn.0001.t:0 "The Starscourge"
- er_radahn.0001.desc:0 "I look upon the many broken swords and spears of the Wailing Dunes, where the sand has buried most of them to the hilt. Some of the bones that lie among them have been gnawed. Something howls beyond the furthest dune, and the old Redmane who guided me here takes off his helmet at the sound.\n\n'That is our general,' he says. 'I was at Sellia when he stood alone against the stars, and I saw them break.'"
+ er_radahn.0001.desc:0 "I look upon the many broken swords and spears of the Wailing Dunes. Each of them belonged to a warrior who came here to face General Radahn, the conqueror of the stars. The Scarlet Rot has long since robbed him of his mind, leaving him to feed on the corpses of friend and foe alike.\n\nHe deserves a better end than this. If I challenge him, only one of us will leave the dunes alive."
  er_radahn.0001.a:0 "It is time to put you to rest, General Radahn!"
  er_radahn.0001.a.tt:0 "This will be a #bold Duel to the Death#!"
  er_radahn.0001.b:0 "Perhaps I should reconsider..."
  er_radahn.0003.t:0 "Radahn's End"
- er_radahn.0003.desc:0 "The Starscourge lies dead at long last, and there is no howling on the dunes tonight. The old soldiers of Redmane Castle have come out to him with torches. One of them closed his eyes, and another tried to thank me for granting him a warrior's death, but he could not get to the end of it. When I looked up, the stars had begun to move."
+ er_radahn.0003.desc:0 "At long last, Radahn is defeated. The general who once held back the stars has been granted a warrior's death, free from the madness of the Scarlet Rot. His soldiers will mourn him, though many of them have prayed for this day.\n\nWith his passing, the stars have resumed their course. His Great Rune now lies unclaimed."
  er_radahn.0003.a:0 "Now to claim that Great Rune."
  er_radahn.0003.a.artifacts_tt:0 "You gained all artifacts held by Radahn"
  
  er_wilderness.0004.t:0 "Radahn Strikes [SCOPE.sTitle('er_radahn_colony').GetNameNoTier]"
- er_wilderness.0004.desc:0 "General Radahn has fallen upon [SCOPE.sTitle('er_radahn_colony').GetNameNoTier]. The survivors swear that he came down from the sky like a burning star, and that the ground was still shaking when they began to run. They did not look back to see what became of the dead, though the sounds carried for miles."
+ er_wilderness.0004.desc:0 "A disaster has befallen our settlers! General Radahn has descended upon [SCOPE.sTitle('er_radahn_colony').GetNameNoTier], cutting down everyone in his path. The few who escaped speak of a giant who fell from the sky like a burning star.\n\nThe settlement has been razed to the ground. We have no choice but to abandon the land to the wilderness."
  er_wilderness.0004.a:0 "Curse you, Radahn!"
  radahn_destroys_colony_tt:0 "[SCOPE.sTitle('er_radahn_colony').GetNameNoTier] has been destroyed and returned to the wilderness."
